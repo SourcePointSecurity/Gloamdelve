@@ -8,7 +8,7 @@ An endless action RPG for Windows, made for a controller.<br>Every floor is rand
 <p align="center">
 <a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Install-Gloamdelve.bat"><img alt="Download the game" src="https://img.shields.io/badge/%E2%96%BC%20%20DOWNLOAD%20THE%20GAME-Windows-ffc478?style=for-the-badge&labelColor=8a4b12" height="46"></a>
 &nbsp;
-<a href="Docs/Video/Gloamdelve-trailer.mp4"><img alt="Watch the trailer" src="https://img.shields.io/badge/%E2%96%B6%20%20WATCH%20THE%20TRAILER-60%20seconds-2b7fb8?style=for-the-badge&labelColor=12384f" height="46"></a>
+<a href="https://sourcepointsecurity.github.io/Gloamdelve/"><img alt="Watch the trailer" src="https://img.shields.io/badge/%E2%96%B6%20%20WATCH%20THE%20TRAILER-60%20seconds-2b7fb8?style=for-the-badge&labelColor=12384f" height="46"></a>
 </p>
 
 <p align="center"><img src="Docs/Images/action.webp" alt="Highlights from the trailer" width="100%"></p>
@@ -57,9 +57,9 @@ Delete its folder. Your heroes are kept in <code>%LOCALAPPDATA%\Gloamdelve\Saved
 
 ## Watch the trailer
 
-<p align="center"><a href="Docs/Video/Gloamdelve-trailer.mp4"><img src="Docs/Images/trailer.jpg" alt="Play the trailer" width="100%"></a></p>
+<p align="center"><a href="https://sourcepointsecurity.github.io/Gloamdelve/"><img src="Docs/Images/trailer.jpg" alt="Play the trailer" width="100%"></a></p>
 
-<p align="center">60 seconds of real gameplay. <a href="Docs/Video/Gloamdelve-trailer.mp4">Watch it here</a> or <a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Gloamdelve-hype-video.mp4">download it in full HD</a> (204 MB). It has fast cuts and flashing lights.</p>
+<p align="center">60 seconds of real gameplay. <a href="https://sourcepointsecurity.github.io/Gloamdelve/">Watch it here</a> or <a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Gloamdelve-hype-video.mp4">download it in full HD</a> (204 MB). It has fast cuts and flashing lights.</p>
 
 ## Controls
 
