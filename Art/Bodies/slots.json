@@ -1,0 +1,152 @@
+{
+ "SK_Bailiff": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber"
+ ],
+ "SK_Bellwarden": [
+  "Skin",
+  "Fur",
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber"
+ ],
+ "SK_Bram": [
+  "Skin",
+  "Fur",
+  "Brass",
+  "Cloth",
+  "Leather"
+ ],
+ "SK_Cantor": [
+  "Skin",
+  "Leather",
+  "Cloth",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Chime": [
+  "Skin",
+  "Leather",
+  "Cloth",
+  "Bone",
+  "Amber",
+  "Brass"
+ ],
+ "SK_Choirmaster": [
+  "Skin",
+  "Teal",
+  "Fur",
+  "Leather",
+  "Cloth",
+  "Brass"
+ ],
+ "SK_Clockwright": [
+  "Skin",
+  "Fur",
+  "Brass",
+  "Leather",
+  "Teal",
+  "Cloth",
+  "Steel"
+ ],
+ "SK_Diver": [
+  "Cloth",
+  "Bone",
+  "Leather",
+  "Steel",
+  "Brass",
+  "Teal"
+ ],
+ "SK_Harrier": [
+  "Skin",
+  "Fur",
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber"
+ ],
+ "SK_Lampwright": [
+  "Skin",
+  "Cloth",
+  "Leather",
+  "Steel",
+  "Brass",
+  "Amber"
+ ],
+ "SK_Marrow": [
+  "Skin",
+  "Leather",
+  "Cloth",
+  "Fur",
+  "Brass",
+  "Teal"
+ ],
+ "SK_Orla": [
+  "Skin",
+  "Fur",
+  "Brass",
+  "Leather",
+  "Cloth",
+  "Bone"
+ ],
+ "SK_Pell": [
+  "Skin",
+  "Fur",
+  "Brass",
+  "Teal",
+  "Cloth",
+  "Leather",
+  "Amber"
+ ],
+ "SK_Priest": [
+  "Skin",
+  "Leather",
+  "Cloth",
+  "Bone",
+  "Amber",
+  "Fur"
+ ],
+ "SK_Runner": [
+  "Skin",
+  "Cloth",
+  "Leather",
+  "Amber",
+  "Brass"
+ ],
+ "SK_Tobit": [
+  "Skin",
+  "Fur",
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel"
+ ],
+ "SK_Usher": [
+  "Steel",
+  "Brass",
+  "Cloth",
+  "Amber",
+  "Leather"
+ ],
+ "SK_Wickblade": [
+  "Skin",
+  "Fur",
+  "Cloth",
+  "Leather",
+  "Amber",
+  "Brass"
+ ],
+ "SK_Wizard": [
+  "Skin",
+  "Fur",
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber"
+ ]
+}

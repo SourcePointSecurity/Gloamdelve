@@ -1,0 +1,56 @@
+# A floor with a war, a crossing and the guards of a job on it is left for the title and opened again: all three go on.
+# Start: Tools\run_tour.ps1 -Tour v7_reopen -Limit 420 -Extra "-GloamAuto=0"
+# This one plays a real hero of its own through the title, as title.txt does: it writes a hero into Saved of the project, never into Dist.
+# Look for:
+#   w1 and w2 before and after: the same two sides fight at the same place, in their colors, with about the health they had.
+#   c1 and c2: the same people stand at the crossing, and it has not been answered. In the log Gloam.Powers and Gloam.Choices say the
+#   same before and after, COMPANY speaks of the guards twice, and Gloam.FloorSave.Show lists PartPowers, PartCrossings, PartJobGuards.
+wait 5
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 1
+ready 60
+Gloam.God
+Gloam.Floor 9
+ready 60
+Gloam.God
+Gloam.Company.Guards
+Gloam.Crossing HangingCart
+wait 1.5
+shot c1_before
+Gloam.War brass low
+wait 6
+shot w1_before
+Gloam.Powers
+Gloam.Choices
+Gloam.Company.Report
+Gloam.FloorSave.Now
+Gloam.FloorSave.Show
+tap Gamepad_Special_Right
+wait 0.6
+tap Gamepad_DPad_Up
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot q1_question
+tap Gamepad_FaceButton_Bottom
+wait 4
+shot q2_title
+tap Gamepad_FaceButton_Bottom
+wait 2
+ready 60
+Gloam.God
+wait 2
+shot w2_after
+Gloam.Powers
+Gloam.Choices
+Gloam.Company.Report
+wait 10
+shot w3_goes_on
+Gloam.Choices.Walk
+wait 1
+shot c2_after
+report

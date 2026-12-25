@@ -1,0 +1,48 @@
+# Every new creature up close, then the two new bosses.
+ready 120
+Gloam.God
+Gloam.Parade
+wait 3
+shot f1_parade
+Gloam.KillAll
+wait 0.6
+shot f2_deaths
+Gloam.Peace 0
+wait 1
+Gloam.Swarm KelpHound 4
+Gloam.Foe LanternCrab
+Gloam.Foe GutterEel
+wait 2.5
+shot f3_animals
+hunt 10
+report
+Gloam.Swarm CinderMoth 6
+Gloam.Foe InkRay
+Gloam.Foe GlassUrchin
+hunt 10
+shot f4_animals
+Gloam.Foe DrownedDiver
+Gloam.Foe TideCantor
+hunt 10
+shot f5_people
+report
+Gloam.KillAll
+wait 1
+Gloam.Foe Lampwright
+wait 3
+shot f6_lampwright
+hunt 15
+shot f7_lampwright
+report
+Gloam.KillAll
+wait 1
+Gloam.Foe MotherNacre
+wait 3
+shot f8_nacre
+hunt 15
+shot f9_nacre
+report
+Gloam.Swarm Siltling 80
+wait 3
+Gloam.Awake
+report

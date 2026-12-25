@@ -1,0 +1,35 @@
+# The practice raft, the crossroads of the character, and the stories of the board.
+# Start: Tools\run_tour.ps1 -Tour v6_board -Limit 360 -Extra "-GloamAuto=20 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   r1 the raft: a small one, a large one and a crowd of dummies, a sign with harm a second, a fire to light, open water round it.
+#   r2 after a while of striking the sign counts, r3 a second build compares with the first ("Build B does 12% more than A").
+#   r4 the crowd in its other shapes; r5 dummies that strike back. The hero loses nothing on the raft, and everything is as it was after.
+#   Leaving: B on the page, or Gloam.Practice leave.
+ready 120
+Gloam.Mooring
+ready 60
+Gloam.Practice go
+ready 60
+wait 1.5
+shot r1_raft
+hunt 8
+shot r2_sign
+Gloam.Practice build 1
+hunt 8
+wait 2
+shot r3_compare
+Gloam.Practice crowd
+wait 1
+shot r4_crowd
+Gloam.Practice state 1
+wait 0.6
+shot r4_state
+Gloam.Practice strikes 1
+wait 3
+shot r5_strikes
+Gloam.Practice report
+Gloam.Practice leave
+ready 60
+shot r6_home_again
+report

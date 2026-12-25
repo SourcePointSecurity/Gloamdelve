@@ -1,0 +1,65 @@
+# Vows: the three cards at the bell, a word that holds, what a floor says about it, and the thanks.
+# Start: Tools\run_tour.ps1 -Tour v6_vows -Limit 420 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# The hero of a tour is never saved. Everything here is done with the console; whether a press is stopped has to be tried by hand.
+# Look for:
+#   b1 the bell has a button "A vow" under the dive of the day, and the landings below it do not run into it.
+#   c1 three cards: the promise in the colour of the text, what it gives in teal. c2 the page of what holds, with the notches for the floors.
+#   t1 a lens and a matched thing side by side; the card of the thing keeps inside its box. k1 the cord with one knot.
+#   f1 no small map, and the line of the vow on the right. f2 with the map of the floor open the line stands there as well.
+#   d1 the candle at about ninety seconds with its bar. l1 the page of the life says what is sworn.
+#   By hand: "Return to the Mooring" on the pause page h1 has to say that it breaks his word.
+#   The log: Gloam.Vows lists all fourteen, and "Your word is broken" when the time is up.
+ready 120
+Gloam.God
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Mooring
+ready 60
+Gloam.Screen Bell
+wait 1
+shot b1_bell
+Gloam.Screen Vows
+wait 1.2
+shot c1_cards
+Gloam.Vow.Swear ShutChart
+Gloam.Screen None
+wait 0.4
+Gloam.Screen Vows
+wait 1
+shot c2_holds
+Gloam.Screen None
+wait 0.4
+Gloam.Life.Page
+wait 1
+shot l1_life
+Gloam.Screen None
+Gloam.Vows
+Gloam.Floor 29
+ready 60
+wait 2
+shot f1_no_map
+Gloam.Vow.Keep
+wait 1
+shot k0_kept
+Gloam.Vow.Swear ShortCandle
+Gloam.Vow.Time 270
+wait 2
+shot d1_candle
+Gloam.Vow.Time 358
+wait 4
+shot d2_broken
+Gloam.Vow.Keep
+Gloam.Vow.Swear NoWayBack
+Gloam.Screen Pause
+wait 1
+shot h1_pause
+Gloam.Screen None
+Gloam.Mooring
+ready 60
+Gloam.Screen Vows
+wait 1.2
+shot t1_thanks
+Gloam.Vow.Knots 7
+Gloam.Vows
+Gloam.Screen None
+report

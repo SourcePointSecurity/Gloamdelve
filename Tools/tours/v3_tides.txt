@@ -1,0 +1,78 @@
+# Tide 6: two omens on a floor, what single omens do, and contracts up to the reward.
+# Start: Tools\run_tour.ps1 -Tour v3_tides -Limit 300 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: t01 the banner names tide 6 and two omens. t03 the pause page lists omens and contracts. t04 a darker floor. t05 a ring
+#   round a hero who stands still, t06 the bite. t07 water on everything. t08 more foes than usual. t10 a finished contract among the three,
+#   t11 a new one in its place and the reward. t12 the bell page at tide 6, t13 one lower.
+ready 120
+Gloam.Tide 6
+Gloam.Floor 12
+ready 60
+Gloam.Learn 4
+Gloam.God
+Gloam.Mana
+wait 1
+shot t01_two_omens
+Gloam.Sheet
+hunt 5
+shot t02_fight
+calm
+tap Gamepad_Special_Right
+wait 0.6
+shot t03_pause
+tap Gamepad_FaceButton_Right
+wait 0.3
+report
+Gloam.Omen LongNight
+ready 60
+Gloam.God
+wait 1.5
+shot t04_long_night
+Gloam.Omen HungryDark
+ready 60
+Gloam.Peace 1
+wait 2.5
+shot t05_hungry_warns
+wait 0.7
+shot t06_hungry_bites
+wait 1
+report
+Gloam.Peace 0
+Gloam.Omen FloodedFloor
+ready 60
+Gloam.God
+wait 1
+hunt 3
+shot t07_flooded
+Gloam.Omen Swarming
+ready 60
+Gloam.God
+Gloam.Mana
+hunt 5
+shot t08_swarming
+calm
+report
+# Contracts
+Gloam.Contract
+Gloam.UiContract
+wait 0.5
+shot t09_contract_counts
+Gloam.Contract 0
+wait 0.6
+shot t09b_contract_done
+Gloam.Mooring
+ready 60
+wait 0.5
+Gloam.Screen Contracts
+wait 0.6
+shot t10_contract_page
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot t11_reward
+Gloam.Contract
+Gloam.Screen Bell
+wait 0.6
+shot t12_bell_tide
+tap Gamepad_LeftShoulder
+wait 0.5
+shot t13_bell_lower
+report

@@ -1,0 +1,86 @@
+# A real hero goes into a side delve and comes back to the floor above, and leaves for the title inside one. The floor above must be the same.
+# Start: Tools\run_tour.ps1 -Tour v8_side_back -Limit 500 -Extra "-GloamAuto=0"
+# Look for: aN_before and aN_after the same room with the same things. In the log every "Plan of floor" of a return says "opened again",
+#   and there is no error. t1_title_again: the hero went on from inside a side delve, and stands on the floor above, or in the side delve.
+wait 5
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 1
+ready 60
+Gloam.Floor 8
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot a1_before
+Gloam.Side ColdCellar
+wait 1
+ready 60
+Gloam.God
+wait 1.5
+shot a1_inside
+Gloam.Side back
+wait 1
+ready 60
+Gloam.God
+wait 1.5
+shot a1_after
+Gloam.Floor 13
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot a2_before
+Gloam.Side FerrymansCut
+wait 1
+ready 60
+Gloam.God
+wait 1.5
+shot a2_inside
+Gloam.Side back
+wait 1
+ready 60
+Gloam.God
+wait 1.5
+shot a2_after
+Gloam.Floor 22
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot a3_before
+Gloam.Side LampCell
+wait 1
+ready 60
+Gloam.God
+wait 1.5
+shot a3_inside
+Gloam.Side back
+wait 1
+ready 60
+Gloam.God
+wait 1.5
+shot a3_after
+Gloam.Side CountingHouse
+wait 1
+ready 60
+Gloam.God
+wait 1
+tap Gamepad_Special_Right
+wait 0.6
+tap Gamepad_DPad_Up
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+shot t0_question
+tap Gamepad_FaceButton_Bottom
+wait 3
+tap Gamepad_FaceButton_Bottom
+wait 2
+ready 60
+wait 1
+shot t1_title_again
+report

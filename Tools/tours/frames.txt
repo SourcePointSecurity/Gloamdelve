@@ -1,0 +1,9 @@
+# Frame time only.
+ready 120
+Gloam.God
+wait 4
+report
+wait 5
+report
+hunt 8
+report

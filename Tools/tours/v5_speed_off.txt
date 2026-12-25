@@ -1,0 +1,56 @@
+# As v5_speed, with the arrival of round five switched off: to compare.
+# The meter alone: no picture is taken, because taking one holds the game up for a fifth of a second.
+# Start: Tools\run_tour.ps1 -Tour v5_speed_off -Limit 600 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for (log): each "ready after" from the second floor on under 2.5 s; "longest picture" of each floor under 50 ms; the lines
+#   "FEEL long frame" name what was loaded in a long one. It counts only while nothing else is compiled, cooked or imported on the PC.
+ready 120
+Gloam.Arrive.On 0
+wait 1
+Gloam.God
+hunt 25
+Gloam.Arrive.Report
+Gloam.Feel.Report reset
+Gloam.Arrive.Report reset
+# Down by the hatch, as a player goes
+Gloam.Peace 1
+Gloam.Goto exit
+wait 8
+Gloam.Peace 0
+exit 30
+tap Gamepad_FaceButton_Bottom
+wait 1.2
+tap Gamepad_FaceButton_Bottom 1.8
+wait 0.5
+ready 60
+report
+hunt 40
+Gloam.Arrive.Report
+Gloam.Feel.Report
+Gloam.Feel.Report reset
+Gloam.Arrive.Report reset
+# Other lands, one after the other
+Gloam.Biome Salt
+wait 1
+ready 60
+hunt 25
+Gloam.Arrive.Report
+Gloam.Arrive.Report reset
+Gloam.Biome Town
+wait 1
+ready 60
+hunt 25
+Gloam.Arrive.Report
+Gloam.Arrive.Report reset
+Gloam.Biome Rootwell
+wait 1
+ready 60
+hunt 25
+Gloam.Arrive.Report
+Gloam.Arrive.Report reset
+# A boss
+Gloam.Arenas.Go OldMeridian 0
+ready 60
+hunt 30
+Gloam.Arrive.Report
+Gloam.Feel.Report
+report

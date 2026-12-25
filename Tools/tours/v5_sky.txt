@@ -1,0 +1,107 @@
+# Floors under open sky and weather: four hours, six weathers, the edge with its gaps, a foe that goes over, lightning, and the turning.
+# Start: Tools\run_tour.ps1 -Tour v5_sky -Limit 900 -Extra "-GloamAuto=8 -GloamSeed=1234"
+#   It loads a floor for each hour and most weathers, so it takes a little longer than the other tours.
+# Look for: morning_01, noon_01, dusk_01 and moon_01 differ at a glance: colour of the light, side and length of the shadows. Soft shade
+#   of clouds lies on the floor, no beam comes out of a roof. The outside of the floor is a low rail, and beyond it is the sea with rocks.
+#   edge_01 the rail is broken away between two stumps; dust runs over the rim. push_01 a small foe on its way down, push_02 gone, and
+#   what it dropped lies at the rim. rain_01 streaks and small splashes. fog_01 a clear room around the hero, white beyond, and nothing of
+#   the floor's plan further off than about 7 m; a coral mark in it is brighter than usual. storm_01 a coral circle at the foot of the
+#   mast (or under the tallest foe), storm_02 the bolt in it. wind_01 streaks along the vane, sun_01 bright and short shadows, snow_01
+#   patches of snow with prints behind the hero, and trails that lead to sleepers. turn_01 the message 20 s before, turn_02 the snow gone,
+#   rain in its place and no jump in the light. Gloam.Sky.Report has edges and gaps above 0 each time.
+ready 120
+Gloam.Peace 1
+Gloam.God
+# --- The hours
+Gloam.Sky.Go Morning None 6
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+shot morning_01
+Gloam.Sky.Report
+Gloam.Sky.Gap
+wait 1.5
+shot edge_01
+Gloam.Sky.Push
+wait 0.35
+shot push_01
+wait 1.6
+shot push_02
+report
+Gloam.Sky.Go Noon None 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+shot noon_01
+Gloam.Sky.Report
+Gloam.Sky.Go Dusk None 16
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+shot dusk_01
+Gloam.Sky.Gap
+wait 1.5
+shot dusk_02
+Gloam.Sky.Go Moon None 21
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+shot moon_01
+Gloam.Sky.Report
+# --- The weathers
+Gloam.Sky.Go Morning Rain 7
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+shot rain_01
+Gloam.Sky.Report
+Gloam.Sky.Turn Fog now
+wait 7
+shot fog_01
+Gloam.Sky.Report
+report
+Gloam.Sky.Turn Storm now
+wait 7
+Gloam.Sky.Mast
+wait 1
+Gloam.Sky.Strike
+wait 0.7
+shot storm_01
+wait 0.55
+shot storm_02
+Gloam.Sky.Report
+report
+Gloam.Sky.Turn Wind now
+wait 7
+Gloam.Sky.Mast
+wait 1
+shot wind_01
+Gloam.Sky.Report
+Gloam.Sky.Turn HotSun now
+wait 7
+shot sun_01
+Gloam.Sky.Report
+report
+# --- Snow, and the turning
+Gloam.Sky.Go Noon Snow 8
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+Gloam.Sky.Gap
+wait 1
+shot snow_01
+Gloam.Sky.Report
+Gloam.Sky.Turn Rain
+wait 1.5
+shot turn_01
+wait 28
+shot turn_02
+Gloam.Sky.Report
+report
+Gloam.Sky.Off

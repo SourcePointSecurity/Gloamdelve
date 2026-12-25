@@ -1,0 +1,23 @@
+# A picture that stands still goes down one level by itself, also when the level was chosen by hand.
+# Start: Tools\run_tour.ps1 -Tour stuck -Limit 240 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: 'Picture quality: Small, frames took too long' some ten seconds after t.MaxFPS 3, and Small still there behind the next floor.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.Quality high
+wait 12
+Gloam.Quality report
+t.MaxFPS 3
+wait 18
+Gloam.Quality report
+t.MaxFPS 0
+wait 6
+Gloam.Quality report
+Gloam.Quality
+Gloam.Floor 9
+ready 60
+wait 6
+Gloam.Quality
+Gloam.Quality high
+wait 6
+Gloam.Quality

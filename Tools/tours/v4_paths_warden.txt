@@ -1,0 +1,273 @@
+# Skill paths of the Bellwarden, all sixteen, one after another. BrassUsher is a large foe, Siltling a small one.
+# Start: Tools\run_tour.ps1 -Tour v4_paths_warden -Limit 300 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for:
+#   a1 Slow Iron: the maul is up and glitters. a2 a wide round blow, a3 a tap, small. a4, a5 Marching Blows: the hero walks into
+#     them by himself; the fifth blow is round.
+#   b1 Dropped Anchor: it stands, chains go to the nearest foes. b2 after the second press they lie before the hero.
+#   b3, b4 Swung Anchor: the iron goes round him on a chain, at rank 10 two of them.
+#   c1 Returning Toll: a ring on its way out, c2 on its way back. c3 Standing Bell beside him, c4 it rings when it is struck.
+#   d1, d2 Long Haul: foes before him, the way bends. d3 the end, a burst. d4, d5 Three Short Steps, d6 the burst after the last.
+#   e1 Ringing Answer: plates for a moment. e2 (luck: a blow has to come) the answer. e3 Call to Arms, e4 its burst at the end.
+#   f1 Rising Water, small, f2 after three seconds wide. f3 Skimming: wet floor behind him, f4 the water runs on.
+#   g1 For the Living: a bell hangs over the circle. g2 For the Dead, g3 the fallen toll in turn.
+#   h1 Open Seam: three cracks that stay, h2 foes in them. h3 Closing Walls: they stand, h4 shut, h5 the second pair across.
+#   The log names each path when it is chosen, and has a line 'Gloam.Trial.PathMeter' for the old maul and its two paths. Compare
+#   the damage without crits: the three should lie within a third of each other. The count of 'old lances' means nothing here.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Bellwarden 60
+wait 1.5
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.4
+calm
+# --- Maul Swing: the old way, then both paths against one foe that cannot fall. First walk up to it
+Gloam.Trial.Path MaulSwing 0
+Gloam.Swarm BrassUsher 1
+wait 0.6
+axis Gamepad_LeftY 1
+wait 0.9
+calm
+Gloam.Trial.PathMeter 7
+down Gamepad_RightTrigger
+wait 7.2
+up Gamepad_RightTrigger
+Gloam.Trial.Path MaulSwing 1
+wait 0.6
+Gloam.Trial.PathMeter 7
+down Gamepad_RightTrigger
+wait 1.05
+shot a1_iron_up
+wait 1.72
+shot a2_iron_falls
+wait 4.5
+up Gamepad_RightTrigger
+wait 1
+tap Gamepad_RightTrigger
+wait 0.5
+shot a3_iron_tap
+wait 0.6
+Gloam.Trial.Path MaulSwing 2
+wait 0.3
+Gloam.Trial.PathMeter 7
+down Gamepad_RightTrigger
+wait 7.2
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 2
+Gloam.Swarm BrassUsher 5
+wait 0.6
+axis Gamepad_LeftY 1
+wait 0.6
+calm
+wait 0.1
+down Gamepad_RightTrigger
+wait 0.8
+shot a4_march
+wait 1.05
+shot a5_march_on
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+# --- Anchor Toss
+Gloam.Trial.Path AnchorToss 1
+Gloam.Swarm BrassUsher 6
+wait 0.6
+tap Gamepad_FaceButton_Left
+wait 0.9
+shot b1_anchor_holds
+tap Gamepad_FaceButton_Left
+wait 0.25
+shot b2_anchor_hauled
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path AnchorToss 2
+Gloam.Swarm BrassUsher 6
+wait 0.5
+axis Gamepad_LeftY 1
+wait 0.5
+axis Gamepad_LeftY 0.4
+tap Gamepad_FaceButton_Left
+wait 0.6
+shot b3_anchor_swings
+wait 0.7
+shot b4_anchor_swings_on
+calm
+wait 1.5
+Gloam.KillAll
+wait 2
+# --- Bell Slam
+Gloam.Trial.Path BellSlam 1
+Gloam.Swarm BrassUsher 6
+wait 0.6
+axis Gamepad_LeftY 1
+wait 0.95
+calm
+wait 0.1
+tap Gamepad_FaceButton_Top
+wait 0.75
+shot c1_toll_out
+wait 0.75
+shot c2_toll_back
+wait 1.2
+Gloam.Trial.Path BellSlam 2
+wait 0.2
+tap Gamepad_FaceButton_Top
+wait 0.9
+shot c3_bell_stands
+down Gamepad_RightTrigger
+wait 0.75
+shot c4_bell_rings
+wait 1.5
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 2
+# --- Breaker Charge
+Gloam.Trial.Path BreakerCharge 1
+Gloam.Swarm BrassUsher 5
+wait 0.6
+down Gamepad_RightShoulder
+wait 0.5
+shot d1_haul
+axis Gamepad_RightX 1
+wait 0.4
+shot d2_haul_bends
+wait 0.3
+up Gamepad_RightShoulder
+wait 0.08
+shot d3_haul_ends
+calm
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path BreakerCharge 2
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 5
+wait 0.6
+tap Gamepad_RightShoulder
+wait 0.2
+shot d4_step_one
+wait 0.35
+tap Gamepad_RightShoulder
+wait 0.12
+shot d5_step_two
+wait 0.4
+tap Gamepad_RightShoulder
+wait 0.3
+shot d6_step_three
+Gloam.KillAll
+wait 2
+# --- Brass Guard: these need foes that strike
+Gloam.Trial.Path BrassGuard 1
+Gloam.Peace 0
+Gloam.Swarm Siltling 6
+wait 2
+tap Gamepad_LeftShoulder
+wait 0.12
+shot e1_answer_raised
+wait 0.15
+shot e2_answer
+wait 1.5
+Gloam.Trial.Path BrassGuard 2
+wait 0.3
+tap Gamepad_LeftShoulder
+wait 0.7
+shot e3_call
+wait 3.8
+shot e4_call_ends
+report
+Gloam.Peace 1
+Gloam.KillAll
+wait 2
+# --- Riptide
+Gloam.Mana
+Gloam.Trial.Path Riptide 1
+Gloam.Swarm BrassUsher 6
+wait 0.6
+axis Gamepad_LeftY 1
+wait 0.95
+calm
+wait 0.1
+down Gamepad_LeftTrigger
+wait 0.6
+shot f1_water_low
+wait 2.8
+shot f2_water_high
+up Gamepad_LeftTrigger
+wait 1
+Gloam.Mana
+Gloam.Trial.Path Riptide 2
+wait 0.2
+axis Gamepad_LeftX 1
+down Gamepad_LeftTrigger
+wait 1.2
+shot f3_skimming
+up Gamepad_LeftTrigger
+wait 0.12
+shot f4_water_runs_on
+calm
+Gloam.KillAll
+wait 2
+# --- The second page: Deep Toll and Fault Line
+Gloam.Learn 10 2
+Gloam.Mana
+Gloam.Trial.Path DeepToll 1
+Gloam.Swarm BrassUsher 4
+wait 0.6
+axis Gamepad_LeftY 1
+wait 0.95
+calm
+wait 0.1
+tap Gamepad_FaceButton_Left
+wait 1.2
+shot g1_living
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path DeepToll 2
+Gloam.Swarm Siltling 10
+wait 0.6
+axis Gamepad_LeftY 1
+wait 0.95
+calm
+wait 0.1
+Gloam.Cast DeepToll
+wait 0.5
+shot g2_dead
+down Gamepad_RightTrigger
+wait 0.7
+shot g3_dead_toll
+wait 1
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path FaultLine 1
+Gloam.Swarm BrassUsher 6
+wait 0.6
+tap Gamepad_FaceButton_Top
+wait 0.55
+shot h1_seam_opens
+wait 2
+shot h2_seam_stays
+Gloam.KillAll
+wait 3
+Gloam.Trial.Path FaultLine 2
+Gloam.Swarm BrassUsher 6
+wait 0.6
+Gloam.Cast FaultLine
+wait 0.85
+shot h3_walls_stand
+wait 0.3
+shot h4_walls_shut
+wait 0.85
+shot h5_walls_across
+wait 1.5
+report
+# --- Back to the old way
+Gloam.Trial.Paths 0
+wait 0.5

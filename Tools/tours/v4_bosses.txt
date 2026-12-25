@@ -1,0 +1,130 @@
+# No boss fights the same way twice: a different mood for each of the six, and their eighteen new attacks one by one.
+# Start: Tools\run_tour.ps1 -Tour v4_bosses -Limit 600 -Extra "-GloamAuto=4 -GloamSeed=1234"
+# Look for: every _name picture has one line under the name that says the mood, and it does not touch the name or the bar.
+#   Each picture that ends with the name of an attack shows its marks on the floor with free floor between them. In m1b Old Meridian is
+#   off the ground. m2 has small lights drifting about, m3 small moths beside him, m5 marks in two turned sets, m6 burning spots.
+#   In the log, lines with BOSS FIGHT give mood and the order of attacks for each third. The hero cannot die here.
+#   A boss takes a moment to start the wished attack, so a picture may still show the one before: that is not an error by itself.
+ready 120
+Gloam.BossMood EarlyRage
+Gloam.Boss OldMeridian
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Goto exit
+wait 2.6
+shot m1_meridian_name
+Gloam.BossMove DayLine
+wait 3.2
+shot m1a_dayline
+Gloam.BossMove Vault
+wait 4
+shot m1b_vault
+Gloam.BossMove PlumbSpiral
+wait 4
+shot m1c_plumbspiral
+Gloam.BossMood
+report
+calm
+Gloam.KillAll
+wait 3
+Gloam.BossMood Lights
+Gloam.Boss Underbloom
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+shot m2_bloom_name
+Gloam.BossMove Thorns
+wait 3
+shot m2a_thorns
+Gloam.BossMove RootFork
+wait 4
+shot m2b_rootfork
+Gloam.BossMove LeafWheel
+wait 4
+shot m2c_leafwheel
+report
+calm
+Gloam.KillAll
+wait 3
+Gloam.BossMood Summoning
+Gloam.Boss Lampwright
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+shot m3_lampwright_name
+Gloam.BossMove LampSkip
+wait 3
+shot m3a_lampskip
+Gloam.BossMove SparkWheel
+wait 5
+shot m3b_sparkwheel
+Gloam.BossMove Lash
+wait 5
+shot m3c_lash
+report
+calm
+Gloam.KillAll
+wait 3
+Gloam.BossMood Armoured
+Gloam.Boss MotherNacre
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+shot m4_nacre_name
+Gloam.BossMove TideBand
+wait 3.2
+shot m4a_tideband
+Gloam.BossMove PearlCrown
+wait 5
+shot m4b_pearlcrown
+Gloam.BossMove Prism
+wait 5
+shot m4c_prism
+report
+calm
+Gloam.KillAll
+wait 3
+Gloam.BossMood Mirrored
+Gloam.Boss ChoirmasterEbb
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+shot m5_ebb_name
+Gloam.BossMove Keys
+wait 3
+shot m5a_keys
+Gloam.BossMove Star
+wait 7
+shot m5b_star
+Gloam.BossMove Voices
+wait 8
+shot m5c_voices
+report
+calm
+Gloam.KillAll
+wait 3
+Gloam.BossMood Smoulder
+Gloam.Boss OrphanEngine
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+shot m6_engine_name
+Gloam.BossMove Governor
+wait 4
+shot m6a_governor
+Gloam.BossMove Banked
+wait 6
+shot m6b_banked
+Gloam.BossMove Clinker
+wait 6
+shot m6c_clinker
+report
+Gloam.BossMood None
+hunt 8
+report

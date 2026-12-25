@@ -1,0 +1,16 @@
+# Only looks at the title: loads and changes no hero.
+# Start: Tools\run_tour.ps1 -Tour title_look -Limit 200 -Extra "-GloamSeed=1234"
+# Look for: the flat picture first (tl_flat), then the living one behind the same menu: harbor at night, the last hero to the right of the
+#   middle beside the bell, water, lamps, small boats far out. tl_b and tl_c show that the camera drifts. The menu must stay easy to read,
+#   the version stands small in the lower right corner. The Credits button stands in the menu.
+#   Gloam.Title.State writes which step the scene has reached: it should say "shown" before tl_title.
+wait 1
+shot tl_flat
+wait 9
+Gloam.Title.State
+report
+shot tl_title
+wait 12
+shot tl_b
+wait 20
+shot tl_c

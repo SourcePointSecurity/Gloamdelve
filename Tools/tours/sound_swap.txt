@@ -1,0 +1,106 @@
+# The speakers change 24 times in quick succession during fights, as Windows does when a screen wakes.
+# Start: Tools\run_tour.ps1 -Tour sound_swap -Limit 420 -Extra "-GloamAuto=22 -GloamSeed=1234"
+# Look for: exit 0, and no line with "double release" or "Assertion" in the log.
+# The two ids are the speakers of the computer this was made on. The same output twice is ignored by the engine, so they take turns.
+ready 120
+Gloam.God
+au.UseThreadedDeviceSwap
+Gloam.Learn 10
+Gloam.Music Halls 0.9
+Gloam.KillAll
+Gloam.Foes.Pack SalvageCrew
+Gloam.Foes.Rouse
+wait 1.5
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.3
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.6
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.9
+wait 2
+Gloam.Music Halls 0.9
+Gloam.KillAll
+Gloam.Foes.Pack SalvageCrew
+Gloam.Foes.Rouse
+wait 1.5
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.3
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.6
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.9
+wait 2
+Gloam.Music Halls 0.9
+Gloam.KillAll
+Gloam.Foes.Pack SalvageCrew
+Gloam.Foes.Rouse
+wait 1.5
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.3
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.6
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.9
+wait 2
+Gloam.Music Halls 0.9
+Gloam.KillAll
+Gloam.Foes.Pack SalvageCrew
+Gloam.Foes.Rouse
+wait 1.5
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.3
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.6
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.9
+wait 2
+Gloam.Music Halls 0.9
+Gloam.KillAll
+Gloam.Foes.Pack SalvageCrew
+Gloam.Foes.Rouse
+wait 1.5
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.3
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.6
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.9
+wait 2
+Gloam.Music Halls 0.9
+Gloam.KillAll
+Gloam.Foes.Pack SalvageCrew
+Gloam.Foes.Rouse
+wait 1.5
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.3
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.6
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.9
+wait 2
+Gloam.Music Halls 0.9
+Gloam.KillAll
+Gloam.Foes.Pack SalvageCrew
+Gloam.Foes.Rouse
+wait 1.5
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.3
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.6
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.9
+wait 2
+Gloam.Music Halls 0.9
+Gloam.KillAll
+Gloam.Foes.Pack SalvageCrew
+Gloam.Foes.Rouse
+wait 1.5
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.3
+Gloam.SoundSwap {0.0.0.00000000}.{db2cb429-c028-41f5-bdc2-f853efd9e3ad}
+wait 0.6
+Gloam.SoundSwap {0.0.0.00000000}.{81a41440-848d-475a-8c98-7f9a24b11e50}
+wait 0.9
+wait 2
+wait 6
+shot still_alive

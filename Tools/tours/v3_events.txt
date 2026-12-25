@@ -1,0 +1,66 @@
+# The four new events: the drowned choir, the smuggler's cart, the mirror duel, the cartographer's marks.
+# Start: Tools\run_tour.ps1 -Tour v3_events -Limit 300 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: e01 a bell; e02 the rung bell with a ring of sound, the banner, and singers coming. e04 the cart; e05 it has moved. e07 the
+#   mirror; e08 the hero's own figure as a foe, with its name on the banner. e10 the marks can only be judged by the map; e11 is the
+#   floor around the first secret. The hero cannot die.
+ready 120
+Gloam.Event DrownedChoir
+ready 60
+Gloam.Learn 4
+Gloam.God
+Gloam.Mana
+Gloam.Goto event
+wait 0.8
+shot e01_choir_bell
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+shot e02_choir_rung
+wait 2.5
+hunt 5
+shot e03_choir_fight
+calm
+report
+Gloam.Event Smuggler
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Goto event
+wait 0.8
+shot e04_cart
+tap Gamepad_FaceButton_Bottom
+wait 4
+shot e05_cart_rolls
+wait 4
+hunt 4
+shot e06_cart_fight
+calm
+report
+Gloam.Event MirrorDuel
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Goto event
+wait 0.8
+shot e07_mirror
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot e08_other_self
+hunt 5
+shot e09_duel
+hunt 4
+shot e09b_duel
+calm
+report
+Gloam.Event Cartographer
+ready 60
+Gloam.God
+Gloam.Reveal
+wait 0.4
+Gloam.UiMap
+wait 0.5
+shot e10_map_marks
+Gloam.UiMap
+Gloam.Goto secret
+wait 0.6
+shot e11_near_a_secret
+report

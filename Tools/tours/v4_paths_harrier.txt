@@ -1,0 +1,286 @@
+# Skill paths of the Harrier, all sixteen, one after another. RustBoar is a large foe, the others count as small.
+# Start: Tools\run_tour.ps1 -Tour v4_paths_harrier -Limit 300 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for:
+#   a1 Long Draw: the bow is drawn and glitters. a2 a long bright line through all. a3 a tap, thin and short.
+#   a4 Running Shots on the move, a5 later: faster, with stars and light trails behind the barbs.
+#   b1 All Round: in the leap. b2 bolts to every side. b3, b4 Threaded Volley: a row of bolts one behind another on one foe.
+#   c1 Tripwire: snares with lines between them. c2 a wire has caught somebody. c3 the net in the air, c4 it lies open over them.
+#   d1 Fetch: the hound at a hound of the foes, d2 it has dragged it to the hero. d3 a large foe held where it stands.
+#   d4 Stay Close: the hound in front of the hero, a ring at his feet. d5 it has stopped blows and bites.
+#   e1 Carried Smoke round the hero, e2 it has gone with him, e3 thin after a shot. e4, e5 Bitter Smoke: they strike each other.
+#   f1 Lightning Rod: the harpoon stands in one, f2 sparks from it. g1 Wall Nail on the way, g2 nailed to the wall or lying.
+#   h1 On the Mark: all gulls round one foe. h2 Shore Watch: they circle the hero, h3 and take shots out of the air.
+#   i1 Walking Rain, i2 it has walked aside. i3 Nail Field: the warning, i4 the fall, i5 the nails.
+#   The log names each path when it is chosen, and has a line 'Gloam.Trial.PathMeter' for the old barb and its two paths. Compare
+#   the damage without crits: the three should lie within a third of each other. The count of 'old lances' means nothing here.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Harrier 60
+wait 1.5
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.4
+calm
+# --- Barb Shot: the old way, then both paths against one foe that cannot fall
+Gloam.Trial.Path BarbShot 0
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Trial.PathMeter 6
+down Gamepad_RightTrigger
+wait 6.2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path BarbShot 1
+Gloam.Swarm BrassUsher 5
+wait 0.8
+Gloam.Trial.PathMeter 6
+down Gamepad_RightTrigger
+wait 0.75
+shot a1_draw_full
+wait 1.74
+shot a2_draw_loosed
+wait 4.2
+up Gamepad_RightTrigger
+wait 0.6
+tap Gamepad_RightTrigger
+wait 0.3
+shot a3_draw_tap
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path BarbShot 2
+axis Gamepad_RightY 1
+wait 0.3
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Trial.PathMeter 6
+axis Gamepad_LeftX 0.6
+down Gamepad_RightTrigger
+wait 0.7
+shot a4_run_begins
+axis Gamepad_LeftX -0.6
+wait 1.5
+axis Gamepad_LeftX 0.6
+wait 1.4
+shot a5_run_full
+axis Gamepad_LeftX -0.6
+wait 1.4
+axis Gamepad_LeftX 0.6
+wait 1.4
+up Gamepad_RightTrigger
+calm
+report
+Gloam.KillAll
+wait 2
+# --- Fan Volley
+Gloam.Trial.Path FanVolley 1
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm KelpHound 6
+wait 0.8
+axis Gamepad_LeftY 0.8
+Gloam.Cast FanVolley
+wait 0.2
+shot b1_round_leap
+wait 0.12
+shot b2_round_bolts
+calm
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path FanVolley 2
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Cast FanVolley
+wait 0.5
+shot b3_thread_row
+wait 0.5
+shot b4_thread_last
+Gloam.KillAll
+wait 2
+# --- Reel Snare
+Gloam.Trial.Path ReelSnare 1
+axis Gamepad_RightY 1
+wait 0.3
+Gloam.Cast ReelSnare
+wait 0.6
+axis Gamepad_RightY 0
+axis Gamepad_RightX 1
+wait 0.4
+Gloam.Cast ReelSnare
+wait 0.6
+axis Gamepad_RightX -1
+wait 0.4
+Gloam.Cast ReelSnare
+wait 1
+shot c1_wires
+calm
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Peace 0
+Gloam.Swarm KelpHound 6
+wait 1.2
+shot c2_wire_trips
+wait 2
+Gloam.KillAll
+Gloam.Peace 1
+wait 2
+Gloam.Trial.Path ReelSnare 2
+Gloam.Swarm KelpHound 6
+wait 0.8
+Gloam.Cast ReelSnare
+wait 0.35
+shot c3_net_flies
+wait 0.5
+shot c4_net_open
+Gloam.KillAll
+wait 2
+# --- Hound Call
+Gloam.Trial.Path HoundCall 1
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm KelpHound 1
+wait 0.8
+Gloam.Cast HoundCall
+wait 1.0
+shot d1_fetch_grips
+wait 1.1
+shot d2_fetch_brought
+Gloam.KillAll
+wait 2
+Gloam.Swarm RustBoar 1
+wait 0.8
+Gloam.Cast HoundCall
+wait 1.6
+shot d3_fetch_holds
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path HoundCall 2
+Gloam.Peace 0
+Gloam.Swarm KelpHound 5
+Gloam.Cast HoundCall
+wait 0.8
+shot d4_close_stands
+wait 1.6
+shot d5_close_bites
+wait 2
+Gloam.KillAll
+Gloam.Peace 1
+wait 2
+# --- Smoke Lamp
+Gloam.Trial.Path SmokeLamp 1
+Gloam.Peace 0
+Gloam.Swarm KelpHound 5
+wait 0.4
+Gloam.Cast SmokeLamp
+wait 0.7
+shot e1_carried
+axis Gamepad_LeftX 1
+wait 1
+shot e2_carried_on
+calm
+tap Gamepad_RightTrigger
+wait 0.35
+shot e3_carried_seen
+wait 2
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path SmokeLamp 2
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Peace 1
+Gloam.Swarm KelpHound 7
+wait 0.6
+Gloam.Cast SmokeLamp
+wait 1.1
+shot e4_bitter
+wait 1.2
+shot e5_bitter_on
+Gloam.KillAll
+wait 2
+# --- Pinning Harpoon
+Gloam.Trial.Path PinningHarpoon 1
+Gloam.Swarm BrassUsher 5
+wait 0.8
+Gloam.Cast PinningHarpoon
+wait 0.6
+shot f1_rod_stands
+down Gamepad_RightTrigger
+wait 0.9
+shot f2_rod_sparks
+wait 1
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path PinningHarpoon 2
+Gloam.Swarm KelpHound 5
+wait 0.8
+Gloam.Cast PinningHarpoon
+wait 0.3
+shot g1_nail_flies
+wait 0.4
+shot g2_nail_wall
+report
+Gloam.KillAll
+wait 2
+# --- Gull Flock
+Gloam.Learn 10 2
+Gloam.Trial.Path GullFlock 1
+Gloam.Swarm BrassUsher 3
+wait 0.8
+Gloam.Cast GullFlock
+wait 1.8
+shot h1_mark
+Gloam.KillAll
+wait 3
+Gloam.Trial.Path GullFlock 2
+Gloam.Cast GullFlock
+wait 1
+shot h2_watch
+Gloam.Peace 0
+Gloam.Swarm WickAngler 5
+wait 2.6
+shot h3_watch_shots
+wait 3
+Gloam.KillAll
+Gloam.Peace 1
+wait 4
+# --- Barb Rain
+Gloam.Trial.Path BarbRain 1
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm KelpHound 6
+wait 0.8
+Gloam.Cast BarbRain
+wait 1
+shot i1_rain
+axis Gamepad_RightX 1
+wait 1.2
+shot i2_rain_walks
+calm
+wait 1.5
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path BarbRain 2
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 4
+wait 0.8
+Gloam.Cast BarbRain
+wait 1
+shot i3_nails_warn
+wait 0.55
+shot i4_nails_fall
+wait 1.5
+shot i5_nails_lie
+report

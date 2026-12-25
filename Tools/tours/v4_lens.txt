@@ -1,0 +1,58 @@
+# The camera and the force of a blow.
+#   Tools\run_tour.ps1 -Tour v4_lens -Extra "-GloamAuto=8 -GloamSeed=1234"
+# region_*   the camera stands further back and flatter, and comes home within three seconds
+# marks_*    six kinds of marks and one cut: fresh ones glow, after three seconds nothing glows
+# marks_old  the same with the switch off: no new decals (the line in the log says 0 of 6)
+# force_*    0 light .. 3 great: light, ripple, edges, mark. Warnings of foes must stay the clearest thing in the picture
+# shot_*     a look at a place to the upper right: the hero stays in the picture, and the stick ends it at once
+ready 120
+shot region_1
+wait 0.8
+shot region_2
+wait 2.5
+calm
+Gloam.View
+Gloam.ShowMarks
+wait 0.2
+shot marks_1
+wait 3
+shot marks_2
+Gloam.ShowForce 0 Force
+wait 0.06
+shot force_0
+wait 1
+Gloam.ShowForce 1 Volt
+wait 0.06
+shot force_1
+wait 1
+Gloam.ShowForce 2 Ember
+wait 0.06
+shot force_2
+wait 1
+Gloam.ShowForce 3 Brine
+wait 0.08
+shot force_3
+wait 0.3
+shot force_3_after
+wait 6
+Gloam.ShowShot 1
+wait 0.7
+shot shot_door
+wait 7
+Gloam.ShowShot 2
+wait 0.4
+axis Gamepad_LeftX -1
+wait 0.5
+shot shot_broken_off
+axis Gamepad_LeftX 0
+Gloam.View
+Gloam.Look.FloorMarks 0
+Gloam.Look.Impact 0
+Gloam.Look.Camera 0
+Gloam.ShowMarks
+wait 0.5
+shot marks_old
+Gloam.Look.FloorMarks 1
+Gloam.Look.Impact 1
+Gloam.Look.Camera 1
+report

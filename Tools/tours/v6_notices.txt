@@ -1,0 +1,93 @@
+# They notice things (F5), hired hands (F6), a young one from the den (B3), builds at a camp (A7), the powers on the Life page (H1).
+# Start: Tools\run_tour.ps1 -Tour v6_notices -Limit 600 -Extra "-GloamAuto=22 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   n1 a line about the room he stands in, n2 one about a habit, n3 one about a scar, n4 one about an answer: each fits, none is cut off.
+#   The log, "COMPANY notices": which subjects are there on this floor. The room changes when he walks into another one.
+#   n5 the same on the silent lands: a floor of the Rootwell or of the Salt has its line.
+#   h1 a Bailiff stands beside the hero, with a name over him and a weak glow in the colour of his power, and greets.
+#   h2 he fights foes and never the hero; companion and hand do not stand in each other. h3 the next floor: he comes after about 1.6 s.
+#   h4 two hands of the Choir. A hound that falls near the cantor gets up on the hero's side.
+#   h5 one falls: a red line, words of his power, 8 less with it. h6 the contract ends: goodbye, steam, gone after 4.5 s.
+#   l1 the page of a life: "Below" with the powers, "On your pay" with the names; nothing runs out of the plate.
+#   y1 the young one of a rare beast by its bedding, with its prompt. y2 the same beast has none a second time (log: not possible now).
+#   c1 the camp. By hand: choose Plan, come back, press Y: the saved builds; put one on; B leads back to the fire.
+# By hand as well: a foe that kneels offers "work" with a price; without the money the line is grey and says why.
+ready 120
+Gloam.God
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Floor 22
+ready 60
+Gloam.Peace 1
+Gloam.Companion.Come Wenna
+wait 2
+Gloam.Company.Noticed
+Gloam.Company.Remark
+wait 3
+Gloam.Company.RemarkOn Room.Whale
+wait 2
+shot n1_room
+wait 6
+Gloam.Company.RemarkOn Habit.Packrat
+wait 2
+shot n2_habit
+wait 6
+Gloam.Company.RemarkOn Scar.TornEar
+wait 2
+shot n3_scar
+wait 6
+Gloam.Company.RemarkOn Answer.Kind
+wait 2
+shot n4_answer
+wait 6
+Gloam.Company.RemarkOn Rootwell
+wait 2
+shot n5_land
+wait 6
+Gloam.Hire.Take ShieldBailiff
+wait 2
+shot h1_bailiff
+Gloam.Hire.Report
+Gloam.Peace 0
+Gloam.Companion.Fight Wenna 4
+wait 5
+shot h2_fight
+Gloam.Hire.Report
+Gloam.Floor 23
+ready 60
+wait 3
+shot h3_next_floor
+Gloam.Hire.Report
+Gloam.Hire.Part
+wait 6
+Gloam.Hire.Take TideCantor
+wait 2
+shot h4_cantor
+Gloam.Hire.Report
+Gloam.Life.Page
+wait 1
+shot l1_life
+Gloam.Screen None
+Gloam.Hire.Fell
+wait 2
+shot h5_fallen
+Gloam.Hire.Take HookMan
+wait 6
+Gloam.Hire.Part
+wait 2
+shot h6_goodbye
+wait 5
+Gloam.Peace 1
+Gloam.Harbour.Stage Kennel 1 seen
+Gloam.Company.DenYoung ThreadOwl
+wait 2
+shot y1_den
+Gloam.Company.Report
+Gloam.Camp
+wait 2
+shot c1_camp
+Gloam.Life.Page builds
+wait 1
+shot c2_builds
+Gloam.Screen None

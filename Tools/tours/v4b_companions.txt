@@ -1,0 +1,187 @@
+# The five companions: how they stand and fight, their three skills, falling and getting up, how they are met, their page and
+# their places at the Mooring.
+# Start: Tools\run_tour.ps1 -Tour v4b_companions -Limit 600 -Extra "-GloamAuto=22 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   m1 a stranger with a green front door in the light of a lamp, the prompt says "Talk to the stranger". m2 a caption with a name, and
+#      from then on she walks behind the hero, to the side, never between hero and camera.
+#   w* Wenna with a door on her left arm. w1 the door between the hero and what flies. w2 she shoves. w3 the door spins and lands in a ring.
+#   i* Isolt with a harpoon. i1 a rope to a pinned foe. i2 blue harpoons. i3 five in a row through everybody.
+#   c* Corvin with his lamp pole. c1 a line of ember to the hero, green number. c2 the song of the tender breaks off. c3 black smoke, foes stop their blows.
+#   b* Biscuit, smaller than a Kelp Hound. b1 loose things fly to the hero. b2 foes pushed into one heap. b3 a ring, the hero runs faster.
+#   n* Old Nan with one big claw. n1 glints where traps and hidden ways are. n2 a big bite on a plated elite, its plates come off.
+#   f1 she sits on a stool with a clock over her head. f2 up again after two seconds beside her.
+#   p* the page: five faces, a living figure on the left that turns, ring of liking, three skills, likes, gear. No text may leave its box.
+#      The figure must be neither black nor white nor see-through.
+#   h* the Mooring: Wenna and Corvin sit at the fire, Isolt stands behind them, the animals near the kennel. Nobody inside another thing.
+#   The log: COMPANION fight lines, "wanted 8 to 15" percent. "come: not possible now" only means that this one is along already;
+#   a skill may say it only where no foe is left.
+ready 120
+Gloam.God
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Floor 22
+ready 60
+wait 1
+Gloam.Peace 1
+# --- Met
+Gloam.Companion.Meet Wenna
+wait 1.2
+shot m1_stranger
+Gloam.Companion.Talk
+wait 0.8
+shot m2_met
+axis Gamepad_LeftX 0.8
+wait 1.6
+calm
+shot m3_follows
+Gloam.Peace 0
+# --- Wenna
+Gloam.Companion.Come Wenna
+Gloam.Companion.Like 70
+wait 0.5
+Gloam.Companion.Fight Wenna 6 BrassUsher
+wait 0.8
+Gloam.Companion.Skill 1
+wait 0.5
+shot w1_hold_the_door
+wait 2.8
+Gloam.Companion.Skill 2
+wait 0.2
+shot w2_not_today
+wait 0.8
+Gloam.Companion.Skill 3
+wait 0.75
+shot w3_open_house
+hunt 14
+Gloam.KillAll
+wait 0.6
+# --- Down and up
+Gloam.Companion.Fall
+wait 1.2
+shot f1_down
+wait 2.5
+Gloam.Companion.Up
+wait 0.6
+shot f2_up
+# --- Isolt
+Gloam.Companion.Come Isolt
+Gloam.Companion.Like 70
+Gloam.Companion.Fight Isolt 8 Siltling
+wait 0.6
+Gloam.Companion.Skill 1
+wait 0.35
+shot i1_line_out
+Gloam.Companion.Skill 2
+wait 1.4
+shot i2_wet_work
+Gloam.Companion.Skill 3
+wait 0.7
+shot i3_high_tide
+hunt 14
+Gloam.KillAll
+wait 0.6
+# --- Corvin
+Gloam.Companion.Come Corvin
+Gloam.Companion.Like 70
+Gloam.Companion.Fight Corvin 6 ChimeTender
+wait 0.8
+Gloam.Companion.Skill 1
+wait 0.2
+shot c1_borrowed_light
+wait 0.8
+Gloam.Companion.Skill 2
+wait 0.2
+shot c2_unlinking
+wait 0.8
+Gloam.Companion.Skill 3
+wait 0.3
+shot c3_good_night
+hunt 14
+Gloam.KillAll
+wait 0.6
+# --- Biscuit
+Gloam.Companion.Come Biscuit
+Gloam.Companion.Like 70
+wait 0.6
+shot b0_biscuit
+Gloam.Parts.Drop all
+wait 0.6
+Gloam.Companion.Skill 1
+wait 1
+shot b1_fetch
+Gloam.Companion.Fight Biscuit 12 Siltling
+wait 0.8
+Gloam.Companion.Skill 2
+wait 1
+shot b2_herd
+wait 0.8
+Gloam.Companion.Skill 3
+wait 0.4
+shot b3_howl
+hunt 14
+Gloam.KillAll
+wait 0.6
+# --- Old Nan
+Gloam.Companion.Come OldNan
+Gloam.Companion.Like 70
+wait 0.8
+shot n0_nan
+wait 1
+shot n1_lamp
+Gloam.Foe RustBoar Plated
+wait 2.2
+Gloam.Companion.Skill 3
+wait 0.25
+shot n2_snip
+Gloam.KillAll
+Gloam.Companion.Report
+# --- Other floors: a causeway and an arena
+Gloam.Floor 25
+ready 60
+wait 1.5
+shot a1_arena
+hunt 10
+shot a2_arena_fight
+Gloam.Companion.Report
+# --- The Mooring and the page
+Gloam.Companion.All 55
+Gloam.Mooring
+ready 60
+wait 2
+shot h1_harbour
+Gloam.Companion.Home Wenna
+wait 0.8
+shot h2_fire
+Gloam.Companion.Home Biscuit
+wait 0.8
+shot h3_kennel
+Gloam.Companion.Gear Wenna
+Gloam.Companion.Page Wenna
+wait 1.2
+shot p1_wenna
+tap Gamepad_RightShoulder
+wait 1
+shot p2_isolt
+tap Gamepad_RightShoulder
+wait 1
+shot p3_corvin
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+shot p4_corvin_comes
+tap Gamepad_DPad_Down
+wait 0.3
+shot p5_gear
+tap Gamepad_FaceButton_Right
+wait 0.2
+tap Gamepad_RightShoulder
+wait 1
+shot p6_biscuit
+tap Gamepad_RightShoulder
+wait 1
+shot p7_nan
+tap Gamepad_FaceButton_Right
+wait 1.2
+shot h4_corvin_along
+Gloam.Companion.Report
+report

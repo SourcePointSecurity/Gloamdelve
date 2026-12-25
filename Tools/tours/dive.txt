@@ -1,0 +1,6 @@
+# Twenty floors in a row: loading must work and memory must not climb.
+ready 120
+Gloam.God
+Gloam.Dive 20
+wait 62
+report

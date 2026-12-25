@@ -1,0 +1,8 @@
+# What the game keeps in graphics memory.
+ready 120
+wait 5
+rhi.DumpMemory
+rhi.DumpResourceMemory 45
+D3D12.DumpTrackedResources
+wait 2
+report

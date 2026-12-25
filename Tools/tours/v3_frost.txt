@@ -1,0 +1,56 @@
+# The Frosted Pumps (floors 31 to 35): how it looks, its hazard, and hunting on two of its floors.
+# Start: Tools\run_tour.ps1 -Tour v3_frost -Extra "-GloamAuto=31 -GloamSeed=1234"
+# Look for: pipes, ice and cold light, steam or snow in the air. p03 a ring on the floor under a falling icicle, then the blow.
+#   Foes and the hero must stand out from the ground in every picture. The name of the region is on the banner of the first one.
+ready 120
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+wait 1.2
+shot p01_arrive
+wait 2
+shot p02_start_room
+report
+Gloam.Peace 1
+Gloam.Goto hazard
+wait 0.8
+shot p03a_ice_waits
+axis Gamepad_LeftY 1
+wait 0.8
+calm
+wait 0.4
+shot p03b_ice
+wait 1.2
+shot p03c_ice_later
+wait 2.5
+shot p03d_ice_again
+report
+Gloam.Peace 0
+hunt 8
+shot p04_hunt
+hunt 8
+shot p05_hunt
+calm
+report
+Gloam.Floor 33
+ready 60
+Gloam.God
+Gloam.Mana
+wait 1.5
+shot p06_second_floor
+hunt 8
+shot p07_hunt
+hunt 6
+shot p08_hunt
+calm
+Gloam.Reveal
+wait 0.3
+Gloam.UiMap
+wait 0.5
+shot p09_map
+Gloam.UiMap
+report
+Gloam.Goto exit
+wait 0.8
+shot p10_hatch
+report

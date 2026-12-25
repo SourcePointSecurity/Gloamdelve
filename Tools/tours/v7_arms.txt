@@ -1,0 +1,229 @@
+# The weapon families at work: one kind of each of the twelve, and a second one of the knives, each with its own row of blows on a few foes.
+# Start: Tools\run_tour.ps1 -Tour v7_arms -Limit 420 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   Every kind has its own reach, rhythm and end of the row (Gloam.Arms.Row writes the row into the log; Gloam.Forge.Show what is in hand).
+#   <kind>_a is the beginning, <kind>_b the end of a row. Nothing floats beside the hand, and the arms move as the thing asks for.
+#   Until the forty shapes of Arms6 are imported some kinds borrow an older shape (Rules/GloamArmouryLooks); none may be empty-handed.
+#   card: the item card tells the habit of the family. "This hero cannot wear it" may not stand in the log.
+ready 120
+Gloam.PlayAs Wizard 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold DriftCrook 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot DriftCrook_a
+wait 1.1
+shot DriftCrook_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Arms.Hold SwingLamp 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot SwingLamp_a
+wait 1.1
+shot SwingLamp_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Arms.Hold WaterHarp 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot WaterHarp_a
+wait 1.1
+shot WaterHarp_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Arms.Hold HeronLance 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot HeronLance_a
+wait 1.1
+shot HeronLance_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.PlayAs Bellwarden 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold PileDriver 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot PileDriver_a
+wait 1.1
+shot PileDriver_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Arms.Hold GrapnelChain 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot GrapnelChain_a
+wait 1.1
+shot GrapnelChain_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Arms.Hold WhaleboneSabre 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot WhaleboneSabre_a
+wait 1.1
+shot WhaleboneSabre_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Arms.Hold BoilerFists 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot BoilerFists_a
+wait 1.1
+shot BoilerFists_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.PlayAs Harrier 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold ReelBow 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot ReelBow_a
+wait 1.1
+shot ReelBow_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Arms.Hold BellowsGun 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot BellowsGun_a
+wait 1.1
+shot BellowsGun_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Arms.Hold GullFans 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot GullFans_a
+wait 1.1
+shot GullFans_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.PlayAs Clockwright 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold CuttingWheel 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot CuttingWheel_a
+wait 1.1
+shot CuttingWheel_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.PlayAs Wickblade 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold HookKnives 12
+Gloam.Arms.Row
+Gloam.Forge.Show
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+wait 1
+down Gamepad_RightTrigger
+wait 0.45
+shot HookKnives_a
+wait 1.1
+shot HookKnives_b
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 0.6
+Gloam.Screen Satchel
+wait 1
+shot card
+Gloam.Screen None
+report

@@ -1,0 +1,176 @@
+# What the floors of round five sound like: loops of weather, hour, region, state, water, journey and machine; the short tunes; the cues.
+# Start: Tools\run_tour.ps1 -Tour v5_sound -Limit 900 -Extra "-GloamAuto=9 -GloamSeed=1234"
+#   A picture cannot be heard. The log tells what ran: a line "Gloam.Sound.Report" for each floor, and one line for each cue of the parade.
+#   Whoever can listen should; the pictures only show which floor it was.
+# Look for (log, the words after "air:" and "with a place:"; none of them may say "(not yet)"):
+#   s01 a floor under a roof: "Draught" with a place, twice or three times where there are more hatches; heard only near one.
+#   s02 to s07 weather 1 to 6: Rain, Fog, Storm with Wind, Wind, Heat, Snow with Wind. Fog and Snow give the music a dull above 0.
+#   s08 the weather turns: another loop than in s07. s09 the Dark Watch: Night. The bell rings once for the Still, up to four times for the Ebb.
+#   s10 Bellglass Town: Street. s11 the Sleeper: Heart, and flesh underfoot. s12 the Salt Stair: Grit, salt underfoot. s13 the Rootwell: Growth.
+#   s14 frost over a region: Frost, pitch below 1. s15 a cracked bell: Drips. s16 a pond: Lap with a place. s17 a sunk level is reported "under
+#   water" only while the hero is on it, then Deep. s18 the barge: Barge. s19 a floor that falls: Rumble, least 0.70.
+#   s20 the three machines, one after the other: Sluice, Furnace, Fan "heard". s21 a drowned side delve: "under water", Deep.
+#   Never more than five loops in the air, never a pitch outside 0.84 to 1.13. No warning of LogAudio about a sound that cannot be played.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.PlayAs Wizard 45
+wait 1
+Gloam.Below.Weather None
+Gloam.Below.Light Roof
+Gloam.Below.Journey Walk
+Gloam.Floor 17
+ready 60
+wait 8
+Gloam.Sound.Report
+shot s01_roof
+# --- The five tunes of this floor, and those of another one
+Gloam.Sound.Tune Arrive
+wait 15
+Gloam.Sound.Tune Calm
+wait 15
+Gloam.Sound.Tune Hour
+wait 15
+Gloam.Sound.Tune Turn
+wait 15
+Gloam.Sound.Tune Find
+wait 7
+# --- Weather
+Gloam.Sky.Go Noon Rain
+ready 60
+wait 8
+Gloam.Sound.Report
+shot s02_rain
+Gloam.Sky.Turn Fog now
+wait 8
+Gloam.Sound.Report
+shot s03_fog
+Gloam.Sky.Turn Storm now
+wait 8
+Gloam.Sound.Report
+shot s04_storm
+Gloam.Sky.Turn Wind now
+wait 8
+Gloam.Sound.Report
+shot s05_wind
+Gloam.Sky.Turn HotSun now
+wait 8
+Gloam.Sound.Report
+shot s06_heat
+Gloam.Sky.Turn Snow now
+wait 8
+Gloam.Sound.Report
+shot s07_snow
+Gloam.Sky.Turn Rain
+wait 40
+Gloam.Sound.Report
+shot s08_turned
+Gloam.Sky.Off
+# --- Hours
+Gloam.Below.Weather None
+Gloam.Below.Light Roof
+Gloam.Floor 17
+ready 60
+Gloam.Watches.Set Dark
+wait 9
+Gloam.Sound.Report
+shot s09_dark
+Gloam.Watches.Set Ebb
+wait 9
+Gloam.Watches.Set Still
+wait 4
+# --- Regions
+Gloam.Regions.Go town 36
+ready 60
+wait 8
+Gloam.Sound.Report
+shot s10_town
+Gloam.Regions.Go sleeper 41
+ready 60
+wait 8
+Gloam.Sound.Report
+shot s11_sleeper
+Gloam.Regions.Go salt
+ready 60
+wait 8
+Gloam.Sound.Report
+shot s12_salt
+Gloam.Regions.Go rootwell
+ready 60
+wait 8
+Gloam.Sound.Report
+shot s13_rootwell
+Gloam.Regions.Go off
+ready 60
+# --- States
+Gloam.Condition GoneCold
+ready 60
+wait 8
+Gloam.Sound.Report
+shot s14_cold
+Gloam.Condition CrackedBell
+ready 60
+wait 8
+Gloam.Sound.Report
+shot s15_bell
+Gloam.Condition off
+ready 60
+# --- Water and journeys
+Gloam.Waters.Pond
+Gloam.Floor 18
+ready 60
+Gloam.Waters.Go deep
+wait 6
+Gloam.Sound.Report
+shot s16_pond
+Gloam.Sunk.Go
+ready 60
+Gloam.Sunk.Bell 0 300
+wait 6
+Gloam.Sound.Report
+shot s17_sunk
+Gloam.Barge.Go
+ready 60
+wait 6
+Gloam.Sound.Report
+shot s18_barge
+Gloam.Fall.Go
+ready 60
+wait 5
+Gloam.Sound.Report
+shot s19_falling
+Gloam.Fall.Off
+Gloam.Below.Journey Walk
+# --- Machines, and under water
+Gloam.Floor 17
+ready 60
+Gloam.Sound.Machine 1
+wait 9
+Gloam.Sound.Report
+Gloam.Sound.Machine 1 0
+wait 4
+Gloam.Sound.Machine 2
+wait 9
+Gloam.Sound.Report
+Gloam.Sound.Machine 2 0
+wait 4
+Gloam.Sound.Machine 3
+wait 9
+Gloam.Sound.Report
+shot s20_machines
+Gloam.Sound.Machine 3 0
+wait 3
+Gloam.Side DrownedStair
+ready 60
+wait 6
+Gloam.Sound.Report
+shot s21_drowned
+Gloam.Side back
+ready 60
+# --- Every cue of the round, 2.8 seconds each
+Gloam.Sound.Parade
+wait 130
+Gloam.Below.Weather
+Gloam.Below.Light
+Gloam.Below.Journey
+report

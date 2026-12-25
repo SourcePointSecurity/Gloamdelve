@@ -1,0 +1,65 @@
+# The people of the harbour: who has been met, beds, what they think of the hero, services, cabin, trophies, boxing.
+# Start: Tools\run_tour.ps1 -Tour v6_home -Limit 420 -Extra "-GloamAuto=20 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   h1 people stand on the deck, nobody inside another thing or in the water. h2 the page: beds, guests, no text outside its box.
+#   h3 the cabin with its things. h4 the trophies. h5 the doctor (Pallas): two acts about scars. With no scar
+#   both are grey and say why; with one "Have a scar taken away" and "Have a scar opened again", then a list of the scars.
+#   h6 somebody says a line, one after the other, never two at once. h7 the ring of Bo and the counts of a bout.
+#   r1 a floor on which somebody is to be met: he stands free, the prompt names him.
+#   With the origin Nobody everybody begins one step cooler: the log of Gloam.Home shows the step.
+ready 120
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Life.Origin Clerk
+Gloam.Mooring
+ready 60
+Gloam.Life.Scar BurnedHand
+Gloam.Home.Meet 8
+Gloam.Home.Bed
+Gloam.Home.Things
+Gloam.Home.Descent 3
+wait 2
+shot h1_deck
+Gloam.Home.Walk Osk
+wait 1
+shot h1_osk
+Gloam.Home.Walk Lune
+wait 1
+shot h1_lune
+Gloam.Home
+Gloam.Home.Page 0
+wait 1
+shot h2_page
+Gloam.Home.Page 1
+wait 0.8
+shot h2_page_1
+Gloam.Home.Page 2
+wait 0.8
+shot h3_cabin
+Gloam.Home.Page 3
+wait 0.8
+shot h4_trophies
+Gloam.Home.Page 4
+wait 0.8
+shot h4_last
+Gloam.Home.Bed Pallas 2
+Gloam.Home.Page 0 Pallas
+wait 1
+shot h5_doctor
+Gloam.Screen None
+Gloam.Home.Talk
+wait 3
+shot h6_talk
+wait 6
+Gloam.Home.Bout
+wait 3
+shot h7_bout
+wait 12
+Gloam.Floor 8
+ready 60
+Gloam.Peace 1
+Gloam.Home.Walk
+wait 1
+shot r1_met_below
+report

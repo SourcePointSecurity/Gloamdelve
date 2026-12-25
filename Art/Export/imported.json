@@ -1,0 +1,5238 @@
+{
+"/Game/Icons/T_Bounty_BeastHunt": [
+"ef02d2a905cac86d08842a379d5f40d5",
+[
+33103,
+1798070165
+]
+],
+"/Game/Icons/T_Bounty_FellElites": [
+"cfa93357f8410ae790a5d6af9a62429f",
+[
+34127,
+1798070165
+]
+],
+"/Game/Icons/T_Bounty_FellFoes": [
+"c8f6c429b99e0a1a0f47a1cd00ed334f",
+[
+32426,
+1798070165
+]
+],
+"/Game/Icons/T_Bounty_OpenChests": [
+"b8f13d97919dd697dbc1a235bc49dfd5",
+[
+37166,
+1798070165
+]
+],
+"/Game/Icons/T_Bounty_SmashThings": [
+"f03b9f2a2033681e0a4011df600f4685",
+[
+36810,
+1798070165
+]
+],
+"/Game/Icons/T_Bounty_SwiftDescent": [
+"c3c750b4200ee06bde36a55f182b6ee8",
+[
+32895,
+1798070165
+]
+],
+"/Game/Icons/T_Class_Bellwarden": [
+"a0e1c153bfc76ce5045c07156f5e3ade",
+[
+35512,
+1798070165
+]
+],
+"/Game/Icons/T_Class_Clockwright": [
+"6e80d19bca362f8312b839f4f277db68",
+[
+35311,
+1798077411
+]
+],
+"/Game/Icons/T_Class_Harrier": [
+"6434abbff73e240a832a27af75b40eaf",
+[
+35559,
+1798070165
+]
+],
+"/Game/Icons/T_Class_Wickblade": [
+"6d20e5db49ff04eef147e52d062dd664",
+[
+32006,
+1798077411
+]
+],
+"/Game/Icons/T_Class_Wizard": [
+"cc75a113aa05c9931ce48e757746a5a3",
+[
+34115,
+1798070165
+]
+],
+"/Game/Icons/T_Contract_BossWithoutTonic": [
+"502ed7c89918fd2487bee03ec8d74731",
+[
+37320,
+1798077411
+]
+],
+"/Game/Icons/T_Contract_FindSecrets": [
+"94fb74b44ba44ed898252ce6314998f5",
+[
+39556,
+1798077411
+]
+],
+"/Game/Icons/T_Item_AnchorHook": [
+"c5efcc4638bebe1f1114d2015edcf143",
+[
+29157,
+1798070165
+]
+],
+"/Game/Icons/T_Item_BarbQuiver": [
+"a2eeaf94c360e6c11137b66c67121b38",
+[
+30755,
+1798070165
+]
+],
+"/Game/Icons/T_Item_BarnacleHelm": [
+"a48c2589fb42359811dfdf889e8b73e5",
+[
+36149,
+1798070165
+]
+],
+"/Game/Icons/T_Item_BellHammer": [
+"f58672c31b679ef0676da47401830ed0",
+[
+28436,
+1798070165
+]
+],
+"/Game/Icons/T_Item_BoilerplateCoat": [
+"acd2a73d315797d96433617a299e2015",
+[
+38011,
+1798070165
+]
+],
+"/Game/Icons/T_Item_BrassBuckler": [
+"aeda7b686389675b6f07ab675609ddf8",
+[
+39546,
+1798070165
+]
+],
+"/Game/Icons/T_Item_BrassRod": [
+"11912d8d904eacee38a0c16e137ec6d3",
+[
+55845,
+1798070165
+]
+],
+"/Game/Icons/T_Item_ClapperMaul": [
+"c86b5fbbe376b77ef8ae727b07a7a3c9",
+[
+29326,
+1798070165
+]
+],
+"/Game/Icons/T_Item_CogRing": [
+"df2df8dcb4eba4830ba90c9ffdb90c4f",
+[
+61041,
+1798070165
+]
+],
+"/Game/Icons/T_Item_CordedVial": [
+"c2720704d67a7c94bba55761e2401eff",
+[
+55583,
+1798070165
+]
+],
+"/Game/Icons/T_Item_DiversCowl": [
+"49a4d7c2455213847b1a6fbb287aa32e",
+[
+61058,
+1798070165
+]
+],
+"/Game/Icons/T_Item_FeltSlippers": [
+"6c126e029146de9a5d005c8c554e822c",
+[
+62335,
+1798070166
+]
+],
+"/Game/Icons/T_Item_GearCase": [
+"b0e623e7e983ac6c4ab7ea116e889423",
+[
+42101,
+1798077411
+]
+],
+"/Game/Icons/T_Item_GlassStilettos": [
+"906ca8342a911881975d17e99dbfcec3",
+[
+27801,
+1798077411
+]
+],
+"/Game/Icons/T_Item_GullfootBoots": [
+"350e125c1142f6f73c78d8df7513b60f",
+[
+38084,
+1798070166
+]
+],
+"/Game/Icons/T_Item_HandLens": [
+"b23f9c02cd5cf19d19547e3b3dfab353",
+[
+59890,
+1798070166
+]
+],
+"/Game/Icons/T_Item_HarpoonGun": [
+"5642cfc758dacb6d3bf27b68e31feeb4",
+[
+28878,
+1798070166
+]
+],
+"/Game/Icons/T_Item_HaulersGauntlets": [
+"8ebdda0911d62ca28d7631119433fecf",
+[
+39459,
+1798070166
+]
+],
+"/Game/Icons/T_Item_HawserRing": [
+"b17824c4b2d2e7061aeab49269c4ae90",
+[
+35880,
+1798070166
+]
+],
+"/Game/Icons/T_Item_HookKnives": [
+"6185a9fd077c8c3d742bb566f2de5eaf",
+[
+31675,
+1798077411
+]
+],
+"/Game/Icons/T_Item_HuntersHorn": [
+"45fc6e5c4cbc7131f3116fb571ecb252",
+[
+31561,
+1798070166
+]
+],
+"/Game/Icons/T_Item_KelpBand": [
+"e67e87f98730c429fa915820042dacca",
+[
+59846,
+1798070166
+]
+],
+"/Game/Icons/T_Item_Lampstaff": [
+"f22f852e41548e325825d9a10d9e62c2",
+[
+54706,
+1798070166
+]
+],
+"/Game/Icons/T_Item_LeadSoles": [
+"991f301e8e7f6cdbbe3c477ba2154e3e",
+[
+40392,
+1798070166
+]
+],
+"/Game/Icons/T_Item_LinesmansGrips": [
+"e2eeff09374f39d9abc938496ded2f99",
+[
+38435,
+1798070166
+]
+],
+"/Game/Icons/T_Item_Logbook": [
+"de9284ab69a38cf5f0cb112877fd91f8",
+[
+61069,
+1798070166
+]
+],
+"/Game/Icons/T_Item_NetmendersVest": [
+"8c65e604be122770d898156de3ffc9f7",
+[
+37684,
+1798070166
+]
+],
+"/Game/Icons/T_Item_OilclothRobe": [
+"0504e44fa41f479252567a47e2334541",
+[
+58245,
+1798070166
+]
+],
+"/Game/Icons/T_Item_PlumbPendant": [
+"d7ac798c83aa8cc2e58719694d5f7519",
+[
+54085,
+1798070166
+]
+],
+"/Game/Icons/T_Item_ReadingHood": [
+"73837deb1919fbdf3c637ac76be98ee7",
+[
+60921,
+1798070166
+]
+],
+"/Game/Icons/T_Item_ReelBow": [
+"8618083e34fb453c1f26d5ae811b9bae",
+[
+29109,
+1798070166
+]
+],
+"/Game/Icons/T_Item_RivetGun": [
+"25a8e6a722fd12665a9766ab70e272f7",
+[
+32543,
+1798077411
+]
+],
+"/Game/Icons/T_Item_SiltWaders": [
+"deb6871dc10a6c8a5d99bf8ccd55be4b",
+[
+58889,
+1798070166
+]
+],
+"/Game/Icons/T_Item_SnuffLamp": [
+"6d68c1642cac00f12b3f4920e84c330d",
+[
+33654,
+1798077411
+]
+],
+"/Game/Icons/T_Item_SpringHammer": [
+"92bfc8257473176035924c1239e1fbd4",
+[
+28076,
+1798077411
+]
+],
+"/Game/Icons/T_Item_ThrowingBelt": [
+"79dbd7ffb52e93a890a1102f1fe4868b",
+[
+32964,
+1798077411
+]
+],
+"/Game/Icons/T_Item_TideGlobe": [
+"8a147768a0f67516122ebb7144bb3373",
+[
+63415,
+1798070166
+]
+],
+"/Game/Icons/T_Item_ToolRoll": [
+"87c332d5a4cf4c4a6c96e09813622d93",
+[
+38106,
+1798077411
+]
+],
+"/Game/Icons/T_Item_TowerPlate": [
+"de18a25aea7237952f108b18af3e88ae",
+[
+32594,
+1798070166
+]
+],
+"/Game/Icons/T_Item_TuningFork": [
+"4721a2bbc7df5ae1ba41c63198b0afac",
+[
+53767,
+1798070166
+]
+],
+"/Game/Icons/T_Item_TwinCrossbow": [
+"39897b683c2ef878436c4e9c04c4056c",
+[
+33761,
+1798070167
+]
+],
+"/Game/Icons/T_Item_UshersCoat": [
+"0afe1763f71a1177bd5171e061e89226",
+[
+60329,
+1798070167
+]
+],
+"/Game/Icons/T_Item_WaxedGloves": [
+"f13a94302b83c1a92e7a897da1908247",
+[
+62316,
+1798070167
+]
+],
+"/Game/Icons/T_Item_WickCap": [
+"c80914ca4c466db6113de1a56c80e40d",
+[
+28188,
+1798070167
+]
+],
+"/Game/Icons/T_Item_WickKnives": [
+"d542bc2a14d15f063879a6e2b516e713",
+[
+32969,
+1798077411
+]
+],
+"/Game/Icons/T_Item_WindingKey": [
+"1f4299a5c4b6c125f04c15ee4c0aa52e",
+[
+32710,
+1798077412
+]
+],
+"/Game/Icons/T_Item_WireMitts": [
+"cc40c8accfc68a780fc42933d40f662c",
+[
+63510,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_Afterimage": [
+"0485ae58cbb2f32641f4027e2d2b9cb6",
+[
+40593,
+1798077412
+]
+],
+"/Game/Icons/T_Keystone_BleedingLight": [
+"10139e94136a18b9c1cf3d4b4e906d40",
+[
+40319,
+1798077412
+]
+],
+"/Game/Icons/T_Keystone_ColdPatience": [
+"f1fdb3e438a77fd29e2dbff2eed03ef2",
+[
+42843,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_CommonCentre": [
+"8324783ff55d8ace91526775d987225c",
+[
+43722,
+1798077412
+]
+],
+"/Game/Icons/T_Keystone_DeepCurrent": [
+"3cfb8998999d0581d2ae242182d6f985",
+[
+42613,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_Everburning": [
+"bab7938daf2d6e2028e19b98544ed19c",
+[
+40646,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_GlassMind": [
+"87d5dfa1efab7b44b07b23781f332f17",
+[
+43088,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_HighWater": [
+"1940f4a3f7768cd7ced5fdf8fffc35fc",
+[
+43023,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_NeverTheSame": [
+"ce2a68c22bcb32d2b093a6c843227644",
+[
+43236,
+1798077412
+]
+],
+"/Game/Icons/T_Keystone_PackBond": [
+"8e05f581c59c46d48417bd3294d5313d",
+[
+40109,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_QuickReel": [
+"49f4ba7921b575bfc6abcc9d14b115ce",
+[
+43744,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_Resonance": [
+"36cbd094e45d997b9803e33e25915cbe",
+[
+42013,
+1798070167
+]
+],
+"/Game/Icons/T_Keystone_SecondShift": [
+"48db61912dd4edc57264599b1223d867",
+[
+44267,
+1798077412
+]
+],
+"/Game/Icons/T_Keystone_TightSpring": [
+"c26a9ae9ca6a1b0f07593a07d2d1a5c1",
+[
+45449,
+1798077412
+]
+],
+"/Game/Icons/T_Keystone_Unmoved": [
+"f3830e2cd7abafac1e240f1e118b040c",
+[
+41928,
+1798070167
+]
+],
+"/Game/Icons/T_Lens_Brine": [
+"fca62cda83c64bac7a536868b54da894",
+[
+45855,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Broad": [
+"c7095c79f59c76fd49e12cbb8395eef6",
+[
+42761,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Echo": [
+"4fc69e7cda9171c85efdb2e6a67e8226",
+[
+43390,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Ember": [
+"08cd43524e005753587d8465d2550b8c",
+[
+42713,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Gather": [
+"14d0c079ce5891a2c35bf6780570dfcf",
+[
+43652,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Guard": [
+"4831e61be670db98142b02b8c1506476",
+[
+42100,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Heavy": [
+"e4fe4ff9437bf10d61cc0a60e1659a13",
+[
+42579,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Hungry": [
+"ba314bf403cc8c9cccedef82eccb29bf",
+[
+45981,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Long": [
+"b8b57062c8388c43412aaa3dcda97ff2",
+[
+42678,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Shatter": [
+"8f50309557a72f20c911380f3aa7a177",
+[
+46004,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Split": [
+"7f960df0910d9781f31fc4407e6e0e9c",
+[
+42413,
+1798077412
+]
+],
+"/Game/Icons/T_Lens_Swift": [
+"880191bd08a1e17ea2e4c379365d0c2f",
+[
+43713,
+1798077413
+]
+],
+"/Game/Icons/T_Lens_Thrifty": [
+"3b415e44c88c302a97170e13b2346f4f",
+[
+43687,
+1798077413
+]
+],
+"/Game/Icons/T_Lens_Volt": [
+"b34f232850ef3253f6bb6c3d1f4da5c9",
+[
+42577,
+1798077413
+]
+],
+"/Game/Icons/T_Omen_FloodedFloor": [
+"c3c7b9fe8ef849fa1d4189e77c682ad3",
+[
+39464,
+1798077413
+]
+],
+"/Game/Icons/T_Omen_GlassBones": [
+"1f8dc65cb651bdbe686d99c222f32bc9",
+[
+38778,
+1798077413
+]
+],
+"/Game/Icons/T_Omen_HungryDark": [
+"a14981a0cf7be83e7ddb274cc168d223",
+[
+39753,
+1798077413
+]
+],
+"/Game/Icons/T_Omen_IronShoal": [
+"4d2a6dea5fbefe138ea882d8a3361be4",
+[
+37824,
+1798077413
+]
+],
+"/Game/Icons/T_Omen_LongNight": [
+"0b1943a5c734f7bac6f48aa14c4f6764",
+[
+36683,
+1798077413
+]
+],
+"/Game/Icons/T_Omen_QuietBells": [
+"8e2fcb6c2395f50c338bb18f3944b6ba",
+[
+39224,
+1798077413
+]
+],
+"/Game/Icons/T_Omen_Swarming": [
+"e3ed3fb522da2527fc25dfa83abb8755",
+[
+38605,
+1798077413
+]
+],
+"/Game/Icons/T_Omen_SwiftTide": [
+"a46ff1cb84a417be50b58f5325c4b4f1",
+[
+37733,
+1798077413
+]
+],
+"/Game/Icons/T_Portrait_Bellwarden": [
+"759f227e4c9f07fd1977e43d66638462",
+[
+233711,
+1798070167
+]
+],
+"/Game/Icons/T_Portrait_Clockwright": [
+"ccfb12ce1991b5fb7f3dcf7422f05ff6",
+[
+265063,
+1798077413
+]
+],
+"/Game/Icons/T_Portrait_Harrier": [
+"abc1201f67e2f5e4282502f2c89cc32b",
+[
+220702,
+1798070167
+]
+],
+"/Game/Icons/T_Portrait_Wickblade": [
+"c56b8276a4011a635a3ac4b2727f6029",
+[
+217647,
+1798077413
+]
+],
+"/Game/Icons/T_Portrait_Wizard": [
+"c240e532e986295b0c2facfa1a9b725d",
+[
+204619,
+1798070167
+]
+],
+"/Game/Icons/T_Spell_AnchorToss": [
+"4eef8df37acf846b9ac22c757f6b7e37",
+[
+32252,
+1798070167
+]
+],
+"/Game/Icons/T_Spell_BarbRain": [
+"7818977941940c40687edcd2d7eb3199",
+[
+33683,
+1798070167
+]
+],
+"/Game/Icons/T_Spell_BarbShot": [
+"67ac368be565849cc8d98b1dc1fe83e2",
+[
+28882,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_BellSlam": [
+"9d859eac4622be5e75603e5d3118138a",
+[
+36272,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_BrassGuard": [
+"5fc72d71a44d7073d2330215bc055b0d",
+[
+37245,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_BreakerCharge": [
+"3bcdcfdfd7032626dadbb0e1ea0b8f13",
+[
+35450,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_ClockworkMice": [
+"717c5e0ab43a111adcc07ee71129a8ae",
+[
+34172,
+1798077413
+]
+],
+"/Game/Icons/T_Spell_CoilPost": [
+"d2bc0bc85cfbd17fbdd5a6fd8adaf8b1",
+[
+39154,
+1798077413
+]
+],
+"/Game/Icons/T_Spell_DeepToll": [
+"340f1ce97df51b6f5937dbf0df2dc0ee",
+[
+33049,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_FanVolley": [
+"f536907fb439dd18e79eb746ef2f33d9",
+[
+28291,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_FaultLine": [
+"5548623534ab5c474a072e7ceebc3596",
+[
+37413,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_FlickerStep": [
+"cd0184a56fa2cb924e500881c658bac0",
+[
+32983,
+1798077413
+]
+],
+"/Game/Icons/T_Spell_GlassLance": [
+"2b4f538da41b8fb987d045cfd3f3640f",
+[
+53830,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_GreatOrrery": [
+"d0c2d6dad9f48ae4e9297fb0f2cd4173",
+[
+35084,
+1798077413
+]
+],
+"/Game/Icons/T_Spell_GullFlock": [
+"cd48f88d0be227f3285583d33587f26c",
+[
+28428,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_GutterOut": [
+"5a8ed167aeb2400a1bddd2544119d6e6",
+[
+30221,
+1798077413
+]
+],
+"/Game/Icons/T_Spell_HeelTurn": [
+"57ac62ee6d0ae298a17e4160843b6b81",
+[
+28843,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_HookAndPull": [
+"82cda838f9f6b591bfebb5659171417b",
+[
+30468,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_HoundCall": [
+"2691a07a9e893fc7ff45030e57602370",
+[
+30696,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_LampDart": [
+"5053f5f7a219d748ec9f6ad470e0a24e",
+[
+53508,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_LampToss": [
+"83cae276e7afd1fc77562962080b66f9",
+[
+33667,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_LastLight": [
+"d6339bb65f8a6f3190fa1ab452a86120",
+[
+33514,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_LensWard": [
+"2d74d13eca6a14dfad45a8ff94a22384",
+[
+64357,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_LittleOrrery": [
+"9e0dd35ad71a653de94fc9bbecd25d61",
+[
+62423,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_Lodestar": [
+"63d91b20b9c5f55506b2080c58b5175c",
+[
+57794,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_MagnetCrank": [
+"ebe4f394b87277af33624eab84fa620c",
+[
+31872,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_MaulSwing": [
+"c8d3a556070b21a3668073de1ce35e1b",
+[
+29990,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_Overwind": [
+"77a64d29226149a28c3b2f4ec1765018",
+[
+33418,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_PinningHarpoon": [
+"7464bad9509de6bf933cb29b342dce11",
+[
+30032,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_ReelSnare": [
+"8e659134db79a875cb68d405dd7b7ac8",
+[
+40936,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_Riptide": [
+"06ae919c1430c39ae8927e6b36526171",
+[
+38941,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_RivetShot": [
+"68262c3a452e4477a9fb38772ddb1d74",
+[
+33876,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_Slipstep": [
+"bb27f8f7154ab043248acf3f044df4f8",
+[
+54902,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_SmokeLamp": [
+"f0390fe3c3cb409534dc7a8437cd433d",
+[
+39606,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_SpitterTurret": [
+"00eebbf29a5d09bb0b1ea3cca6b1e707",
+[
+31433,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_StillPool": [
+"46faed15147b6240506447a15f3164e2",
+[
+60909,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_ThousandWicks": [
+"7d9cf42204453761d33926197aca2d5b",
+[
+32997,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_TidalRing": [
+"e19bf7846e8289195ad4b986d0450c80",
+[
+59424,
+1798070168
+]
+],
+"/Game/Icons/T_Spell_VoltTether": [
+"5448b3fc4c004f7f27e69990eccbfb37",
+[
+56049,
+1798070169
+]
+],
+"/Game/Icons/T_Spell_WalkingEngine": [
+"05eb55daaeea3b96f11565d81f93cad5",
+[
+33641,
+1798077414
+]
+],
+"/Game/Icons/T_Spell_WickCut": [
+"f6426791c2bb1c10278da8815a7d018b",
+[
+31885,
+1798077414
+]
+],
+"/Game/Icons/T_Stat_Armour": [
+"bd55472a46d52c7fe9c1bbf06714dab7",
+[
+32929,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Brine": [
+"a71c733b8e1fadf0adcabc8377a0e748",
+[
+33776,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Cooldown": [
+"0bf52e321a4dbd4748b742938553b81e",
+[
+39818,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Crit": [
+"9b47317811825b37af40004730c3af9c",
+[
+34345,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Dodge": [
+"66719f44408d801ca196e187fbf52836",
+[
+29603,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Ember": [
+"ab75c64ebbd04ecc2e089952fe0e22eb",
+[
+28516,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Force": [
+"1dfd1372a5109e0535ea3e65e48b5b3f",
+[
+27747,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Haste": [
+"5951b3ecdb844fae23c30950b5679db6",
+[
+34573,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Health": [
+"73eed263966bd006211e1f9c40fd79ef",
+[
+34635,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Luck": [
+"2355a2f79d5724ea09b9af982136dcf9",
+[
+31438,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Mana": [
+"78217fa539299637cf2a1189e539bb3c",
+[
+27175,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Move": [
+"c2b7b9a8765fd5673d4cab1d0cee214b",
+[
+30226,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Power": [
+"03ef6ac9c3c183295757566059e59b31",
+[
+29823,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Ranks": [
+"d90602fb8d9cc35c01162c32f3919966",
+[
+35578,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Volt": [
+"f6567bd4de769ab60bf96417fe54e09d",
+[
+24420,
+1798070169
+]
+],
+"/Game/Icons/T_Stat_Weapon": [
+"81abe561851be6c7957ebbe623064bfd",
+[
+28430,
+1798070169
+]
+],
+"/Game/Icons/T_Tab_Attributes": [
+"6727ec1def6f1b4a6281461166b607ea",
+[
+32204,
+1798077414
+]
+],
+"/Game/Icons/T_Tab_Bell": [
+"7ea0b4468c15d456fb9137990a8c5e8e",
+[
+31424,
+1798077414
+]
+],
+"/Game/Icons/T_Tab_Bench": [
+"1208aae98bde6753986e1720e8dcab26",
+[
+34549,
+1798077414
+]
+],
+"/Game/Icons/T_Tab_Contracts": [
+"f85976163074c73f821fe4adc2d12f37",
+[
+37867,
+1798077414
+]
+],
+"/Game/Icons/T_Tab_LensGrinder": [
+"5dca0087294ccdf279bc3c2d08848150",
+[
+37470,
+1798077414
+]
+],
+"/Game/Icons/T_Tab_Lenses": [
+"ed8d234d6deab7319a0ef7916a1521c0",
+[
+33870,
+1798077414
+]
+],
+"/Game/Icons/T_Tab_Masteries": [
+"bd250fce6221691091ee68feee68100b",
+[
+32299,
+1798077414
+]
+],
+"/Game/Icons/T_Tab_Satchel": [
+"12c12ccaec8a3e917dd4faa3bd54a1c2",
+[
+34632,
+1798077414
+]
+],
+"/Game/Icons/T_Tab_Spells": [
+"da716e41c7387c3d3c550f7c4e0c243e",
+[
+37001,
+1798077415
+]
+],
+"/Game/Icons/T_Tab_Stash": [
+"d49cb7789f090d089b748e658d922786",
+[
+35550,
+1798077415
+]
+],
+"/Game/Icons/T_Tab_Trader": [
+"da28d85c192e75a2871a381d099a69e3",
+[
+33874,
+1798077415
+]
+],
+"/Game/Materials/MI_Amber": [
+"251da76859c5f5f910dc5ec8193d9b15",
+[
+17476,
+1798075574
+]
+],
+"/Game/Materials/MI_Amber_F": [
+"30a1b9ede7fac1345da99a32cb0ad115",
+[
+17486,
+1798075575
+]
+],
+"/Game/Materials/MI_Amber_W": [
+"deba9dafee9babb2e3721d1f1ec5b129",
+[
+17654,
+1798075574
+]
+],
+"/Game/Materials/MI_Basalt": [
+"e02a4fd71bfea8dc1b76b791cba61a44",
+[
+17487,
+1798075583
+]
+],
+"/Game/Materials/MI_Basalt_F": [
+"af7c944442e016d636438f38a9576878",
+[
+17513,
+1798075583
+]
+],
+"/Game/Materials/MI_Basalt_W": [
+"18573f191f767fb7e97a85850f21a881",
+[
+17665,
+1798075583
+]
+],
+"/Game/Materials/MI_Bone": [
+"3b8724f130e98fa055f90961d992998e",
+[
+17465,
+1798075581
+]
+],
+"/Game/Materials/MI_Bone_F": [
+"3d8a1ac69cd6635591470689e4e01a78",
+[
+17475,
+1798077904
+]
+],
+"/Game/Materials/MI_Bone_W": [
+"1869cccea11e86b3ded0b3c532f0a161",
+[
+17643,
+1798075581
+]
+],
+"/Game/Materials/MI_Brass": [
+"1cce42eca5d9ca6b590d885f422bb414",
+[
+17476,
+1798075574
+]
+],
+"/Game/Materials/MI_Brass_F": [
+"89100c56fce76b089f61a3c469a3d871",
+[
+17486,
+1798075574
+]
+],
+"/Game/Materials/MI_Brass_F_Rime": [
+"fb73b93f8bf666041c86d425fbce21bd",
+[
+17511,
+1798077903
+]
+],
+"/Game/Materials/MI_Brass_W": [
+"5e5bb89081121ad9cb5502830af95002",
+[
+17654,
+1798075574
+]
+],
+"/Game/Materials/MI_Brass_W_Rime": [
+"4efd690df89a31bc45a060d7136cdaa4",
+[
+17679,
+1798077697
+]
+],
+"/Game/Materials/MI_Cinder": [
+"5b578a4d198f2a1563cd7603be6a5edf",
+[
+17487,
+1798075583
+]
+],
+"/Game/Materials/MI_Cinder_F": [
+"fff00487188679fe9c78de48a153c083",
+[
+17497,
+1798075584
+]
+],
+"/Game/Materials/MI_Cinder_W": [
+"f6c026951a3eeeb8013ee296a46b8dfe",
+[
+17665,
+1798075584
+]
+],
+"/Game/Materials/MI_Cloth": [
+"9e9fbb4dcc805f7135ce95e1b9f151f5",
+[
+17476,
+1798077697
+]
+],
+"/Game/Materials/MI_Cloth_F": [
+"0e3325502e4c7ce02daf7d4427d738c8",
+[
+17486,
+1798077903
+]
+],
+"/Game/Materials/MI_Cloth_W": [
+"811b2afaab697d8804acb65d1f87214a",
+[
+17654,
+1798077903
+]
+],
+"/Game/Materials/MI_Coral": [
+"a04d7d62ec3691b121430c5c8dfd58e0",
+[
+17476,
+1798075584
+]
+],
+"/Game/Materials/MI_Coral_F": [
+"e884fef3dd33c793d3d39a4000acc714",
+[
+17502,
+1798077905
+]
+],
+"/Game/Materials/MI_Coral_W": [
+"408f95f2b04d6286c4e78ebb24769b5d",
+[
+17654,
+1798075585
+]
+],
+"/Game/Materials/MI_Crystal": [
+"9835a8a7b31efe95ff57040aa832fa98",
+[
+17498,
+1798075585
+]
+],
+"/Game/Materials/MI_Crystal_F": [
+"6c0796395966a7799bb5d5a74ee4873e",
+[
+17508,
+1798075585
+]
+],
+"/Game/Materials/MI_Crystal_W": [
+"4e38fa97a1da8b26309764131877fadd",
+[
+17676,
+1798075585
+]
+],
+"/Game/Materials/MI_Fur": [
+"5dcb205ba1d03780ff7ad96dceebeaa6",
+[
+17454,
+1798075580
+]
+],
+"/Game/Materials/MI_Fur_F": [
+"60831119261935f178e82a7253cbc6bd",
+[
+17464,
+1798075580
+]
+],
+"/Game/Materials/MI_Fur_W": [
+"dde3b421a42ee028ce15e3e5890e3928",
+[
+17632,
+1798075580
+]
+],
+"/Game/Materials/MI_Glass": [
+"56b233dbb2dc9d39f73f5be1280cd0b3",
+[
+17476,
+1798075577
+]
+],
+"/Game/Materials/MI_Glass_F": [
+"bb692702cf3c682c4861fbe9dae2a1ba",
+[
+17486,
+1798075577
+]
+],
+"/Game/Materials/MI_Glass_W": [
+"55885d23bd8e03f8cbb2f8e007b423ae",
+[
+17654,
+1798075577
+]
+],
+"/Game/Materials/MI_Glow": [
+"b6cdc1611bd8c40f350d3d4088e81964",
+[
+4560,
+1798075577
+]
+],
+"/Game/Materials/MI_Ice": [
+"5ca45de7f142c4f6dfbcc58bd372bb9c",
+[
+17454,
+1798077700
+]
+],
+"/Game/Materials/MI_Ice_F": [
+"9a89a905c443008bc5b59abdd54d859f",
+[
+17480,
+1798077905
+]
+],
+"/Game/Materials/MI_Ice_W": [
+"3ce78bb785e74ebaa74e6c92da31c77e",
+[
+17632,
+1798077701
+]
+],
+"/Game/Materials/MI_Ink": [
+"2ca60c352e795502af1da26efcc32efd",
+[
+17454,
+1798075587
+]
+],
+"/Game/Materials/MI_Ink_F": [
+"2b56ab9724c643ffbe5efc747a1b7620",
+[
+17464,
+1798075587
+]
+],
+"/Game/Materials/MI_Ink_W": [
+"2e636d46ad464d185288d0d546d5a361",
+[
+17632,
+1798075587
+]
+],
+"/Game/Materials/MI_Kelp": [
+"926280609da5163e27e8fe0c28bb4c79",
+[
+17465,
+1798075582
+]
+],
+"/Game/Materials/MI_Kelp_F": [
+"e379258cfe8b95ae4eb5fb791f7c4da2",
+[
+17475,
+1798075583
+]
+],
+"/Game/Materials/MI_Kelp_W": [
+"d3beb8121fbdbfa485ead2d0a12c8f1b",
+[
+17643,
+1798075583
+]
+],
+"/Game/Materials/MI_Leather": [
+"ff0907abc544a827a7d36e886910f0c9",
+[
+17498,
+1798075578
+]
+],
+"/Game/Materials/MI_Leather_F": [
+"7760d9c443a2b3870459420cd93a5c96",
+[
+17508,
+1798075578
+]
+],
+"/Game/Materials/MI_Leather_W": [
+"792383bbcfcde266dc9a6d858300102c",
+[
+17676,
+1798075578
+]
+],
+"/Game/Materials/MI_Linen": [
+"ebf0acf8f68fd3792539b0cea24238d4",
+[
+17476,
+1798075579
+]
+],
+"/Game/Materials/MI_Linen_F": [
+"5293057c051b514e06bb393e81bfbfef",
+[
+17486,
+1798075579
+]
+],
+"/Game/Materials/MI_Linen_W": [
+"df7ed1d1e8906c704dc5c3417bbed916",
+[
+17654,
+1798075579
+]
+],
+"/Game/Materials/MI_Moss": [
+"437733fddce18c948539553ba4ce6413",
+[
+17465,
+1798075588
+]
+],
+"/Game/Materials/MI_Moss_F": [
+"e6446b105c30244984caba65fbd17e29",
+[
+17475,
+1798075588
+]
+],
+"/Game/Materials/MI_Moss_W": [
+"e70b68661c7a32e9a68aa6a08d2aed3a",
+[
+17643,
+1798075588
+]
+],
+"/Game/Materials/MI_Paper": [
+"b7dcda6408ded324b4e40d2411d2fa95",
+[
+17476,
+1798075586
+]
+],
+"/Game/Materials/MI_Paper_F": [
+"24d50926b77de4f06105aaadf88cd80e",
+[
+17502,
+1798077905
+]
+],
+"/Game/Materials/MI_Paper_W": [
+"1f6de14d0183e9e97c91e5885051ad0d",
+[
+17654,
+1798075586
+]
+],
+"/Game/Materials/MI_Rust": [
+"68b5c87d8f64deb6c31f21401c32004a",
+[
+17465,
+1798075582
+]
+],
+"/Game/Materials/MI_Rust_F": [
+"08747465fa52730dd176838af4738720",
+[
+17491,
+1798077905
+]
+],
+"/Game/Materials/MI_Rust_F_Rime": [
+"dc320805d26e44fca70c2cce89c3604c",
+[
+17516,
+1798077905
+]
+],
+"/Game/Materials/MI_Rust_W": [
+"3c8dd39bb67bb95150763a714c0da8e6",
+[
+17643,
+1798075582
+]
+],
+"/Game/Materials/MI_Rust_W_Rime": [
+"10463e86bc6945f85adf31a5b769ab36",
+[
+17668,
+1798077700
+]
+],
+"/Game/Materials/MI_Shell": [
+"17bd5eac7692adb7fc8cc43fec3a3501",
+[
+17476,
+1798075576
+]
+],
+"/Game/Materials/MI_Shell_F": [
+"7c28228d47d6bc02d82fe7205f1bd556",
+[
+17486,
+1798077904
+]
+],
+"/Game/Materials/MI_Shell_W": [
+"85adfdd4d6e0b8f43197d2a23652db6d",
+[
+17654,
+1798075576
+]
+],
+"/Game/Materials/MI_Silt": [
+"d63ba18eb6ed73c985763e64662bff08",
+[
+17465,
+1798075573
+]
+],
+"/Game/Materials/MI_Silt_F": [
+"68b38b204e0ad768279b51c1fceb9c6e",
+[
+17491,
+1798075573
+]
+],
+"/Game/Materials/MI_Silt_W": [
+"14a72efaaa2708b65c0a9e2a1e833a18",
+[
+17643,
+1798075573
+]
+],
+"/Game/Materials/MI_Skin": [
+"a0840f0cf39c689b21894f0e4e157aa7",
+[
+17465,
+1798075577
+]
+],
+"/Game/Materials/MI_Skin_F": [
+"aa9a1a5d0f7e5dc02414c805f74154e0",
+[
+17475,
+1798075578
+]
+],
+"/Game/Materials/MI_Skin_W": [
+"cbfba68a03a7a15ffd4d58a22802aaa3",
+[
+17643,
+1798075578
+]
+],
+"/Game/Materials/MI_Slate": [
+"678515cb0472888cff3e51967424a8e6",
+[
+17476,
+1798075572
+]
+],
+"/Game/Materials/MI_Slate_F": [
+"ecc3bae3ac1483496b33df36fba7f92a",
+[
+17502,
+1798075573
+]
+],
+"/Game/Materials/MI_Slate_F_Rime": [
+"aacb6aa6999866e780368f8501776ca5",
+[
+17527,
+1798077903
+]
+],
+"/Game/Materials/MI_Slate_W": [
+"d8e849e3b27cb2b1dc840c74e5cfaf13",
+[
+17654,
+1798075573
+]
+],
+"/Game/Materials/MI_Slate_W_Rime": [
+"2fefc4b148b407a2ea68318a28295632",
+[
+17679,
+1798077697
+]
+],
+"/Game/Materials/MI_Starstone": [
+"33337347f752655e8fd1b636cc574a57",
+[
+17520,
+1798075585
+]
+],
+"/Game/Materials/MI_Starstone_F": [
+"c39f49fc6fc44f725329696b5c037c54",
+[
+17546,
+1798075586
+]
+],
+"/Game/Materials/MI_Starstone_W": [
+"276aeeb43cd26d61d4d63075af573030",
+[
+17698,
+1798075586
+]
+],
+"/Game/Materials/MI_Steel": [
+"ae997ce0631336ac2deb9f2afd9bff42",
+[
+17476,
+1798075578
+]
+],
+"/Game/Materials/MI_Steel_F": [
+"4d8cc1790295b683ca1c007b67c57248",
+[
+17502,
+1798075579
+]
+],
+"/Game/Materials/MI_Steel_F_Rime": [
+"f2d8fdc7c34242d48ee06b1e3bae3c54",
+[
+17527,
+1798077904
+]
+],
+"/Game/Materials/MI_Steel_W": [
+"ebe7d3d2a8c90dd90904139eebd78b0a",
+[
+17654,
+1798075579
+]
+],
+"/Game/Materials/MI_Steel_W_Rime": [
+"9461ad683355592ed10e04cbcf8f0fd1",
+[
+17679,
+1798077698
+]
+],
+"/Game/Materials/MI_Teal": [
+"218dcc986344a46311a2ec912cd1858a",
+[
+17465,
+1798075575
+]
+],
+"/Game/Materials/MI_Teal_F": [
+"ce1889ba5d156918dfd3a95defee2933",
+[
+17475,
+1798075575
+]
+],
+"/Game/Materials/MI_Teal_W": [
+"148ec0af5907bb29610ea68f6fba5502",
+[
+17643,
+1798075575
+]
+],
+"/Game/Materials/MI_Veil": [
+"61e54471cfeaabb429d103bfb8ddb82c",
+[
+4563,
+1798075577
+]
+],
+"/Game/Materials/MI_Water": [
+"18161303e1c63f8bbe00c7f1f2d51b11",
+[
+5438,
+1798075586
+]
+],
+"/Game/Materials/MI_Water_Night": [
+"3b24c5bc036a29a43ae188414e475e27",
+[
+5468,
+1798077700
+]
+],
+"/Game/Materials/MI_Wood": [
+"23bc531d556bf265b78644a764eb3804",
+[
+17633,
+1798077698
+]
+],
+"/Game/Materials/MI_Wood_F": [
+"81d98e327f96ed118e916f6332d860b9",
+[
+17659,
+1798077904
+]
+],
+"/Game/Materials/MI_Wood_F_Rime": [
+"829460905976af8629790cb0cf7c9778",
+[
+17684,
+1798077904
+]
+],
+"/Game/Materials/MI_Wood_W": [
+"26696f38f4a785932937e5d72148f553",
+[
+17643,
+1798077699
+]
+],
+"/Game/Materials/MI_Wood_W_Rime": [
+"c1c0f58603933f7113ecc70ed1f5ce14",
+[
+17668,
+1798077699
+]
+],
+"/Game/Materials/M_GloamGlow": [
+"e1601da5345cb261b2c59c3dc2e69f54",
+[
+12233,
+1798075556
+]
+],
+"/Game/Materials/M_GloamLit": [
+"e1601da5345cb261b2c59c3dc2e69f54",
+[
+90346,
+1798075550
+]
+],
+"/Game/Materials/M_GloamVeil": [
+"e1601da5345cb261b2c59c3dc2e69f54",
+[
+9979,
+1798075561
+]
+],
+"/Game/Materials/M_GloamWater": [
+"e1601da5345cb261b2c59c3dc2e69f54",
+[
+22723,
+1798075572
+]
+],
+"/Game/Meshes/SM_AnchorFallen": [
+"66d98a02752ac81867a05bf8e85f47a5",
+[
+697889,
+1798077397
+]
+],
+"/Game/Meshes/SM_AnglerBody": [
+"fa4bbfeba96a3c9fff79c60d600f1f47",
+[
+342211,
+1798070156
+]
+],
+"/Game/Meshes/SM_AnglerFin": [
+"4c353d2de3faa99d2074a4a943d5c968",
+[
+85332,
+1798067550
+]
+],
+"/Game/Meshes/SM_AnglerLure": [
+"0bbb528034a0867dde9ae657477f4865",
+[
+85871,
+1798067550
+]
+],
+"/Game/Meshes/SM_AnglerTail": [
+"2950a4fff8e9de0ab6b0b2253c340553",
+[
+99185,
+1798067550
+]
+],
+"/Game/Meshes/SM_ArenaGate": [
+"199f9a6687884f907e4d5e84dfeb9c77",
+[
+274388,
+1798067533
+]
+],
+"/Game/Meshes/SM_ArrivalPlate": [
+"cde19480bee819e68eb7fa37e1fe0da6",
+[
+153419,
+1798068469
+]
+],
+"/Game/Meshes/SM_BailiffClub": [
+"113f5ec66b6d51117bfe9d408c5b6c34",
+[
+76679,
+1798076177
+]
+],
+"/Game/Meshes/SM_BailiffDoor": [
+"ed7404ecafe48beaf83f98725a391d92",
+[
+117934,
+1798076176
+]
+],
+"/Game/Meshes/SM_BeastNest": [
+"4535dd3fca99926df2a881adab60487f",
+[
+638747,
+1798068617
+]
+],
+"/Game/Meshes/SM_BitGlass": [
+"47786d85ece0ecad1e0b7b6e6cf2f922",
+[
+29096,
+1798068625
+]
+],
+"/Game/Meshes/SM_BitMetal": [
+"e6a01a7c68b0bdb1055585c6384feed6",
+[
+36613,
+1798068625
+]
+],
+"/Game/Meshes/SM_BitPot": [
+"35986e906ada3c0e419911fba01fdcac",
+[
+34393,
+1798068625
+]
+],
+"/Game/Meshes/SM_BitStone": [
+"1d30a9f3b9caf097e0b9ee6695815499",
+[
+41892,
+1798068625
+]
+],
+"/Game/Meshes/SM_BitWood": [
+"615061472bcecdfee9ae04d55991b3b0",
+[
+30522,
+1798068625
+]
+],
+"/Game/Meshes/SM_BloomCrown": [
+"26aed76b895857ce8b42a4a72717306e",
+[
+487004,
+1798067553
+]
+],
+"/Game/Meshes/SM_BloomHeart": [
+"5d003651f2ab9b536154426ac5f0a7a2",
+[
+131256,
+1798067554
+]
+],
+"/Game/Meshes/SM_BloomRoot": [
+"e1b06ec4aaf03e759e1ab8fd76e1868e",
+[
+511471,
+1798067553
+]
+],
+"/Game/Meshes/SM_BloomStalk": [
+"0191b3c44b43ed293cf750ef43a3ed73",
+[
+308111,
+1798067553
+]
+],
+"/Game/Meshes/SM_BloomVine": [
+"c8f5a338009952dbec036c6a74556091",
+[
+164792,
+1798067554
+]
+],
+"/Game/Meshes/SM_BoarArm": [
+"f0055d11baa53813165b4136f94e738e",
+[
+62874,
+1798076167
+]
+],
+"/Game/Meshes/SM_BoarChest": [
+"c5f92dc04764fef2a5f0b256103320de",
+[
+354962,
+1798076166
+]
+],
+"/Game/Meshes/SM_BoarFore": [
+"99ae27464f1ad2e6065f0979081f2a86",
+[
+56535,
+1798076167
+]
+],
+"/Game/Meshes/SM_BoarHaunch": [
+"2481984241d01ad638924f37c44f03b1",
+[
+212165,
+1798076166
+]
+],
+"/Game/Meshes/SM_BoarHead": [
+"eabc7778870880e36480509b84a4eb6c",
+[
+285170,
+1798076167
+]
+],
+"/Game/Meshes/SM_BoarJaw": [
+"b5c7006183ca252c8c86e1a6da512243",
+[
+68968,
+1798076167
+]
+],
+"/Game/Meshes/SM_BoarShank": [
+"afdd1897ed71791d57367ba299a221ea",
+[
+56816,
+1798076167
+]
+],
+"/Game/Meshes/SM_BoarTail": [
+"384867538a80c2d688b699a5529381ab",
+[
+39259,
+1798076168
+]
+],
+"/Game/Meshes/SM_BoarThigh": [
+"9fe0fa3853526ed9ed3cf059fd64d607",
+[
+69195,
+1798076167
+]
+],
+"/Game/Meshes/SM_Boiler_Big": [
+"205959a9e14ccdfa5fb9d0fb25f364f0",
+[
+506986,
+1798068533
+]
+],
+"/Game/Meshes/SM_Boiler_Breakable": [
+"b7853c89fdd2ac42b2685b64d1a5f793",
+[
+237269,
+1798068537
+]
+],
+"/Game/Meshes/SM_Boiler_Clutter": [
+"e5fe45cb0313f1eaed38eec55cb053ad",
+[
+185466,
+1798068536
+]
+],
+"/Game/Meshes/SM_Boiler_Floor": [
+"dbd9e46df536b590383ef1242980ca23",
+[
+235996,
+1798069212
+]
+],
+"/Game/Meshes/SM_Boiler_FloorAlt": [
+"f4ac909333ed557ad55b7aed2b46dcd3",
+[
+175633,
+1798069213
+]
+],
+"/Game/Meshes/SM_Boiler_FloorPath": [
+"91701cfd69fc6f791d9d2f5a4be0352f",
+[
+405611,
+1798070159
+]
+],
+"/Game/Meshes/SM_Boiler_Light": [
+"6c862f1c053c4ca1f2ec33b010ebed86",
+[
+212186,
+1798068529
+]
+],
+"/Game/Meshes/SM_Boiler_Low": [
+"8c71bc6e686bc8fb70dcdfb49a758d07",
+[
+227119,
+1798068535
+]
+],
+"/Game/Meshes/SM_Boiler_Pillar": [
+"fafdde674f34e087b0cec4dd703f10ac",
+[
+429289,
+1798068528
+]
+],
+"/Game/Meshes/SM_Boiler_Tall": [
+"3e8a031500a9da59ee06776f36326236",
+[
+319273,
+1798068534
+]
+],
+"/Game/Meshes/SM_Boiler_Wall": [
+"91e5bf02bd16f72a55a00367b69c85d3",
+[
+320859,
+1798069782
+]
+],
+"/Game/Meshes/SM_Boiler_WallAlt": [
+"9377a522d15fac1b3202b1e2e2fbaa9b",
+[
+496489,
+1798069784
+]
+],
+"/Game/Meshes/SM_Boiler_WallLow": [
+"041a9c0a4401b40655a54e137d06c684",
+[
+134990,
+1798069785
+]
+],
+"/Game/Meshes/SM_BookPile": [
+"83486796f2dc38f30c37c07a46976333",
+[
+113911,
+1798068459
+]
+],
+"/Game/Meshes/SM_BookTower": [
+"ade942fde71f043fcab586baf191d511",
+[
+562325,
+1798077379
+]
+],
+"/Game/Meshes/SM_BramHammer": [
+"c82ef0591772d1f69b9d4f2c8df8d6d0",
+[
+41742,
+1798076178
+]
+],
+"/Game/Meshes/SM_BrokenDial": [
+"85df73b66e00de6e8a9cd0ab69269113",
+[
+158097,
+1798068460
+]
+],
+"/Game/Meshes/SM_CantorReed": [
+"40e3ed9ff68b70ffff738a3b253e775f",
+[
+105090,
+1798068635
+]
+],
+"/Game/Meshes/SM_Chandelier": [
+"6841845d109ae6887e5455258507f9fc",
+[
+624888,
+1798077352
+]
+],
+"/Game/Meshes/SM_ChartMark": [
+"566eb6430077089a8682a8a8055b9598",
+[
+125782,
+1798077356
+]
+],
+"/Game/Meshes/SM_ChimeArm": [
+"1597accea4f790b32f3486364370cf6a",
+[
+81390,
+1798067550
+]
+],
+"/Game/Meshes/SM_ChimeBell": [
+"e1c8209d582149df537e1787ad582458",
+[
+125363,
+1798067551
+]
+],
+"/Game/Meshes/SM_ChimeHead": [
+"7446406e94a2d1feba00482d60de16a1",
+[
+118934,
+1798067550
+]
+],
+"/Game/Meshes/SM_ChimeRobe": [
+"58a9954d8414537d8a7886e4d1ca586a",
+[
+171095,
+1798067550
+]
+],
+"/Game/Meshes/SM_ChoirBaton": [
+"bc54ef0c984deaab0e43dd390eaadf07",
+[
+56446,
+1798076177
+]
+],
+"/Game/Meshes/SM_ChoirBell": [
+"482b1995ca69c9741ab4bcafc24ad55e",
+[
+226743,
+1798077353
+]
+],
+"/Game/Meshes/SM_CornerLow": [
+"6ea28759aa33996976b528852b88d521",
+[
+85348,
+1798067530
+]
+],
+"/Game/Meshes/SM_CornerPost": [
+"006c19568b9edfe25fba24b2480b2e03",
+[
+115475,
+1798067530
+]
+],
+"/Game/Meshes/SM_CrabArm": [
+"f7a5c2d80524e03ba94e02c9b10b8151",
+[
+61918,
+1798068630
+]
+],
+"/Game/Meshes/SM_CrabClaw": [
+"597cf9780b3a608d922d584e58524153",
+[
+115249,
+1798068630
+]
+],
+"/Game/Meshes/SM_CrabEye": [
+"e753f575e4dd918af935e714b8691127",
+[
+46897,
+1798068630
+]
+],
+"/Game/Meshes/SM_CrabLantern": [
+"2520ad0c7dc3cbbfbdc5b4026346bc15",
+[
+115724,
+1798068630
+]
+],
+"/Game/Meshes/SM_CrabPincer": [
+"aac9aa15168a2c18983a131b1516ec8f",
+[
+63782,
+1798068630
+]
+],
+"/Game/Meshes/SM_CrabShell": [
+"68064679f316d259f6dd439663bff464",
+[
+233200,
+1798068629
+]
+],
+"/Game/Meshes/SM_CrabShin": [
+"09648b2eeaf66859454e6dcb672cb61d",
+[
+52555,
+1798068630
+]
+],
+"/Game/Meshes/SM_CrabThigh": [
+"fb2d31acd5b3e45fe220a80550fb457e",
+[
+53242,
+1798068630
+]
+],
+"/Game/Meshes/SM_CritterCat": [
+"8ac1ac6315264a69bb58a5eefe1306aa",
+[
+139657,
+1798077349
+]
+],
+"/Game/Meshes/SM_CritterCrab": [
+"d3cb0c5d453de74b698814b07eab3046",
+[
+100546,
+1798068626
+]
+],
+"/Game/Meshes/SM_CritterFish": [
+"b4b44447b86a1e47097914330cf35aee",
+[
+60886,
+1798068626
+]
+],
+"/Game/Meshes/SM_CritterGull": [
+"cdd46aad4e8ec31277dfba08f9353b28",
+[
+79615,
+1798077349
+]
+],
+"/Game/Meshes/SM_CritterMoth": [
+"a398dfb08ec6226eb5fe4f3ba9adfc65",
+[
+59491,
+1798068626
+]
+],
+"/Game/Meshes/SM_CritterRat": [
+"9e40083d1d738e8fb02813122066c4d8",
+[
+69932,
+1798068626
+]
+],
+"/Game/Meshes/SM_DescentHatch": [
+"8350d1ec6cd91833e7d5cd05582089ee",
+[
+174838,
+1798068470
+]
+],
+"/Game/Meshes/SM_DiverBody": [
+"7e6b133b5572032ba5dc5e86e65d87e0",
+[
+158880,
+1798068635
+]
+],
+"/Game/Meshes/SM_DiverHarpoon": [
+"bf1f94539bab578c96a7e0c007b0c612",
+[
+68856,
+1798068635
+]
+],
+"/Game/Meshes/SM_DiverHelm": [
+"a6d28254702afcb89585a821e0edad84",
+[
+123577,
+1798068635
+]
+],
+"/Game/Meshes/SM_DiverRope": [
+"ce8000770f4441e57d3019c1934ace82",
+[
+55947,
+1798068635
+]
+],
+"/Game/Meshes/SM_DivingSuit": [
+"bd7e9557821e85865ada6aa2e72cd571",
+[
+446838,
+1798077399
+]
+],
+"/Game/Meshes/SM_EelBody": [
+"abac6cd364c5743bd67ba4d63e8f4a89",
+[
+73586,
+1798068632
+]
+],
+"/Game/Meshes/SM_EelFrill": [
+"4c3b77f7d668bc5324aa50f0c693af2d",
+[
+142743,
+1798068632
+]
+],
+"/Game/Meshes/SM_EelHead": [
+"c06efbbd7e0ebedcedc990665d904ab5",
+[
+136846,
+1798069219
+]
+],
+"/Game/Meshes/SM_EelJaw": [
+"b2bfb15ec9e5642fe6e1a5701651f71a",
+[
+67776,
+1798068631
+]
+],
+"/Game/Meshes/SM_EelSlim": [
+"47df72b3ea8fb001423d377cba6c9598",
+[
+74736,
+1798068632
+]
+],
+"/Game/Meshes/SM_EelTail": [
+"7b3c156f9bccce6ca79a46be5a147132",
+[
+74391,
+1798068632
+]
+],
+"/Game/Meshes/SM_EeletBody": [
+"3c09e0b4d009b8682950ab8afe99ccde",
+[
+44502,
+1798076168
+]
+],
+"/Game/Meshes/SM_EeletFin": [
+"09f36fad4dd317558e38034a90453da4",
+[
+40581,
+1798076168
+]
+],
+"/Game/Meshes/SM_EeletHead": [
+"7faf44bdfa16e57f82218980bc1a02fd",
+[
+68821,
+1798076168
+]
+],
+"/Game/Meshes/SM_EeletTail": [
+"f20db5a76ab1d5b863f3bd349628d67a",
+[
+50391,
+1798076168
+]
+],
+"/Game/Meshes/SM_EngineBoiler": [
+"ecc84e0b3f09bcf89cb4a54590ffdf41",
+[
+526478,
+1798076172
+]
+],
+"/Game/Meshes/SM_EngineCoal": [
+"bf800f4cc80018a18332c61ab8355e14",
+[
+35174,
+1798076174
+]
+],
+"/Game/Meshes/SM_EngineCore": [
+"34ffc4545fb31de3d4dd800cd6255f81",
+[
+165868,
+1798076173
+]
+],
+"/Game/Meshes/SM_EngineDoor": [
+"eeb2abcd886b6c51a3f2876f0761cd21",
+[
+120998,
+1798076172
+]
+],
+"/Game/Meshes/SM_EngineShin": [
+"aa40e7e8b240ffe8d8975b0bc371fbd1",
+[
+112254,
+1798076173
+]
+],
+"/Game/Meshes/SM_EngineStack": [
+"036205bdc8c934276f34acb72c4af331",
+[
+91729,
+1798076172
+]
+],
+"/Game/Meshes/SM_EngineStump": [
+"5d2204005c11ea17bb2a358d275bcdd2",
+[
+71082,
+1798076174
+]
+],
+"/Game/Meshes/SM_EngineThigh": [
+"a6354e2c8c03a5122063d2735ed4ac61",
+[
+72699,
+1798076173
+]
+],
+"/Game/Meshes/SM_FloorGrate": [
+"f3b62bedcc267f6dd6d55193cec6bf4f",
+[
+255018,
+1798068455
+]
+],
+"/Game/Meshes/SM_FloorSilt": [
+"4f263850ce880fb3928babbaec4ac194",
+[
+252131,
+1798069205
+]
+],
+"/Game/Meshes/SM_FloorSlate": [
+"ea4c1043ba58d7cee61df61f5297e1e3",
+[
+265499,
+1798069204
+]
+],
+"/Game/Meshes/SM_Fountain": [
+"8c41c02134debc411ba98c857e881d6f",
+[
+466601,
+1798077372
+]
+],
+"/Game/Meshes/SM_Frost_Big": [
+"174da61084dc6604920e133f1f30bcbb",
+[
+555619,
+1798076161
+]
+],
+"/Game/Meshes/SM_Frost_Breakable": [
+"d4e22f6c8e1485026bb983cabdf1fed4",
+[
+248615,
+1798076165
+]
+],
+"/Game/Meshes/SM_Frost_Clutter": [
+"10d20068f4967c19cbf6f4d08284ea04",
+[
+123720,
+1798076164
+]
+],
+"/Game/Meshes/SM_Frost_Floor": [
+"b3972f3e4fb165fc73037ae61526706a",
+[
+232013,
+1798076150
+]
+],
+"/Game/Meshes/SM_Frost_FloorAlt": [
+"a83510df11f7544d13790444cbdaef33",
+[
+138414,
+1798076151
+]
+],
+"/Game/Meshes/SM_Frost_FloorPath": [
+"6783001447e69363361684c08c594f49",
+[
+236741,
+1798076152
+]
+],
+"/Game/Meshes/SM_Frost_Light": [
+"285bbfb537ea5cda64862d4c4a03a653",
+[
+239791,
+1798076159
+]
+],
+"/Game/Meshes/SM_Frost_Low": [
+"aaa7fe7f015de278ae8eda029ee2e82c",
+[
+282622,
+1798076164
+]
+],
+"/Game/Meshes/SM_Frost_Pillar": [
+"eef73fd4087aa35cd4eb98b2c68796c4",
+[
+356439,
+1798076158
+]
+],
+"/Game/Meshes/SM_Frost_Tall": [
+"cd341a4a1079a3a368293194be567bf4",
+[
+480162,
+1798076162
+]
+],
+"/Game/Meshes/SM_Frost_Wall": [
+"89eb164fb61bbcfaf10bb848be9038db",
+[
+462674,
+1798076154
+]
+],
+"/Game/Meshes/SM_Frost_WallAlt": [
+"517827e350eb0468fd4200331faf5165",
+[
+613093,
+1798076156
+]
+],
+"/Game/Meshes/SM_Frost_WallLow": [
+"c0a943007fb45d71d5fd1d3478243ffb",
+[
+279716,
+1798076157
+]
+],
+"/Game/Meshes/SM_FrozenFountain": [
+"a4f1f45d864eab479ad754b4d7ca2141",
+[
+750244,
+1798077375
+]
+],
+"/Game/Meshes/SM_FxBeam": [
+"7f17b0246e8bb9feda0e2b6d60594df4",
+[
+55304,
+1798067546
+]
+],
+"/Game/Meshes/SM_FxChainLink": [
+"a8166a8acc2a38d812e0b48b8e7348a6",
+[
+43085,
+1798077410
+]
+],
+"/Game/Meshes/SM_FxDart": [
+"0c9513e39716ac9f0cf587f479791984",
+[
+57178,
+1798067546
+]
+],
+"/Game/Meshes/SM_FxDisc": [
+"104c7ed1825e70e243e5a902a61c0647",
+[
+73594,
+1798067546
+]
+],
+"/Game/Meshes/SM_FxHook": [
+"55ffbb1e8a326d40ae7bc6f08dec60b6",
+[
+75179,
+1798077410
+]
+],
+"/Game/Meshes/SM_FxKnife": [
+"74d97af8d6425f420fe26e42cd31eb6a",
+[
+55835,
+1798077410
+]
+],
+"/Game/Meshes/SM_FxLamp": [
+"ce78c3781666c344c016efddc49a2900",
+[
+105185,
+1798077410
+]
+],
+"/Game/Meshes/SM_FxLodestar": [
+"ae7d8c1bcdb2701d450b0135a3f926bd",
+[
+169885,
+1798067546
+]
+],
+"/Game/Meshes/SM_FxOrreryBall": [
+"ea2ff67be1745155eaf5c7d4daca0683",
+[
+139906,
+1798067547
+]
+],
+"/Game/Meshes/SM_FxRing": [
+"14561b4a056302831861a3b5999423ce",
+[
+69804,
+1798067546
+]
+],
+"/Game/Meshes/SM_FxShard": [
+"d8679265ad56363f84d864264b87c7bb",
+[
+52990,
+1798067546
+]
+],
+"/Game/Meshes/SM_FxShell": [
+"adf5b4f1be5636d3b7644221aac5aacd",
+[
+87935,
+1798067546
+]
+],
+"/Game/Meshes/SM_Gears": [
+"99eb12542bc0b38f4d4d9fe098be9946",
+[
+717200,
+1798077406
+]
+],
+"/Game/Meshes/SM_GlobeStand": [
+"f58e076f9431fcb1a64945a236698197",
+[
+652855,
+1798077394
+]
+],
+"/Game/Meshes/SM_GrowthCluster": [
+"320bb370fb978cf0c7f65d2ec1c3fe40",
+[
+193183,
+1798068457
+]
+],
+"/Game/Meshes/SM_GrowthTall": [
+"62a4c8e0892763144483b90af2e76a86",
+[
+183148,
+1798068458
+]
+],
+"/Game/Meshes/SM_Gull": [
+"1048e149060ca8153efb79dff98e77ba",
+[
+206798,
+1798070164
+]
+],
+"/Game/Meshes/SM_Halls_Bookcase": [
+"6a0635ce749e2b8f895df4b4157d45bc",
+[
+584443,
+1798068594
+]
+],
+"/Game/Meshes/SM_Halls_FloorMosaic": [
+"f18dcd0d35da3ba619e242d0f2ef3d94",
+[
+331635,
+1798068605
+]
+],
+"/Game/Meshes/SM_Halls_FloorWorn": [
+"74c3521e0854999ccdb9b9ba2952d63e",
+[
+293403,
+1798069219
+]
+],
+"/Game/Meshes/SM_Halls_Rubble": [
+"eab748bd64be370282404ea3ff457d27",
+[
+326356,
+1798068598
+]
+],
+"/Game/Meshes/SM_Halls_Statue": [
+"26c38b127ef1f7b1a546d93e79d2fb8a",
+[
+282433,
+1798068591
+]
+],
+"/Game/Meshes/SM_Halls_Table": [
+"b7a13afa1a67ba9f263a86f80f7a6e8e",
+[
+260178,
+1798068596
+]
+],
+"/Game/Meshes/SM_Halls_Urn": [
+"b82873c6e08f1ad15c3141fd998b59b9",
+[
+193160,
+1798068599
+]
+],
+"/Game/Meshes/SM_HazardCoil": [
+"e72128f34ba236258a84cca12d2d3e28",
+[
+376762,
+1798068625
+]
+],
+"/Game/Meshes/SM_HazardIce": [
+"44581a518ba8a4cf437ae3b54e17b614",
+[
+136114,
+1798077406
+]
+],
+"/Game/Meshes/SM_HazardIcicle": [
+"9a512d2fbea6aefec5e4cd52ac3633af",
+[
+99313,
+1798077407
+]
+],
+"/Game/Meshes/SM_HazardInkHand": [
+"d23d74a29fafa8deb96741e55b0f8737",
+[
+263845,
+1798077406
+]
+],
+"/Game/Meshes/SM_HazardRift": [
+"8c06e1676783c1dff9db1c945ee44c53",
+[
+55997,
+1798068625
+]
+],
+"/Game/Meshes/SM_HazardShards": [
+"6ef165672328f46d52f2b6f393749a3b",
+[
+183424,
+1798068623
+]
+],
+"/Game/Meshes/SM_HazardSnare": [
+"756137fea4909a9d3c711da3f884ab08",
+[
+269188,
+1798068622
+]
+],
+"/Game/Meshes/SM_HazardVent": [
+"6694952222540a135e140e03d65c27cd",
+[
+121211,
+1798068621
+]
+],
+"/Game/Meshes/SM_HeldAnchorHook": [
+"35d9bf5ce331dc5592a7caa829ee5033",
+[
+188386,
+1798070161
+]
+],
+"/Game/Meshes/SM_HeldArrow": [
+"7fcb9fee2e226c151a181c7d34875d4b",
+[
+41120,
+1798076176
+]
+],
+"/Game/Meshes/SM_HeldBarbQuiver": [
+"49298c872c0f9f621d5889c7a44eebe7",
+[
+120474,
+1798070163
+]
+],
+"/Game/Meshes/SM_HeldBellHammer": [
+"9fcfcb76b0e38b67f7931820cddcc4c6",
+[
+174882,
+1798070161
+]
+],
+"/Game/Meshes/SM_HeldBrassBuckler": [
+"b9fb5c927648b08558d158666c87f6e1",
+[
+136498,
+1798070161
+]
+],
+"/Game/Meshes/SM_HeldBrassRod": [
+"e72ccb3b2bdb857ace2c4b02697159dd",
+[
+99482,
+1798067548
+]
+],
+"/Game/Meshes/SM_HeldClapperMaul": [
+"f2013b68dd8e7d0e833711654a1b054d",
+[
+162747,
+1798070160
+]
+],
+"/Game/Meshes/SM_HeldGearCase": [
+"8e48964457c0a2225e57de2cc0341dc5",
+[
+113345,
+1798076176
+]
+],
+"/Game/Meshes/SM_HeldGlassStilettos": [
+"6ee23ddbe00345ef2a0ed4190a7d79b6",
+[
+56417,
+1798076174
+]
+],
+"/Game/Meshes/SM_HeldHarpoonGun": [
+"3c12ee5bb4ba6da40d543eb7e1eda996",
+[
+165408,
+1798070162
+]
+],
+"/Game/Meshes/SM_HeldHookKnives": [
+"7688e2e5fdabeede5ea7570613c85d7c",
+[
+82538,
+1798076174
+]
+],
+"/Game/Meshes/SM_HeldHuntersHorn": [
+"88b5b61abd99a771ed6255a11d163c55",
+[
+100656,
+1798070163
+]
+],
+"/Game/Meshes/SM_HeldLampstaff": [
+"a882136592251627de5f8bf96ba7fa74",
+[
+104777,
+1798067548
+]
+],
+"/Game/Meshes/SM_HeldLens": [
+"39a47feea2e6e9bcb9aec9c9f45f8b67",
+[
+115011,
+1798067548
+]
+],
+"/Game/Meshes/SM_HeldLogbook": [
+"9faaeb5466dac7824decb0582e9812db",
+[
+87927,
+1798067548
+]
+],
+"/Game/Meshes/SM_HeldReelBow": [
+"98dc3f07692c725ce732e5e8faa8b718",
+[
+161094,
+1798070162
+]
+],
+"/Game/Meshes/SM_HeldRivetGun": [
+"9277b3a8a962ff632a6b4af28fe865c4",
+[
+163491,
+1798076175
+]
+],
+"/Game/Meshes/SM_HeldSnuffLamp": [
+"18d9f1caf503343bf32c7b79dd2f00dc",
+[
+71605,
+1798076175
+]
+],
+"/Game/Meshes/SM_HeldSpringHammer": [
+"cdd47d5e63cd461f22adfac7f2c9f6b2",
+[
+171668,
+1798076176
+]
+],
+"/Game/Meshes/SM_HeldThrowingBelt": [
+"e72605be0286e3622eff0f5e7e9afa87",
+[
+78246,
+1798076175
+]
+],
+"/Game/Meshes/SM_HeldTideGlobe": [
+"33e6eb7f0643c7ece2fdd2ccd450eacf",
+[
+124126,
+1798067548
+]
+],
+"/Game/Meshes/SM_HeldToolRoll": [
+"d461394306a921d2236f3ad9406f79ce",
+[
+76457,
+1798076176
+]
+],
+"/Game/Meshes/SM_HeldTowerPlate": [
+"435a6056f04ebd713c65b851ccce8925",
+[
+291307,
+1798070161
+]
+],
+"/Game/Meshes/SM_HeldTuningFork": [
+"4b2daca4898d589aac8bfb485c90c453",
+[
+88094,
+1798067548
+]
+],
+"/Game/Meshes/SM_HeldTwinCrossbow": [
+"eb692520347c94ac58979c73324d9f4c",
+[
+141112,
+1798070162
+]
+],
+"/Game/Meshes/SM_HeldWickKnives": [
+"907ad6db6d3500cc36dfb3d12d7a8680",
+[
+90412,
+1798076174
+]
+],
+"/Game/Meshes/SM_HeldWindingKey": [
+"9ce72b37700235d49cd876aeca316efc",
+[
+138068,
+1798076175
+]
+],
+"/Game/Meshes/SM_HeronBody": [
+"efe0866b0fb5b085da6d946a1330d294",
+[
+132081,
+1798067551
+]
+],
+"/Game/Meshes/SM_HeronHead": [
+"6d2726dc145260e033c7d1564b7d01d9",
+[
+107805,
+1798067552
+]
+],
+"/Game/Meshes/SM_HeronLeg": [
+"1a337c14c1f726f8cbb967ae3ab6e9b6",
+[
+73192,
+1798067552
+]
+],
+"/Game/Meshes/SM_HeronNeck": [
+"eec5906c5f7c4803d6423faba0290a3d",
+[
+104587,
+1798067551
+]
+],
+"/Game/Meshes/SM_HeronShin": [
+"72d29996fec227ebf9d2e5280d72ba54",
+[
+65081,
+1798068636
+]
+],
+"/Game/Meshes/SM_HeronThigh": [
+"350509971d90607f9b66348bee1a9e91",
+[
+41231,
+1798068636
+]
+],
+"/Game/Meshes/SM_HeronWing": [
+"f7f0024cb451a621f065633ec3f930b6",
+[
+76418,
+1798067552
+]
+],
+"/Game/Meshes/SM_HoundBody": [
+"96af5898128b3972b3b4b18d4472e91a",
+[
+756071,
+1798070163
+]
+],
+"/Game/Meshes/SM_HoundHead": [
+"0f890324ad7c73480e7ccc598d62d708",
+[
+407576,
+1798070164
+]
+],
+"/Game/Meshes/SM_HoundLegB": [
+"72c8c9e3a79a8bfc1d952c7ecd92b4aa",
+[
+175173,
+1798070164
+]
+],
+"/Game/Meshes/SM_HoundLegF": [
+"282e66d56b4e74fc94423a6135fd067c",
+[
+168215,
+1798070164
+]
+],
+"/Game/Meshes/SM_HoundTail": [
+"385e613939e8c7962fe62c353045fa33",
+[
+226057,
+1798070164
+]
+],
+"/Game/Meshes/SM_IceBlock": [
+"58a3488bb2b294151b4e3891712b1420",
+[
+189936,
+1798077391
+]
+],
+"/Game/Meshes/SM_Icicles": [
+"159ee37b8bdc5bde1fde21539971e96d",
+[
+283078,
+1798077392
+]
+],
+"/Game/Meshes/SM_InkVat": [
+"63eaefa54d50cbf3796704c34e4ccf93",
+[
+284562,
+1798077381
+]
+],
+"/Game/Meshes/SM_Ink_Big": [
+"fe16ad730b07112379c9e0ea69970238",
+[
+459801,
+1798076144
+]
+],
+"/Game/Meshes/SM_Ink_Breakable": [
+"e3de97df3224a36aefe6218c889f632f",
+[
+269640,
+1798077290
+]
+],
+"/Game/Meshes/SM_Ink_Clutter": [
+"c436fe8e39fa66b6964b0df9bef1f026",
+[
+171732,
+1798076148
+]
+],
+"/Game/Meshes/SM_Ink_Floor": [
+"8964311cf3abfe7074e39f74b7140b1e",
+[
+220086,
+1798076112
+]
+],
+"/Game/Meshes/SM_Ink_FloorAlt": [
+"9333e6ef7c323ac17368909dca682369",
+[
+382669,
+1798076115
+]
+],
+"/Game/Meshes/SM_Ink_FloorPath": [
+"4678d455fbec0bd1159dcf395fc1196d",
+[
+192423,
+1798077702
+]
+],
+"/Game/Meshes/SM_Ink_Light": [
+"7458fc8795218b8420938595380d7bb7",
+[
+228989,
+1798076142
+]
+],
+"/Game/Meshes/SM_Ink_Low": [
+"33f4b7597a3963cf079c38e141d74072",
+[
+276921,
+1798076147
+]
+],
+"/Game/Meshes/SM_Ink_Pillar": [
+"30ade4947501fdcd59b0aa0c2fd8b6fd",
+[
+383573,
+1798076140
+]
+],
+"/Game/Meshes/SM_Ink_Tall": [
+"fb124c1dfb673e4614c854637dbd29fd",
+[
+390882,
+1798076146
+]
+],
+"/Game/Meshes/SM_Ink_Wall": [
+"3f87150a201b8476a4b42ef6f6316da0",
+[
+478356,
+1798076127
+]
+],
+"/Game/Meshes/SM_Ink_WallAlt": [
+"eddb2a24a1545766732be54e22751c8a",
+[
+511880,
+1798076137
+]
+],
+"/Game/Meshes/SM_Ink_WallLow": [
+"fc8d850215d3f6c0d8d2d1a2a5b578e0",
+[
+311982,
+1798076139
+]
+],
+"/Game/Meshes/SM_JellyArm": [
+"49e75096272d42877c4cdbd4708780ef",
+[
+136553,
+1798076165
+]
+],
+"/Game/Meshes/SM_JellyBell": [
+"5c0860107bcce3c148f852934984799e",
+[
+208604,
+1798076165
+]
+],
+"/Game/Meshes/SM_JellyThread": [
+"f2c320c905012149c4fc047c6de3acea",
+[
+47144,
+1798076165
+]
+],
+"/Game/Meshes/SM_KelpArm": [
+"74e90969f4562712ff3dea3a4cf77607",
+[
+53968,
+1798068628
+]
+],
+"/Game/Meshes/SM_KelpChest": [
+"1c55eeb87a320769e7291f20520c13f1",
+[
+183149,
+1798068626
+]
+],
+"/Game/Meshes/SM_KelpCollar": [
+"686e9a5612a6bd38eb72d7f14929dbfa",
+[
+55925,
+1798068629
+]
+],
+"/Game/Meshes/SM_KelpFore": [
+"0f2c4acd21b41c134eeb30daaabf9181",
+[
+66794,
+1798068628
+]
+],
+"/Game/Meshes/SM_KelpHaunch": [
+"fe8aee68753dbd29c1415a687aae5709",
+[
+141950,
+1798068626
+]
+],
+"/Game/Meshes/SM_KelpHead": [
+"e5f18511df1def4eb6a503963590470f",
+[
+151071,
+1798069219
+]
+],
+"/Game/Meshes/SM_KelpJaw": [
+"2f2f38fb96079a0a3cb7e7d4028635f4",
+[
+58439,
+1798068628
+]
+],
+"/Game/Meshes/SM_KelpMane": [
+"0e373ed16a12e003f56fe8891c550f62",
+[
+150340,
+1798068629
+]
+],
+"/Game/Meshes/SM_KelpNeck": [
+"6bd70f8a744131ba9bb387ba1ff347c4",
+[
+142970,
+1798068627
+]
+],
+"/Game/Meshes/SM_KelpShank": [
+"a2d77aaf81b5a6aa5a3c36c228b8cc71",
+[
+66707,
+1798068628
+]
+],
+"/Game/Meshes/SM_KelpTail": [
+"50938bb8167aee45ab6a9d8083103dc3",
+[
+59697,
+1798068628
+]
+],
+"/Game/Meshes/SM_KelpThigh": [
+"4e286dea126c7cc517128206315c10cc",
+[
+57609,
+1798068628
+]
+],
+"/Game/Meshes/SM_Kelp_Big": [
+"d53403c9a94ec74201d68202ef772f7e",
+[
+696243,
+1798068497
+]
+],
+"/Game/Meshes/SM_Kelp_Breakable": [
+"cab42085e29fe168d80bba26416e2c05",
+[
+250465,
+1798068509
+]
+],
+"/Game/Meshes/SM_Kelp_Clutter": [
+"c85b2010cb7315a915d13d79b24d955a",
+[
+284877,
+1798068506
+]
+],
+"/Game/Meshes/SM_Kelp_Floor": [
+"3a6e641fe696e8e56fa2e7757f92d57c",
+[
+301617,
+1798069209
+]
+],
+"/Game/Meshes/SM_Kelp_FloorAlt": [
+"099ae7bf4b3b9cf82d7c69e3f2469add",
+[
+560196,
+1798069210
+]
+],
+"/Game/Meshes/SM_Kelp_FloorPath": [
+"d09ac131a403d4711e934ce2ce080224",
+[
+410261,
+1798069211
+]
+],
+"/Game/Meshes/SM_Kelp_Light": [
+"b210a988fc8b3fa9a4a0b65786e29404",
+[
+196924,
+1798068492
+]
+],
+"/Game/Meshes/SM_Kelp_Low": [
+"f290073bf840e4131fcb9a1f23990d16",
+[
+325999,
+1798068503
+]
+],
+"/Game/Meshes/SM_Kelp_Pillar": [
+"b8937c0d51c45d1f7b7c0673e10c322b",
+[
+314076,
+1798068491
+]
+],
+"/Game/Meshes/SM_Kelp_Tall": [
+"6b4a31d00c86e613d5c488e337ada5df",
+[
+627757,
+1798068500
+]
+],
+"/Game/Meshes/SM_Kelp_Wall": [
+"c7aedac9efdf4402f27b6f73bb795ad1",
+[
+565306,
+1798069778
+]
+],
+"/Game/Meshes/SM_Kelp_WallAlt": [
+"71697723a937641ddfa92c93d3118a3d",
+[
+760614,
+1798069780
+]
+],
+"/Game/Meshes/SM_Kelp_WallLow": [
+"db184202dc2831e0eb22f0c0e3d17264",
+[
+236026,
+1798069781
+]
+],
+"/Game/Meshes/SM_LampwrightBody": [
+"050dfbfd489d93822b5fc809c1b26e74",
+[
+539827,
+1798068638
+]
+],
+"/Game/Meshes/SM_LampwrightHead": [
+"1fa57d2a7f58b39b4896d99487be2b57",
+[
+120977,
+1798068638
+]
+],
+"/Game/Meshes/SM_LampwrightLamp": [
+"4f1d1018f5eed8beb1d67b7c3af667b9",
+[
+191611,
+1798068637
+]
+],
+"/Game/Meshes/SM_LampwrightLink": [
+"6e8a796f34af625e1bed396b137f68bd",
+[
+37375,
+1798068637
+]
+],
+"/Game/Meshes/SM_LampwrightPost": [
+"91a2e83c2fd718f3a705342246daa863",
+[
+110543,
+1798068637
+]
+],
+"/Game/Meshes/SM_LanternStand": [
+"1a8db2e547eb22204a11c41efbed3314",
+[
+118274,
+1798068456
+]
+],
+"/Game/Meshes/SM_Lever": [
+"77d3692250514bce314f37764ebb1742",
+[
+107805,
+1798077350
+]
+],
+"/Game/Meshes/SM_LeverArm": [
+"3cfeb515b0be8714199a16ad708e9e0e",
+[
+51628,
+1798077350
+]
+],
+"/Game/Meshes/SM_LiftDeck": [
+"1f6d3951d9fe0e66fb195d47095e1db7",
+[
+400722,
+1798077358
+]
+],
+"/Game/Meshes/SM_LootFilings": [
+"a2c282a8f601eaf74b35abddcb988a80",
+[
+177584,
+1798068477
+]
+],
+"/Game/Meshes/SM_LootLens": [
+"5db532f0729821c90b27929f88f33f20",
+[
+82491,
+1798077411
+]
+],
+"/Game/Meshes/SM_LootSatchel": [
+"1ea42ea943bfa05d0e6e3da0b058978e",
+[
+129005,
+1798068476
+]
+],
+"/Game/Meshes/SM_LootTonic": [
+"a3aec6738f659e7bec6d3ffc54381305",
+[
+86597,
+1798068477
+]
+],
+"/Game/Meshes/SM_MachCoilPost": [
+"73d4057c4b73e499d693cc0421273376",
+[
+269510,
+1798077408
+]
+],
+"/Game/Meshes/SM_MachEngineArm": [
+"6b353a5a49f8593bfbc948be8c8549cb",
+[
+66741,
+1798077409
+]
+],
+"/Game/Meshes/SM_MachEngineBody": [
+"1ce832454399b4041e8cdfc950d4de78",
+[
+248677,
+1798077409
+]
+],
+"/Game/Meshes/SM_MachEngineLeg": [
+"39b0930b6b7d699b1b4e5c792cf6dce6",
+[
+99992,
+1798077409
+]
+],
+"/Game/Meshes/SM_MachMagnet": [
+"598bdb650edb5529f91302cb17b0e589",
+[
+167586,
+1798077409
+]
+],
+"/Game/Meshes/SM_MachMouse": [
+"c93954afbbf4d22e4dd04ab1149d0359",
+[
+212496,
+1798077407
+]
+],
+"/Game/Meshes/SM_MachPlanet": [
+"7593fc49b74f25458d1a3532be6e3301",
+[
+211549,
+1798077410
+]
+],
+"/Game/Meshes/SM_MachTurretBase": [
+"5985447e630f17d40878f1f334a845e8",
+[
+144490,
+1798077407
+]
+],
+"/Game/Meshes/SM_MachTurretHead": [
+"61732d1a698d2aa9b2343952b9674ac4",
+[
+191068,
+1798077407
+]
+],
+"/Game/Meshes/SM_MarrowHook": [
+"a6717b41d571392c53208b92d1db6a5a",
+[
+49666,
+1798076178
+]
+],
+"/Game/Meshes/SM_MeridianCore": [
+"44f3d2c9ea1b93ebc4c9c82d04d9587d",
+[
+416964,
+1798067552
+]
+],
+"/Game/Meshes/SM_MeridianEye": [
+"cfeae777cfe3b7d50c38c89fddd02f69",
+[
+165239,
+1798067553
+]
+],
+"/Game/Meshes/SM_MeridianLeg": [
+"032f10f5d84e1effea59e94f1c906567",
+[
+171797,
+1798067553
+]
+],
+"/Game/Meshes/SM_MeridianRingInner": [
+"e59f157e783d083473441a9670efa156",
+[
+234365,
+1798067552
+]
+],
+"/Game/Meshes/SM_MeridianRingOuter": [
+"b425e27329d120115e8a1ee5607f5122",
+[
+286104,
+1798067552
+]
+],
+"/Game/Meshes/SM_MeridianShin": [
+"b984ff6dc97ba57f1a559abd7ed148ed",
+[
+118538,
+1798068636
+]
+],
+"/Game/Meshes/SM_MeridianThigh": [
+"2d2f8bf4cf0cb21f63dadf5be88b2f94",
+[
+81659,
+1798068636
+]
+],
+"/Game/Meshes/SM_Moor_Barrels": [
+"bcf76c42082479afe42e68d04363ac0a",
+[
+383078,
+1798077348
+]
+],
+"/Game/Meshes/SM_Moor_Bell": [
+"1ec71541c74aaab00b0a612942f9b489",
+[
+721337,
+1798077299
+]
+],
+"/Game/Meshes/SM_Moor_Boat": [
+"e30a158a694a7d75451df4b9a8a136fa",
+[
+467367,
+1798077342
+]
+],
+"/Game/Meshes/SM_Moor_ChartTable": [
+"1570569aaa9a180eaee77b4a9a54d6f5",
+[
+306944,
+1798077311
+]
+],
+"/Game/Meshes/SM_Moor_FirePit": [
+"122582fae53f24f71e1a32eb047a94de",
+[
+330356,
+1798077338
+]
+],
+"/Game/Meshes/SM_Moor_Forge": [
+"6f6bed73d285280e70e34bafcd40d2ff",
+[
+539429,
+1798077307
+]
+],
+"/Game/Meshes/SM_Moor_Gantry": [
+"d9067e6d6aedc442ddf51ca29742c321",
+[
+601729,
+1798077304
+]
+],
+"/Game/Meshes/SM_Moor_Gramophone": [
+"013d877d87b99a9a0faaefcf41759863",
+[
+250757,
+1798077340
+]
+],
+"/Game/Meshes/SM_Moor_Hut": [
+"bbd1cd1088fd9b4f2fe1678186655d33",
+[
+637123,
+1798077332
+]
+],
+"/Game/Meshes/SM_Moor_LampString": [
+"ebc8fd3351b8f3ca65a24e40060aedb7",
+[
+167465,
+1798077343
+]
+],
+"/Game/Meshes/SM_Moor_LensBench": [
+"360dcacc569309b63e560df859bf43d7",
+[
+426242,
+1798077310
+]
+],
+"/Game/Meshes/SM_Moor_Nets": [
+"cdac07ebf04b2d855ccb5663b00fe616",
+[
+671382,
+1798077346
+]
+],
+"/Game/Meshes/SM_Moor_Post": [
+"20b3be87147e71f9e9d1b65948189ebd",
+[
+139786,
+1798077295
+]
+],
+"/Game/Meshes/SM_Moor_Raft": [
+"c9416aad76d1ccfc1e1d2a93024c96b0",
+[
+196140,
+1798077703
+]
+],
+"/Game/Meshes/SM_Moor_RaftWorn": [
+"9e4ee56593d98b3184ecb77215589be9",
+[
+190260,
+1798077293
+]
+],
+"/Game/Meshes/SM_Moor_Rail": [
+"721338f39fbaf0beadf806b175c92782",
+[
+275483,
+1798077294
+]
+],
+"/Game/Meshes/SM_Moor_Seat": [
+"d4aa4f22182f28e9c9bcd63558bc29b0",
+[
+103906,
+1798077339
+]
+],
+"/Game/Meshes/SM_Moor_Stall": [
+"39f490dd4bbeade8b687f436108a6710",
+[
+722132,
+1798077318
+]
+],
+"/Game/Meshes/SM_Moor_StashChest": [
+"7dba06df946dae1ab0252f2d09bc933a",
+[
+198630,
+1798077312
+]
+],
+"/Game/Meshes/SM_Moor_Water": [
+"182d302f39f80da36a3af96eb69c2c64",
+[
+138769,
+1798077703
+]
+],
+"/Game/Meshes/SM_MothBody": [
+"715daa05f2254305c70393eea15cba4b",
+[
+124938,
+1798069219
+]
+],
+"/Game/Meshes/SM_MothFeeler": [
+"c49a56cfbe1f53f65c09e04701b33660",
+[
+51689,
+1798068633
+]
+],
+"/Game/Meshes/SM_MothHindwing": [
+"41b4b21110a0fd713c120a0aa2710c16",
+[
+83587,
+1798068633
+]
+],
+"/Game/Meshes/SM_MothWing": [
+"21a46cb36e074b1b24f839f3b16c4236",
+[
+83214,
+1798068633
+]
+],
+"/Game/Meshes/SM_MurkyFont": [
+"92e920dc46ab0855ab7c54a77e1ca46c",
+[
+172879,
+1798068476
+]
+],
+"/Game/Meshes/SM_NacreArm": [
+"37e6edcdb9ec46c0eeb86fb0a44b5406",
+[
+90000,
+1798068641
+]
+],
+"/Game/Meshes/SM_NacreClaw": [
+"e2f43d53ad6ddb8336ec5dedb227b96a",
+[
+193491,
+1798068641
+]
+],
+"/Game/Meshes/SM_NacreEye": [
+"e34462bf07ee2e8494f132ea3d2daa6d",
+[
+68499,
+1798068640
+]
+],
+"/Game/Meshes/SM_NacreFeeler": [
+"d9e86897855a9580b66ae49faf82edfb",
+[
+68669,
+1798068640
+]
+],
+"/Game/Meshes/SM_NacreFeelerTip": [
+"14ae3d04f91d668d0c3241f5ec14fe50",
+[
+73456,
+1798068640
+]
+],
+"/Game/Meshes/SM_NacreHood": [
+"128fdf43e3f6e0d69d0a17477feb7740",
+[
+261893,
+1798068640
+]
+],
+"/Game/Meshes/SM_NacrePearl": [
+"2549831790dc36ad898b2d30c870383a",
+[
+61952,
+1798068641
+]
+],
+"/Game/Meshes/SM_NacrePincer": [
+"ecdd6494c47a03c0fa910057ccabebae",
+[
+87330,
+1798068641
+]
+],
+"/Game/Meshes/SM_NacreShell": [
+"8c4450791786daee0302d44fec8ac64b",
+[
+657660,
+1798068640
+]
+],
+"/Game/Meshes/SM_NacreShin": [
+"908e423ea2cf4e72f855877ce57d64d9",
+[
+71075,
+1798068641
+]
+],
+"/Game/Meshes/SM_NacreThigh": [
+"43f6a78fa4090237e0ae8a0e4b53d564",
+[
+71743,
+1798068641
+]
+],
+"/Game/Meshes/SM_OilBarrel": [
+"82dcd545f147ea173fd3fea2e5d5093e",
+[
+108812,
+1798077350
+]
+],
+"/Game/Meshes/SM_OrganPipes": [
+"cc93bcc7e5b0744a8843bf8247730910",
+[
+485582,
+1798077403
+]
+],
+"/Game/Meshes/SM_OrlaGlass": [
+"9e0ee507b77c72b1c24d22a0864f31ae",
+[
+57602,
+1798076177
+]
+],
+"/Game/Meshes/SM_OwlBody": [
+"a7a3438456214fb16562c5eb068653a4",
+[
+371419,
+1798076169
+]
+],
+"/Game/Meshes/SM_OwlFoot": [
+"cc5e1a5c2803578f61437a35087d3819",
+[
+65501,
+1798076170
+]
+],
+"/Game/Meshes/SM_OwlHead": [
+"5c384e223aa64a83cecd02e8db146763",
+[
+295708,
+1798076169
+]
+],
+"/Game/Meshes/SM_OwlTail": [
+"84e723879e5d28bc1050b5ea0a42ed6d",
+[
+114947,
+1798076170
+]
+],
+"/Game/Meshes/SM_OwlTip": [
+"f4d64bfaf048f5eeefa774376cc7806d",
+[
+147271,
+1798076170
+]
+],
+"/Game/Meshes/SM_OwlWing": [
+"9d45fa5ed907110729042009a0f23099",
+[
+237737,
+1798076169
+]
+],
+"/Game/Meshes/SM_PaperLantern": [
+"d6d0ae34f1323a5a06bcf10c78df98a6",
+[
+181472,
+1798077379
+]
+],
+"/Game/Meshes/SM_PellLoupe": [
+"16e2e9064a38a3d2ce8bb98a5d6cb087",
+[
+52039,
+1798076178
+]
+],
+"/Game/Meshes/SM_Pillar": [
+"1e0f373c799b32b2aba53a240242325e",
+[
+336047,
+1798067532
+]
+],
+"/Game/Meshes/SM_PressEngine": [
+"6fa76cf74e3c712ef5ee66740844a0f2",
+[
+414838,
+1798077385
+]
+],
+"/Game/Meshes/SM_PriestCrook": [
+"e4a182f7de3028c17312fe87f9a5ee42",
+[
+144090,
+1798076177
+]
+],
+"/Game/Meshes/SM_PumpEngine": [
+"aa1a5fb0db8af7428ea9bda7848fd4b6",
+[
+556719,
+1798077389
+]
+],
+"/Game/Meshes/SM_RayBody": [
+"4a05e7b740679fbaf4670d9984537f97",
+[
+155565,
+1798068634
+]
+],
+"/Game/Meshes/SM_RayHorn": [
+"419f5d6ae0a85ebbdc5e698f4a49565d",
+[
+32045,
+1798068634
+]
+],
+"/Game/Meshes/SM_RayTail": [
+"b5e097bc61e5195db2042affd400d449",
+[
+42841,
+1798068634
+]
+],
+"/Game/Meshes/SM_RayTip": [
+"1d3a604d35d6807c4a6f5a29ea3c0980",
+[
+44037,
+1798068634
+]
+],
+"/Game/Meshes/SM_RayWing": [
+"8783053a9a6f0bd173b54dfb16c50430",
+[
+50701,
+1798068634
+]
+],
+"/Game/Meshes/SM_Reef_Big": [
+"1e2bae90ab34e14621cf8b46ca85409d",
+[
+914223,
+1798068567
+]
+],
+"/Game/Meshes/SM_Reef_Breakable": [
+"db275edd771bbb6993ae5f20f82f89e9",
+[
+262452,
+1798068574
+]
+],
+"/Game/Meshes/SM_Reef_Clutter": [
+"7e83cf96210b60981ea5537be32a1309",
+[
+340482,
+1798068573
+]
+],
+"/Game/Meshes/SM_Reef_Floor": [
+"6e4c416d982cf7495e3b96239a2d069d",
+[
+385647,
+1798069215
+]
+],
+"/Game/Meshes/SM_Reef_FloorAlt": [
+"0c32987f10eb25df97b10ee88240d727",
+[
+373136,
+1798069216
+]
+],
+"/Game/Meshes/SM_Reef_FloorPath": [
+"02455da240aa32406a4fdcd316f4ef7b",
+[
+217186,
+1798069217
+]
+],
+"/Game/Meshes/SM_Reef_Light": [
+"d21ef799881bc59468ba54d15d4abaa6",
+[
+290100,
+1798068563
+]
+],
+"/Game/Meshes/SM_Reef_Low": [
+"2c70c694356801c7979aaeeb50959833",
+[
+430594,
+1798068572
+]
+],
+"/Game/Meshes/SM_Reef_Pillar": [
+"e7d337f99041c4450bda6133d1a8c29a",
+[
+547557,
+1798068562
+]
+],
+"/Game/Meshes/SM_Reef_Tall": [
+"6896fc3c8cc1e6ebeba22e22a46adee1",
+[
+466395,
+1798068570
+]
+],
+"/Game/Meshes/SM_Reef_Wall": [
+"8b2a90791b767d83860cf53bc2bcc7eb",
+[
+658578,
+1798069786
+]
+],
+"/Game/Meshes/SM_Reef_WallAlt": [
+"86f71535f93eb4d761bf611cb173af5b",
+[
+708971,
+1798069788
+]
+],
+"/Game/Meshes/SM_Reef_WallLow": [
+"45d8b5eb15a9a809121d79cd81aa9509",
+[
+455088,
+1798069789
+]
+],
+"/Game/Meshes/SM_RollBarrel": [
+"8cd0dcdcad3a8f346441161b81b9387f",
+[
+149910,
+1798077351
+]
+],
+"/Game/Meshes/SM_RunnerBarrel": [
+"5b14c46ea12853e6b4d007cc1f47f3c4",
+[
+118823,
+1798076177
+]
+],
+"/Game/Meshes/SM_SeaChest": [
+"7a27e215db585fe1e3f9770734ad964d",
+[
+493356,
+1798068472
+]
+],
+"/Game/Meshes/SM_SeaChestLid": [
+"fbd08a8444fd83995d5320292d76a624",
+[
+184309,
+1798068472
+]
+],
+"/Game/Meshes/SM_SealedCabinet": [
+"49d1b3b89d7114fa0001a15801e1a40d",
+[
+120251,
+1798068473
+]
+],
+"/Game/Meshes/SM_SeatRow": [
+"93beb17bb428a8bcf655f799b891e355",
+[
+250383,
+1798077370
+]
+],
+"/Game/Meshes/SM_Shrine": [
+"74f54823ed9e5ab37af66300ce8d21e5",
+[
+569705,
+1798068620
+]
+],
+"/Game/Meshes/SM_SiltMound": [
+"833c9e7ad9dae1ed1f8951f4bda0f763",
+[
+155929,
+1798068459
+]
+],
+"/Game/Meshes/SM_SiltlingBody": [
+"31a9647093bcbd3c5d8dbfa9273458e4",
+[
+278328,
+1798070156
+]
+],
+"/Game/Meshes/SM_SiltlingJaw": [
+"afa6a436f788a9c000bf77c37e862cd0",
+[
+77891,
+1798067549
+]
+],
+"/Game/Meshes/SM_SiltlingLeg": [
+"95e479d0e3b429e735fe64fe25a18e9d",
+[
+65463,
+1798067549
+]
+],
+"/Game/Meshes/SM_SiltlingShin": [
+"b07d1b7c7aedc1bf7dd78b6cfd917a99",
+[
+39951,
+1798068636
+]
+],
+"/Game/Meshes/SM_SiltlingThigh": [
+"d81c3cdaacca102a8ce86582360fdfde",
+[
+45685,
+1798068636
+]
+],
+"/Game/Meshes/SM_SmugglerCart": [
+"d2db71046c7d4243af17e64551b1fa28",
+[
+367677,
+1798077354
+]
+],
+"/Game/Meshes/SM_SpecimenCrate": [
+"9beeb4cbddf6e9285ee75a81a9b9f6d8",
+[
+682030,
+1798068468
+]
+],
+"/Game/Meshes/SM_SpecimenLid": [
+"333ac847d874fdf8850e65212a4159ad",
+[
+240470,
+1798068605
+]
+],
+"/Game/Meshes/SM_Stage": [
+"461474ae39d570cdabe55a3212990419",
+[
+416578,
+1798077366
+]
+],
+"/Game/Meshes/SM_StageCurtain": [
+"7efdfa79a778614df9bffc33a133b6ba",
+[
+604244,
+1798077369
+]
+],
+"/Game/Meshes/SM_Star_Big": [
+"63e9a50e0524766646379b28a26260c2",
+[
+676395,
+1798068587
+]
+],
+"/Game/Meshes/SM_Star_Breakable": [
+"c0952f2b024dab7deea0e418d3e109ab",
+[
+224084,
+1798068590
+]
+],
+"/Game/Meshes/SM_Star_Clutter": [
+"704639062d16544009bd32d8b4993edc",
+[
+159487,
+1798068589
+]
+],
+"/Game/Meshes/SM_Star_Floor": [
+"aa9ae1ed91cd98b2393c2168ccdfaf26",
+[
+163103,
+1798070160
+]
+],
+"/Game/Meshes/SM_Star_FloorAlt": [
+"abb0e117c8884ed88871d248743612a1",
+[
+346190,
+1798068577
+]
+],
+"/Game/Meshes/SM_Star_FloorPath": [
+"fe66815e65dccc36cf569d7f593b57bd",
+[
+238755,
+1798068578
+]
+],
+"/Game/Meshes/SM_Star_Light": [
+"3d9ddf9b21d19832d82d6b53c17e3554",
+[
+222779,
+1798068584
+]
+],
+"/Game/Meshes/SM_Star_Low": [
+"73932c0084dd031ef630bce5345b3bcf",
+[
+147922,
+1798069218
+]
+],
+"/Game/Meshes/SM_Star_Pillar": [
+"483ea62bdec46d6763cb059e3eb5f5da",
+[
+232263,
+1798068583
+]
+],
+"/Game/Meshes/SM_Star_Tall": [
+"902f109daafcc9d4fbf0ddfc9f12d948",
+[
+203892,
+1798068588
+]
+],
+"/Game/Meshes/SM_Star_Wall": [
+"a041c5f30e6592c8c7c5c948f59c86b3",
+[
+483544,
+1798069791
+]
+],
+"/Game/Meshes/SM_Star_WallAlt": [
+"3461773e5f7d7ad82832c146af3ffd4c",
+[
+412591,
+1798069792
+]
+],
+"/Game/Meshes/SM_Star_WallLow": [
+"1e08bae2810e9e65b4c5a8a05b7e76ca",
+[
+438061,
+1798069793
+]
+],
+"/Game/Meshes/SM_SwellcapCap": [
+"cbbe14736fc5a579ed791ea1b79297c8",
+[
+365379,
+1798070158
+]
+],
+"/Game/Meshes/SM_SwellcapFoot": [
+"77816d8ac3df2a3d80bc7104d4ea6404",
+[
+77498,
+1798067551
+]
+],
+"/Game/Meshes/SM_SwellcapStem": [
+"006e9b3b7955056e0b41fdbda99e00ab",
+[
+202163,
+1798070156
+]
+],
+"/Game/Meshes/SM_TallMirror": [
+"56c8fe7f3246c1efeff57cf92f61eba9",
+[
+160580,
+1798077355
+]
+],
+"/Game/Meshes/SM_Telescope": [
+"1585d17b441bf91dc74729baa615d726",
+[
+175354,
+1798068461
+]
+],
+"/Game/Meshes/SM_TiltRaft": [
+"e485075c1f6e5ef562c5e88fef33143f",
+[
+359238,
+1798077363
+]
+],
+"/Game/Meshes/SM_TinkersBench": [
+"30140fc49f22fe3ecdc8fce94327a925",
+[
+167702,
+1798068475
+]
+],
+"/Game/Meshes/SM_TobitMug": [
+"8da32f8024ae90e88020992c70929a43",
+[
+53451,
+1798076178
+]
+],
+"/Game/Meshes/SM_TraderBarge": [
+"bbf1f73a2843b346d21f939dca4a13df",
+[
+626118,
+1798068612
+]
+],
+"/Game/Meshes/SM_TraderFolk": [
+"4de08b4959fe28a84a71b07d82044209",
+[
+436138,
+1798068614
+]
+],
+"/Game/Meshes/SM_TurnLight": [
+"6fd3aafb37f6b7ca0ad9b1d46678834a",
+[
+288845,
+1798077357
+]
+],
+"/Game/Meshes/SM_UnwoundClock": [
+"e25996cbc6be14b26af501eba51fdd2d",
+[
+179560,
+1798068474
+]
+],
+"/Game/Meshes/SM_UrchinBody": [
+"d9d27b5bafcd3ace967a8515b220b302",
+[
+300324,
+1798068633
+]
+],
+"/Game/Meshes/SM_UrchinCrown": [
+"6595699e3b852c7053a15979df871224",
+[
+79036,
+1798068634
+]
+],
+"/Game/Meshes/SM_UrchinSpike": [
+"5b140071cb6c8a974ca5e887dc9f0ef4",
+[
+31122,
+1798068634
+]
+],
+"/Game/Meshes/SM_UrchinSpines": [
+"39c302fba3662025604f6e9b3b2f569e",
+[
+90382,
+1798068633
+]
+],
+"/Game/Meshes/SM_UsherArm": [
+"c1ac13af5ea4f30ceef901416581b949",
+[
+100354,
+1798067549
+]
+],
+"/Game/Meshes/SM_UsherBody": [
+"55a3f3a2da8a2e302bad1729efd5baa3",
+[
+150096,
+1798067549
+]
+],
+"/Game/Meshes/SM_UsherHead": [
+"8642c2a3253d50b96bca37d052f31aab",
+[
+115343,
+1798067549
+]
+],
+"/Game/Meshes/SM_UsherLeg": [
+"5579ff9a6092150c341e47c5f08b4c33",
+[
+78047,
+1798067549
+]
+],
+"/Game/Meshes/SM_UsherMaul": [
+"3122586fe46a7620f65a84fe2c3c88e9",
+[
+104260,
+1798067549
+]
+],
+"/Game/Meshes/SM_UsherShin": [
+"89eb52c3851cf90655cede2d6da341dd",
+[
+57100,
+1798068636
+]
+],
+"/Game/Meshes/SM_UsherThigh": [
+"b7578891aac50bf0297bb2326327cee4",
+[
+65441,
+1798068636
+]
+],
+"/Game/Meshes/SM_ValveWheel": [
+"2a746d0711e12dafd132336d6a8aab56",
+[
+117897,
+1798077350
+]
+],
+"/Game/Meshes/SM_VaultDoor": [
+"a7f641636d1e138d74593cfc10ad0a0e",
+[
+467993,
+1798068619
+]
+],
+"/Game/Meshes/SM_VigilLamp": [
+"2c53295fe4d865ced8d7efdfc5c91aaa",
+[
+165642,
+1798068475
+]
+],
+"/Game/Meshes/SM_WallArch": [
+"21420c9f1df93eff960dc2c5ede253f8",
+[
+487258,
+1798067529
+]
+],
+"/Game/Meshes/SM_WallLow": [
+"dd0e78549654b0a2fdf09f67045216b5",
+[
+258985,
+1798069776
+]
+],
+"/Game/Meshes/SM_WallPipes": [
+"5220bad61178cd30a27d833833af7343",
+[
+597220,
+1798069775
+]
+],
+"/Game/Meshes/SM_WallSlate": [
+"507654d13427b3a1dafc5446fd6d34a4",
+[
+530792,
+1798069773
+]
+],
+"/Game/Meshes/SM_WarmMote": [
+"dcfc8c12f316fdb3114bb56b219830e4",
+[
+76724,
+1798068477
+]
+],
+"/Game/Meshes/SM_WhaleRib": [
+"e424b1f7ebcbfb3fe46aa89094ddd22d",
+[
+290265,
+1798077359
+]
+],
+"/Game/Meshes/SM_WhaleSkull": [
+"f0cc60668060ce64c14d3752818b4a7f",
+[
+659762,
+1798077362
+]
+],
+"/Game/Meshes/SM_WispLantern": [
+"55dfb8fb83b9896e9d3fc8bedc44ab39",
+[
+135743,
+1798068618
+]
+],
+"/Game/Meshes/SM_WizArm": [
+"47441513ce2d74f1021d361d1a07f5bc",
+[
+83222,
+1798067547
+]
+],
+"/Game/Meshes/SM_WizHead": [
+"73202d048cda2f64667853b56489ce1f",
+[
+113024,
+1798067547
+]
+],
+"/Game/Meshes/SM_WizHood": [
+"17f24afff1ce37d3645adcd4fc20a1c4",
+[
+130975,
+1798067547
+]
+],
+"/Game/Meshes/SM_WizLantern": [
+"0424de045e452d1e79177c18ef9184d2",
+[
+82498,
+1798067548
+]
+],
+"/Game/Meshes/SM_WizLeg": [
+"58821965e7fd3dbdb900eb53dea71a32",
+[
+72410,
+1798067547
+]
+],
+"/Game/Meshes/SM_WizSkirt": [
+"116643aa193fd65908bde68356b65446",
+[
+135572,
+1798067547
+]
+],
+"/Game/Meshes/SM_WizTorso": [
+"2b01ac6f4a7c8514194e91a5a3e4c8c3",
+[
+165156,
+1798067547
+]
+],
+"/Game/Textures/T_Amber_C": [
+"9a69ce6cf4c98ec5d61fc4f4571bbcd8",
+[
+525389,
+1798067177
+]
+],
+"/Game/Textures/T_Amber_N": [
+"8bdb0e12e7d182aef713030dbb09f95d",
+[
+1086516,
+1798067178
+]
+],
+"/Game/Textures/T_Amber_R": [
+"678a836db335c1f86d21b4cee1d67787",
+[
+1924424,
+1798067180
+]
+],
+"/Game/Textures/T_Basalt_C": [
+"c6000da0bb4c3c73805e93209779042f",
+[
+1579612,
+1798067182
+]
+],
+"/Game/Textures/T_Basalt_N": [
+"1330ece285fb308a3c95b8c252f703aa",
+[
+2316277,
+1798067182
+]
+],
+"/Game/Textures/T_Basalt_R": [
+"3d5eb1bab321a68da4407d7feeb567b6",
+[
+2590908,
+1798067184
+]
+],
+"/Game/Textures/T_Bone_C": [
+"c3ef99e8f1c73f4a8bc4b62cdca98fdc",
+[
+1120517,
+1798067185
+]
+],
+"/Game/Textures/T_Bone_N": [
+"fd013cdc4b79f7a6ea45d589c11db39b",
+[
+2041574,
+1798067186
+]
+],
+"/Game/Textures/T_Bone_R": [
+"95a2212a4f29ad5f2dd318c37439ec81",
+[
+1757760,
+1798067187
+]
+],
+"/Game/Textures/T_Brass_C": [
+"87d9f2a4458636ca0c021fdaf0351faf",
+[
+1581563,
+1798069507
+]
+],
+"/Game/Textures/T_Brass_N": [
+"b4db673601366045a7ac59ee6ce5c802",
+[
+1630170,
+1798069195
+]
+],
+"/Game/Textures/T_Brass_R": [
+"19240a43d046b03a43bbb3f04fd283bb",
+[
+2413940,
+1798069195
+]
+],
+"/Game/Textures/T_Cinder_C": [
+"55d731204d494ae30af135c29a9ffd5a",
+[
+1841177,
+1798067191
+]
+],
+"/Game/Textures/T_Cinder_N": [
+"e694c3e491c699ab6c3d6312d4e6006d",
+[
+2985654,
+1798067191
+]
+],
+"/Game/Textures/T_Cinder_R": [
+"00053d58d229ba4ad076058c7420837d",
+[
+2787218,
+1798067192
+]
+],
+"/Game/Textures/T_Cloth_C": [
+"d7ed0235d4839933bc18db5a3d3ff5cb",
+[
+1261085,
+1798067193
+]
+],
+"/Game/Textures/T_Cloth_N": [
+"f68b0e6ad2783eab47229c05690f5cf3",
+[
+1542271,
+1798067193
+]
+],
+"/Game/Textures/T_Cloth_R": [
+"5a2934edd5578fe981df9c846e9e7ea0",
+[
+1362995,
+1798067194
+]
+],
+"/Game/Textures/T_Coral_C": [
+"d3de08ad64cf16e675042af0080b42cc",
+[
+1337801,
+1798069507
+]
+],
+"/Game/Textures/T_Coral_N": [
+"59896ac9df9ffe73600f83a85b9e5708",
+[
+2174440,
+1798067197
+]
+],
+"/Game/Textures/T_Coral_R": [
+"84355fdcb5a0d2888291f8eb06df3ed5",
+[
+2123923,
+1798067198
+]
+],
+"/Game/Textures/T_Crystal_C": [
+"93b526ee3fa806254c868ec4857ef710",
+[
+748715,
+1798067199
+]
+],
+"/Game/Textures/T_Crystal_N": [
+"fd1d3f8393b661c0b477c1ee568d5c20",
+[
+582061,
+1798067199
+]
+],
+"/Game/Textures/T_Crystal_R": [
+"978b280b2a5b80bcdb6e7a21704f0193",
+[
+1196252,
+1798067200
+]
+],
+"/Game/Textures/T_Fur_C": [
+"afd2f8f0df22b97400d3ac33b9ba60a0",
+[
+1430598,
+1798067200
+]
+],
+"/Game/Textures/T_Fur_N": [
+"394672fb091735bdcad24eddcb44a073",
+[
+3413027,
+1798067201
+]
+],
+"/Game/Textures/T_Fur_R": [
+"1429d9f6b95cb2d0904b3ad39fd91785",
+[
+2501962,
+1798067201
+]
+],
+"/Game/Textures/T_Glass_C": [
+"d8e913509caa9f9630a73fea0a78b31f",
+[
+445285,
+1798067201
+]
+],
+"/Game/Textures/T_Glass_N": [
+"5139ca5baa69bdc13a4619330c0cc34e",
+[
+521512,
+1798067202
+]
+],
+"/Game/Textures/T_Glass_R": [
+"24bc738b836bf57c2164761f7f097d13",
+[
+1127967,
+1798067202
+]
+],
+"/Game/Textures/T_GloamMacro": [
+"0cef78a490e81322e6a36d537905781e",
+[
+3947440,
+1798067202
+]
+],
+"/Game/Textures/T_GloamMarks": [
+"d92c7c7111a6a57c55875494c2263e67",
+[
+293354,
+1798075535
+]
+],
+"/Game/Textures/T_Ice_C": [
+"4353296b1291bd4433283a060f76a460",
+[
+1597061,
+1798075535
+]
+],
+"/Game/Textures/T_Ice_N": [
+"c9d00202937f0057268d288f65191981",
+[
+1826105,
+1798075536
+]
+],
+"/Game/Textures/T_Ice_R": [
+"cbf9655b5427d5f6ab081d50eec9962c",
+[
+2586795,
+1798075536
+]
+],
+"/Game/Textures/T_Ink_C": [
+"d1febe9a263c955cc78c32a4853f894e",
+[
+1195405,
+1798075536
+]
+],
+"/Game/Textures/T_Ink_N": [
+"ca687de5c2b2e2250faec2cc8b678c3d",
+[
+1874005,
+1798075536
+]
+],
+"/Game/Textures/T_Ink_R": [
+"a2d8c8197b8379094178c035eeb2653d",
+[
+1503334,
+1798075537
+]
+],
+"/Game/Textures/T_Kelp_C": [
+"1868b6d76622964474d09e9deeab4056",
+[
+1421309,
+1798067203
+]
+],
+"/Game/Textures/T_Kelp_N": [
+"483508ad59102346e87c460d0f159e46",
+[
+2254119,
+1798067203
+]
+],
+"/Game/Textures/T_Kelp_R": [
+"46da3192be883ec69f4d127855dc1294",
+[
+2117155,
+1798067204
+]
+],
+"/Game/Textures/T_Leather_C": [
+"89b2923e6d3aab606eb0f6be121dbfe2",
+[
+1200176,
+1798067204
+]
+],
+"/Game/Textures/T_Leather_N": [
+"3757d65f3b5affdf9cf75a5eac23700c",
+[
+2109799,
+1798067204
+]
+],
+"/Game/Textures/T_Leather_R": [
+"16083e68776dd62a1824e1c1706dec83",
+[
+1748225,
+1798067205
+]
+],
+"/Game/Textures/T_Linen_C": [
+"7e1504acd370bbc6b64c6d9da30e5a35",
+[
+1362591,
+1798067205
+]
+],
+"/Game/Textures/T_Linen_N": [
+"dccf30219de6ada50867888d917d498c",
+[
+2683404,
+1798067205
+]
+],
+"/Game/Textures/T_Linen_R": [
+"15e54bac9c5fc1d28de10600e7aa9e7b",
+[
+1734405,
+1798067206
+]
+],
+"/Game/Textures/T_Moss_C": [
+"47b47265f62b5bac39d186b49266f32a",
+[
+1604929,
+1798075537
+]
+],
+"/Game/Textures/T_Moss_N": [
+"529ed0cd2b1d03c433cd83f7927fad24",
+[
+2933092,
+1798075537
+]
+],
+"/Game/Textures/T_Moss_R": [
+"0e3b60a06ac072d13c5b5ff8c7914117",
+[
+2024589,
+1798075538
+]
+],
+"/Game/Textures/T_Paper_C": [
+"c95b9112e50d8df9254d257e2f240ce1",
+[
+1407513,
+1798075538
+]
+],
+"/Game/Textures/T_Paper_N": [
+"c8643c74f8f4d7b37847f5c2074402b8",
+[
+2116266,
+1798075538
+]
+],
+"/Game/Textures/T_Paper_R": [
+"d9f7081ec28316c1200a06c448b057a9",
+[
+2036831,
+1798075538
+]
+],
+"/Game/Textures/T_Rust_C": [
+"6e1dfac79a02b91d741b29f3eb495998",
+[
+2013552,
+1798069196
+]
+],
+"/Game/Textures/T_Rust_N": [
+"25e8936be609b9a3e9e538464b5942d4",
+[
+2762886,
+1798069196
+]
+],
+"/Game/Textures/T_Rust_R": [
+"dbe564866c6fc914a08fb5065a140cff",
+[
+3297898,
+1798069197
+]
+],
+"/Game/Textures/T_Shell_C": [
+"3206eee494d12eb1a68aa1889e2658fd",
+[
+1274214,
+1798067207
+]
+],
+"/Game/Textures/T_Shell_N": [
+"a65319634af41f81e4d13bed7ff11b81",
+[
+1097056,
+1798067207
+]
+],
+"/Game/Textures/T_Shell_R": [
+"c58d3e1f575f612737da127f6571b4f0",
+[
+1314833,
+1798067207
+]
+],
+"/Game/Textures/T_Silt_C": [
+"ed4a89977eb25840cb0b95ecd89f4bf9",
+[
+1585885,
+1798067208
+]
+],
+"/Game/Textures/T_Silt_N": [
+"2512f5fd40babce28a3b761c3a524ce5",
+[
+2473589,
+1798067208
+]
+],
+"/Game/Textures/T_Silt_R": [
+"d572b9169833af8c4fdf203e7868178a",
+[
+2029563,
+1798067208
+]
+],
+"/Game/Textures/T_Skin_C": [
+"f0ba43ecce5842cde13e35c79c17fe09",
+[
+1123104,
+1798067209
+]
+],
+"/Game/Textures/T_Skin_N": [
+"544894020bdfa93ae50c600ffa3c9b3f",
+[
+1859420,
+1798067209
+]
+],
+"/Game/Textures/T_Skin_R": [
+"cec6dde1c16a741182ae0b0eafbbe7e8",
+[
+1739035,
+1798067209
+]
+],
+"/Game/Textures/T_Slate_C": [
+"0f257bd6856c291bbfacc5c087218601",
+[
+1469248,
+1798067210
+]
+],
+"/Game/Textures/T_Slate_N": [
+"5b86b45558f149daf918c6141c92e255",
+[
+2621702,
+1798067210
+]
+],
+"/Game/Textures/T_Slate_R": [
+"527d2fc4e8684de976b7c3f3444be3c9",
+[
+2507517,
+1798067210
+]
+],
+"/Game/Textures/T_Starstone_C": [
+"6050aa62aa1dcddb8702e81ec604cc23",
+[
+1238436,
+1798069197
+]
+],
+"/Game/Textures/T_Starstone_N": [
+"b74cd40402e9e157338ba172e62e6325",
+[
+1578907,
+1798067211
+]
+],
+"/Game/Textures/T_Starstone_R": [
+"d9738e1bd7e261e4a3c7566736bd36d2",
+[
+2005682,
+1798069197
+]
+],
+"/Game/Textures/T_Steel_C": [
+"9df557fa9982757279d954bb1056fda4",
+[
+1400907,
+1798069508
+]
+],
+"/Game/Textures/T_Steel_N": [
+"b2ecc785d03e49f0a988701ef88a9108",
+[
+1423227,
+1798069508
+]
+],
+"/Game/Textures/T_Steel_R": [
+"a4778bbed9cc1edd88732e18801a65e4",
+[
+2199927,
+1798069509
+]
+],
+"/Game/Textures/T_Teal_C": [
+"833454774fcd1efabeeaeaf8972a8f64",
+[
+1377500,
+1798067213
+]
+],
+"/Game/Textures/T_Teal_N": [
+"d72358350b32c553a4c610ea09caaed2",
+[
+2090790,
+1798067213
+]
+],
+"/Game/Textures/T_Teal_R": [
+"7b59aa505ba6c43f3e6e2fdc0a408f58",
+[
+2127925,
+1798067213
+]
+],
+"/Game/Textures/T_Water_C": [
+"2fd4f5f075528caabfc4a892ad1d12fc",
+[
+262256,
+1798067214
+]
+],
+"/Game/Textures/T_Water_N": [
+"112ba066acd4a1c32acbd4d97b704f6d",
+[
+519366,
+1798067214
+]
+],
+"/Game/Textures/T_Water_R": [
+"c64132f9c7c08cee4dea66e76777bcd3",
+[
+690717,
+1798067214
+]
+],
+"/Game/Textures/T_Wood_C": [
+"0e83fe666a9253bed370d8b36a89fb66",
+[
+1349305,
+1798067215
+]
+],
+"/Game/Textures/T_Wood_N": [
+"63c95486226fe9741e6f6ee08100d535",
+[
+1998083,
+1798067215
+]
+],
+"/Game/Textures/T_Wood_R": [
+"83ef553cab2cb0638e760a7dcb9ab22e",
+[
+2054486,
+1798067215
+]
+]
+}

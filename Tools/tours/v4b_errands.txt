@@ -1,0 +1,197 @@
+# Errands: the page of each of the five, taking and putting back, both ends, what an end sells, and what an errand puts below.
+# Start: Tools\run_tour.ps1 -Tour v4b_errands -Limit 600 -Extra "-GloamAuto=1 -GloamSeed=1234"
+# Look for: a01 two tabs at the top, Errand is lit; five marks at the right, the story in no more than five lines, two ways side by side.
+#   a02 "Put it back" and a line that says how far it is. a03 both ways are lit up and one has the frame. a04 the question before it is for good.
+#   a05 the thanks and in teal what has changed, and the same at the right. b* the four others. b06 Bram's goods with a card at the left.
+#   b07 Marrow's three sacks. b08 a grid of lenses, b09 the sets, b10 the satchel to sell from.
+#   c01 to c05 the tab Errand on the five old pages; it must not lie on other words. c06 the page after LB from the contracts.
+#   d01 the errands under the contracts. d02 a satchel with six rows, d03 the chest with 160 places, d04 a tray with 90 lenses, d05 ten offers.
+#   e* something of the errand stands beside the hero and there is a mark on the map: cart, locks, lamp, lamps, bells, marked spot.
+#   f01 the Mooring with one thing more at each of the five.
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Filings 90000
+Gloam.Errand
+Gloam.Mooring
+ready 60
+wait 1
+# --- The page
+Gloam.Errands.Reset
+Gloam.Errand Orla1 0
+Gloam.Errands.Page Orla
+wait 0.8
+shot a01_open
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot a02_carried
+Gloam.Errand Orla1 2
+Gloam.Errands.Page Orla
+wait 0.8
+shot a03_done
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+shot a04_question
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+shot a05_thanks
+tap Gamepad_FaceButton_Right
+wait 0.4
+# --- The others
+Gloam.Errand Bram2 2
+Gloam.Errands.Page Bram
+wait 0.8
+shot b01_bram
+Gloam.Errand Pell3 2
+Gloam.Errands.Page Pell
+wait 0.8
+shot b02_pell
+Gloam.Errand Marrow3 2
+Gloam.Errands.Page Marrow
+wait 0.8
+shot b03_marrow
+Gloam.Errands.Reset
+Gloam.Errand Tobit4 2
+Gloam.Errands.Page Tobit
+wait 0.8
+shot b04_tobit
+# --- Goods and lists
+Gloam.Errand Bram3 3 2
+Gloam.Errands.Page Bram
+wait 0.8
+tap Gamepad_DPad_Right
+wait 0.4
+shot b06_shutters
+Gloam.Errand Marrow4 3 1
+Gloam.Errands.Page Marrow
+wait 0.8
+shot b07_sacks
+Gloam.Errands.Reset
+Gloam.Errand Pell2 2
+Gloam.Errands.Page Pell
+wait 0.8
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot b08_which_lens
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Errand Marrow4 2
+Gloam.Errands.Page Marrow
+wait 0.8
+tap Gamepad_DPad_Right
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot b09_which_set
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Errand Marrow2 3 1
+Gloam.Errands.Page Marrow
+wait 0.8
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot b10_sell
+tap Gamepad_FaceButton_Right
+wait 0.4
+tap Gamepad_FaceButton_Right
+wait 0.4
+# --- The tab on their own pages
+Gloam.Errands.Reset
+Gloam.Errand Orla1 1
+Gloam.Errand Pell1 1
+Gloam.Errand Tobit1 1
+Gloam.Screen Contracts
+wait 0.8
+shot c01_contracts
+shot d01_carried_under_contracts
+tap Gamepad_LeftShoulder
+wait 0.8
+shot c06_errand_after_lb
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Screen Bench
+wait 0.8
+shot c02_bench
+Gloam.Screen LensGrinder
+wait 0.8
+shot c03_lenses
+Gloam.Screen Trader
+wait 0.8
+shot c04_trader
+Gloam.Screen Stash
+wait 0.8
+shot c05_stash
+tap Gamepad_FaceButton_Right
+wait 0.4
+# --- Larger places: all 25 with the second end, then with the first
+Gloam.Errands.EndAll 2
+Gloam.Screen Satchel
+wait 0.8
+shot d02_satchel_48
+Gloam.Screen Stash
+wait 0.8
+shot d03_stash_160
+Gloam.Screen LensGrinder
+wait 0.8
+shot d04_tray_90
+tap Gamepad_FaceButton_Right
+wait 0.4
+shot f01_mooring_second_ends
+Gloam.Errands.Reset
+Gloam.Errands.EndAll 1
+Gloam.Mooring
+ready 60
+wait 1
+shot f02_mooring_first_ends
+Gloam.Screen Trader
+wait 0.8
+shot d05_ten_offers
+tap Gamepad_FaceButton_Right
+wait 0.4
+# --- Below
+Gloam.Errands.Reset
+Gloam.Errand Marrow1 1
+Gloam.Errand Orla2 1
+Gloam.Floor 12
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Errands.Next
+wait 1.2
+shot e01_first
+Gloam.Errands.Next
+wait 1.2
+shot e02_second
+Gloam.UiMap
+wait 0.8
+shot e03_map
+Gloam.UiMap
+wait 0.4
+Gloam.Errands.Reset
+Gloam.Errand Pell4 1
+Gloam.Errand Marrow2 1
+Gloam.Floor 13
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Errands.Next
+wait 1.2
+shot e04_lamp_or_lock
+Gloam.Errands.Next
+wait 1.2
+shot e05_lamp_or_lock
+Gloam.Errands.Reset
+Gloam.Errand Tobit2 1
+Gloam.Errand Orla4 1
+Gloam.Floor 27
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Errands.Next
+wait 1.2
+shot e06_bell_or_lamp
+Gloam.Errands.Next
+wait 1.2
+shot e07_bell_or_lamp
+Gloam.Errand
+report

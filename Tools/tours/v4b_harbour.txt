@@ -1,0 +1,192 @@
+# Parts and the growing harbour: drops below, the line in the display, the four places in three stages, their scenes, the page,
+# brews, tokens, the dome, Tobit's dive, the gull and the bell's extra stops.
+# Start: Tools\run_tour.ps1 -Tour v4b_harbour -Limit 420 -Extra "-GloamAuto=6 -GloamSeed=1234"
+# The hero of a tour is never saved, and neither is what he does at the harbour. Nothing here may touch Harbour.sav.
+# Look for:
+#   p1 one of every part lies in a heap ahead, each glowing in its colour, the tokens brighter. p2 they fly to the hero: one small line above
+#   the bar of experience, at most three kinds, "+1 Kelp Cord (1)". p3 parts of the region beside the open chest.
+#   h1 the harbour before anything is built: four floating bundles of barrels beyond the rails, the noticeboard right of the fire.
+#   s*_a the place comes up out of the water with splinters and spray. s*_b it stands: banner with its name, somebody speaks.
+#   s*_c the whole place with all three stages. Nothing may stand on the deck itself, nothing may flicker.
+#   g1 the page: four cards at the left, at the right three stages with words, what is missing with "3 of 12, have 50", the choices below.
+#   g2 after the gift: more pips. g3 garden with two pots. g4 one pot changed to another brew. g5 dock, "Tobit dives for". g6 museum: tokens, dome, field book.
+#   No text may leave its box. b1 four vials and two round flasks at the lamp. b2 the first flask is empty, the hero glows in the brew's colour.
+#   d1 a line "Tobit dived". d2 a gull flies to the hero, a line names the thing. e1 the page of the bell lists floors 13, 8 and 3 as well.
+#   The log: HARBOUR lines of Gloam.Harbour.Show. Lasting bonuses never above 10% health and 8% damage.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.PlayAs Wizard 45
+wait 1
+Gloam.Floor 17
+ready 60
+wait 1
+# --- Parts below
+Gloam.Parts.Drop all
+wait 0.9
+shot p1_parts_lie
+axis Gamepad_LeftY 1
+wait 0.9
+calm
+wait 0.25
+shot p2_line
+Gloam.Goto chest
+wait 0.5
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+shot p3_chest
+wait 1.5
+Gloam.Swarm BrassUsher 6
+wait 0.8
+Gloam.KillAll
+wait 0.8
+shot p4_foes
+# --- Nothing built
+Gloam.Harbour.Stage all 0
+Gloam.Mooring
+ready 60
+wait 2
+shot h1_empty
+Gloam.Harbour.Goto Board
+wait 0.8
+shot h1b_board
+Gloam.Harbour.Show
+# --- Each place grows
+Gloam.Harbour.Goto Garden
+Gloam.Harbour.Stage Garden 1
+wait 2.6
+shot s1_a
+wait 1.6
+shot s1_b
+wait 4
+Gloam.Harbour.Stage Garden 2
+wait 5
+Gloam.Harbour.Stage Garden 3
+wait 2.6
+shot s1_c_rises
+wait 5
+shot s1_c
+Gloam.Harbour.Goto Kennel
+Gloam.Harbour.Stage Kennel 1
+wait 2.6
+shot s2_a
+wait 1.6
+shot s2_b
+wait 4
+Gloam.Harbour.Stage Kennel 2
+wait 5
+Gloam.Harbour.Stage Kennel 3
+wait 7
+shot s2_c
+Gloam.Harbour.Goto Dock
+Gloam.Harbour.Stage Dock 1
+wait 2.6
+shot s3_a
+wait 1.6
+shot s3_b
+wait 4
+Gloam.Harbour.Stage Dock 2
+wait 5
+Gloam.Harbour.Stage Dock 3
+wait 7
+shot s3_c
+Gloam.Harbour.Goto Museum
+Gloam.Harbour.Stage Museum 1
+wait 2.6
+shot s4_a
+wait 1.6
+shot s4_b
+wait 4
+Gloam.Harbour.Stage Museum 2
+wait 5
+Gloam.Harbour.Stage Museum 3
+wait 7
+shot s4_c
+report
+# --- The page, reached with the pad
+Gloam.Harbour.Stage Garden 0
+Gloam.Parts.Fill 60
+Gloam.Filings 20000
+Gloam.Harbour.Goto Garden
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot g1_page
+down Gamepad_FaceButton_Left
+wait 0.6
+up Gamepad_FaceButton_Left
+wait 0.5
+shot g2_given
+down Gamepad_FaceButton_Left
+wait 0.6
+up Gamepad_FaceButton_Left
+wait 0.5
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot g3_pots
+tap Gamepad_DPad_Right
+wait 0.4
+shot g4_other_brew
+tap Gamepad_FaceButton_Right
+wait 0.3
+tap Gamepad_RightShoulder
+wait 0.3
+tap Gamepad_RightShoulder
+wait 0.4
+tap Gamepad_FaceButton_Bottom
+wait 0.3
+tap Gamepad_DPad_Right
+wait 0.4
+shot g5_dock
+tap Gamepad_FaceButton_Right
+wait 0.3
+Gloam.Item Storied 45
+tap Gamepad_RightShoulder
+wait 0.4
+tap Gamepad_FaceButton_Bottom
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot g6_museum_token
+tap Gamepad_FaceButton_Right
+wait 0.3
+tap Gamepad_FaceButton_Right
+wait 0.6
+Gloam.Harbour.Tokens
+Gloam.Harbour.Hang
+wait 0.8
+Gloam.Harbour.Goto Museum
+wait 5
+shot g7_cases
+Gloam.Harbour.Show
+# --- Below again: brews, a thing left behind
+Gloam.Harbour.Stage all 3 seen
+Gloam.Harbour.Brew Salt
+Gloam.Floor 17
+ready 60
+wait 1
+shot b1_flasks
+tap Gamepad_DPad_Up
+wait 0.5
+shot b2_brew
+Gloam.Swarm BrassUsher 14
+wait 0.8
+Gloam.KillAll
+wait 1
+Gloam.Item Gilded 40
+Gloam.Harbour.Leave
+wait 0.8
+# --- Home: the dive and the gull
+Gloam.Mooring
+ready 60
+wait 0.9
+shot d1_dive
+wait 0.4
+shot d2_gull
+wait 2
+Gloam.Screen Bell
+wait 0.7
+shot e1_bell
+tap Gamepad_FaceButton_Right
+wait 0.4
+report

@@ -1,0 +1,37 @@
+# Floor 1 from the first frame: look, move, fight, open menus.
+ready 120
+wait 3
+report
+shot 01_arrival
+axis Gamepad_LeftY 1
+wait 1.0
+calm
+report
+tap Gamepad_FaceButton_Right
+wait 0.6
+report
+hunt 12
+shot 02_fight
+hunt 10
+report
+Gloam.Item Gilded 3
+Gloam.Item Storied 5
+wait 1
+tap Gamepad_Special_Left
+wait 1
+report
+shot 03_satchel
+tap Gamepad_FaceButton_Right
+wait 0.5
+report
+tap Gamepad_DPad_Left
+wait 1
+shot 04_spells
+tap Gamepad_FaceButton_Right
+wait 0.5
+tap Gamepad_Special_Right
+wait 1
+shot 05_pause
+tap Gamepad_FaceButton_Right
+wait 0.5
+report

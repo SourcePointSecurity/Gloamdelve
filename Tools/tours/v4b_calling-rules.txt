@@ -1,0 +1,79 @@
+# The rules of the second calling, saved paths, and the deeds the game tells.
+# Start: Tools\run_tour.ps1 -Tour v4b_calling-rules -Limit 300 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: c01 the page of the second calling for a Wizard of level 42 (drawn by ui-hero; empty until that page is there).
+#   c02 the skills with three borrowed ones. c03 the same after a change to the Harrier. c04 volt through wet foes. c05 the room's things go off.
+#   The log is what matters: twenty lines "A + B = name"; after CALLING three skills with a cost and damage beside those of the
+#   first class (Lamplit Bell: cost x0.75, damage x0.90); lines "DEED ..." for skills, foes, reactions, things, chests, the tonic,
+#   floors and the harbour; and at the end the sums.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 42
+Gloam.Calling.Pairs
+Gloam.Calling.Points
+Gloam.Learn 5
+Gloam.Calling.Choose Bellwarden AnchorToss BellSlam DeepToll 6
+Gloam.Trial.Path DeepToll 2
+Gloam.Calling.Show
+Gloam.Screen Calling
+wait 0.8
+shot c01_calling_page
+Gloam.Screen Spells
+wait 0.8
+shot c02_skills
+Gloam.Screen None
+wait 0.3
+Gloam.Calling.Choose Harrier HoundCall SmokeLamp BarbRain 4
+Gloam.Screen Spells
+wait 0.8
+shot c03_other_three
+Gloam.Screen None
+wait 0.3
+# --- Deeds
+Gloam.Deeds.Watch 1
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 7
+wait 0.6
+down Gamepad_RightTrigger
+wait 1.6
+up Gamepad_RightTrigger
+Gloam.Cast TidalRing
+wait 0.6
+Gloam.Cast VoltTether
+wait 0.25
+shot c04_shock
+wait 2
+tap Gamepad_FaceButton_Right
+wait 0.6
+Gloam.Hurt 0.3
+wait 0.4
+tap Gamepad_DPad_Up
+wait 1.6
+Gloam.KillAll
+wait 1
+Gloam.Smash 900
+wait 0.5
+Gloam.Secrets
+wait 0.5
+Gloam.Goto chest
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 1
+Gloam.Works
+wait 0.6
+Gloam.Works all
+wait 0.7
+shot c05_works
+wait 7
+Gloam.Floor 9
+ready 60
+wait 0.5
+Gloam.Mooring
+ready 60
+wait 1
+Gloam.Deeds.Sums
+Gloam.Deeds.Watch 0
+report
+wait 0.5

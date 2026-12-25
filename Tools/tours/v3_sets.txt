@@ -1,0 +1,65 @@
+# Matched items: the four pieces of a set go on one by one, and the card of a further piece is read.
+# Start: Tools\run_tour.ps1 -Tour v3_sets -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: deep teal names. The card tells how many of the four are worn, what two do and what all four do. s04 says all four are worn
+#   and the hero stands there dressed. The three Gloam.Sheet lines in the log differ, and the last one has a set mask above 0.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.Level 12
+Gloam.Sheet
+Gloam.Set NightWatch 12
+Gloam.Set NightWatch 12
+Gloam.Set KelpKing 12
+wait 0.5
+Gloam.Screen Satchel
+wait 0.8
+shot s01_none_worn
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+tap Gamepad_DPad_Right
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+tap Gamepad_DPad_Right
+wait 0.5
+shot s02_two_worn
+Gloam.Sheet
+report
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+tap Gamepad_DPad_Right
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+tap Gamepad_DPad_Right
+wait 0.6
+shot s03_four_worn_card
+Gloam.Sheet
+Gloam.Screen None
+wait 0.6
+shot s04_dressed
+report
+# A fight with the set power: a kill at full health gives more damage for a moment
+Gloam.Peace 0
+Gloam.Swarm Siltling 8
+hunt 5
+shot s05_fight
+calm
+report
+# Other sets, only their cards
+Gloam.Set SalvorsLuck 12
+Gloam.Set OldHuntress 12
+Gloam.Set MastersBench 12
+wait 0.3
+Gloam.Screen Satchel
+wait 0.7
+shot s06_card
+tap Gamepad_DPad_Down
+wait 0.4
+shot s07_card
+tap Gamepad_DPad_Down
+wait 0.4
+shot s08_card
+tap Gamepad_FaceButton_Right
+wait 0.3
+report

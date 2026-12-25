@@ -1,0 +1,16 @@
+# Made again by the build, or belongs to a player
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+Dist/
+/Build/*
+!/Build/Windows/
+/Build/Windows/*
+!/Build/Windows/Application.ico
+!/Build/Windows/PipelineCaches/
+PlayableCopy/
+SaveGames/
+__pycache__/
+*.pyc
+*.blend1

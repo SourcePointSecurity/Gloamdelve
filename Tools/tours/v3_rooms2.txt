@@ -1,0 +1,143 @@
+# The other set pieces, each in a region that has it.
+# Start: Tools\run_tour.ps1 -Tour v3_rooms2 -Limit 420 -Extra "-GloamAuto=8 -GloamSeed=1234"
+#   It loads a floor for each room, so it takes longer than the other tours.
+# Look for: two pictures of each room, before and just after everything in it was set off. The big thing stands whole on the floor, the
+#   hero is beside it and not inside it, and the second picture shows a change where the room has something to use. A log line
+#   'No room of this floor can hold' means the floor was too small for that room; its pictures then show another place.
+ready 120
+# --- DrownedHalls
+Gloam.Biome DrownedHalls
+ready 60
+Gloam.Room VoltBath
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_01_voltbath
+Gloam.Works all
+wait 0.7
+shot r2_01_voltbath_used
+Gloam.Room LanternWalk
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_02_lanternwalk
+Gloam.Works all
+wait 0.7
+shot r2_02_lanternwalk_used
+Gloam.Room ChandelierHall
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_03_chandelierhall
+Gloam.Works all
+wait 0.7
+shot r2_03_chandelierhall_used
+Gloam.Room OilStore
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_04_oilstore
+Gloam.Works all
+wait 0.7
+shot r2_04_oilstore_used
+Gloam.Room ValveRoom
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_05_valveroom
+Gloam.Works all
+wait 0.7
+shot r2_05_valveroom_used
+report
+# --- BoilerDeeps
+Gloam.Biome BoilerDeeps
+ready 60
+Gloam.Room PumpHall
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_06_pumphall
+Gloam.Works all
+wait 0.7
+shot r2_06_pumphall_used
+Gloam.Room BarrelRun
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_07_barrelrun
+Gloam.Works all
+wait 0.7
+shot r2_07_barrelrun_used
+report
+# --- InkArchive
+Gloam.Biome InkArchive
+ready 60
+Gloam.Room PressRoom
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_08_pressroom
+Gloam.Works all
+wait 0.7
+shot r2_08_pressroom_used
+Gloam.Room InkVats
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_09_inkvats
+Gloam.Works all
+wait 0.7
+shot r2_09_inkvats_used
+Gloam.Room MirrorHall
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_10_mirrorhall
+Gloam.Works all
+wait 0.7
+shot r2_10_mirrorhall_used
+report
+# --- FrostedPumps
+Gloam.Biome FrostedPumps
+ready 60
+Gloam.Room IceHouse
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_11_icehouse
+Gloam.Works all
+wait 0.7
+shot r2_11_icehouse_used
+Gloam.Room FrozenFountain
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r2_12_frozenfountain
+Gloam.Works all
+wait 0.7
+shot r2_12_frozenfountain_used
+report

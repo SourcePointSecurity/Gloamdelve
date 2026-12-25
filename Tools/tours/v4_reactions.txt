@@ -1,0 +1,99 @@
+# Trial of step B: elements that react. Brine, then volt: first as in round three, then with the shock that runs through everything wet.
+# Start: Tools\run_tour.ps1 -Tour v4_reactions -Limit 300 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: in old_01 and old_02 volt goes no further than the Tether itself. In new_01 to new_03 (0.05, 0.13 and 0.25 s after the volt)
+#   violet arcs leap from foe to foe, and rings light the water one cell after the other. The log has a line 'SHOCK by the hero: n foes'.
+#   Live water: old_03 shows the blow of volt alone. In new_04 a coral mark lies under the hero, new_05 is the shock, and the health
+#   in the report falls. new_06: the hero has walked out of the mark, and his health does not fall again.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 20
+Gloam.Learn 10
+Gloam.Room VoltBath
+ready 60
+Gloam.Peace 1
+Gloam.Trial.Reactions 0
+Gloam.Trial.Water
+axis Gamepad_RightY 1
+wait 0.6
+calm
+# --- The old way: brine, then volt
+Gloam.Swarm BrassUsher 14
+wait 0.8
+Gloam.Cast StillPool
+wait 0.9
+Gloam.Trial.Wet
+Gloam.Cast VoltTether
+wait 0.13
+shot old_01_volt
+wait 0.5
+shot old_02_after
+report
+# --- The old way: a foe's volt strikes the water beside the hero
+Gloam.Trial.FoeVolt
+wait 0.6
+shot old_03_foe_volt
+wait 1.2
+report
+Gloam.KillAll
+wait 1.5
+# --- The new way, the same again
+Gloam.Trial.Reactions 1
+Gloam.Swarm BrassUsher 14
+wait 0.8
+Gloam.Cast StillPool
+wait 0.9
+Gloam.Trial.Wet
+Gloam.Cast VoltTether
+wait 0.05
+shot new_01_volt
+wait 1.2
+Gloam.Cast VoltTether
+wait 0.13
+shot new_02_steps
+wait 1.2
+Gloam.Cast VoltTether
+wait 0.25
+shot new_03_far
+report
+# --- Live water: the hero stays in it. Two new foes, in case the shocks have felled all
+Gloam.Trial.Water
+Gloam.Swarm BrassUsher 2
+wait 0.5
+report
+Gloam.Trial.FoeVolt
+wait 0.6
+shot new_04_mark
+wait 0.45
+shot new_05_shock
+wait 0.6
+report
+# --- And now he walks out of the mark, half a second after the volt
+wait 2
+Gloam.Trial.FoeVolt
+wait 0.5
+axis Gamepad_LeftY -1
+wait 0.9
+calm
+shot new_06_escaped
+wait 0.6
+report
+# --- A crowd, everything awake: frames
+Gloam.God
+Gloam.Peace 0
+Gloam.Swarm Siltling 24
+Gloam.Swarm GutterEel 3
+wait 0.5
+report
+Gloam.Cast TidalRing
+wait 0.5
+Gloam.Cast VoltTether
+wait 1.2
+Gloam.Cast StillPool
+wait 0.6
+Gloam.Cast VoltTether
+wait 0.15
+shot new_07_crowd
+hunt 6
+calm
+Gloam.Trial.Wet
+report

@@ -1,0 +1,111 @@
+# The six trades, locks by feel, tracks and rare beasts, listening, the dry room (camp), kitchen and brews.
+# Start: Tools\run_tour.ps1 -Tour v6_trades -Limit 540 -Extra "-GloamAuto=9 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   p1 to p4 places of the trades: a thing that stands whole, a prompt with name, gain and what is missing. l1/l2/l3 the dial of a lock.
+#      Play one lock by hand as well: two catches take about 4 s, four about 8. Of ten hard ones one should jam or ring.
+#   w1 listening at a doorway: shapes behind the wall, the leader larger with a crown.
+#   t1 a mark on the ground with two ways. t2 the beast on its bed, it does not wake. t3 after it fell: hide, meat, and once in a life
+#      the piece "In a rare beast's den" goes into the satchel with a banner.
+#   c1 the dry room with its fire: tents, no foe. c2 the page of the camp with its acts and the time left. c3 somebody comes to the fire.
+#   k1 the larder. A dish shows its effect once: the pepper crab sets the first foe alight.
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Trade Locks 40
+Gloam.Trade Fieldcraft 40
+Gloam.Trade Listening 40
+Gloam.Trade
+Gloam.Place 0
+wait 1.2
+shot p1_place
+Gloam.Place 1
+wait 1.2
+shot p2_place
+Gloam.Place 2
+wait 1.2
+shot p3_place
+Gloam.Place 0 good
+wait 1
+shot p4_done
+Gloam.Hear 3
+wait 1
+shot w1_heard
+Gloam.Place lock
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot l1_dial_floor9
+tap Gamepad_FaceButton_Right
+wait 0.5
+Gloam.Trail
+Gloam.Floor 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Place lock
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot l2_dial_floor11
+tap Gamepad_FaceButton_Right
+wait 0.5
+Gloam.Trail go
+wait 1
+shot t1_mark
+Gloam.Trail right
+wait 1
+Gloam.Trail go
+wait 1
+Gloam.Trail right
+wait 1
+Gloam.Trail go
+wait 1
+Gloam.Trail right
+wait 1
+Gloam.Trail go
+wait 1
+Gloam.Trail right
+wait 1
+Gloam.Trail go
+wait 1
+Gloam.Trail right
+wait 1
+Gloam.Trail go
+wait 1
+Gloam.Trail right
+wait 1
+Gloam.Trail go
+wait 1
+shot t2_beast
+Gloam.KillAll
+wait 1.5
+shot t3_hunted
+Gloam.Larder 3
+Gloam.Camp
+wait 1.5
+shot c1_dry_room
+tap Gamepad_FaceButton_Bottom 3
+wait 1.2
+shot c2_camp_page
+tap Gamepad_FaceButton_Right
+Gloam.Camp LampWoman
+wait 1.5
+shot c3_visitor
+Gloam.Dish
+Gloam.Dish PepperCrab
+wait 0.8
+shot k1_dish
+Gloam.Floor 13
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Trade
+Gloam.Place lock
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot l3_dial_floor13
+tap Gamepad_FaceButton_Right
+wait 0.5
+report

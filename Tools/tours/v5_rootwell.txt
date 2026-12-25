@@ -1,0 +1,139 @@
+# The Rootwell of round five: root doors and their turn, root loop, tap root, the three rooms, and its three states with buds and fire.
+# Start: Tools\run_tour.ps1 -Tour v5_rootwell -Limit 600 -Extra "-GloamAuto=8 -GloamSeed=1234"
+#   It loads a floor for each state and each room, so it takes a little longer than the other tours.
+# Look for: door_open two root halves drawn aside into their frame, door_shut the same closed, and the hero before it can be seen.
+#   turn_creak: the line at the top says how many doors close and open, a bar runs down under it, dust falls from the doors; turn_done: it is gone.
+#   In the log 'The Rootwell:' says 3 levels and at least one door 'shut' in one report that is 'open' in the next. It must never say
+#   'parted the floor'. loop_warn: a coral circle round the risen loop; loop_shut: it holds the hero's foot. tap_warn a coral circle under
+#   falling crumbs; tap_down: a root as high as the picture stands in the ring; tap_gone: only the ring is left.
+#   r_*: the thing stands whole, the prompt at the bottom names what A does; *_used: something has come of it.
+#   bud_shut pale and closed with glints, bud_open open, and the health bar has grown a little. burn_warn smoke in a coral circle, burn_fire flames,
+#   burn_done an empty frame. war_creak: in Root War 'next in' never says more than 45 s.
+#   Gloam.Rootwell.Report must not say 'is missing'.
+ready 120
+Gloam.Peace 1
+Gloam.Rootwell.Go plain 17
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot arrive
+Gloam.Rootwell.Report
+# --- Doors and their turn
+Gloam.Rootwell.Door
+wait 1.2
+shot door_open
+Gloam.Rootwell.Door shut
+wait 1.2
+shot door_shut
+Gloam.Rootwell.Turn
+wait 2.5
+shot turn_creak
+wait 5
+shot turn_done
+Gloam.Rootwell.Report
+Gloam.Rootwell.Door shut
+wait 1.2
+shot door_shut_2
+report
+# --- Hazards
+Gloam.Rootwell.Loop
+wait 0.5
+shot loop_warn
+wait 0.5
+shot loop_shut
+wait 1.5
+Gloam.Rootwell.Tap
+wait 0.6
+shot tap_warn
+wait 0.7
+shot tap_down
+wait 2
+shot tap_gone
+# --- The three rooms
+Gloam.Room RootStair
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Rootwell.Room RootStair
+wait 1
+shot r_rootstair
+Gloam.Rootwell.Room RootStair now
+wait 1.5
+shot r_rootstair_used
+Gloam.Room WellMouth
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Rootwell.Room WellMouth
+wait 1
+shot r_wellmouth
+Gloam.Rootwell.Room WellMouth now
+wait 1.5
+shot r_wellmouth_used
+Gloam.Rootwell.Room WellMouth now
+wait 1.5
+shot r_wellmouth_used_2
+Gloam.Rootwell.Room WellMouth now
+wait 0.6
+shot r_wellmouth_used_3
+Gloam.Room SapPress
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Rootwell.Room SapPress
+wait 1
+shot r_sappress
+Gloam.Rootwell.Room SapPress now
+wait 1.5
+shot r_sappress_used
+report
+Gloam.Regions.Go off
+ready 60
+# --- In Bud
+Gloam.Rootwell.Go InBud
+ready 60
+Gloam.Peace 1
+wait 1.5
+shot inbud_arrive
+Gloam.Rootwell.Bud
+wait 1
+shot bud_shut
+Gloam.Rootwell.Bud now
+wait 0.8
+shot bud_open
+Gloam.Rootwell.Report
+# --- Drought
+Gloam.Rootwell.Go Drought
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot drought_arrive
+Gloam.Rootwell.Burn
+wait 0.5
+shot burn_warn
+wait 1.2
+shot burn_fire
+wait 3
+shot burn_done
+Gloam.Rootwell.Report
+# --- Root War
+Gloam.Rootwell.Go RootWar
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot war_arrive
+Gloam.Rootwell.Door
+wait 0.5
+Gloam.Rootwell.Turn
+wait 2.5
+shot war_creak
+Gloam.Rootwell.Report
+report
+Gloam.Condition off
+ready 60

@@ -1,0 +1,26 @@
+# Drop an item from the satchel and pick it up again.
+ready 120
+Gloam.God
+Gloam.Item Gilded 3
+wait 0.4
+report
+tap Gamepad_Special_Left
+wait 0.6
+tap Gamepad_LeftTrigger
+wait 0.4
+report
+tap Gamepad_FaceButton_Right
+wait 1.2
+report
+shot r1_on_floor
+axis Gamepad_LeftX -0.7
+axis Gamepad_LeftY 0.7
+wait 0.3
+calm
+wait 0.3
+report
+shot r2_in_reach
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+report
+shot r3_picked_up

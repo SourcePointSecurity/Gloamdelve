@@ -1,0 +1,41 @@
+# Rooms and walls after the fixes: is the hero always in view, are floors calm?
+ready 120
+Gloam.God
+wait 3
+shot l1_start
+Gloam.Goto chest
+wait 1.5
+shot l2_chest
+hunt 10
+shot l3_fight
+Gloam.PlayAs Harrier 12
+wait 1
+Gloam.Learn 5
+Gloam.Swarm KelpHound 5
+Gloam.Cast HoundCall
+wait 0.35
+shot l4_howl
+wait 0.8
+shot l5_hound
+hunt 8
+shot l6_harrier
+report
+Gloam.Biome KelpGardens
+ready 60
+hunt 9
+shot l7_kelp
+Gloam.Biome GlassReef
+ready 60
+hunt 9
+shot l8_reef
+Gloam.Biome BoilerDeeps
+ready 60
+hunt 9
+shot l9_boiler
+reportGloam.Floor 1
+ready 60
+wait 4
+report
+Gloam.Goto chest
+wait 2
+shot l10_post

@@ -1,0 +1,181 @@
+# The field book, the goals with their rewards, the harbour's animals, and Today's Dive with three of its ten twists.
+# Start: Tools\run_tour.ps1 -Tour v4b_fieldbook -Limit 600 -Extra "-GloamAuto=6 -GloamSeed=1234"
+# The hero of a tour is never saved, and neither is what he does at the harbour.
+# Look for:
+#   f1 the book of a new hero: outlines with "?", at the right an empty page with two lines each where words will stand. f2 every page full:
+#   names, amber drawings, three pips; the page has three texts and a teal box at the bottom. f3 regions, f4 places ("30%" with the museum, else "15%"),
+#   f5 the six animals. f6 goals, those of other classes dim with the sign of their class. f7 a dye that is owned: "Yours. Press to wear it".
+#   f8 the same after A: "You wear it", brighter frame round the cell. f9 a name frame tried on. f10 the pause page with the frame round the name.
+#   No text may leave its box; the name must stay readable in its frame. LB and RB leaf, X goes to the next page that is begun.
+#   a1 the cloth of the hero has the colour of the dye, and four lamps burn round the deck, none on a way, none in front of somebody.
+#   a2 to a7 one animal each beside the hero, a prompt "Pet: ...", motes, a dry line below. Animals at rest may look elsewhere.
+#   d1 the bell: "Today's Dive" with the twist of the day under the floor. d2 the page: the card at the left, "What counts", the box, the strip.
+#   d3 two months in the strip, a box waits. d4 another part in the box. d5 after X: the box is opened, a line names part and lens.
+#   e1 to e3 a day of leaders: every foe glows as an elite and there are fewer of them; the clock "Today's Dive 0:05" stands above the bounty.
+#   e4 the result at the harbour, opened by itself: points in rows and a sum. The log says "Today's Dive is over: ... points".
+#   e5 barrels everywhere. e6 two marked beasts, both on the map. e7 the page after a fall: "You fell", no 1000 for the end.
+#   The last Gloam.Daily.State line must say "Dive off, hero own".
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.PlayAs Wizard 45
+wait 1
+# --- The book
+Gloam.Mooring
+ready 60
+wait 2
+Gloam.FieldBook.Open Foes
+wait 0.7
+shot f1_empty
+tap Gamepad_FaceButton_Right
+wait 0.3
+Gloam.FieldBook.Fill 3
+Gloam.FieldBook.Goal all
+wait 1
+Gloam.FieldBook.Open Foes
+wait 0.7
+shot f2_foes
+tap Gamepad_DPad_Down
+wait 0.2
+tap Gamepad_DPad_Down
+wait 0.2
+tap Gamepad_DPad_Down
+wait 0.2
+tap Gamepad_DPad_Down
+wait 0.2
+tap Gamepad_DPad_Down
+wait 0.4
+shot f2b_foes_below
+tap Gamepad_RightShoulder
+wait 0.5
+shot f3_regions
+tap Gamepad_RightShoulder
+wait 0.5
+shot f4_places
+tap Gamepad_RightShoulder
+wait 0.5
+shot f5_animals
+tap Gamepad_RightShoulder
+wait 0.5
+shot f6_goals
+Gloam.FieldBook.Open HundredReactions
+wait 0.6
+shot f7_dye
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+shot f8_worn
+Gloam.FieldBook.Open AllRoads
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+shot f9_frame
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Screen Pause
+wait 0.6
+shot f10_pause
+tap Gamepad_FaceButton_Right
+wait 0.4
+# --- The harbour again, so that the lamps stand there
+Gloam.Mooring
+ready 60
+wait 2.5
+shot a1_lamps
+Gloam.FieldBook.Pet CatOne
+wait 0.5
+shot a2_cat
+wait 1
+Gloam.FieldBook.Pet CatTwo
+wait 0.5
+shot a3_cat
+wait 1
+Gloam.FieldBook.Pet Gull
+wait 0.5
+shot a4_gull
+wait 1
+Gloam.FieldBook.Pet Crab
+wait 0.5
+shot a5_crab
+wait 1
+Gloam.FieldBook.Pet Rat
+wait 0.5
+shot a6_rat
+wait 1
+Gloam.FieldBook.Pet Moth
+wait 0.5
+shot a7_moth
+wait 1.5
+Gloam.FieldBook.Sums
+# --- Today's Dive, the page
+Gloam.Daily.Plan
+Gloam.Screen Bell
+wait 0.7
+shot d1_bell
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Daily.Page
+wait 0.7
+shot d2_page
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Daily.Pretend
+Gloam.Daily.Page
+wait 0.7
+shot d3_strip
+tap Gamepad_RightShoulder
+wait 0.4
+shot d4_other_part
+tap Gamepad_FaceButton_Left
+wait 0.6
+shot d5_opened
+tap Gamepad_FaceButton_Right
+wait 0.6
+# --- A dive: leaders
+Gloam.Daily.Dive Leaders
+ready 90
+Gloam.Peace 0
+Gloam.God
+wait 5
+shot e1_leaders
+Gloam.Daily.State
+Gloam.Goto exit
+wait 2
+shot e2_exit
+Gloam.KillAll
+wait 1
+shot e3_after
+Gloam.Daily.End
+ready 90
+wait 4
+shot e4_result
+tap Gamepad_FaceButton_Right
+wait 0.6
+# --- Barrels
+Gloam.Peace 1
+Gloam.Daily.Dive Barrels
+ready 90
+wait 2
+shot e5_barrels
+Gloam.Daily.End
+ready 90
+wait 4
+tap Gamepad_FaceButton_Right
+wait 0.6
+# --- Two beasts, and a fall
+Gloam.Daily.Dive TwoBeasts
+ready 90
+wait 2
+down Gamepad_LeftThumbstick
+wait 0.7
+shot e6_beasts
+up Gamepad_LeftThumbstick
+wait 0.4
+Gloam.Daily.End fall
+ready 90
+wait 5
+shot e7_fell
+tap Gamepad_FaceButton_Right
+wait 0.5
+Gloam.Daily.State
+Gloam.FieldBook.Sums
+report

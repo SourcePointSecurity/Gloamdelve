@@ -1,0 +1,59 @@
+# Water that lives: first the old water, then the new one from the same place, then ripples, wakes, films and prints.
+# Start: Tools\run_tour.ps1 -Tour v4_water -Limit 300 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: old_01 and new_01 show the same water; the new one has a soft shore, depth and lines of light on the bed. new_02: a ring runs
+#   outward. new_03: a wedge behind the hero. new_04 ice, new_05 oil, new_06 violet veins, new_07 a blow of brine and of volt.
+#   new_08: a wet edge and prints on the dry ground. The log has lines 'Gloam.Look.WaterReport' with the numbers.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 20
+Gloam.Learn 10
+Gloam.Room VoltBath
+ready 60
+Gloam.Peace 1
+Gloam.Look.Water 0
+Gloam.Trial.Water
+wait 0.8
+calm
+shot old_01
+Gloam.Look.Water 1
+wait 1.0
+Gloam.Look.WaterReport
+shot new_01
+Gloam.Look.WaterDrop 8 60
+wait 0.35
+shot new_02_ring
+wait 1.0
+axis Gamepad_LeftY 1
+wait 0.45
+shot new_03_wake
+axis Gamepad_LeftY 0
+wait 0.5
+Gloam.Trial.Water
+wait 0.6
+Gloam.Look.WaterFilm ice 240 4
+wait 1.2
+shot new_04_ice
+wait 3.4
+Gloam.Look.WaterFilm oil 240 4
+wait 1.2
+shot new_05_oil
+wait 3.4
+Gloam.Look.WaterFilm live 260 4
+wait 0.8
+shot new_06_live
+wait 3.6
+Gloam.Cast StillPool
+wait 0.5
+Gloam.Cast VoltTether
+wait 0.2
+shot new_07_blow
+wait 1.0
+Gloam.Trial.Water
+wait 0.8
+axis Gamepad_LeftY -1
+wait 1.6
+axis Gamepad_LeftY 0
+wait 0.2
+shot new_08_prints
+Gloam.Look.WaterReport
+report

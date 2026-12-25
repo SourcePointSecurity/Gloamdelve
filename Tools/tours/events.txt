@@ -1,0 +1,46 @@
+# Every floor event, then the second boss.
+ready 120
+Gloam.God
+Gloam.Mana
+Gloam.Event UnwoundClock
+wait 0.2
+ready 60
+wait 0.6
+report
+shot e_UnwoundClock
+Gloam.Event SealedCabinet
+wait 0.2
+ready 60
+wait 0.6
+report
+shot e_SealedCabinet
+Gloam.Event LampVigil
+wait 0.2
+ready 60
+wait 0.6
+report
+shot e_LampVigil
+Gloam.Event TinkersBench
+wait 0.2
+ready 60
+wait 0.6
+report
+shot e_TinkersBench
+Gloam.Event MurkyFont
+wait 0.2
+ready 60
+wait 0.6
+report
+shot e_MurkyFont
+Gloam.Event Lampfail
+wait 0.2
+ready 60
+wait 0.6
+report
+shot e_Lampfail
+Gloam.Learn 10 1
+Gloam.Foe Underbloom
+wait 1
+hunt 5
+shot e_Underbloom
+report

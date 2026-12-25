@@ -1,0 +1,59 @@
+# All three classes: standing, walking, every skill, then a real fight.
+ready 120
+wait 2
+Gloam.God
+Gloam.Figures
+wait 3
+shot c00_figures
+Gloam.Figures 0
+Gloam.PlayAs Bellwarden 20
+wait 1.5
+Gloam.Learn 10
+Gloam.Swarm Siltling 8
+axis Gamepad_LeftY 0.7
+wait 0.6
+shot c01_warden_walk
+calm
+Gloam.KitAll 1.5
+wait 1.0
+shot c02_warden
+wait 1.5
+shot c03_warden
+wait 1.5
+shot c04_warden
+wait 1.5
+shot c05_warden
+wait 6
+hunt 10
+shot c06_warden_fight
+report
+Gloam.PlayAs Harrier 20
+wait 1.5
+Gloam.Learn 10
+Gloam.Swarm KelpHound 6
+axis Gamepad_LeftY 0.7
+wait 0.6
+shot c07_harrier_walk
+calm
+Gloam.KitAll 1.5
+wait 1.0
+shot c08_harrier
+wait 1.5
+shot c09_harrier
+wait 1.5
+shot c10_harrier
+wait 1.5
+shot c11_harrier
+wait 6
+hunt 10
+shot c12_harrier_fight
+report
+Gloam.PlayAs Wizard 20
+wait 1.5
+axis Gamepad_LeftY 1
+wait 0.6
+shot c13_wizard_run
+calm
+hunt 8
+shot c14_wizard_fight
+report

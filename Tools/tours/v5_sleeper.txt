@@ -1,0 +1,132 @@
+# The Sleeper of round five: its four parts, the noise bar, turning over, gill slits, warm springs, the eye, and both gifts.
+# Start: Tools\run_tour.ps1 -Tour v5_sleeper -Limit 420 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: part_* are four places one can tell apart: gates and folds in the throat, ribs to walk under, cart and pearls in the belly,
+#   seams in the floor of the gills. piece_*: whole on the floor, the hero before it, and nobody stands inside it.
+#   breath_in and breath_out: the dust flies opposite ways. bar_*: the bar under the line at the top grows, and the last one names a direction.
+#   turn_warn: coral bands on the seams and dust that shows the way; turn_slide: the slits stand open, everything has moved the way that was named;
+#   turn_after: a word that something has come loose. spring_warn a coral circle, spring_burst water, spring_pool a warm pool with steam.
+#   eye_stroked: the bar is shorter than in eye_before. eye_struck: the warning runs. slept: things lie beside the hatch and the text says so.
+#   The log line 'The Sleeper:' names parts, pieces, slits and springs; it must not say '0 pieces'.
+ready 120
+Gloam.Peace 1
+Gloam.Sleeper.Go 38
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot arrive
+Gloam.Sleeper.Report
+# --- The four parts
+Gloam.Sleeper.Part throat
+wait 1.2
+shot part_throat
+Gloam.Sleeper.Part ribs
+wait 1.2
+shot part_ribs
+Gloam.Sleeper.Part belly
+wait 1.2
+shot part_belly
+Gloam.Sleeper.Part gills
+wait 1.2
+shot part_gills
+# --- What stands in them
+Gloam.Sleeper.Piece gate
+wait 1
+shot piece_gate
+Gloam.Sleeper.Piece curtain
+wait 1
+shot piece_curtain
+Gloam.Sleeper.Piece arch
+wait 1
+shot piece_arch
+Gloam.Sleeper.Piece stairs
+wait 1
+shot piece_stairs
+Gloam.Sleeper.Piece cart
+wait 1
+shot piece_cart
+Gloam.Sleeper.Piece knot
+wait 1
+shot piece_knot
+Gloam.Sleeper.Piece pods
+wait 1
+shot piece_pods
+Gloam.Sleeper.Piece eye
+wait 1
+shot piece_eye
+# --- One breath in, one out
+Gloam.Sleeper.Part throat
+Gloam.Regions.Breath
+wait 3
+shot breath_in
+wait 3
+Gloam.Regions.Breath
+wait 3
+shot breath_out
+# --- Warm spring
+Gloam.Sleeper.Spring
+wait 0.6
+shot spring_warn
+wait 0.6
+shot spring_burst
+Gloam.Sleeper.Spring in
+wait 1.5
+shot spring_pool
+# --- The bar, and stroking the eye
+Gloam.Sleeper.Noise 30
+wait 0.4
+shot bar_low
+Gloam.Sleeper.Noise 60
+wait 0.4
+shot bar_middle
+Gloam.Sleeper.Eye
+Gloam.Sleeper.Noise 90
+wait 0.8
+shot eye_before
+Gloam.Sleeper.Eye stroke
+wait 0.6
+shot eye_stroked
+Gloam.Sleeper.Report
+# --- Never woken: the gift at the hatch
+Gloam.Sleeper.Slept
+wait 2
+shot slept
+Gloam.Sleeper.Report
+# --- Another floor, woken on purpose, beside a slit
+# The floors before steer the shape of the next: by way of 39 it is one with the two pieces that the first one has not
+Gloam.Sleeper.Go 39
+wait 1
+ready 60
+Gloam.Sleeper.Go 40
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Sleeper.Piece tower
+wait 1
+shot piece_tower
+Gloam.Sleeper.Piece pearls
+wait 1
+shot piece_pearls
+Gloam.Sleeper.Slit
+wait 0.6
+shot slit_shut
+Gloam.Sleeper.Turn
+wait 0.8
+shot turn_warn
+wait 1.6
+shot turn_slide
+wait 2.4
+shot turn_after
+Gloam.Sleeper.Report
+wait 13
+Gloam.Sleeper.Eye strike
+wait 1.6
+Gloam.Sleeper.Eye strike
+wait 0.8
+shot eye_struck
+wait 4
+Gloam.Sleeper.Report
+Gloam.Regions.Go off
+ready 60
+report

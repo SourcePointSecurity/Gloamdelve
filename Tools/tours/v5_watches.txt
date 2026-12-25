@@ -1,0 +1,135 @@
+# The watches (5-F2), the harbour by the hour and in its weather (5-H3), the travel book (5-H2).
+# Start: Tools\run_tour.ps1 -Tour v5_watches -Limit 480 -Extra "-GloamAuto=6 -GloamSeed=1234"
+# The hero of a tour is never saved. Gloam.Watches.Report writes one line WATCHES into the log each time.
+# Look for:
+#   w1 the sign of the hour at the right, below the region: a dial of four quarters, the present one bright, "The Still Watch". Log: wake 0.75.
+#   w2 the line "The Rising Watch comes in half a minute". w3 the banner of the Rising. w4 a sheet of water beside every old pool, twelve seconds later;
+#   its edge follows the cells of the floor. Log: tide above 0 where the floor has water, level 1. w5 animals that were not there before (log: guests had).
+#   w6 the Dark: every lamp lower than in w1, faces still to be seen. Log: lamps 0.60, luck +0.15.
+#   w7 the Ebb: the water beside the pools has gone. w8 a heap of mud with something in it, a warm light, "Dig it out of the mud". w9 it is dug out:
+#   filings or a find lie there. w10 the next place, or a secret wall with a green light before it. w11 the map open: what the watch does, what comes next.
+#   h1 harbour at night, lamps bright. h2 morning: low warm sun, gulls low over the rafts. h3 day. h4 evening. h5 rain, h6 fog, h7 storm, h8 snow:
+#   each with two lines at the edge: what it is, and what to take below. Nobody may stand in black, nothing may be burnt out white.
+#   h9 five lines at the edge about the day, h10 five about snow: these are what the five people say when one talks to them.
+#   b1 the travel book: rows with the newest on top, the ring in the colour of the best find; right the facts. b2 a star on the row, "1 of 5".
+#   b3 the leaf of the fish. No text may leave its box. b4 the pause menu has "Travel book" at the bottom.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.PlayAs Wizard 45
+wait 1
+Gloam.Below.Weather None
+Gloam.Below.Light Roof
+Gloam.Below.Journey Walk
+Gloam.Floor 17
+ready 60
+Gloam.Watches.Set Still
+wait 2
+Gloam.Watches.Report
+shot w1_still
+Gloam.Watches.Skip 29
+wait 1
+shot w2_soon
+Gloam.Watches.Skip 1
+wait 2.5
+shot w3_rising
+wait 14
+shot w4_tide
+Gloam.Watches.Report
+wait 4
+Gloam.Watches.Report
+shot w5_guests
+Gloam.Watches.Set Dark
+wait 9
+shot w6_dark
+Gloam.Watches.Report
+Gloam.Watches.Set Ebb
+wait 15
+shot w7_ebb
+Gloam.Watches.Goto 0
+wait 1
+shot w8_bare
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+shot w9_dug
+Gloam.Watches.Goto 1
+wait 1
+shot w10_next
+Gloam.Watches.Report
+Gloam.Map.Over 1
+wait 0.8
+shot w11_map
+Gloam.Map.Over 0
+calm
+# --- The harbour, hour by hour
+Gloam.Watches.Set Dark
+wait 1
+Gloam.Mooring
+ready 60
+wait 2
+Gloam.Watches.Fast
+shot h1_night
+Gloam.Watches.Set Ebb
+wait 12
+shot h2_morning
+Gloam.Watches.Set Still
+wait 6
+shot h3_day
+Gloam.Watches.Set Rising
+wait 6
+shot h4_evening
+# --- and in its weathers
+Gloam.Watches.Set Ebb
+Gloam.Below.Weather Rain
+Gloam.Mooring
+ready 60
+wait 4.5
+shot h5_rain
+Gloam.Below.Weather Fog
+Gloam.Mooring
+ready 60
+wait 4.5
+shot h6_fog
+Gloam.Watches.Set Dark
+Gloam.Below.Weather Storm
+Gloam.Mooring
+ready 60
+wait 4.5
+shot h7_storm
+Gloam.Watches.Set Still
+Gloam.Below.Weather Snow
+Gloam.Mooring
+ready 60
+wait 4.5
+shot h8_snow
+Gloam.Watches.Report
+wait 6
+Gloam.Watches.Say
+wait 0.6
+shot h9_hour_lines
+wait 7
+Gloam.Watches.Say sky
+wait 0.6
+shot h10_sky_lines
+# --- The book
+Gloam.Watches.FillBook 14
+Gloam.Watches.Book 0
+wait 1
+shot b1_book
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot b2_favourite
+tap Gamepad_RightShoulder
+wait 0.6
+shot b3_fish
+tap Gamepad_FaceButton_Right
+wait 0.6
+Gloam.Screen Pause
+wait 0.8
+shot b4_pause
+tap Gamepad_FaceButton_Right
+wait 0.5
+Gloam.Below.Weather
+Gloam.Below.Light
+Gloam.Below.Journey
+report

@@ -1,0 +1,163 @@
+# The pages and plates of a hero: path cards, the second calling by the fire, the two hands on the display, the build, the pause menu.
+# Start: Tools\run_tour.ps1 -Tour v4b_ui-hero -Limit 300 -Extra "-GloamAuto=6 -GloamSeed=1234"
+# Look for:
+#   h01 Orla speaks low in the middle: ready for a second calling. h02 the page by the fire: four classes on the left with their portraits,
+#   seven skills in the middle, on the right the pair, its knot, the cost and an empty second hand. h03 a skill is looked at, two are
+#   chosen and carry X and Y. h04 all three are chosen, the light is on "Take this calling". h05 the question. h06 the class says "Yours now".
+#   h07 skills page: eight rows and three borrowed ones below them, forks where a path can be chosen. h08 two cards side by side with icon,
+#   words, shares beside the old skill. h09 the other card is lit. h10 the skill is on its path: the strip above the button names it.
+#   h11 the cards of a borrowed skill. h12 the lens page with eleven rows.
+#   h13 the display with path icons on the plates, three small plates above the pad picture in the colour of the second class.
+#   h14 in the middle of the turn or right after it. h15 the borrowed skills on X, Y and RB, the own ones small above.
+#   h16 one, h17 three hidden plates at full size with their button and the word "again".
+#   h18 the pause menu with Field book and Chart, the omens at the right. h19 the build in their place. h20 field book, h21 chart, both opened there.
+#   h22 the build after coming home. h23 the bench with "Change skill paths". h24 the skills page opened from there.
+#   h25 to h31 the other pages of this round. None may be black.
+#   The log: "Gloam.UiHero.Fits: ... 0 too long", the lines of the build, and what the cards say about all eighty paths.
+#   The log: "WORDS: ... 0 wrong" from Gloam.Words.Check, and no line with "CUT OFF".
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Harrier 42
+wait 1
+Gloam.Learn 8
+Gloam.Filings 50000
+Gloam.UiHero.Fits
+Gloam.Words.Check
+Gloam.UiHero.Worth 10
+Gloam.UiHero.Hint
+wait 0.6
+shot h01_orla
+# --- By the fire
+Gloam.Screen Calling
+wait 0.6
+shot h02_by_the_fire
+tap Gamepad_FaceButton_Bottom
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.3
+tap Gamepad_DPad_Down
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.3
+tap Gamepad_DPad_Down
+wait 0.3
+shot h03_two_chosen
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot h04_three_chosen
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot h05_question
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+shot h06_chosen
+Gloam.Screen None
+wait 0.4
+# --- Skills, cards, lenses
+Gloam.Learn 8
+Gloam.Screen Spells
+wait 0.6
+shot h07_eleven_rows
+Gloam.UiHero.Paths 2
+wait 0.6
+shot h08_cards
+tap Gamepad_DPad_Right
+wait 0.3
+shot h09_other_card
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot h10_on_the_path
+# The borrowed ones are at rank 1. The same three at rank 8:
+Gloam.Calling.Choose Wizard GlassLance TidalRing VoltTether 8
+Gloam.Calling.Show
+Gloam.UiHero.Paths 3
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+Gloam.UiHero.Paths 9
+wait 0.6
+shot h11_borrowed_cards
+Gloam.Screen Lenses
+wait 0.6
+shot h12_lenses
+Gloam.Screen None
+wait 0.6
+# --- The two hands
+shot h13_display
+Gloam.UiHero.Turn
+wait 0.05
+shot h14_turning
+wait 0.5
+shot h15_second_hand
+Gloam.UiHero.Again
+wait 0.3
+shot h16_again
+Gloam.UiHero.Again
+Gloam.UiHero.Again
+Gloam.UiHero.Again
+Gloam.UiHero.Again
+Gloam.UiHero.Again
+Gloam.UiHero.Again
+wait 0.3
+shot h17_all_again
+Gloam.UiHero.Again
+Gloam.UiHero.Turn
+wait 0.4
+# --- The pause menu and the build
+Gloam.UiHero.Build
+tap Gamepad_Special_Right
+wait 0.6
+shot h18_pause
+tap Gamepad_FaceButton_Left
+wait 0.4
+shot h19_build
+Gloam.Screen FieldBook
+wait 0.6
+shot h20_field_book
+tap Gamepad_FaceButton_Right
+wait 0.5
+Gloam.Screen Chart
+wait 0.6
+shot h21_chart
+Gloam.Screen None
+wait 0.4
+# --- At home
+Gloam.Mooring
+ready 60
+wait 2
+tap Gamepad_Special_Right
+wait 0.6
+shot h22_build_at_home
+Gloam.Screen None
+wait 0.3
+Gloam.Screen Bench
+wait 0.6
+shot h23_bench
+Gloam.Screen Spells
+wait 0.6
+shot h24_from_the_bench
+tap Gamepad_FaceButton_Right
+wait 0.5
+Gloam.Screen Harbour
+wait 0.6
+shot h25_harbour
+Gloam.Screen Errand
+wait 0.6
+shot h26_errand
+Gloam.Screen Craft
+wait 0.6
+shot h27_craft
+Gloam.Screen Companion
+wait 0.6
+shot h28_companion
+Gloam.Screen Daily
+wait 0.6
+shot h29_daily
+Gloam.Screen Masteries
+wait 0.6
+shot h30_masteries
+Gloam.Screen None
+wait 0.5
+shot h31_play_again
+report
+wait 0.5

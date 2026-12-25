@@ -1,0 +1,327 @@
+# Trial of step 1.1 and 1.2: one ground for the whole floor, and light with a purpose. Every place is seen twice, old and new.
+# FIRST: the materials must exist. Run Tools\ue_import.py with GLOAM_STEPS=ground, or the ground stays old and the log says so.
+# Start: Tools\run_tour.ps1 -Tour v4_ground -Limit 600 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for, in each pair g_<region>_<place>_old and _new:
+#   ground: no straight edge of a tile between stone, mud, growth and water. Soil fills the joints first. Water has a wet rim and
+#     mirrors lamps. The edge of the water lies where it lay before, within about a metre. Coral warning marks must stay easy to see (g_marks).
+#   light: one light from the far side, darker at the walls, one bright thing. Foes in the corners must still be shapes.
+#   Halls also has ground alone and light alone. The reports give the frame time of each: the new way may cost 1 ms at most.
+#   In the log: "Ground skin:" and "Room light:" say what was rolled. A warning that MI_..._G_... is missing is a fault.
+ready 120
+Gloam.Peace 1
+Gloam.God
+# --- DrownedHalls
+Gloam.Biome DrownedHalls
+ready 90
+Gloam.Room VoltBath
+ready 90
+wait 1
+Gloam.Trial.Spot shore 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_halls_shore0_old
+Gloam.Trial.Ground 1
+wait 2.5
+report
+shot g_halls_shore0_ground_only
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_halls_shore0_light_only
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_halls_shore0_new
+Gloam.Trial.Spot soil 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_halls_soil0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_halls_soil0_new
+Gloam.Trial.Spot bright 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_halls_bright0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_halls_bright0_new
+Gloam.Trial.Spot bright 2
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_halls_bright2_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_halls_bright2_new
+Gloam.Trial.Looks
+# Rings: the hero walks through the water
+Gloam.Trial.Water
+wait 0.5
+axis Gamepad_LeftY 1
+wait 0.7
+shot g_halls_rings
+calm
+wait 0.5
+# Foes and their warnings on the new ground
+Gloam.Trial.Spot shore 0
+Gloam.Swarm BrassUsher 6
+Gloam.Peace 0
+wait 2.2
+shot g_marks_1
+wait 0.6
+shot g_marks_2
+wait 0.6
+shot g_marks_3
+Gloam.Peace 1
+Gloam.KillAll
+wait 1
+# --- KelpGardens
+Gloam.Biome KelpGardens
+ready 90
+Gloam.Room VoltBath
+ready 90
+wait 1
+Gloam.Trial.Spot shore 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_kelp_shore0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_kelp_shore0_new
+Gloam.Trial.Spot soil 1
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_kelp_soil1_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_kelp_soil1_new
+Gloam.Trial.Spot bright 1
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_kelp_bright1_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_kelp_bright1_new
+# --- GlassReef
+Gloam.Biome GlassReef
+ready 90
+Gloam.Room VoltBath
+ready 90
+wait 1
+Gloam.Trial.Spot shore 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_reef_shore0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_reef_shore0_new
+Gloam.Trial.Spot soil 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_reef_soil0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_reef_soil0_new
+Gloam.Trial.Spot bright 1
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_reef_bright1_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_reef_bright1_new
+# --- FrostedPumps
+Gloam.Biome FrostedPumps
+ready 90
+Gloam.Room VoltBath
+ready 90
+wait 1
+Gloam.Trial.Spot shore 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_frost_shore0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_frost_shore0_new
+Gloam.Trial.Spot soil 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_frost_soil0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_frost_soil0_new
+Gloam.Trial.Spot bright 1
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_frost_bright1_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_frost_bright1_new
+# --- StarVault
+Gloam.Biome StarVault
+ready 90
+Gloam.Room VoltBath
+ready 90
+wait 1
+Gloam.Trial.Spot shore 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_star_shore0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_star_shore0_new
+Gloam.Trial.Spot bright 1
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_star_bright1_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_star_bright1_new
+# --- InkArchive
+Gloam.Biome InkArchive
+ready 90
+Gloam.Room InkVats
+ready 90
+wait 1
+Gloam.Trial.Spot soil 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_ink_soil0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_ink_soil0_new
+Gloam.Trial.Spot bright 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_ink_bright0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_ink_bright0_new
+Gloam.Trial.Spot bright 1
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_ink_bright1_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_ink_bright1_new
+# --- BoilerDeeps
+Gloam.Biome BoilerDeeps
+ready 90
+Gloam.Room
+ready 90
+wait 1
+Gloam.Trial.Spot soil 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_boiler_soil0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_boiler_soil0_new
+Gloam.Trial.Spot bright 0
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_boiler_bright0_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_boiler_bright0_new
+Gloam.Trial.Spot bright 1
+Gloam.Trial.Ground 0
+Gloam.Trial.Light 0
+wait 2.5
+report
+shot g_boiler_bright1_old
+Gloam.Trial.Ground 1
+Gloam.Trial.Light 1
+wait 2.5
+report
+shot g_boiler_bright1_new
+# --- The same region with another seed must look different: compare with g_halls_bright0_new
+Gloam.Biome DrownedHalls
+ready 90
+Gloam.Seed 77
+ready 90
+wait 1
+Gloam.Trial.Spot bright 0
+wait 2.5
+shot g_halls_other_seed
+Gloam.Trial.Looks
+report

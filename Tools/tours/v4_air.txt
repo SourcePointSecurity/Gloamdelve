@@ -1,0 +1,83 @@
+# Light and air: every region with it and without it, then the three kinds of weather and light from spells.
+# Before: Tools\ue_atmosphere.py through the gate. Start: Tools\run_tour.ps1 -Tour v4_air -Limit 420
+# Look for: patterns of light on the floor (a1), beams, mist that is thinner at the hero, cold shadows and warm lamps.
+#   Foes, coral warnings and loot must stay the clearest things. *_old is the look before.
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Biome DrownedHalls
+ready 60
+wait 4
+Gloam.AirReport
+report
+shot a1_halls_new
+Gloam.Look.Air 0
+wait 1.5
+report
+shot a1_halls_old
+Gloam.Look.Air 1
+Gloam.Biome KelpGardens
+ready 60
+wait 4
+Gloam.AirReport
+shot a2_kelp_new
+Gloam.Look.Air 0
+wait 1.5
+shot a2_kelp_old
+Gloam.Look.Air 1
+Gloam.Biome BoilerDeeps
+ready 60
+wait 4
+Gloam.AirReport
+shot a3_boiler_new
+Gloam.Look.Air 0
+wait 1.5
+shot a3_boiler_old
+Gloam.Look.Air 1
+Gloam.Biome GlassReef
+ready 60
+wait 4
+Gloam.AirReport
+shot a4_reef
+Gloam.Biome StarVault
+ready 60
+wait 4
+Gloam.AirReport
+shot a5_star
+Gloam.Biome InkArchive
+ready 60
+wait 4
+Gloam.AirReport
+shot a6_ink
+Gloam.Biome FrostedPumps
+ready 60
+wait 4
+Gloam.AirReport
+shot a7_frost
+# --- Weather: a storm, a current, lamps that fail
+Gloam.AirTurn silt
+wait 11
+Gloam.AirReport
+report
+shot w1_silt
+Gloam.AirTurn
+wait 8
+Gloam.AirTurn current
+wait 11
+shot w2_current
+Gloam.AirTurn
+wait 8
+Gloam.AirTurn lamps
+wait 13
+shot w3_lamps_out
+Gloam.AirTurn
+wait 8
+# --- Light from spells
+Gloam.Mana
+Gloam.Swarm Siltling 8
+wait 0.5
+Gloam.Cast TidalRing
+wait 0.12
+shot s1_spell_light
+Gloam.AirReport
+report

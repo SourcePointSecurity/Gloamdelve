@@ -1,0 +1,68 @@
+# Frame time in real fights, not in a quiet spot: four floors and a boss, first at high, then at small.
+# Start: Tools\run_tour.ps1 -Tour fight_speed -Limit 420 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: the lines QUALITY level. The first hunt on each floor only warms up and its report is thrown away (it stands under "warm" in the log).
+ready 120
+Gloam.PlayAs Wizard 40
+Gloam.Learn 5
+Gloam.God
+Gloam.Quality high
+Gloam.Floor 8
+ready 60
+wait 4
+hunt 6
+Gloam.Quality report
+hunt 12
+Gloam.Quality report
+shot f8_high
+report
+Gloam.Floor 23
+ready 60
+wait 4
+hunt 6
+Gloam.Quality report
+hunt 12
+Gloam.Quality report
+shot f23_high
+report
+Gloam.Floor 38
+ready 60
+wait 4
+hunt 6
+Gloam.Quality report
+hunt 12
+Gloam.Quality report
+shot f38_high
+report
+Gloam.Floor 58
+ready 60
+wait 4
+hunt 6
+Gloam.Quality report
+hunt 12
+Gloam.Quality report
+shot f58_high
+report
+Gloam.Floor 45
+ready 60
+wait 4
+exit 14
+hunt 4
+Gloam.Quality report
+hunt 14
+Gloam.Quality report
+shot f45_boss
+report
+Gloam.Quality small
+wait 4
+hunt 4
+Gloam.Quality report
+hunt 12
+Gloam.Quality report
+Gloam.Floor 58
+ready 60
+wait 4
+hunt 6
+Gloam.Quality report
+hunt 12
+Gloam.Quality report
+report

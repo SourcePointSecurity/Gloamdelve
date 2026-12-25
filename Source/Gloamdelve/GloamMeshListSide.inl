@@ -1,0 +1,10 @@
+// Doors and side delves, round five. Included at the end of GloamMeshList.inl; see there what the columns mean.
+GLOAM_MESH(SM_Side_DoorLeaf, 14, 200, 270, Base, Box, Wood, Off)
+GLOAM_MESH(SM_Side_Gate, 30, 400, 280, Base, Box, Steel, Off)
+GLOAM_MESH(SM_Side_Press, 430, 430, 110, Base, Tube, Steel, Off)
+GLOAM_MESH(SM_Side_Pane, 388, 388, 6, Top, Box, Glass, Off)
+GLOAM_MESH(SM_Side_Hole, 388, 388, 3, Top, Box, Ink, Off)
+GLOAM_MESH(SM_Side_Water, 400, 400, 4, Top, Box, Water, Off)
+GLOAM_MESH(SM_Side_Well, 210, 210, 90, Base, Tube, Slate, Off)
+GLOAM_MESH(SM_Side_Purse, 28, 28, 30, Base, Ball, Leather, Off)
+GLOAM_MESH(SM_Side_Beam, 70, 200, 60, Centre, Box, Wood, Off)

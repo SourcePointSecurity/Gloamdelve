@@ -1,0 +1,50 @@
+# The three powers: standing, two of them at war on one floor, truce, hunters, helpers, commissions, the two new Free Hands.
+# Start: Tools\run_tour.ps1 -Tour v6_powers -Limit 540 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   w1 two groups fight each other, each in its colours; nobody idle for 5 s, over within 60 s, and the frame time under 12 ms.
+#      Side with one of them: +10 and -7, a chest at its room. Strike both: nothing.
+#   t1 with low 30 divers let him pass until he comes nearer than 2.5 m or strikes. h1 after a horn of 3 s three hunters.
+#   p1 three helpers for 24 s when his health is low, once in a descent. c1 the letter of a commission, its task in the corner.
+#   n1 Hook Man and Lamp Thief: the hook pulls, the thief takes light and runs. Neither may be a white or a black figure.
+ready 120
+Gloam.God
+Gloam.Powers
+Gloam.War brass low
+wait 2
+shot w1_war
+wait 12
+shot w2_war_later
+wait 25
+report
+Gloam.KillAll
+Gloam.Standing low 30
+Gloam.Floor 14
+ready 60
+Gloam.Powers
+shot t1_truce
+Gloam.Hunt brass
+wait 4
+shot h1_hunters
+Gloam.KillAll
+Gloam.Standing free 70
+Gloam.Help free
+wait 2
+shot p1_helpers
+Gloam.Standing low 60
+Gloam.Commission low
+wait 1.2
+shot c1_letters
+Gloam.Commission walk
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 1.5
+shot c2_read
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot c3_task
+Gloam.Commission done
+wait 1
+shot c4_done
+Gloam.Powers
+report

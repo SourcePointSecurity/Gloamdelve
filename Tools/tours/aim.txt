@@ -1,0 +1,33 @@
+# The right stick alone, then both sticks. Expected aim (x, y): up 0.71 0.71, right -0.71 0.71, down -0.71 -0.71, left 0.71 -0.71
+ready 120
+wait 1
+axis Gamepad_RightY 1
+wait 0.4
+report
+axis Gamepad_RightY 0
+axis Gamepad_RightX 1
+wait 0.4
+report
+axis Gamepad_RightX 0
+axis Gamepad_RightY -1
+wait 0.4
+report
+axis Gamepad_RightY 0
+axis Gamepad_RightX -1
+wait 0.4
+report
+calm
+wait 1
+# Walk down while aiming up: the aim must stay up.
+axis Gamepad_LeftY -1
+axis Gamepad_RightY 1
+wait 0.4
+report
+# The same with the trigger held, as in a fight.
+down Gamepad_RightTrigger
+axis Gamepad_RightTriggerAxis 1
+wait 0.6
+report
+shot a1_up_while_retreating
+calm
+wait 0.3

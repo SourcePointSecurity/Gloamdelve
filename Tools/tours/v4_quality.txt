@@ -1,0 +1,36 @@
+# Picture quality: the same place at the three levels, then automatic.
+# Start: Tools\run_tour.ps1 -Tour v4_quality -Limit 300 -Extra "-GloamAuto=8 -GloamSeed=1234"
+#   For the real thing add the size of the screen, since the cost follows it.
+# Look for in the log: three lines 'QUALITY level ...' with average and worst frame time, the card's time and memory. A line
+#   'Picture quality: r.Something does not exist' or 'can only change at start' means a line in DefaultScalability.ini is wrong.
+#   The pictures 0small, 1high and 2ultra show the same place. The last line of the tour says what automatic picked and why.
+# A level by hand is not begun when more than half of its memory is missing; the report then says for example "level High (wish Ultra)".
+ready 120
+Gloam.Peace 1
+Gloam.God
+calm
+Gloam.Quality small
+wait 8
+Gloam.Quality report
+wait 10
+Gloam.Quality report
+shot 0small
+Gloam.Quality high
+wait 8
+Gloam.Quality report
+wait 10
+Gloam.Quality report
+shot 1high
+Gloam.Quality ultra
+wait 8
+Gloam.Quality report
+wait 10
+Gloam.Quality report
+shot 2ultra
+Gloam.Look.Quality 0
+wait 4
+Gloam.Quality
+Gloam.Look.Quality 1
+Gloam.Quality auto
+wait 6
+Gloam.Quality

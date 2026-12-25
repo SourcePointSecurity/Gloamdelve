@@ -1,0 +1,71 @@
+# Trial of round four, 3.4 and 3.5: the same four foes each for itself, then as a group with a leader, then the answers to them.
+# Start: Tools\run_tour.ps1 -Tour v4_pack -Extra "-GloamAuto=22 -GloamSeed=1234"
+# Look for: g1, g2 the old way: all four come at once. g3 the leader is known by the high lamp and the burning line above him, the
+#   priest stands behind him and the hounds wait on the left and right. g4 they come from the sides once he is struck.
+#   g5 the hero has dodged by himself at the last moment: ring, bright hand, slow foes. g6 the bar under the health of the
+#   leader. g7 he stands open, stars above him. g8 after his fall the others stand still for two seconds,
+#   g9 then they fight as they always did.
+#   The log says "TRIAL pack" for each change of the group and "TRIAL guard" for each late dodge, answer and opened foe.
+ready 120
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.4
+calm
+# The old way.
+Gloam.Trial.Guard 0
+Gloam.Trial.Pack old
+wait 2.5
+shot g1_old_comes
+hunt 6
+shot g2_old_fight
+calm
+report
+Gloam.Trial.Pack clear
+wait 1
+# The new way: first watch them take their places.
+Gloam.Trial.Guard 1
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Trial.Pack
+wait 2.6
+shot g3_new_places
+hunt 5
+shot g4_new_sides
+calm
+# Let them come and dodge late.
+Gloam.Trial.DodgeForMe 3
+wait 4
+shot g5_late_dodge
+Gloam.Trial.Answer
+wait 0.25
+shot g5b_slow
+hunt 4
+calm
+Gloam.Trial.Bars 0.6
+wait 0.1
+shot g6_bar
+Gloam.Trial.Bars 1
+wait 0.4
+shot g7_open
+wait 1
+Gloam.Trial.Pack fell
+wait 1
+shot g8_leader_fell
+wait 1.6
+hunt 5
+shot g9_each_for_itself
+calm
+report
+Gloam.Trial.Pack clear
+wait 0.5
+# On a floor of their own accord.
+Gloam.Trial.Packs 1
+Gloam.Floor 14
+ready 60
+report
+Gloam.Trial.Packs 0
+Gloam.Trial.Guard 0
+wait 0.5

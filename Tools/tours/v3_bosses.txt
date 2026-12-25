@@ -1,0 +1,72 @@
+# The two new bosses: entrance, first fight, both changes of the arena, fall, and the bell home beside the hatch.
+# Start: Tools\run_tour.ps1 -Tour v3_bosses -Extra "-GloamAuto=4 -GloamSeed=1234"
+# Look for: b1/b2 the boss enters with its name on the screen and the hero stays unhurt meanwhile. The bar on top. c and d each show the
+#   room changed against the picture before. f the fall, g the hatch open with loot and the bell beside it. The hero cannot die here, and is weak on purpose, so that the boss lasts.
+#   If a picture b1/b2 shows no boss, the hero stood too far from the middle of the arena: say so.
+ready 120
+Gloam.Boss ChoirmasterEbb
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Goto exit
+wait 0.7
+shot b1_ebb_enters
+wait 1
+shot b1a_ebb_name
+wait 1
+hunt 5
+shot b1b_ebb_fight
+report
+Gloam.BossStage 1
+wait 1.6
+shot b1c_ebb_stage_two
+hunt 5
+shot b1c2_ebb_fight
+Gloam.BossStage 2
+wait 1.6
+shot b1d_ebb_stage_three
+hunt 5
+shot b1d2_ebb_fight
+report
+calm
+Gloam.KillAll
+wait 0.6
+shot b1f_ebb_falls
+wait 3
+Gloam.Goto exit
+wait 0.8
+shot b1g_ebb_hatch_and_bell
+report
+Gloam.Boss OrphanEngine
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Goto exit
+wait 0.7
+shot b2_orphan_enters
+wait 1
+shot b2a_orphan_name
+wait 1
+hunt 5
+shot b2b_orphan_fight
+report
+Gloam.BossStage 1
+wait 1.6
+shot b2c_orphan_stage_two
+hunt 5
+shot b2c2_orphan_fight
+Gloam.BossStage 2
+wait 1.6
+shot b2d_orphan_stage_three
+hunt 5
+shot b2d2_orphan_fight
+report
+calm
+Gloam.KillAll
+wait 0.6
+shot b2f_orphan_falls
+wait 3
+Gloam.Goto exit
+wait 0.8
+shot b2g_orphan_hatch_and_bell
+report

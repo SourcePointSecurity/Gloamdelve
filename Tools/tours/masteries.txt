@@ -1,0 +1,32 @@
+# Spends one mastery point with the pad.
+ready 120
+Gloam.God
+Gloam.Level 6
+wait 4
+Gloam.Sheet
+shot m1_points
+tap Gamepad_DPad_Right
+wait 0.6
+tap Gamepad_RightShoulder
+wait 0.6
+shot m2_board
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot m3_spent
+Gloam.Sheet
+tap Gamepad_FaceButton_Right
+wait 0.5
+Gloam.Goto shrine
+wait 1
+shot m4_shrine
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+shot m5_shrine_used
+report
+Gloam.Floor 8
+ready 60
+wait 1
+Gloam.Goto hazard
+wait 2.5
+shot m6_hazard
+report

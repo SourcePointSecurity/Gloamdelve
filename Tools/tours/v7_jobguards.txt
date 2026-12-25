@@ -1,0 +1,36 @@
+# A job that ended in trouble: its other half lies on a floor with three guards; felled, it can be taken, and waits at the Mooring.
+# Start: Tools\run_tour.ps1 -Tour v7_jobguards -Limit 300 -Extra "-GloamAuto=9 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   g1 a line says what lies here; the bundle with a dull light, three foes of one kind beside it, the first with a trait. No prompt yet.
+#   g2 after they fell: a warm light and the prompt "Take the other half". g3 the line that it lies at the Mooring.
+#   j1 on the page of jobs at the Mooring the whole pay is offered, and no line about guards.
+#   The log: COMPANY 3 guards of job ...; in the report the job stays "ends Trouble" until it is collected.
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Company.Guards
+wait 3
+Gloam.Company.Report
+Gloam.Company.Bundle
+wait 0.8
+shot g1_guards
+Gloam.Peace 0
+hunt 25
+Gloam.KillAll
+wait 1.5
+Gloam.Company.Bundle
+wait 0.8
+shot g2_ready
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot g3_taken
+Gloam.Mooring
+ready 60
+wait 2
+Gloam.Company.Page
+wait 1
+shot j1_page
+Gloam.Company.Report
+Gloam.Screen None
+report

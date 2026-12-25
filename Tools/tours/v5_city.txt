@@ -1,0 +1,200 @@
+# Bellglass City: streets, squares and shut doors, a street lamp, a falling pane, and all twelve kinds of houses.
+# Start: Tools\run_tour.ps1 -Tour v5_city -Limit 900 -Extra "-GloamAuto=8 -GloamSeed=1234"
+#   It loads a floor for each kind of house, so it takes as long as the tour of the rooms.
+# Look for: street_01 streets with fronts on both sides, no fog of another region. lamp_01 a dark lamp with the prompt at the bottom,
+#   lamp_02 the same one lit, with a warm ring on the ground of about 9 m; lamp_03 after a minute it is dark again.
+#   pane_01 a coral ring of 1.8 m and splinters in the air, nothing on the ground yet; pane_02 the pane is down, glass lies there;
+#   pane_03 (9 s later) the ground is clean. The hero stands outside the ring and loses no health.
+#   knock_01 a shut door or a wall with a window, prompt Knock; knock_02 a line of words at the top.
+#   h_*: walls, floor and light differ from house to house, the thing of the house stands whole on the ground, nothing hides the hero,
+#   and the prompt names what A does. *_used: a line of words, and the light is dimmer (not for the toy maker, who has three turns).
+#   'has nothing' is right for: ClockShop and ToyMaker without foes, Bath when unhurt, CountingHouse without filings.
+#   Gloam.City.Report must say 4 to 7 houses, twice as many shut doors, and never 'found no wall'.
+ready 120
+Gloam.Peace 1
+Gloam.God
+# --- Streets, lamps, panes, doors
+Gloam.City.Go Tailor 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+shot street_01
+Gloam.City.Pane 320
+wait 0.7
+shot pane_01
+wait 0.8
+shot pane_02
+wait 9
+shot pane_03
+Gloam.City.Knock
+wait 1
+shot knock_01
+Gloam.City.Knock now
+wait 0.6
+shot knock_02
+report
+# --- The twelve houses
+Gloam.City.House Tailor
+wait 1.2
+shot h_tailor
+Gloam.City.Use Tailor
+wait 0.8
+shot h_tailor_used
+Gloam.City.Go ClockShop 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House ClockShop
+wait 1.2
+shot h_clockshop
+Gloam.City.Use ClockShop
+wait 0.8
+shot h_clockshop_used
+Gloam.City.Go Bath 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House Bath
+wait 1.2
+shot h_bath
+Gloam.City.Use Bath
+wait 0.8
+shot h_bath_used
+Gloam.City.Go School 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House School
+wait 1.2
+shot h_school
+Gloam.City.Use School
+wait 0.8
+shot h_school_used
+Gloam.City.Go Bakery 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House Bakery
+wait 1.2
+shot h_bakery
+Gloam.City.Use Bakery
+wait 0.8
+shot h_bakery_used
+Gloam.City.Go Apothecary 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House Apothecary
+wait 1.2
+shot h_apothecary
+Gloam.City.Use Apothecary
+wait 0.8
+shot h_apothecary_used
+Gloam.City.Go HornMaker 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House HornMaker
+wait 1.2
+shot h_hornmaker
+Gloam.City.Use HornMaker
+wait 0.8
+shot h_hornmaker_used
+wait 3
+shot h_hornmaker_heard
+Gloam.City.Go PostOffice 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House PostOffice
+wait 1.2
+shot h_postoffice
+Gloam.City.Use PostOffice
+wait 0.8
+shot h_postoffice_used
+wait 1
+shot h_postoffice_parcels
+Gloam.City.Use PostOffice
+wait 0.8
+shot h_postoffice_signed
+Gloam.City.Go Glazier 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House Glazier
+wait 1.2
+shot h_glazier
+Gloam.City.Use Glazier
+wait 0.8
+shot h_glazier_used
+Gloam.City.Go CountingHouse 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House CountingHouse
+wait 1.2
+shot h_countinghouse
+Gloam.City.Use CountingHouse
+wait 0.8
+shot h_countinghouse_used
+Gloam.City.Go ToyMaker 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+Gloam.City.House ToyMaker
+wait 1.2
+shot h_toymaker
+Gloam.City.Use ToyMaker
+wait 0.8
+shot h_toymaker_used
+# --- Lamps: this floor of the city has them, where the state of the other one puts them out
+Gloam.City.Go Lamplighter 36
+ready 60
+Gloam.Condition CrackedBell
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.City.Report
+shot street_02
+Gloam.City.Lamp
+wait 1
+shot lamp_01
+Gloam.City.Lamp light
+wait 0.8
+shot lamp_02
+Gloam.City.House Lamplighter
+wait 1.2
+shot h_lamplighter
+Gloam.City.Use Lamplighter
+wait 0.8
+shot h_lamplighter_used
+wait 50
+Gloam.City.Lamp
+wait 1
+shot lamp_03
+report
+Gloam.Regions.Go off
+ready 60

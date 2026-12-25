@@ -1,0 +1,32 @@
+# From the title to a new hero, onto a floor, and back to the title, with the pad alone.
+# Start: Tools\run_tour.ps1 -Tour title -Limit 300 -Extra "-GloamSeed=1234"
+wait 5
+report
+shot t1_title
+tap Gamepad_FaceButton_Bottom
+wait 1
+report
+shot t2_after_a
+tap Gamepad_FaceButton_Bottom
+wait 1
+report
+shot t3_after_a
+tap Gamepad_FaceButton_Bottom
+wait 1
+report
+shot t4_after_a
+ready 40
+wait 1.5
+report
+tap Gamepad_Special_Right
+wait 0.6
+tap Gamepad_DPad_Up
+wait 0.3
+shot t5_leave
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot t5_question
+tap Gamepad_FaceButton_Bottom
+wait 4
+report
+shot t6_title_again

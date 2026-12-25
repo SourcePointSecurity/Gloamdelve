@@ -1,0 +1,56 @@
+# The Ink Archive (floors 26 to 30): how it looks, its hazard, and hunting on two of its floors.
+# Start: Tools\run_tour.ps1 -Tour v3_ink -Extra "-GloamAuto=26 -GloamSeed=1234"
+# Look for: shelves, paper and ink in the light of desk lamps. i03 a hand of ink comes out of the stain and holds the hero.
+#   Foes and the hero must stand out from the ground in every picture. The name of the region is on the banner of the first one.
+ready 120
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+wait 1.2
+shot i01_arrive
+wait 2
+shot i02_start_room
+report
+Gloam.Peace 1
+Gloam.Goto hazard
+wait 0.8
+shot i03a_hand_waits
+axis Gamepad_LeftY 1
+wait 0.8
+calm
+wait 0.4
+shot i03b_hand
+wait 1.2
+shot i03c_hand_later
+wait 2.5
+shot i03d_hand_again
+report
+Gloam.Peace 0
+hunt 8
+shot i04_hunt
+hunt 8
+shot i05_hunt
+calm
+report
+Gloam.Floor 28
+ready 60
+Gloam.God
+Gloam.Mana
+wait 1.5
+shot i06_second_floor
+hunt 8
+shot i07_hunt
+hunt 6
+shot i08_hunt
+calm
+Gloam.Reveal
+wait 0.3
+Gloam.UiMap
+wait 0.5
+shot i09_map
+Gloam.UiMap
+report
+Gloam.Goto exit
+wait 0.8
+shot i10_hatch
+report

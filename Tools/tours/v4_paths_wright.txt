@@ -1,0 +1,300 @@
+# Skill paths of the Clockwright, all sixteen, one after another. BrassUsher and RustBoar stand at peace and only take blows.
+# Start: Tools\run_tour.ps1 -Tour v4_paths_wright -Limit 420 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for:
+#   a1 Signal Rivet: a mark on one foe, and the old turrets all shoot at it. a2 Hot Handful: a short fan of rivets.
+#   b1 Shoulder Turret: the gun sits at the right shoulder. b2 it has gone with the hero and shoots. b3 Mortar: the shell is high
+#   in the air over a ring on the floor. b4 burst and burning ground.
+#   c1 Gnawers: mice run. c2 they hang on the large foe. c3 Parade: a ring of mice that wait. c4 they run at foes that came near.
+#   d1 Live Belt: two or three lines from the posts to the hero, d2 and they move with him through the foes.
+#   d3 Storm Jar: the ball is still small. d4 it is large and sparks. d5 the burst after the second press.
+#   e1 One Great Turn: one turret steams and shoots much faster. e2 it breaks with a bang, and another one stands there.
+#   e3 Wind the Maker: the turrets stand still, steam from the hero's hand. e4 they work again.
+#   f1 Standing Guard: the engine between hero and foes, the foes look at it. f2 Wound to Run: in the middle of the run.
+#   f3 the small foes were carried along.
+#   g1 Turned Pole: everybody is pushed outward. g2 the last push. g3 Heart of Iron: the magnet sits in one foe, others come to it.
+#   h1 Fixed Sky: the planets stay where they were set though the hero has left. h2 they fall at the end.
+#   h3 Thrown Planets: they circle the hero. h4 one is in the air, h5 the last one, larger.
+#   The log has a line 'Gloam.Trial.PathMeter' for the old rivet and its two paths. The count of 'old lances' means nothing here.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Clockwright 60
+wait 1.5
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.4
+calm
+# --- Rivet Shot: the old way, then both paths against one foe
+Gloam.Trial.Path RivetShot 0
+Gloam.Trial.Paths 1
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Trial.PathMeter 6
+down Gamepad_RightTrigger
+wait 6.2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path RivetShot 1
+Gloam.Swarm RustBoar 3
+wait 0.6
+Gloam.Cast SpitterTurret
+wait 0.7
+Gloam.Cast SpitterTurret
+wait 0.7
+Gloam.Trial.PathMeter 6
+down Gamepad_RightTrigger
+wait 1.2
+shot a1_signal
+wait 5
+up Gamepad_RightTrigger
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path RivetShot 2
+Gloam.Swarm RustBoar 3
+axis Gamepad_LeftY 1
+wait 0.8
+axis Gamepad_LeftY 0
+Gloam.Trial.PathMeter 6
+down Gamepad_RightTrigger
+wait 0.4
+shot a2_handful
+wait 5.8
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 2
+# --- Spitter Turret
+Gloam.Trial.Path RivetShot 0
+Gloam.Trial.Path SpitterTurret 1
+Gloam.Swarm BrassUsher 4
+wait 0.6
+Gloam.Cast SpitterTurret
+wait 1
+shot b1_shoulder
+axis Gamepad_LeftX 1
+wait 0.8
+shot b2_shoulder_moved
+calm
+Gloam.Machines
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path SpitterTurret 2
+axis Gamepad_RightY 1
+wait 0.3
+Gloam.Swarm BrassUsher 5
+wait 0.6
+Gloam.Cast SpitterTurret
+wait 1.1
+shot b3_mortar_flight
+wait 0.6
+shot b4_mortar_burst
+wait 3
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+# --- Clockwork Mice
+Gloam.Trial.Path SpitterTurret 0
+Gloam.Trial.Path ClockworkMice 1
+Gloam.Swarm RustBoar 1
+wait 0.6
+Gloam.Cast ClockworkMice
+wait 0.6
+shot c1_gnawers_run
+wait 1.2
+shot c2_gnawers_bite
+wait 2
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path ClockworkMice 2
+Gloam.Cast ClockworkMice
+wait 0.9
+shot c3_parade_waits
+Gloam.Swarm BrassUsher 4
+wait 0.4
+axis Gamepad_LeftY 1
+wait 0.5
+calm
+Gloam.Cast ClockworkMice
+wait 0.6
+shot c4_parade_runs
+wait 2
+Gloam.KillAll
+wait 2
+# --- Coil Post: Live Belt, then Storm Jar let go with the button of the skill
+Gloam.Trial.Path ClockworkMice 0
+Gloam.Trial.Path CoilPost 1
+axis Gamepad_RightY 1
+wait 0.3
+Gloam.Cast CoilPost
+wait 0.7
+axis Gamepad_LeftX 1
+wait 0.7
+calm
+Gloam.Cast CoilPost
+wait 0.7
+Gloam.Swarm BrassUsher 5
+wait 0.6
+shot d1_belt
+axis Gamepad_LeftX -1
+wait 0.6
+shot d2_belt_moved
+calm
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path CoilPost 2
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 5
+axis Gamepad_LeftY 1
+wait 0.8
+calm
+Gloam.Cast CoilPost
+wait 0.9
+shot d3_jar_small
+wait 3
+shot d4_jar_filled
+tap Gamepad_RightShoulder
+wait 0.12
+shot d5_jar_burst
+report
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+# --- Overwind
+Gloam.Trial.Path CoilPost 0
+Gloam.Trial.Path Overwind 1
+Gloam.Swarm RustBoar 4
+wait 0.4
+Gloam.Cast SpitterTurret
+wait 0.8
+Gloam.Cast Overwind
+wait 1.2
+shot e1_great_turn
+wait 5.7
+shot e2_great_turn_bang
+wait 1
+Gloam.Machines
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path Overwind 2
+axis Gamepad_RightY 1
+wait 0.3
+Gloam.Swarm RustBoar 4
+Gloam.Cast SpitterTurret
+wait 0.8
+Gloam.Cast SpitterTurret
+wait 0.8
+Gloam.Cast Overwind
+wait 0.6
+down Gamepad_RightTrigger
+wait 1
+shot e3_maker
+wait 6.6
+shot e4_maker_over
+up Gamepad_RightTrigger
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+# --- Walking Engine. Peace ends for the guard: foes shall turn to it
+Gloam.Trial.Path Overwind 0
+Gloam.Trial.Path WalkingEngine 1
+Gloam.Peace 0
+Gloam.Swarm BrassUsher 4
+wait 0.4
+Gloam.Cast WalkingEngine
+wait 3
+shot f1_guard
+report
+Gloam.Peace 1
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path WalkingEngine 2
+axis Gamepad_RightY 1
+wait 0.3
+Gloam.Swarm BrassUsher 5
+wait 0.4
+Gloam.Cast WalkingEngine
+wait 1.6
+Gloam.Cast WalkingEngine
+wait 0.75
+shot f2_run
+wait 0.8
+shot f3_run_over
+Gloam.Machines fold
+Gloam.KillAll
+wait 2
+# --- Magnet Crank
+Gloam.Trial.Path WalkingEngine 0
+Gloam.Trial.Path MagnetCrank 1
+Gloam.Swarm BrassUsher 6
+wait 0.6
+Gloam.Cast MagnetCrank
+wait 1.2
+shot g1_pole
+wait 3.4
+shot g2_pole_last
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path MagnetCrank 2
+axis Gamepad_RightY 1
+wait 0.3
+Gloam.Swarm RustBoar 1
+Gloam.Swarm BrassUsher 5
+wait 0.6
+Gloam.Cast MagnetCrank
+wait 1.8
+shot g3_heart
+wait 4
+Gloam.KillAll
+wait 2
+# --- Great Orrery
+Gloam.Trial.Path MagnetCrank 0
+Gloam.Trial.Path GreatOrrery 1
+Gloam.Swarm BrassUsher 5
+axis Gamepad_LeftY 1
+wait 0.8
+axis Gamepad_LeftY 0
+Gloam.Cast GreatOrrery
+wait 1
+axis Gamepad_LeftX 1
+wait 0.9
+shot h1_sky_stays
+calm
+wait 9.2
+shot h2_sky_falls
+wait 1
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path GreatOrrery 2
+axis Gamepad_RightY 1
+wait 0.3
+Gloam.Swarm RustBoar 4
+wait 0.4
+Gloam.Cast GreatOrrery
+wait 1.1
+shot h3_thrown_circle
+Gloam.Cast GreatOrrery
+wait 0.6
+shot h4_thrown_first
+Gloam.Cast GreatOrrery
+wait 0.7
+Gloam.Cast GreatOrrery
+wait 0.7
+Gloam.Cast GreatOrrery
+wait 0.7
+Gloam.Cast GreatOrrery
+wait 0.75
+shot h5_thrown_last
+wait 1
+report
+calm
+Gloam.KillAll
+wait 1

@@ -1,0 +1,201 @@
+# Bellglass Town and The Sleeper: both regions, their four hazards, all eight rooms, the breath and the two floor shapes.
+# Start: Tools\run_tour.ps1 -Tour v4b_regions -Limit 600 -Extra "-GloamAuto=8 -GloamSeed=1234"
+#   It loads a floor for each room, so it takes a little longer than the other tours.
+# Look for: town_01 and sleeper_01 differ at a glance from each other and from every older region: walls, floor, fog and lamps.
+#   tram_01 a coral band as wide as the tram on the whole rail; tram_02 the tram itself, no longer than its rail, and nobody stands in it.
+#   leak_01 a coral circle under drops; leak_02 water from above; leak_03 a blue puddle. gulp_01 the folds rise inside a coral circle;
+#   gulp_02 shut. sour_01 a green pool round the spring, never coral. breath_01 dust flies one way and the lamps are brighter; breath_02 the other way.
+#   r_*: the thing stands whole on the floor with the hero before it, and the prompt at the bottom names what A does; *_used shows a
+#   change. The log says 'Rooms: Name(0)' before and another number after it was used. Gloam.Regions.Report must not say 'is missing'.
+#   behind_*: the tall thing has sunk or become glass, so the hero can be seen behind it.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.Regions.Where 31
+# --- Bellglass Town
+Gloam.Regions.Go town 36
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot town_01
+Gloam.Regions.Report
+Gloam.Regions.Hazard tram
+wait 0.8
+shot tram_01
+wait 0.8
+shot tram_02
+wait 2
+Gloam.Regions.Hazard leak
+wait 0.5
+shot leak_01
+wait 0.2
+shot leak_02
+wait 1.5
+shot leak_03
+report
+# Carousel
+Gloam.Regions.Room Carousel
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+wait 1
+shot r_carousel
+Gloam.Regions.Use now
+wait 3
+shot r_carousel_used
+Gloam.Regions.Use
+# ClockTower
+Gloam.Regions.Room ClockTower
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+wait 1
+shot r_clocktower
+Gloam.Regions.Use now
+wait 0.6
+shot r_clocktower_used
+Gloam.Regions.Use
+# PostTubes
+Gloam.Regions.Room PostTubes
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+wait 1
+shot r_posttubes
+Gloam.Regions.Use now
+wait 1.2
+shot r_posttubes_used
+Gloam.Regions.Use
+# TinOrchestra
+Gloam.Regions.Room TinOrchestra
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+wait 1
+shot r_orchestra
+Gloam.Regions.Use now
+wait 3
+shot r_orchestra_used
+Gloam.Regions.Use
+# --- The Sleeper
+Gloam.Regions.Go sleeper 41
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot sleeper_01
+Gloam.Regions.Report
+Gloam.Regions.Breath
+wait 2
+shot breath_01
+wait 3
+Gloam.Regions.Breath
+wait 2
+shot breath_02
+Gloam.Regions.Hazard gulp
+wait 0.9
+shot gulp_01
+wait 0.5
+shot gulp_02
+Gloam.Regions.Hazard sour
+wait 2.6
+shot sour_01
+report
+# SleepingHeart
+Gloam.Regions.Room SleepingHeart
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+wait 1
+shot r_heart
+Gloam.Regions.Use now
+wait 0.3
+shot r_heart_used
+Gloam.Regions.Use
+# NerveHarp
+Gloam.Regions.Room NerveHarp
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+wait 1
+shot r_harp
+Gloam.Regions.Use now
+wait 1.2
+shot r_harp_used
+Gloam.Regions.Use
+# SwallowedFerry
+Gloam.Regions.Room SwallowedFerry
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+wait 1
+shot r_ferry
+Gloam.Regions.Use now
+wait 2
+shot r_ferry_used
+Gloam.Regions.Use
+# DreamPool
+Gloam.Regions.Room DreamPool
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+wait 1
+shot r_dreampool
+Gloam.Regions.Use now
+wait 2
+shot r_dreampool_used
+Gloam.Regions.Use
+# The hero behind a tall thing: up the screen from it, past its side
+Gloam.Regions.Room ClockTower
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Regions.Use
+axis Gamepad_LeftX 0.7
+axis Gamepad_LeftY 0.4
+wait 0.8
+axis Gamepad_LeftX -0.35
+axis Gamepad_LeftY 1
+wait 0.8
+calm
+wait 0.8
+shot behind_clocktower
+# --- The two floor shapes, with their names under the title
+Gloam.Trial.Shapes 3
+Gloam.Regions.Go town 37
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot shape_quarter
+Gloam.Regions.Report
+Gloam.Trial.Shapes 2
+Gloam.Regions.Go sleeper 42
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot shape_longcut
+Gloam.Regions.Report
+Gloam.Trial.Shapes 1
+Gloam.Regions.Go off
+ready 60
+report

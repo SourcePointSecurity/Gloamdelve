@@ -1,0 +1,20 @@
+# A first start as a player has it: title, the hero who played last, the harbor, a while there, and nothing missing when the cover opens.
+# Needs a saved hero (title.txt makes one); without one it stops at the page for a new hero.
+# Start: Tools\run_tour.ps1 -Tour v1_start -Packaged -Limit 300 -Extra "-GloamSeed=1234"
+#   For a real first start delete the driver's cache before it: %LOCALAPPDATA%\NVIDIA\DXCache (AMD: %LOCALAPPDATA%\AMD\DxCache) and
+#   D3DSCache in %LOCALAPPDATA%. Those folders are only copies; every game makes its own again.
+# Look for: s1_cover the lantern turns, below the line a smaller one names the share, if there is still something to wait for.
+#   s2_open the hero and the whole floor are there in the first picture. In the log: "ARRIVE waited", never "gave up"; "read ahead" above 0,
+#   because the title read the harbor. After the time at the harbor "ahead: <region>" has things.
+wait 12
+Gloam.Arrive.Report
+tap Gamepad_FaceButton_Bottom
+wait 1.5
+shot s1_cover
+ready 120
+shot s2_open
+wait 3
+shot s3_after_a_while
+wait 20
+Gloam.Arrive.Report
+report

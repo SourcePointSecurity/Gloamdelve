@@ -1,0 +1,67 @@
+# Walks through all regions and fights a little, so that the graphics card's pipelines are bound once and can be recorded.
+# Not a test. Tools\pipelines.ps1 plays it in the packaged Development game with -logpso; the last lines write the recording.
+ready 180
+Gloam.Peace 0
+Gloam.God
+hunt 25
+Gloam.Biome KelpGardens
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome BoilerDeeps
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome GlassReef
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome StarVault
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome InkArchive
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome FrostedPumps
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome Town
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome Maw
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome Salt
+wait 1
+ready 90
+Gloam.God
+hunt 25
+Gloam.Biome Rootwell
+wait 1
+ready 90
+Gloam.God
+hunt 25
+# The pages, whose pipelines belong to no thing in the world
+tap Gamepad_Special_Right
+wait 2
+tap Gamepad_FaceButton_Right
+wait 1
+tap Gamepad_Special_Left
+wait 2
+tap Gamepad_FaceButton_Right
+wait 1
+r.ShaderPipelineCache.Save
+wait 10

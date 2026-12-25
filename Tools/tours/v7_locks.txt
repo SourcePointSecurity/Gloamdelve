@@ -1,0 +1,49 @@
+# Locks, picked from beginning to end by a hand of the game's own (Gloam.Place.Hand): first tries at every size, then one at a real place.
+# Start: Tools\run_tour.ps1 -Tour v7_locks -Limit 300 -Extra "-GloamAuto=11 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   The log: LOCK open after so many seconds, four times, and once LOCK lost. The hand of the tour takes about 1.5 to 2 s for a catch.
+#   d1 the dial with one catch set and the light narrow at the next. d2 four catches, two of them set. d3 three misses: it jams.
+#   r1 a place of this floor with a lock, if the seed has one: prompt; r2 its dial; r3 after it: open, and what it gave.
+#   n1 the hero walks away in the middle: "Left as it was", and the stick moves him again.
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Place.Hand 60
+Gloam.Place trylock 0
+wait 3
+shot d1_two
+wait 7
+Gloam.Place trylock 1
+wait 10
+Gloam.Place trylock 2
+wait 4
+shot d2_four
+wait 9
+Gloam.Place.Hand 140
+Gloam.Place trylock 3
+wait 9
+Gloam.Place.Hand -140
+Gloam.Place trylock 2
+wait 2.5
+shot d3_misses
+wait 6
+Gloam.Place.Hand 60
+Gloam.Trade Locks 40
+Gloam.Trade
+Gloam.Place lock
+wait 1
+shot r1_place
+tap Gamepad_FaceButton_Bottom
+wait 3
+shot r2_dial
+wait 10
+shot r3_after
+Gloam.Place trylock 2
+wait 1.5
+axis Gamepad_LeftY 1
+wait 0.6
+axis Gamepad_LeftY 0
+wait 0.3
+shot n1_left
+report

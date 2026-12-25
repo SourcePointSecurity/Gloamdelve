@@ -1,0 +1,22 @@
+# The smuggler's cart on floors with levels, where the hatch may lie on another one: it goes to the way that leads there.
+# Start: Tools\run_tour.ps1 -Tour v8_cart_levels -Limit 500 -Extra "-GloamAuto=34 -GloamSeed=1653232154"
+# Look for: c1 the cart, c2 the line at the edge names the hatch or the way to the next level, never nothing. The log must not say
+#   "The smuggler finds no way to the hatch".
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Event Smuggler
+wait 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Levels.Report
+Gloam.Goto event
+wait 1.5
+shot c1_cart
+tap Gamepad_FaceButton_Bottom
+wait 1.5
+shot c2_goes
+wait 6
+shot c3_on_the_way
+report

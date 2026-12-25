@@ -1,0 +1,67 @@
+# The sixty weapon shapes of round four in eight pairs of hands, class by class.
+# Start: Tools\run_tour.ps1 -Tour v4b_arms -Limit 300 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: nothing floats beside the hand, no blade or shield runs through the body, metal and stones in the colour of the rarity.
+ready 120
+Gloam.Peace 1
+Gloam.God
+wait 1
+axis Gamepad_RightY 1
+wait 0.5
+calm
+Gloam.Arms 1 Plain Plain
+wait 2.5
+shot wizard_plain
+Gloam.Arms 1 Fine Moonlit
+wait 2.5
+shot wizard_fine
+wait 2.0
+shot wizard_acting
+Gloam.Arms 1 Wondrous Abyssal
+wait 2.5
+shot wizard_wondrous
+Gloam.Arms 2 Plain Plain
+wait 2.5
+shot warden_plain
+Gloam.Arms 2 Fine Moonlit
+wait 2.5
+shot warden_fine
+wait 2.0
+shot warden_acting
+Gloam.Arms 2 Wondrous Abyssal
+wait 2.5
+shot warden_wondrous
+Gloam.Arms 3 Plain Plain
+wait 2.5
+shot harrier_plain
+Gloam.Arms 3 Fine Moonlit
+wait 2.5
+shot harrier_fine
+wait 2.0
+shot harrier_acting
+Gloam.Arms 3 Wondrous Abyssal
+wait 2.5
+shot harrier_wondrous
+Gloam.Arms 4 Plain Plain
+wait 2.5
+shot wick_plain
+Gloam.Arms 4 Fine Moonlit
+wait 2.5
+shot wick_fine
+wait 2.0
+shot wick_acting
+Gloam.Arms 4 Wondrous Abyssal
+wait 2.5
+shot wick_wondrous
+Gloam.Arms 5 Plain Plain
+wait 2.5
+shot wright_plain
+Gloam.Arms 5 Fine Moonlit
+wait 2.5
+shot wright_fine
+wait 2.0
+shot wright_acting
+Gloam.Arms 5 Wondrous Abyssal
+wait 2.5
+shot wright_wondrous
+Gloam.Arms 0
+report

@@ -1,0 +1,140 @@
+# Fishing (5-G6) and its leaf in the travel book (5-H2): a still pool below, a whole catch, the line that hums and runs, the odd things,
+# bait, the sea at the dock, the wall of fish at the museum.
+# Start: Tools\run_tour.ps1 -Tour v5_fishing -Limit 540 -Extra "-GloamAuto=6 -GloamSeed=1234"
+# The hero of a tour is never saved. Gloam.Fishing.Report writes lines FISHING into the log: what lies in the pool, and what may bite.
+# Look for:
+#   p1 a pool of dark water in a ring of stones beside a wall, a bucket, the prompt "Cast a line (3 left)". Nothing stands in the pool, and he can walk past it.
+#   p2 the rod in his hand, a small red float over the water, bubbles where something stirs, words at the right: push the stick, let it go.
+#   p3 the line goes from the tip of the rod to the float. p4 a ring on the water, the float is under, "RT! Now!" (or the key of the desk).
+#   p5 and p6 the bar under the words is the strain; the rod bends with it, the float comes nearer. p7 a fish in his hands, a line with name and weight.
+#   p8 the pad: the stick is pushed and let go, and the line flies. B, and he walks again (p9: he stands somewhere else than in p8).
+#   o1 a lens on the shore. o2 a chest beside the pool. o3 a coral circle on the shore a second before, o4 the eel stands there, and he has his buttons.
+#   b1 a fish lies on the ground, green motes over it. The line at the edge says that something lifts its nose. b2 the same place later: somebody may eat.
+#   k1 the leaf: thirty rows, unknown ones pale with a question mark. k2 a kind with its facts; at the bottom "Lay one out as bait". No text leaves its box.
+#   h1 he stands at the rail and fishes in the sea, words at the right at the harbour too. h2 a catch.
+#   w1 the wall beside the museum, still empty. w2 fish in rows on it, the gaps are those that are missing.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.PlayAs Wizard 45
+wait 1
+Gloam.Below.Weather None
+Gloam.Below.Light Roof
+Gloam.Below.Journey Walk
+Gloam.Fishing.Force 1
+Gloam.Biome KelpGardens
+Gloam.Floor 17
+ready 60
+wait 1
+# --- A pool below, a whole catch
+Gloam.Fishing.Go
+wait 1.2
+Gloam.Fishing.Report
+shot p1_pool
+Gloam.Fishing.Auto 1
+wait 0.4
+shot p2_aim
+wait 2.6
+shot p3_line
+wait 2.6
+shot p4_bite
+wait 2.5
+shot p5_pull
+wait 3
+shot p6_pull_more
+wait 4
+shot p7_later
+wait 14
+# --- With the pad
+Gloam.Fishing.Auto 0
+Gloam.Fishing.Refill
+wait 1
+tap Gamepad_FaceButton_Right
+wait 1.2
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+axis Gamepad_LeftY 1
+wait 0.5
+calm
+wait 0.4
+shot p8_cast_by_hand
+tap Gamepad_FaceButton_Right
+wait 1.2
+axis Gamepad_LeftX 1
+wait 0.8
+calm
+shot p9_walks_again
+# --- No fish
+Gloam.Fishing.Go
+Gloam.Fishing.Refill
+Gloam.Fishing.Odd lens
+Gloam.Fishing.Auto 1
+wait 26
+shot o1_lens
+Gloam.Fishing.Auto 0
+tap Gamepad_FaceButton_Right
+wait 1.5
+Gloam.Fishing.Go
+Gloam.Fishing.Refill
+Gloam.Fishing.Odd chest
+Gloam.Fishing.Auto 1
+wait 22
+shot o2_chest
+Gloam.Fishing.Auto 0
+tap Gamepad_FaceButton_Right
+wait 1.5
+Gloam.Fishing.Go
+Gloam.Fishing.Refill
+Gloam.Fishing.Odd eel
+Gloam.Fishing.Auto 1
+wait 15
+shot o3_eel_soon
+wait 2
+shot o3b_eel_soon
+wait 4
+shot o4_eel
+Gloam.KillAll
+wait 1
+# --- The book, and bait
+Gloam.Fishing.Fill 18
+Gloam.Watches.Book 1
+wait 0.8
+shot k1_leaf
+tap Gamepad_DPad_Down
+wait 0.3
+tap Gamepad_DPad_Down
+wait 0.6
+shot k2_kind
+tap Gamepad_FaceButton_Right
+wait 1
+Gloam.Fishing.Bait
+wait 0.8
+shot b1_bait
+wait 14
+shot b2_who_comes
+# --- The sea at the dock
+Gloam.Harbour.Stage Museum 1 seen
+Gloam.Mooring
+ready 60
+wait 2
+Gloam.Fishing.Go
+wait 1
+Gloam.Fishing.Report
+Gloam.Fishing.Auto 1
+wait 9
+shot h1_dock
+wait 9
+shot h2_catch
+Gloam.Fishing.Auto 0
+wait 1
+tap Gamepad_FaceButton_Right
+wait 1.5
+# --- The wall
+Gloam.Fishing.Wall
+wait 1.5
+shot w1_wall
+tap Gamepad_FaceButton_Bottom
+wait 1.5
+shot w2_wall_full
+Gloam.Fishing.Force 0
+report

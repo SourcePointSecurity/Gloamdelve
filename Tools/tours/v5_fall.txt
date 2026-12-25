@@ -1,0 +1,96 @@
+# The falling floor, the Long Walker and a shoal passing through.
+# Start: Tools\run_tour.ps1 -Tour v5_fall -Limit 600 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: fall_01 a platform over the deep, the line at the top counts the seconds to look round. fall_02 a fork: a straight way and one
+#   that goes round over the deep. fall_03 a prize beside the slower way. fall_04 slabs shake and drop, their rims and lamps with them,
+#   and nothing is left hanging in the air. fall_05 the hero was caught: about a fifth of his health is gone (FALL hero in the log) and he
+#   stands before the edge. fall_06 only the platform with the hatch is left; what lay on the floor lies round the hatch.
+#   walk_01 a dark round that grows inside the usual mark. walk_02 the leg stands in it, dust and a broken crate or none. walk_03 the
+#   shut cellar, a flat place with a little light; walk_04 it is open, with loot round it. walk_05 health fell by six tenths. shoal_01 the animals run past, shoal_02 the hunter
+#   behind them, shoal_03 their hole with its find. The log says 'hole found' and 'hunter came' at the end.
+ready 120
+Gloam.Peace 1
+# --- The falling floor
+Gloam.Fall.Go 12
+ready 60
+Gloam.Peace 1
+wait 1
+shot fall_01_look_round
+Gloam.Fall.Report
+Gloam.Fall.Put 0
+wait 0.5
+shot fall_02_fork
+Gloam.Fall.Put 0 round
+wait 0.6
+shot fall_03_prize
+Gloam.Fall.Put 1 round
+wait 0.6
+shot fall_03b_prize
+Gloam.Fall.Put 1
+Gloam.Fall.Near 1.6
+wait 0.9
+shot fall_04_edge
+wait 0.6
+shot fall_04b_falling
+wait 1.2
+shot fall_05_caught
+Gloam.Fall.Report
+report
+Gloam.Fall.Skip 100
+wait 3
+shot fall_06_last_platform
+Gloam.Fall.Report
+Gloam.Fall.Off
+# --- The Long Walker, on the Salt Stair, which is always under open sky
+Gloam.Trial.Levels 0
+Gloam.Fall.Walker 0
+Gloam.Regions.Go salt 36
+ready 60
+Gloam.Peace 1
+wait 1
+Gloam.Fall.Report
+Gloam.Fall.Call
+wait 3
+Gloam.Fall.Foot
+wait 1.3
+shot walk_01_shadow
+wait 0.85
+shot walk_02_foot
+wait 0.6
+report
+Gloam.God
+Gloam.Fall.Foot under
+wait 2.4
+shot walk_05_trodden
+Gloam.Fall.Report
+Gloam.Fall.Foot cellar
+wait 0.3
+shot walk_03_cellar_shut
+wait 2.1
+shot walk_04_cellar_open
+wait 2
+Gloam.Fall.Report
+Gloam.Fall.Off
+Gloam.Trial.Levels 1
+Gloam.Regions.Go off
+ready 60
+# --- A shoal
+Gloam.Fall.Shoal 14
+ready 60
+Gloam.God
+wait 1
+Gloam.Fall.Call
+wait 12
+Gloam.Fall.Beside
+wait 1.5
+shot shoal_01_running
+Gloam.Fall.Report
+wait 9
+shot shoal_02_hunter
+Gloam.Fall.Report
+report
+wait 19
+Gloam.Fall.Beside hole
+wait 1.5
+shot shoal_03_hole
+Gloam.Fall.Report
+Gloam.Fall.Off

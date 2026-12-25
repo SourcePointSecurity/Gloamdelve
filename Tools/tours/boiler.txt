@@ -1,0 +1,15 @@
+ready 120
+Gloam.God
+Gloam.Biome BoilerDeeps
+ready 60
+wait 4
+report
+wait 4
+report
+hunt 9
+report
+stat gpu
+wait 2
+ProfileGPU
+wait 3
+report

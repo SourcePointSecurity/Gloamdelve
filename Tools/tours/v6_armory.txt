@@ -1,0 +1,373 @@
+# Every weapon and off-hand of the great armoury on a hero: standing and in the blow, then the satchel with its picture.
+# Start: Tools\run_tour.ps1 -Tour v6_armory -Limit 600 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for: each has a shape of its own in the hand, gripped where the hand is, nothing gray, nothing floating. The satchel shows a picture of its own for each.
+ready 120
+Gloam.PlayAs Wizard 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold Spyglass 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_Spyglass
+Gloam.Arms.Hold StarDisc 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_StarDisc
+Gloam.Arms.Hold JarOfEels 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_JarOfEels
+Gloam.Arms.Hold EmberBox 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_EmberBox
+Gloam.Arms.Hold MoonCandle 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_MoonCandle
+Gloam.Arms.Hold DriftCrook 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_DriftCrook
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_DriftCrook
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold SoundingPole 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_SoundingPole
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_SoundingPole
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold SwingLamp 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_SwingLamp
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_SwingLamp
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold FogCenser 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_FogCenser
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_FogCenser
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold BeaconFlail 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_BeaconFlail
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_BeaconFlail
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold DeckBell 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_DeckBell
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_DeckBell
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold TideGong 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_TideGong
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_TideGong
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold WaterHarp 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_WaterHarp
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_WaterHarp
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Screen Satchel
+wait 1
+shot satchel_Wizard
+Gloam.Screen None
+wait 0.3
+Gloam.PlayAs Harrier 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold StormWhistle 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_StormWhistle
+Gloam.Arms.Hold SpareBlade 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_SpareBlade
+Gloam.Arms.Hold PowderHorn 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_PowderHorn
+Gloam.Arms.Hold BoatPike 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_BoatPike
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_BoatPike
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold HeronLance 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_HeronLance
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_HeronLance
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold EelFork 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_EelFork
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_EelFork
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold SignalPole 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_SignalPole
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_SignalPole
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold RibBow 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_RibBow
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_RibBow
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold HarpBow 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_HarpBow
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_HarpBow
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold BellowsGun 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_BellowsGun
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_BellowsGun
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold LongGaff 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_LongGaff
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_LongGaff
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold WeightedNet 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_WeightedNet
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_WeightedNet
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Screen Satchel
+wait 1
+shot satchel_Harrier
+Gloam.Screen None
+wait 0.3
+Gloam.PlayAs Bellwarden 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold HatchDoor 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_HatchDoor
+Gloam.Arms.Hold MirrorPlate 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_MirrorPlate
+Gloam.Arms.Hold PsalmSlate 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_PsalmSlate
+Gloam.Arms.Hold PileDriver 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_PileDriver
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_PileDriver
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold MooringStone 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_MooringStone
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_MooringStone
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold GrapnelChain 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_GrapnelChain
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_GrapnelChain
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold RudderBlade 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_RudderBlade
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_RudderBlade
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold ShellClaws 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_ShellClaws
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_ShellClaws
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Screen Satchel
+wait 1
+shot satchel_Bellwarden
+Gloam.Screen None
+wait 0.3
+Gloam.PlayAs Clockwright 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold BrassRat 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_BrassRat
+Gloam.Arms.Hold SpringArm 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_SpringArm
+Gloam.Arms.Hold BoilerFists 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_BoilerFists
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_BoilerFists
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold PistonGloves 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_PistonGloves
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_PistonGloves
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold SailShears 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_SailShears
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_SailShears
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold CuttingWheel 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_CuttingWheel
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_CuttingWheel
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Screen Satchel
+wait 1
+shot satchel_Clockwright
+Gloam.Screen None
+wait 0.3
+Gloam.PlayAs Wickblade 14
+wait 1.5
+Gloam.God
+Gloam.Peace 1
+Gloam.Arms.Hold WhaleboneSabre 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_WhaleboneSabre
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_WhaleboneSabre
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold RibSaw 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_RibSaw
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_RibSaw
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold GalleyCleavers 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_GalleyCleavers
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_GalleyCleavers
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Arms.Hold GullFans 12
+Gloam.Forge.Show
+wait 0.9
+shot hold_GullFans
+down Gamepad_RightTrigger
+wait 0.35
+shot blow_GullFans
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Screen Satchel
+wait 1
+shot satchel_Wickblade
+Gloam.Screen None
+wait 0.3
+report

@@ -1,0 +1,287 @@
+# The six foes of Bellglass Town and the Sleeper, the eight new elite traits, and the ten groups with their leaders and words.
+# Start: Tools\run_tour.ps1 -Tour v4b_foes -Limit 600 -Extra "-GloamAuto=22 -GloamSeed=1234"
+# Look for: t1 a tall warden with a cone of light who does NOT look at the hero, t1c the same with a coral lamp and a mark on the floor.
+#   t2 a small house that could be part of a street, t2b it has a head and open shutters. t3 two dancers, one on each side of the hero,
+#   t3b a thread of light between them. m1 lampreys leap: round marks. m2 a digger with a tool, m2b a round mark for his stone or a hump
+#   that comes along the floor. m3 a calf asleep, without a life bar, m3b three of them and only ONE with a dark shade under it.
+#   e_*: each trait can be told by its sign alone: homebound a lamp on the floor in a ring, hollow a light on the back, moonlit bright or dull,
+#   snaring three rings, resounding a second mark on the spot of a blow, mourning flames over the head, changeling two rings with a thread,
+#   ringed three stones. g_*: one foe of each group carries the high lamp; runners stand to the sides, shields in front of him.
+#   w_*: a flash of the high lamp and motes over those who are meant. g_fell: the lamp is out and the others stand still.
+#   Without the imported parts the six are put together from older ones: that is no error of this tour.
+#   The log says 'said' for a word that had a meaning, 'pack N: word' each time a leader speaks, and lists the groups of floor 36.
+ready 120
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+Gloam.Foes.Plan 45
+# --- Bellglass Town
+Gloam.Regions.Go town 36
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Foes.Plan
+report
+Gloam.KillAll
+wait 1
+axis Gamepad_RightY 1
+wait 0.4
+calm
+Gloam.Foes.Show TinWarden
+wait 1.2
+shot t1_warden_round
+Gloam.Foes.Rouse
+wait 1.6
+shot t1b_warden_sees
+wait 1.6
+shot t1c_warden_strikes
+hunt 4
+wait 0.1
+shot t1d_warden_fight
+calm
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Show Shutterback
+wait 1.5
+shot t2_house_shut
+Gloam.Foes.Rouse
+wait 1.0
+shot t2b_house_open
+wait 1.6
+shot t2c_house_attacks
+Gloam.Foes.Behind
+wait 0.4
+shot t2d_house_back
+hunt 4
+wait 0.1
+shot t2e_house_guards
+calm
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Show WaxDancer
+wait 1.6
+shot t3_dancers
+wait 1.6
+shot t3b_dancers_thread
+wait 2
+shot t3c_dancers_turn
+hunt 5
+wait 0.1
+shot t3d_dancer_alone
+calm
+Gloam.KillAll
+wait 1.4
+report
+# --- The Sleeper
+Gloam.Regions.Go sleeper 42
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.KillAll
+wait 1
+axis Gamepad_RightY 1
+wait 0.4
+calm
+Gloam.Foes.Show ClingLamprey
+wait 1.2
+shot m1_lampreys
+wait 0.8
+shot m1b_lampreys_leap
+wait 1.2
+shot m1c_lampreys_cling
+tap Gamepad_FaceButton_Right
+wait 0.4
+shot m1d_thrown_off
+calm
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Show PearlDigger
+wait 1.4
+shot m2_digger
+wait 1.2
+shot m2b_digger_attacks
+wait 2.2
+shot m2c_digger_shell
+wait 3
+shot m2d_digger_below
+hunt 4
+wait 0.1
+shot m2e_digger_fight
+calm
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Show Dreamcalf
+wait 1.5
+shot m3_calf_asleep
+Gloam.Foes.Rouse
+wait 1.4
+shot m3b_calf_three
+wait 2.2
+shot m3c_calf_attacks
+hunt 5
+wait 0.1
+shot m3d_calf_fight
+calm
+Gloam.KillAll
+wait 1.4
+report
+# --- Eight traits, on the same usher
+Gloam.Floor 22
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.KillAll
+wait 1
+axis Gamepad_RightY 1
+wait 0.4
+calm
+Gloam.Foes.Trait Homebound
+wait 1.2
+shot e_homebound
+wait 2.5
+shot e_homebound_2
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Trait Hollowbacked
+wait 1.0
+shot e_hollowbacked
+Gloam.Foes.Behind
+wait 0.4
+shot e_hollowbacked_back
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Trait Moonlit
+wait 1.2
+shot e_moonlit
+wait 4
+shot e_moonlit_2
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Trait Snaring
+wait 2.6
+shot e_snaring
+wait 3
+shot e_snaring_2
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Trait Resounding
+wait 2.8
+shot e_resounding
+wait 0.7
+shot e_resounding_2
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Trait Mourning
+wait 1.6
+shot e_mourning
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Trait Changeling
+wait 2.8
+shot e_changeling
+wait 1.1
+shot e_changeling_2
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Trait Ringed
+wait 1.2
+shot e_ringed
+wait 1
+shot e_ringed_2
+Gloam.KillAll
+wait 1.4
+report
+# --- Ten groups
+Gloam.Foes.Pack KelpHunt
+wait 2.4
+shot g_kelphunt
+Gloam.Foes.Fell
+wait 3
+shot g_hunt_runs
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack SerjeantsWatch
+wait 2.4
+shot g_serjeantswatch
+Gloam.Foes.Word Now
+wait 0.4
+shot w_now
+wait 2
+Gloam.Foes.Word CloseUp
+wait 0.8
+shot w_closeup
+wait 3
+Gloam.Foes.Word Back
+wait 0.6
+shot w_back
+wait 4
+Gloam.Foes.Fell
+wait 0.9
+shot g_fell
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack BoarDrive
+wait 2.4
+shot g_boardrive
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack SunkenChoir
+wait 2.4
+shot g_sunkenchoir
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack SalvageCrew
+wait 2.4
+shot g_salvagecrew
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack WickVigil
+wait 2.4
+shot g_wickvigil
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack ReefNursery
+wait 2.4
+shot g_reefnursery
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack SilentCourt
+wait 2.4
+shot g_silentcourt
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack TinBeat
+wait 2.4
+shot g_tinbeat
+Gloam.Foes.Rouse
+wait 2.2
+shot g_tinbeat_roused
+Gloam.KillAll
+wait 1.4
+Gloam.Foes.Pack PearlDiggers
+wait 2.4
+shot g_pearldiggers
+Gloam.KillAll
+wait 1.4
+report
+# --- Words that need a room: sleepers for Help, a barrel for There. The log tells whether there was one.
+Gloam.Floor 26
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Works
+wait 0.5
+Gloam.Foes.Pack SalvageCrew
+wait 1.5
+Gloam.Foes.Word There
+wait 2
+shot w_there
+wait 2
+Gloam.Foes.Word Help
+wait 0.9
+shot w_help
+wait 1.6
+shot w_help_comes
+report
+Gloam.KillAll
+wait 1

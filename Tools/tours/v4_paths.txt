@@ -1,0 +1,106 @@
+# Trial of step B: skill paths. Glass Lance the old way, then as a beam that is held, then as a lance that stands and bursts.
+# Start: Tools\run_tour.ps1 -Tour v4_paths -Limit 300 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: old_01 one straight lance. beam_01 light that stays in the air; beam_02 and beam_03 it bends after the aim, the far end
+#   last; beam_04 a lamp dart leaves beside it; in the report after it the mana has fallen. beam_05 it is gone after letting go.
+#   glass_01 a shard stands in the first foe; glass_02 brighter and thicker; glass_03 the burst at full strength; glass_04 the small
+#   burst of a quick second press.
+#   The log has three lines 'Gloam.Trial.PathMeter: ... old lances', one for each way, and before them the arithmetic. They count
+#   all that the foe takes, from the first blow to the last.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 60
+Gloam.Learn 8
+Gloam.God
+Gloam.Trial.Path GlassLance 0
+Gloam.Trial.Paths 0
+Gloam.Trial.Path
+axis Gamepad_RightY 1
+wait 0.4
+calm
+Gloam.Swarm BrassUsher 1
+wait 0.8
+# --- The old way, eight seconds with the button down
+Gloam.Trial.PathMeter 8
+down Gamepad_FaceButton_Left
+wait 0.17
+shot old_01_lance
+wait 8.2
+up Gamepad_FaceButton_Left
+report
+Gloam.KillAll
+wait 3
+# --- Path one: held
+Gloam.Trial.Path GlassLance 1
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Trial.PathMeter 8
+down Gamepad_FaceButton_Left
+wait 0.8
+shot beam_01_straight
+wait 7.6
+report
+up Gamepad_FaceButton_Left
+Gloam.KillAll
+wait 3
+Gloam.Swarm BrassUsher 4
+wait 0.5
+down Gamepad_FaceButton_Left
+wait 0.5
+axis Gamepad_RightX 1
+wait 0.25
+shot beam_02_bends
+wait 0.35
+shot beam_03_bends_on
+axis Gamepad_RightX 0
+down Gamepad_RightTrigger
+wait 0.5
+shot beam_04_darts
+calm
+up Gamepad_FaceButton_Left
+wait 0.3
+shot beam_05_gone
+Gloam.KillAll
+wait 3
+# --- Path two: standing. First with the button kept down, then with two presses
+Gloam.Trial.Path GlassLance 2
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Trial.PathMeter 8
+down Gamepad_FaceButton_Left
+wait 8.4
+up Gamepad_FaceButton_Left
+report
+Gloam.KillAll
+wait 3
+Gloam.Swarm BrassUsher 4
+wait 0.5
+tap Gamepad_FaceButton_Left
+wait 0.35
+shot glass_01_stands
+wait 0.9
+shot glass_02_full
+tap Gamepad_FaceButton_Left
+wait 0.1
+shot glass_03_burst
+wait 1.5
+tap Gamepad_FaceButton_Left
+wait 0.15
+tap Gamepad_FaceButton_Left
+wait 0.12
+shot glass_04_early
+wait 0.6
+report
+# --- Back to the old way
+Gloam.Trial.Paths 0
+wait 0.5
+tap Gamepad_FaceButton_Left
+wait 0.17
+shot old_02_again
+wait 0.5
+report

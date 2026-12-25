@@ -1,0 +1,30 @@
+# Deep floors: size, load time, frame time, the look of rooms, and real boss fights.
+ready 120
+Gloam.God
+Gloam.Floor 23
+ready 60
+wait 3
+report
+shot d1_floor23
+hunt 12
+shot d2_floor23
+report
+Gloam.Floor 45
+ready 60
+wait 3
+report
+shot d3_boss45
+exit 14
+hunt 6
+shot d4_boss45
+report
+Gloam.Floor 58
+ready 60
+wait 3
+hunt 14
+shot d5_floor58
+report
+Gloam.Reveal
+Gloam.UiMap
+wait 1
+shot d6_map

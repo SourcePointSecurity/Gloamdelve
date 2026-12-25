@@ -1,0 +1,261 @@
+# The Wizard's fourteen paths of part 1.3 of the design, one after another (Glass Lance is in v4_paths).
+# Start: Tools\run_tour.ps1 -Tour v4_paths_wizard -Limit 420 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Buttons: page 1 X Glass Lance, Y Tidal Ring, RB Volt Tether, LB Still Pool, LT Lens Ward. Page 2 X Lodestar, Y Little Orrery.
+# Look for:
+#   wax_01 lumps of glowing wax on the foe, wax_02 all gone in one burst after the lance.
+#   moth_01 three, moth_02 five moths round the hero and no dart; moth_03 they fly in a fan; moth_04 each at a foe of its own.
+#   wave_01 a round wall of water, foes outside it; wave_02 the hero has walked out of it and it still stands there; wave_03 it runs out.
+#   breaker_01 a broad wave with foes in it; breaker_02 they are at the wall, or at its end; breaker_03 the smaller second one.
+#   tied_01, tied_02 a cord from the hero to two or three foes that follows them while he walks. home_01 the bolt comes back,
+#   home_02 sparks at his hand, home_03 the lance after it (its numbers are higher than those of home_00).
+#   deep_01 a small dark pool with foes held in it. shallow_01 a wide one; the two reports say how fast he goes off it and on it.
+#   pane_01 upright glass with a line above and below, foes behind it, pane_02 a shot on its way back or foes pressed against it,
+#   pane_03 a lance through it. brittle_01 a ward, brittle_02 splinters after two blows, brittle_03 the burst.
+#   hung_01 a small star high up, hung_02 a large one, hung_03 it has landed. rain_01, rain_02 stars in two places, led by the stick.
+#   orbit_01 moons far out, orbit_02 close by. moons_01, moons_02 each at a foe of its own, moons_03 after some have fallen.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 60
+Gloam.Learn 10 1
+Gloam.God
+Gloam.Mana
+Gloam.Trial.Paths 1
+axis Gamepad_RightY 1
+wait 0.4
+calm
+# --- Lamp Dart: Wax Seals
+Gloam.Trial.Path LampDart 1
+Gloam.Swarm BrassUsher 2
+wait 0.8
+down Gamepad_RightTrigger
+wait 2
+shot wax_01_seals
+up Gamepad_RightTrigger
+wait 0.2
+tap Gamepad_FaceButton_Left
+wait 0.24
+shot wax_02_broken
+wait 0.5
+report
+Gloam.KillAll
+wait 2
+# --- Lamp Dart: Moth Keeping
+Gloam.Trial.Path LampDart 2
+Gloam.Swarm Siltling 6
+wait 0.6
+down Gamepad_RightTrigger
+wait 1.2
+shot moth_01_three
+wait 0.9
+shot moth_02_full
+up Gamepad_RightTrigger
+wait 0.15
+shot moth_03_let_go
+wait 0.3
+shot moth_04_each_its_own
+wait 1
+report
+Gloam.KillAll
+wait 2
+# --- Tidal Ring: Standing Wave
+Gloam.Trial.Path TidalRing 1
+Gloam.Peace 0
+Gloam.Swarm Siltling 8
+wait 0.6
+tap Gamepad_FaceButton_Top
+wait 0.8
+shot wave_01_stands
+axis Gamepad_LeftX 1
+wait 1.6
+calm
+shot wave_02_walked_out
+wait 1.4
+shot wave_03_runs_out
+report
+Gloam.KillAll
+Gloam.Peace 1
+wait 2.5
+# --- Tidal Ring: Breaker
+Gloam.Trial.Path TidalRing 2
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 8
+wait 2.5
+tap Gamepad_FaceButton_Top
+wait 0.5
+shot breaker_01_runs
+wait 0.4
+shot breaker_02_wall
+wait 0.3
+shot breaker_03_second
+wait 1
+report
+Gloam.KillAll
+wait 2
+# --- Volt Tether: Tied Line
+Gloam.Trial.Path VoltTether 1
+Gloam.Swarm BrassUsher 4
+wait 0.8
+tap Gamepad_RightShoulder
+wait 0.5
+shot tied_01_line
+axis Gamepad_LeftX 1
+wait 0.9
+shot tied_02_walks
+calm
+wait 1.5
+report
+Gloam.KillAll
+wait 2
+# --- Volt Tether: Homeward. A lance before it and one after it
+Gloam.Trial.Path VoltTether 2
+Gloam.Swarm Siltling 7
+wait 2.5
+tap Gamepad_FaceButton_Left
+wait 0.25
+shot home_00_lance_before
+wait 1.2
+tap Gamepad_RightShoulder
+wait 0.7
+shot home_01_back
+wait 0.3
+shot home_02_charged
+tap Gamepad_FaceButton_Left
+wait 0.24
+shot home_03_lance_after
+wait 0.6
+report
+Gloam.KillAll
+wait 2
+# --- Still Pool: Deep Water
+Gloam.Trial.Path StillPool 1
+Gloam.Swarm BrassUsher 3
+wait 0.6
+tap Gamepad_LeftShoulder
+wait 1.4
+shot deep_01_held
+wait 3
+report
+Gloam.KillAll
+wait 8
+# --- Still Pool: Shallows. Walking before it and on it
+Gloam.Trial.Path StillPool 2
+axis Gamepad_LeftX 1
+wait 0.7
+Gloam.Feel
+calm
+Gloam.Swarm Siltling 6
+wait 1.6
+tap Gamepad_LeftShoulder
+wait 0.9
+shot shallow_01_wide
+axis Gamepad_LeftX -1
+wait 0.6
+Gloam.Feel
+calm
+report
+Gloam.KillAll
+wait 2
+# --- Lens Ward: Standing Pane
+Gloam.Trial.Path LensWard 1
+Gloam.Peace 0
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm WickAngler 3
+wait 0.5
+tap Gamepad_LeftTrigger
+wait 0.5
+shot pane_01_stands
+wait 1.6
+shot pane_02_held_off
+tap Gamepad_FaceButton_Left
+wait 0.2
+shot pane_03_lance_through
+wait 2
+report
+Gloam.KillAll
+Gloam.Peace 1
+wait 5
+# --- Lens Ward: Brittle Ward
+Gloam.Trial.Path LensWard 2
+Gloam.Swarm Siltling 7
+wait 2
+Gloam.Cast LensWard
+wait 0.4
+shot brittle_01_up
+Gloam.Hurt 0.05
+wait 0.5
+Gloam.Hurt 0.05
+wait 0.5
+shot brittle_02_splinters
+tap Gamepad_LeftTrigger
+wait 0.08
+shot brittle_03_burst
+wait 1
+report
+Gloam.KillAll
+wait 2
+# --- Lodestar: Hung Star
+Gloam.Learn 10 2
+Gloam.Trial.Path Lodestar 1
+Gloam.Swarm BrassUsher 5
+wait 0.8
+tap Gamepad_FaceButton_Left
+wait 0.7
+shot hung_01_small
+wait 2.6
+shot hung_02_grown
+tap Gamepad_FaceButton_Left
+wait 0.45
+shot hung_03_landed
+wait 1
+report
+Gloam.KillAll
+wait 2
+# --- Lodestar: Star Rain
+Gloam.Trial.Path Lodestar 2
+Gloam.Swarm BrassUsher 5
+wait 0.6
+Gloam.Cast Lodestar
+wait 0.9
+shot rain_01_first_place
+axis Gamepad_RightX 1
+wait 1
+shot rain_02_led
+calm
+wait 1.4
+report
+Gloam.KillAll
+wait 2
+# --- Little Orrery: Breathing Orbit
+Gloam.Trial.Path LittleOrrery 1
+Gloam.Swarm Siltling 8
+wait 0.6
+tap Gamepad_FaceButton_Top
+wait 1.3
+shot orbit_01_wide
+tap Gamepad_FaceButton_Top
+wait 0.6
+shot orbit_02_close
+wait 1.5
+report
+Gloam.KillAll
+wait 1
+# --- Little Orrery: Appointed Moons
+Gloam.Trial.Path LittleOrrery 2
+Gloam.Swarm BrassUsher 4
+wait 0.8
+Gloam.Cast LittleOrrery
+wait 1
+shot moons_01_appointed
+wait 2
+shot moons_02_at_work
+wait 5
+shot moons_03_sought_others
+report
+# --- Back to the old skills
+Gloam.Trial.Paths 0
+wait 0.5
+report

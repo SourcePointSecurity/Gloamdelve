@@ -1,0 +1,1183 @@
+# Crossings of the first wave and the echoes that belong to them. Read at the start of the game, see Rules/GloamStoryCore.h.
+# Ids are saved: never rename one. Check with Ahead/Tools/check_stories.py.
+#
+# answer <Id> | <text, 12 words at most> | <what it needs and costs> | <what kind of thing follows>
+
+crossing DoorKnocks
+name The Door That Knocks
+wave 1
+speaker Shield Bailiff
+stand SK_Bailiff Guard
+prop SM_BailiffDoor 200 0 170
+say A shield bailiff stands with his back to a door.
+say Behind it somebody knocks, patiently, always three times.
+say "Counted, sealed and paid for," he says. "Move along."
+answer Break | Break the door down | | The bailiff and his friend will fight
+do fight ShieldBailiff 2
+reply The seal cracks. So does the bailiff's patience.
+echo KnockerHome 50 RobbedTrader 50
+answer Pay | Pay the fine for the one inside | filings 80 | Somebody goes free
+do power Office 4
+do person Hanne
+reply He counts it twice, then forgets to lock the door.
+echo KnockerHome 30 ReceiptComes 35 RobbedTrader 35
+answer Ask | Ask the one who knocks who they are | trade Listening 2 | A secret, told through wood
+do show secrets
+do show chests
+reply A dry voice tells you where the good cupboards are.
+echo RobbedTrader 45
+
+echo KnockerHome
+form visitor
+mood good
+when 2 5
+why The one behind the door has not forgotten you.
+speaker Hanne Latch
+stand SK_Clockwright Talk
+say "Three knocks means open up. You are the first who listened."
+say She has brought you what the bailiff kept in his cupboard.
+do chest 3 Gilded
+do person Hanne
+
+echo RobbedTrader
+form visitor
+mood bad
+when 3 6
+why What was behind that door has robbed a trader.
+speaker Robbed Trader
+stand SM_TraderFolk
+say "Somebody opened a door they should have left alone."
+say "My whole float is gone. They described your lantern."
+answer Repay | Make good some of the loss | filings 90 | He calls you honest
+do shop 80
+reply He opens the one crate they did not find.
+answer Shrug | Tell him doors open | | He will tell others
+do loud 130
+reply He tells them loudly. Foes on this floor hear you sooner.
+
+echo ReceiptComes
+form letter
+mood mixed
+when 2 4
+why The bailiff has sent you a receipt.
+speaker The Brass Office
+say "One person, released. Paid in full. Kindly keep this paper."
+say On the back somebody has drawn the way to a chest.
+do show chests
+do power Office 2
+
+crossing HangingCart
+name The Cart and the Gap
+wave 1
+speaker Sleeping Driver
+stand SM_TraderFolk
+prop SM_SmugglerCart 260 40 200
+say The bridge ends in the middle. A cart hangs over the edge.
+say Its driver sleeps on the seat, hat over his eyes.
+say Each time he breathes in, a wheel moves.
+answer Wake | Wake him, gently | | He pays in goods, if he does not jump
+do loot 1 Etched
+do heal -8
+reply He jumps. You catch him, and most of a crate.
+echo DriverTells 50 HunterKnows 50
+answer Take | Take the load while he sleeps | | More goods. He will know your face
+do loot 3 Etched
+reply The cart rises, lighter. He smiles in his sleep.
+echo HunterKnows 65
+answer Pull | Pull cart and driver across together | trade Wayfinding 2 | A trader who owes you
+do shop 75
+reply He wakes on the far side and names you his price.
+echo DriverTells 65 HunterKnows 25
+
+echo DriverTells
+form trader
+mood good
+when 2 6
+why The driver you woke has told others.
+speaker Grateful Trader
+stand SM_TraderFolk
+prop SM_SmugglerCart 260 40 200
+say "You are the one who woke my cousin on the bridge."
+say "Family price. Do not get used to it."
+do shop 65
+
+echo HunterKnows
+form elite
+mood bad
+when 2 6
+why Somebody described your face to a hunter.
+speaker Hired Hunter
+say The cart had an owner. The owner has a temper and money.
+say Somebody waits on this floor, and it is not for the boat.
+do elite The Cart Owner's Answer
+
+crossing CountingMachine
+name The Machine That Counts
+wave 1
+speaker Tally Usher
+stand SK_Usher Fidget
+prop SM_BrokenDial 130 -150 60
+say An old usher blocks the way without lifting its maul.
+say "Census," it says. "How many have you felled? Speak clearly."
+say A pen waits over a very long paper.
+answer Truth | Tell it the true number | | It respects numbers. Others can read them
+do xp 6
+do power Office 3
+reply It writes for a long time. Then it salutes.
+echo UsherAtSide 50 NumberSold 50
+answer None | Say none, and look small | | It believes you, or it does not
+do hush 70
+reply "Harmless," it writes, and tells the floor to relax.
+echo NumberSold 40 UsherAtSide 20
+answer Open | Open its chest and look inside | class Clockwright | Parts, and a machine that is yours for a floor
+do parts 3
+do helper SK_Usher
+reply Two screws later it asks you what it should count.
+echo UsherAtSide 50 NumberSold 30
+
+echo UsherAtSide
+form help
+mood good
+when 2 7
+why The counting machine has added you to its side.
+speaker Tally Usher
+stand SK_Usher Guard
+say "Your number would have ended here. That is untidy."
+do helper SK_Usher
+
+echo NumberSold
+form ambush
+mood bad
+when 2 5
+why The machine has sold your number.
+speaker A Bought Page
+say A torn page lies on the floor. It has your number on it.
+say Under it, in another hand: "Bring five of you."
+do ambush any 5
+
+crossing OneAirHose
+name Two Divers, One Hose
+wave 1
+speaker Two Divers
+stand SK_Diver Talk
+stand SK_Diver Fidget
+prop SM_PumpEngine 210 0 260
+say Two divers pull at one air hose, helmet against helmet.
+say Neither can hear the other, so both shout the same words.
+say The hose is getting thinner in the middle.
+answer Cut | Cut the hose in half | | Two short hoses, and hard feelings
+do parts 2
+do heal -6
+reply Both breathe. Both are angry. It is a kind of peace.
+echo DiverOwes 40 HoseGrudge 60
+answer Give | Give it to the smaller one | | One friend, one enemy
+do tonic 1
+do fight DrownedDiver 1
+reply The small one breathes. The big one looks for you.
+echo DiverOwes 35 HoseGrudge 50
+answer Share | Show them how to share one breath | origin RaftChild | Both will remember you kindly
+do tonic 1
+do show hatch
+reply Ten breaths each. Your mother taught you that game.
+echo DiverOwes 65 HoseGrudge 25
+
+echo DiverOwes
+form help
+mood good
+when 3 7
+why One of the two divers owes you his life.
+speaker The Smaller Diver
+stand SK_Diver Guard
+say A helmet lamp swings round the corner, just in time.
+say "Breathe," he says. "I will hold them."
+do helper SK_Diver
+
+echo HoseGrudge
+form ambush
+mood bad
+when 2 6
+why Half a hose is still half a grudge.
+speaker The Bigger Diver
+say The bigger diver has found others with short hoses.
+do ambush DrownedDiver 3
+
+crossing TrappedOwl
+name The Owl in the Net
+wave 1
+speaker Star Owl
+stand SM_OwlBody
+prop SM_Moor_Nets 180 0 90
+say A star owl hangs in a net made for something larger.
+say It has stopped fighting. It only looks at you.
+say One of its feathers glows like a street far away.
+answer Free | Cut the net | | It bites. It may also remember
+do heal -10
+reply It bites you once, for form's sake, and is gone.
+echo OwlCarries 30 NetOwner 35 OwlFamily 35
+answer Fell | Take the feathers | | Good parts, and a bad feeling
+do parts 4
+do loot 1 Gilded
+reply The light goes out of the feathers one after another.
+echo OwlFamily 55
+answer Feed | Feed it first, then cut | trade Fieldcraft 3 | It will come when it is needed
+do trust 6
+do xp 4
+reply It takes the fish from your fingers like a guest.
+echo OwlCarries 55 OwlFamily 30
+
+echo OwlCarries
+form help
+mood good
+when 3 8
+why The owl you cut free has found you again.
+speaker Star Owl
+say Wings without a sound. Somebody up there stops shooting.
+do carry 1
+do heal 15
+
+echo OwlFamily
+form ambush
+mood bad
+when 2 6
+why The owl you plucked had a family.
+speaker Star Owls
+say There are more glowing feathers here. These are still in use.
+do ambush StarOwl 3
+
+echo NetOwner
+form visitor
+mood mixed
+when 2 5
+why The man who hung the net wants to talk.
+speaker Net Setter
+stand SK_Harrier Talk
+prop SM_Moor_Nets 180 120 60
+say "Eleven nights I waited for that owl. Then you came along."
+say "I am not angry. I am only writing down who owes me."
+answer Pay | Pay him for the net | filings 60 | He sells you what he has caught
+do loot 2 Etched
+reply He hands you his second best bag without a word.
+answer Refuse | Tell him to weave a larger one | | He has other nets
+do fight BombRunner 2
+reply He whistles. The nets were not the only thing up there.
+
+crossing NamedBell
+name A Bell With Your Name
+wave 1
+speaker The Bell
+stand SM_ChoirBell
+say A bell hangs here that nobody has rung for years.
+say The dust on it is old. The letters under it are new.
+say They spell your name, and it is spelled correctly.
+answer Ring | Ring it | | Everybody hears it, and so does something with your name
+do wake 1600
+do xp 8
+reply It sounds exactly like being called in for supper.
+echo NamesakeComes 60 BellFriend 40
+answer Turn | Turn it to the wall | | A quiet floor
+do hush 65
+reply The room goes quieter than it was before.
+echo NamesakeComes 30
+answer Home | Unhook it and take it home | companion | Your companion carries half. A new sound at the harbor
+do parts 3
+do trust 4
+reply It hums a little whenever you say something true.
+echo BellFriend 55 NamesakeComes 30
+
+echo NamesakeComes
+form elite
+mood bad
+when 2 6
+why Somebody else answers to the name on the bell.
+speaker The Namesake
+say It has your name. It says that you have been using it.
+do elite The Other One of That Name
+
+echo BellFriend
+form gift
+mood good
+when 2 5
+why The bell with your name has been heard.
+speaker A Small Parcel
+say A parcel hangs from a nail, addressed in new letters.
+say "Heard you. Glad somebody still answers."
+do lens 1
+do tonic 1
+
+crossing LampForSale
+name One Lamp, Two Owners
+wave 1
+speaker Wick Priest
+stand SK_Priest Talk
+prop SM_VigilLamp 150 130 0
+say A wick priest holds a burning lamp at arm's length.
+say "It must go out," he says, "but I promised my sister."
+say The whole room is as bright as that one flame.
+answer Snuff | Put it out for him | | Dark for a while. The Low Choir likes that
+do dark 40
+do power Choir 5
+do filings 40
+reply He thanks you in the dark, and pays by feel.
+echo SisterWrites 50 DarkFollows 50
+answer Keep | Take the lamp yourself | | You are easier to see. So is everything else
+do show secrets
+do loud 120
+reply It is warm. He walks away without looking back.
+echo SisterWrites 40 DarkFollows 45
+answer Trim | Trim it down to a spark | origin LampKeeper | Both promises kept
+do show secrets
+do hush 80
+reply Burning and out, both at once. You know lamps.
+echo SisterWrites 55 DarkFollows 30
+
+echo SisterWrites
+form letter
+mood good
+when 2 5
+why The priest's sister has written to you.
+speaker Sister Ebba
+say "My brother says you were kind to a small light."
+say "Kindness is out of tune down there. Take this, and sing."
+do boon Hale
+do tonic 1
+do person Ebba
+
+echo DarkFollows
+form room
+mood bad
+when 2 5
+why The dark you made has followed you here.
+speaker The Dark
+say The lamps on this floor have heard about you. They are nervous.
+do dark 60
+do ambush WickAngler 2
+
+crossing ToyBoat
+name The Boat That Is Too Small
+wave 1
+speaker Tam Oakum
+stand SK_Runner Fidget
+prop SM_Harbour_Life_Bucket 60 90 40
+say A boy sits by a puddle with a boat made of two spoons.
+say "It will not float," he says, "and I have told everybody it will."
+say Behind him, something large breathes under the grating.
+answer Help | Help him bend the spoons | | It takes time. He knows the pipes
+do show hatch
+do show chests
+reply It floats. He draws you a map on your sleeve.
+echo BoyRepays 50 GratingOpens 35
+answer Send | Send him home by the safe way | | Whatever breathes comes to you instead
+do fight KelpHound 3
+do filings 50
+reply He runs. The grating does not stay shut.
+echo BoyRepays 40 GratingOpens 45
+answer Hook | Fish under the grating with his net | trade Fieldcraft 1 | Something you can use
+do parts 3
+do person Tam
+reply It was not breathing. It was snoring, and it had pockets.
+echo GratingOpens 40
+
+echo BoyRepays
+form visitor
+mood good
+when 2 6
+why The boy with the spoon boat has sailed after you.
+speaker Tam Oakum
+stand SK_Runner Cheer
+say "She floats! I came down three floors in her!"
+say He has filled the boat with things he thinks you need.
+do tonic 2
+do loot 1 Gilded
+do person Tam
+
+echo GratingOpens
+form ambush
+mood bad
+when 2 4
+why What breathed under the grating has found the stairs.
+speaker Something Wet
+say The grating was the only thing that had kept it polite.
+do ambush KelpHound 4
+
+crossing SealedLetter
+name Not Addressed to You
+wave 1
+speaker Clerk Nineteen
+stand SK_Usher Talk
+prop SM_PostTube 220 -160 80
+say An usher with a satchel stands before a broken post tube.
+say "This letter is due on floor nine hundred," it says.
+say "I am on the wrong floor. I have been for years."
+answer Carry | Offer to carry it further down | | Light work. Letters attract readers
+do filings 60
+do power Office 4
+reply It gives you the letter, the stamp and a small salute.
+echo LetterArrives 50 LetterHunted 50
+answer Open | Open it and read it aloud | | Secrets, and a broken law
+do show secrets
+do xp 5
+do power Office -6
+reply It is a shopping list. The last item is a hidden room.
+echo LetterHunted 55
+answer Stamp | Stamp it as delivered | trade Bargaining 2 | The clerk is free of it
+do person Nineteen
+do filings 90
+reply It reads the stamp, sits down, and folds its hands.
+echo LetterArrives 55 LetterHunted 30
+
+echo LetterArrives
+form gift
+mood good
+when 3 7
+why The letter found the one it was meant for.
+speaker A Thank You Note
+say "It was nine hundred years late, and still good news."
+do loot 2 Gilded
+do filings 60
+
+echo LetterHunted
+form elite
+mood bad
+when 2 6
+why Somebody wants that letter unread.
+speaker Reader of Letters
+say "You have read it," says a voice, "and I have not. Unfair."
+do elite Reader of Other People's Letters
+
+crossing ColdKitchen
+name Soup for Seven
+wave 1
+speaker Lonely Cook
+stand SM_TraderFolk
+prop SM_Moor_FirePit 120 130 60
+say A table is laid for seven. Six plates are clean.
+say The cook stirs a pot that has not been warm for a long while.
+say "Sit," she says. "They are only late."
+answer Sit | Sit down and eat with her | | Warm food, a slow hour, and guests may come
+do heal 30
+do boon Hale
+do wake 1100
+reply It is good soup. Halfway through, something knocks a chair over.
+echo CookFollows 50 LateGuests 35
+answer Tell | Tell her they are not coming | | The truth costs her. She gives you their share
+do loot 2 Etched
+do tonic 1
+reply She nods, and folds six napkins very neatly.
+echo CookFollows 40 LateGuests 40
+answer Cook | Take the spoon and warm the pot | origin Cook | The best meal on this floor
+do heal 60
+do boon Swift
+do boon Hale
+reply She tastes it. She writes something down. She tastes again.
+echo CookFollows 70 LateGuests 20
+
+echo CookFollows
+form visitor
+mood good
+when 2 5
+why The cook has moved her table to where people come.
+speaker Lonely Cook
+stand SM_TraderFolk
+prop SM_Moor_FirePit 120 130 60
+say "Two of them came after all. So I made more."
+do heal 100
+do tonic 2
+do boon Hale
+
+echo LateGuests
+form ambush
+mood bad
+when 2 5
+why The guests of the cold kitchen are late, and hungry.
+speaker The Six Guests
+say Six of them, in evening dress, and they remember the seventh chair.
+do ambush people 5
+
+crossing GlassDuel
+name The Practice Partner
+wave 1
+speaker Bo Halloran
+stand SK_Bellwarden Guard
+prop SM_Stage 300 0 200
+say A broad man taps his gloves together on an empty stage.
+say "Everyone down here fights as if they meant it," he says.
+say "Show me one round where nobody has to die."
+answer Spar | Fight him for the fun of it | | An elite who hits hard, with a prize
+do elite Bo's Best Friend
+do xp 6
+reply "Not me," he laughs. "Him. I only hold the towels."
+echo BoxerCheers 30 BadLoser 55
+answer Watch | Watch him box his shadow | | You learn something small
+do boon Sharp
+reply His shadow is better. He knows. He bows to it.
+echo BoxerCheers 30 BadLoser 55
+answer Duel | Offer him a proper salute first | origin Duelist | He teaches you his guard
+do boon Sharp
+do boon Hale
+do person Bo
+reply He has waited eleven years for someone to do that.
+echo BoxerCheers 70 BadLoser 20
+
+echo BoxerCheers
+form help
+mood good
+when 2 7
+why The boxer has bet on you.
+speaker Bo Halloran
+stand SK_Bellwarden Cheer
+say "Get up! I have money on you!"
+do helper SK_Bellwarden
+do person Bo
+
+echo BadLoser
+form elite
+mood bad
+when 2 5
+why Bo's best friend does not like losing.
+speaker Bo's Other Friend
+say "The first round was friendly. That was the first round."
+do elite The Second Round
+
+crossing PearlScales
+name The Honest Scales
+wave 1
+speaker Mirelle Glasseye
+stand SK_Wickblade Talk
+prop SM_Moor_LensBench 170 0 150
+say A woman weighs a lens against a dead moth.
+say "The moth wins," she says. "Shall we weigh something of yours?"
+say The pointer already leans a little toward you.
+answer Purse | Put your purse on the scales | filings 60 | A thing of the same weight
+do loot 1 Gilded
+reply The pointer trembles. "Fair," she says, almost sadly.
+echo ScalesTip 50 FalseWeight 50
+answer Blood | Weigh a drop of your blood | | It costs health. A thing of the same weight
+do heal -15
+do loot 1 Gilded
+reply It weighs more than it should. She does not say why.
+echo FalseWeight 50 ScalesTip 30
+answer Thumb | Show her where her thumb is | trade Bargaining 3 | She pays for your silence
+do loot 1 Gilded
+do lens 1
+do person Mirelle
+reply She lifts the thumb, looks at it, and laughs.
+echo ScalesTip 55 FalseWeight 30
+
+echo ScalesTip
+form letter
+mood good
+when 2 6
+why The honest scales have moved in your favor.
+speaker Mirelle Glasseye
+say "I weighed it again at home. I owe you the difference."
+do lens 1
+do filings 80
+do person Mirelle
+
+echo FalseWeight
+form price
+mood bad
+when 2 5
+why The thing you bought weighed more than she said.
+speaker The Pointer
+say The difference has to come from somewhere. Today it is you.
+do heal -20
+do loud 120
+
+crossing DrownedChoir
+name Three Voices, One Missing
+wave 1
+speaker Tide Cantor
+stand SK_Cantor Conduct
+stand SK_Cantor Kneel
+prop SM_OrganPipes 240 0 240
+say Three singers stand around a gap where a fourth should be.
+say Every time they reach the high note, they stop and look at it.
+say They look at you now.
+answer Sing | Take the empty place and sing | | Badly, but with feeling
+do heal 25
+do power Choir 5
+do wake 1200
+reply You are terrible. The note is held. They weep a little.
+echo ChoirRemembers 45 WrongNote 40
+answer Hush | Tell them the fourth has drowned | | They stop singing. All of them
+do fight TideCantor 2
+do power Choir -5
+reply They knew. They had agreed not to say it.
+echo WrongNote 60
+answer Fourth | Sing the high note as you were taught | origin ChoirOrphan | They open the old way for you
+do open
+do show secrets
+do power Choir 6
+reply You swore you had forgotten it. Your throat had not.
+echo ChoirRemembers 50 WrongNote 30
+
+echo ChoirRemembers
+form help
+mood good
+when 3 7
+why The choir has kept a place for you.
+speaker Tide Cantor
+stand SK_Cantor Conduct
+say Three voices start up in the wall, and hold you upright.
+do heal 60
+do helper SK_Cantor
+
+echo WrongNote
+form room
+mood bad
+when 2 6
+why You left a wrong note behind, and it has grown.
+speaker The Wrong Note
+say The whole floor hums half a tone too low. Foes like it.
+do loud 140
+do ambush TideCantor 2
+
+crossing CaptainsGame
+name The Captain Bets Again
+wave 1
+speaker Captain Lorn Weir
+stand SK_Harrier Sit
+prop SM_Moor_Barrels 140 100 60
+say A captain without a ship deals cards on a barrel.
+say "High card wins," he says. "I have lost only once."
+say He looks at the place where his ship would be.
+answer Play | Play for what is on the table | filings 50 | Half the time you win
+do gamble 150
+reply The cards are damp and tell nobody anything.
+echo CaptainPays 50 CaptainOwes 50
+answer Listen | Let him tell you how he lost her | | He knows the way down
+do show hatch
+do xp 5
+reply It was the tide, and his brother, and the tide again.
+echo CaptainPays 35 CaptainOwes 50
+answer Watch | Watch his sleeves, not his cards | trade Listening 2 | You will not lose
+do filings 120
+reply "Ah," he says, and puts four queens back on the barrel.
+echo CaptainOwes 50
+
+echo CaptainPays
+form visitor
+mood good
+when 2 6
+why The captain has won, and wants to tell you.
+speaker Captain Lorn Weir
+stand SK_Harrier Cheer
+say "I won a boat! It has no bottom, but it is a boat."
+say He insists that you take half of what was inside.
+do chest 2 Gilded
+do person Weir
+
+echo CaptainOwes
+form ambush
+mood bad
+when 2 5
+why The captain has bet with your name.
+speaker Card Players
+say "The captain says you will pay for him," says the first of them.
+do ambush BombRunner 3
+
+crossing WaxFigure
+name Somebody Made of Wax
+wave 1
+speaker Wax Figure
+stand SK_Wickblade Fidget
+prop SM_TallMirror 220 0 170
+say A wax figure stands before a mirror. It has your coat.
+say It does not have your face yet. It has started on the ears.
+say When you lift your hand, it lifts its own a little early.
+answer Finish | Let it finish the face | | You will have company, for good or bad
+do xp 7
+reply It works quickly. It makes you a little better looking.
+echo TwinHelps 50 TwinHunts 50
+answer Melt | Melt it down | | Wax, a wick, and something hidden inside
+do loot 1 Gilded
+do parts 2
+reply There was a small brass key where the heart goes.
+echo TwinHunts 30
+answer Teach | Teach it your best trick | habit Showman | It becomes your second pair of hands
+do helper SK_Wickblade
+do boon Sharp
+reply It bows to an audience you had not noticed.
+echo TwinHelps 55 TwinHunts 30
+
+echo TwinHelps
+form help
+mood good
+when 3 8
+why Your wax double has been looking for you.
+speaker Your Wax Double
+stand SK_Wickblade Guard
+say It wears your face, slightly melted, and stands in front of you.
+do helper SK_Wickblade
+
+echo TwinHunts
+form elite
+mood bad
+when 2 6
+why Your wax double thinks there should be only one.
+speaker Your Wax Double
+say It has finished the face. Now it only needs the rest.
+do elite The Better Looking One
+
+crossing StuckHarrier
+name Rope's End
+wave 1
+speaker Perrin Caul
+stand SK_Harrier Use
+prop SM_AnchorFallen 210 0 180
+say A man hangs upside down from an anchor chain, reading a map.
+say "I am not stuck," he says. "I am looking at it from here."
+say It is your map. You had not missed it yet.
+answer Down | Let him down | | You get the map back, with more on it
+do show secrets
+do show chests
+reply He has drawn in three things that you had walked past.
+echo ThiefTips 45 ThiefSells 40
+answer Leave | Take the map and leave him hanging | | Whoever hung him there may return
+do show hatch
+do fight BombRunner 2
+reply "Fair," he says. Then, louder: "They are over here!"
+echo ThiefSells 50
+answer Knot | Tie a better knot, then talk | trade Wayfinding 3 | He answers every question
+do show secrets
+do show chests
+do person Perrin
+reply He admires the knot for some time. Then he tells you all.
+echo ThiefTips 70 ThiefSells 20
+
+echo ThiefTips
+form letter
+mood good
+when 2 5
+why The map thief has sent you a map.
+speaker Perrin Caul
+say "I drew this floor for you. I hardly took anything."
+do show secrets
+do show chests
+do open
+do person Perrin
+
+echo ThiefSells
+form ambush
+mood bad
+when 2 5
+why The map thief has sold the way you walk.
+speaker Buyers of Maps
+say They hold a drawing of this floor. You are on it, as a cross.
+do ambush BombRunner 4
+
+crossing SleepingEngine
+name The Engine Dreams
+wave 1
+speaker Old Engine
+stand SM_PumpEngine
+prop SM_ValveWheel 80 150 60
+say An engine the size of a chapel turns over in its sleep.
+say Every few breaths it mutters a number and lets out steam.
+say The red wheel says STOP. Somebody has added: please don't.
+answer Stop | Turn the red wheel | | Quiet, and whoever lived off its warmth
+do hush 60
+do fight any 3
+reply It stops in the middle of a number. Something had been listening.
+echo EngineDebt 60
+answer Oil | Oil it and let it sleep | tonic 1 | It works better, and somewhere below too
+do boon Swift
+do filings 70
+reply It purrs. The whole floor walks a little lighter.
+echo EngineHelps 50 EngineDebt 35
+answer Wake | Wake it, one valve after another | class Clockwright | It clears a room for you
+do carry 3
+do parts 3
+reply "Forty one," it says, wide awake, and clears its throat.
+echo EngineHelps 55 EngineDebt 30
+
+echo EngineHelps
+form room
+mood good
+when 3 7
+why The engine you were kind to is warm down here too.
+speaker Warm Pipes
+say The pipes on this floor are warm, and they point somewhere.
+do boon Hale
+do boon Swift
+do chest 2 Etched
+
+echo EngineDebt
+form price
+mood bad
+when 2 5
+why The engine you stopped used to pump this floor.
+speaker Cold Water
+say Nobody has pumped here since you turned the wheel.
+do heal -15
+do ambush GutterEel 3
+
+crossing MothFuneral
+name A Small Funeral
+wave 1
+speaker Jory Bell
+stand SK_Priest Kneel
+prop SM_LanternStand 130 90 0
+say A young man buries a moth in a matchbox.
+say "She followed my lamp for six floors," he says.
+say "Would you say a few words? I only know bells."
+answer Speak | Say a few true words | | It takes a moment. Moths come to listen
+do heal 20
+do fight CinderMoth 3
+reply You say them. The air fills with wings, not all of them sad.
+echo MothsFollow 30 CasterRings 35 DarkFollows 35
+answer Coin | Leave a coin for the ferry | filings 30 | He rings his bell for you
+do boon Lucky
+reply He rings once. It is exactly the right amount.
+echo CasterRings 70
+answer Light | Let your lamp follow the box down | class Wickblade | The moths know you now
+do carry 1
+do boon Sharp
+reply For a moment the matchbox is the brightest thing on the floor.
+echo MothsFollow 55 DarkFollows 30
+
+echo MothsFollow
+form help
+mood good
+when 2 6
+why The moths have decided whose lamp to follow.
+speaker The Moths
+say They come in a cloud, from every side, and sit on your foes.
+do carry 2
+do dark 10
+
+echo CasterRings
+form gift
+mood mixed
+when 2 6
+why Somewhere above, a bell is cast in your name.
+speaker Jory Bell
+say "It came out a little loud. I hope you like loud."
+do lens 1
+do loud 125
+do person Jory
+
+crossing TwoHatches
+name The Wrong Way Down
+wave 1
+speaker Lune Abery
+stand SK_Wizard Fidget
+prop SM_DescentHatch 220 0 200
+say A woman walks in her sleep around a hatch that is painted on.
+say "Not this one," she says, eyes shut. "This one bites."
+say A second hatch, equally painted, smiles slightly.
+answer Lead | Lead her away from it | | She talks while she walks
+do show hatch
+do show secrets
+reply She tells the truth all the way, in the wrong order.
+echo SleeperTells 30 HatchBites 55
+answer Knock | Knock on the painted hatch | | Something opens it from the inside
+do fight MirrorEelet 3
+do chest 2 Gilded
+reply "Told you," says the woman, and turns over standing up.
+echo HatchBites 45
+answer Dream | Ask her what she dreams | trade Listening 3 | The next floors, told in advance
+do show chests
+do xp 8
+do person Lune
+reply She describes your next bad day, and how it ends well.
+echo SleeperTells 55 HatchBites 30
+
+echo SleeperTells
+form letter
+mood good
+when 1 4
+why The sleepwalker has dreamed this floor for you.
+speaker Lune Abery
+say "I dreamed of the third room. Take the left side."
+do show foes
+do show chests
+do show hatch
+do person Lune
+
+echo HatchBites
+form room
+mood bad
+when 2 5
+why The painted hatch has followed you down.
+speaker The Painted Hatch
+say One of the doors on this floor was not there yesterday.
+do ambush MirrorEelet 4
+
+crossing WidowsLedger
+name The Widow's Ledger
+wave 1
+speaker Widow Sark
+stand SK_Bellwarden Sit
+prop SM_SealedCabinet 190 0 170
+say A widow writes in a book as thick as a doorstep.
+say "You are on page forty," she says. "You are not even late yet."
+say She turns the book, so that you can see your name.
+answer Settle | Pay page forty | filings 100 | A clean page, and a good word
+do boon Lucky
+do person Sark
+reply She draws a line. It is the straightest you ever saw.
+echo LedgerKind 40 LedgerDue 45
+answer Tear | Tear out the page | | It burns well. She has a copy
+do xp 5
+do fight ShieldBailiff 2
+reply "They all do that," she says, and rings for somebody.
+echo LedgerDue 65
+answer Read | Ask who else is in the book | origin Debtor | She trusts people who owe
+do show chests
+do filings 90
+reply You know the names. One of them pays you on the spot.
+echo LedgerKind 50 LedgerDue 25
+
+echo LedgerKind
+form gift
+mood good
+when 2 6
+why The widow has written a kind word in the margin.
+speaker Widow Sark
+say "Paid on time. I had forgotten what that looks like."
+do filings 160
+do tonic 1
+
+echo LedgerDue
+form visitor
+mood bad
+when 3 6
+why The widow keeps copies.
+speaker The Widow's Clerk
+stand SK_Usher Talk
+say "Page forty," says the clerk. "And the price of the page."
+answer Pay | Pay for both | filings 120 | The clerk leaves
+do power Office 2
+reply It thanks you and corrects a comma.
+answer Fight | Tear the clerk's page out too | | It has brought company
+do fight BrassUsher 3
+reply It closes the book very slowly.
+
+crossing FrozenArm
+name A Hand in the Ice
+wave 1
+speaker Grist
+stand SM_IceBlock
+prop SM_LanternStand 130 -140 40
+say A hand sticks out of a block of ice. It holds a ticket.
+say The ticket says: THAW ON ARRIVAL. The date is long past.
+say The fingers move when you read it aloud.
+answer Thaw | Thaw it with your lamp | | It takes an age, and the dripping carries
+do wake 1300
+do person Grist
+do parts 2
+reply A diver steps out, coughs, and asks who won.
+echo DiverThawed 45 ThawCrack 40
+answer Ticket | Take the ticket | | It is still valid somewhere
+do filings 70
+reply The fingers close on nothing, then point downward.
+echo ThawCrack 50
+answer Break | Strike the ice along the grain | class Bellwarden | Out in one blow
+do person Grist
+do loot 1 Gilded
+do parts 3
+reply One clean blow. He was a wreck diver. He pays like one.
+echo DiverThawed 65 ThawCrack 25
+
+echo DiverThawed
+form visitor
+mood good
+when 2 6
+why The man from the ice has warmed up.
+speaker Grist
+stand SK_Diver Talk
+say "I went back for my things. Take half. I have two of everything."
+do parts 5
+do loot 1 Gilded
+do person Grist
+
+echo ThawCrack
+form room
+mood bad
+when 2 5
+why Something else was in that ice.
+speaker Meltwater
+say Wet footprints cross this floor. They get larger as they go.
+do ambush any 3
+do elite What Was Under the Ice
+
+crossing CatWithKey
+name The Cat Has a Key
+wave 1
+speaker A Gray Cat
+stand SM_CritterCat
+prop SM_SealedCabinet 190 0 160
+say A cat sits on a locked cabinet with a key on its collar.
+say It looks at the lock, then at you, then at your lunch.
+say It is quite clear who is in charge here.
+answer Feed | Give it your lunch | health 8 | The cabinet opens
+do chest 2 Gilded
+do trust 3
+reply It eats first. Then it lets you find the key yourself.
+echo CatKeeper 25 CatBrings 25 CatGrudge 35
+answer Grab | Reach for the key | | Scratches, and it knows other cats
+do chest 1 Etched
+do heal -12
+reply You have the key. The cat has your opinion of yourself.
+echo CatGrudge 50
+answer Wait | Sit down and look elsewhere | trade Fieldcraft 2 | Cats like good manners
+do chest 2 Gilded
+do show secrets
+reply After a while there is a cat on your knee, and a key.
+echo CatBrings 60 CatGrudge 25
+
+echo CatKeeper
+form visitor
+mood good
+when 3 7
+why The cat's keeper would like to thank you.
+speaker Quince
+stand SM_TraderFolk
+prop SM_CritterCat 40 80 40
+say "She speaks well of you. She speaks well of nobody."
+do chest 2 Gilded
+do show secrets
+do person Quince
+
+echo CatBrings
+form gift
+mood good
+when 2 4
+why The cat has left something for you.
+speaker A Gray Cat
+stand SM_CritterCat
+say It is dead, it is shiny, and it was meant kindly.
+do loot 1 Gilded
+do parts 2
+
+echo CatGrudge
+form price
+mood bad
+when 2 5
+why The cat has told the others.
+speaker Many Cats
+say Something was sick in your boot. Your steps are loud today.
+do loud 130
+do heal -8
+
+crossing BrokenChoice
+name The Lever Without a Label
+wave 1
+speaker The Lever
+stand SM_Lever
+say A lever stands in the middle of the room.
+say Somebody has scratched off the label and left a note.
+say "I pulled it. I am sorry. I would pull it again."
+answer Pull | Pull it | | Half the time filings pour out
+do gamble 120
+do xp 4
+reply Far away something large changes its mind.
+echo LeverGood 50 LeverBad 50
+answer Tie | Tie it so that nobody can | | Whoever wrote the note is grateful
+do tonic 1
+do filings 30
+reply You feel responsible. It is an unusual feeling down here.
+echo LeverGood 30 LeverBad 35
+answer Follow | Follow the wire behind the wall | trade Salvaging 2 | You will know before you pull
+do parts 3
+do open
+reply The wire ends in a hidden room. The lever only opens it.
+echo LeverGood 40 LeverBad 30
+
+echo LeverGood
+form room
+mood good
+when 2 6
+why The lever you touched did something here.
+speaker An Open Wall
+say A wall has slid aside. Behind it somebody has left the light on.
+do chest 3 Gilded
+
+echo LeverBad
+form room
+mood bad
+when 2 6
+why The lever you pulled did something here.
+speaker An Open Cage
+say On this floor all the cages are open. All of them are empty.
+do ambush any 5
+
+crossing TwoFlags
+name A Flag on Each Side
+wave 1
+speaker Two Lookouts
+stand SK_Bailiff Guard
+stand SK_Runner Fidget
+prop SM_Moor_Barrels 210 0 200
+say A bailiff and a bomb runner guard the same six barrels.
+say Each has painted a flag on his side. The paint has run together.
+say "You," they both say. "Whose are these?"
+answer Office | Say they belong to the Brass Office | | Friends in brass. The runner will not agree
+do power Office 8
+do power Hands -6
+do fight BombRunner 1
+do filings 60
+reply The bailiff writes you a receipt while the runner lights a fuse.
+echo OfficeThanks 40 HandsSting 45
+answer Hands | Say they belong to whoever carries them | | Friends among the Free Hands, not in brass
+do power Hands 8
+do power Office -6
+do fight ShieldBailiff 1
+do loot 1 Etched
+reply "I like this one," says the runner, and starts to carry.
+echo HandsThanks 40 OfficeFine 45
+answer Mine | Say they are yours, and mean it | power Hands 10 | Six barrels, no friends
+do loot 2 Gilded
+do power Office -4
+do power Hands -4
+reply They look at each other. Nobody had thought of that.
+echo OfficeFine 50 HandsSting 50
+
+echo OfficeThanks
+form gift
+mood good
+when 2 6
+why The Brass Office has filed you under Useful.
+speaker The Brass Office
+say "For six barrels, correctly assigned. Sign here, here and here."
+do filings 140
+do power Office 2
+
+echo OfficeFine
+form visitor
+mood bad
+when 2 6
+why The Brass Office has found out about the barrels.
+speaker Office Collector
+stand SK_Bailiff Talk
+say "Six barrels, wrongly described. There is a fine for that."
+answer Pay | Pay the fine | filings 110 | He stamps your hand
+do power Office 4
+reply The stamp says: FORGIVEN, ONCE.
+answer Fight | Describe him wrongly too | | He has brought a colleague
+do fight ShieldBailiff 2
+do power Office -4
+reply He is still filling in the form when it begins.
+
+echo HandsThanks
+form trader
+mood good
+when 2 6
+why The Free Hands remember who carried and who stamped.
+speaker A Free Hand
+stand SK_Runner Talk
+prop SM_Moor_Barrels 180 0 160
+say "For you, the price it had before it fell off the boat."
+do shop 60
+do power Hands 2
+
+echo HandsSting
+form ambush
+mood bad
+when 2 5
+why The runner has told the others whose barrels they were.
+speaker Free Hands
+say Something rolls across the floor toward you. Then five more.
+do ambush BombRunner 4

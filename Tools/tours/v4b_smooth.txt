@@ -1,0 +1,92 @@
+# Smooth play: early presses, sticks let go, lock-on, a camera at uneven frames, rumble, a quick start after a fall, and the meter.
+# Start: Tools\run_tour.ps1 -Tour v4b_smooth -Limit 300 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: the lines that begin with FEEL in the log. Gloam.Feel.Report gives button-to-act times, the longest frames and what was
+#   loaded in them. s01 a second skill comes by itself after the first. s02 the hero stands and still looks to the right. s04 the
+#   mark is on another foe after the first fell. s05 and s06 while every third frame is long: the hero stands at the same place of
+#   the picture in both. s07 the choice after a fall although nobody waited for it. "FEEL up again" should say under 3 seconds more
+#   than the tour itself waits (here about 1.4 s).
+#   Compare: put Gloam.Feel.Smooth 0 in the first line after ready and run it again.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 20
+Gloam.Learn 5
+Gloam.Mana
+wait 0.5
+Gloam.Feel.Report reset
+# Two skills and a dodge, each pressed before the last one is done
+axis Gamepad_LeftY 1
+tap Gamepad_FaceButton_Left
+wait 0.05
+tap Gamepad_FaceButton_Top
+wait 0.35
+shot s01_second_skill
+tap Gamepad_FaceButton_Right
+wait 0.12
+tap Gamepad_FaceButton_Right
+wait 0.6
+calm
+Gloam.Feel.Report
+# Let go of the stick, with the little swing back that a worn pad makes
+axis Gamepad_LeftX 1
+wait 0.6
+axis Gamepad_LeftX 0.4
+axis Gamepad_LeftX -0.35
+wait 0.03
+axis Gamepad_LeftX 0
+wait 0.4
+shot s02_let_go
+# Lock on, and the lock moves on when that one falls
+Gloam.Swarm BrassUsher 3
+wait 0.8
+tap Gamepad_RightThumbstick
+wait 0.3
+shot s03_locked
+down Gamepad_RightTrigger
+wait 5
+up Gamepad_RightTrigger
+shot s04_next_one
+Gloam.KillAll
+wait 1
+# The camera at uneven frames
+axis Gamepad_LeftX 1
+Gloam.Feel.Stutter 25 4
+wait 1
+shot s05_uneven_a
+axis Gamepad_LeftX -1
+wait 1.2
+shot s06_uneven_b
+calm
+wait 2
+# What the pad says
+Gloam.Feel.Tell refused
+wait 1
+Gloam.Feel.Tell ready
+wait 1
+Gloam.Feel.Tell took
+wait 1
+Gloam.Feel.Tell drink
+wait 1
+Gloam.Feel.Tell low
+wait 2
+Gloam.Feel.Tell level
+wait 1
+# A chest, asked for a step too early
+Gloam.Goto chest
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 1
+Gloam.Feel.Report
+# A fall, and down again at once
+Gloam.Hurt 5
+wait 0.8
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot s07_choice
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+ready 60
+wait 1
+shot s08_again
+Gloam.Feel.Learned
+Gloam.Feel.Report
+report

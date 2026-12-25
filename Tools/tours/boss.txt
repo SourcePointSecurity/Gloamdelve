@@ -1,0 +1,26 @@
+# Floor 5: walk into the arena, fight the boss, check that the way down opens.
+ready 120
+Gloam.God
+Gloam.Mana
+Gloam.Level 14
+Gloam.Learn 10 1
+wait 1
+hunt 9
+shot b1_start
+report
+hunt 14
+shot b2_middle
+report
+hunt 14
+shot b3_late
+report
+Gloam.KillAll
+wait 2
+shot b4_after
+report
+exit 12
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+ready 60
+wait 1
+report

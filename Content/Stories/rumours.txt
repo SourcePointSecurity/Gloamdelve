@@ -1,0 +1,282 @@
+# Rumours at the harbour after a boss. Three are heard, two are true. {where} is the name of one road of the chart.
+# put: what a true one places. beast, piece, person, ambush, gift. The "found" line is shown when you come upon it.
+
+rumour LimpingBoar
+put beast
+say They say something with one bronze tusk limps through {where}.
+found The tusk is real. So is the limp. So is the temper.
+do elite Bronze Tusk
+do chest 2 Gilded
+
+rumour WhiteOwl
+put beast
+say A white owl nests on {where}. It steals only left boots.
+found There it sits, on eleven left boots.
+do elite The White Owl
+do loot 2 Gilded
+
+rumour GlassEel
+put beast
+say Divers on {where} speak of an eel you can read a paper through.
+found You see the wall behind it. Then you see it move.
+do elite The Eel of Glass
+do parts 4
+
+rumour OldCrab
+put beast
+say The crab on {where} is older than the stairs, they say.
+found It has names scratched into its shell. One is a king's.
+do elite Grandfather Crab
+do lens 1
+
+rumour HungryMoth
+put beast
+say Lamps go out on {where}, one by one. Something eats the light.
+found It is full of light, right to the wings.
+do elite The Lamp Eater
+do loot 2 Gilded
+
+rumour MusicalJelly
+put beast
+say On {where} a jelly hums the tune your mother hummed.
+found It hums. It has the second line wrong.
+do elite Mother's Jelly
+do chest 2 Gilded
+
+rumour TwoHeadedHound
+put beast
+say A hound on {where} barks and answers itself.
+found Two hounds, very close together. Still.
+do ambush KelpHound 5
+do chest 2 Gilded
+
+rumour InkWithEyes
+put beast
+say Whoever writes on {where} finds the ink looking back.
+found The ink looks back.
+do elite Ink With Eyes
+do parts 4
+
+rumour WarmStone
+put gift
+say There is a warm stone on {where}. Sick people sleep on it.
+found It is warm. Somebody has left a blanket.
+do heal 100
+do boon Hale
+do tonic 2
+
+rumour LostCrate
+put piece
+say Marrow lost a crate on {where}. He says it was only turnips.
+found It was not turnips.
+do chest 4 Gilded
+
+rumour SunkenBarge
+put piece
+say A barge went down on {where} with its bell still ringing.
+found The bell has stopped. The cargo has not gone far.
+do chest 3 Gilded
+do lens 1
+
+rumour BlindSmith
+put piece
+say A blind smith left her last work on {where}, for whoever trips on it.
+found You trip on it.
+do loot 1 Moonlit
+
+rumour WeddingRing
+put piece
+say Somebody dropped a wedding ring on {where} and never went back.
+found You find it. You decide not to ask.
+do loot 2 Gilded
+do boon Lucky
+
+rumour SealedBottle
+put piece
+say A bottle floats on {where}. The letter in it is for tomorrow.
+found The letter says what is behind the walls today.
+do show secrets
+do show chests
+do lens 1
+
+rumour TaxChest
+put piece
+say The Office buried a tax chest on {where} and lost the form.
+found You have found the chest. The form will never be found.
+do filings 220
+do chest 2 Gilded
+
+rumour WhaleSong
+put piece
+say When {where} is quiet, a wall sings. There is a room behind it.
+found The wall sings. You knock. It opens.
+do open
+do show secrets
+do loot 1 Gilded
+
+rumour CoatInTree
+put piece
+say A good coat hangs in the kelp on {where}. Nobody can reach it.
+found You can reach it.
+do loot 1 Moonlit
+
+rumour ThreeKeys
+put piece
+say Three keys were thrown away on {where}. All fit the same chest.
+found One would have been enough.
+do chest 5 Gilded
+
+rumour Teacher
+put person
+say On {where} sits a teacher who asks only one question.
+found "What did you do first when you came in?" You are not sure.
+do xp 14
+do boon Sharp
+
+rumour TravellingTrader
+put person
+say A trader is hiding on {where}. She sells under price, and fast.
+found "Quick," she says, "before my brother finds me."
+do shop 55
+
+rumour DrunkMapmaker
+put person
+say A mapmaker sobers up on {where}. He owes everybody a map.
+found He draws you yours with both eyes shut.
+do show secrets
+do show chests
+do show hatch
+
+rumour LostPupil
+put person
+say A caster's son got lost on {where}. He whistles in fifths.
+found He is not lost. He likes the echo.
+do lens 1
+do person Jory
+
+rumour WoundedBailiff
+put person
+say A bailiff without a door is seeking work on {where}.
+found "I hit things," he says. "I am between doors."
+do helper SK_Bailiff
+
+rumour OldDiver
+put person
+say An old diver on {where} knows the way down by its smell.
+found He sniffs. He points. He is right.
+do show hatch
+do show foes
+do parts 3
+
+rumour HerbsAtNight
+put person
+say On {where} a woman sells leaves that open your eyes.
+found They open something. Your flasks, mostly.
+do tonic 3
+do person Ysmay
+
+rumour SilentGuard
+put person
+say A guard on {where} has not been relieved for thirty years.
+found You relieve him. He walks with you for a while.
+do helper SK_Bellwarden
+do filings 60
+
+rumour GoodCook
+put person
+say Follow your nose on {where}. Somebody down there can cook.
+found The soup is as good as they said.
+do heal 80
+do boon Hale
+do boon Swift
+
+rumour BlindHarpist
+put person
+say Foes sit down and listen when she plays, on {where}.
+found She plays. The whole floor holds its breath.
+do hush 45
+do power Choir 4
+
+rumour HiredKnives
+put ambush
+say Somebody has paid for your ears, delivered to {where}.
+found They were paid in advance. You keep the purse.
+do ambush BombRunner 5
+do filings 200
+
+rumour FalseLight
+put ambush
+say A friendly light burns on {where}. Do not go near it.
+found You went near it. It was never friendly, but it was rich.
+do ambush WickAngler 3
+do chest 3 Gilded
+
+rumour OfficeAudit
+put ambush
+say The Office audits {where} this week. They bring doors.
+found They have brought doors, and the week's takings.
+do ambush ShieldBailiff 3
+do filings 180
+
+rumour ChoirPractice
+put ambush
+say There is choir practice on {where}. Listeners are not welcome.
+found You listened. They stop in the middle of the bar.
+do ambush TideCantor 3
+do lens 1
+
+rumour EmptyBoots
+put ambush
+say Empty boots walk on {where}. They keep in step.
+found The boots are not empty. They are only short of people.
+do ambush DrownedDiver 5
+do loot 2 Gilded
+
+rumour BadEgg
+put ambush
+say Something has laid eggs on {where}. In rows.
+found The rows are gone. The eggs are not eggs any more.
+do ambush Siltling 8
+do parts 5
+
+rumour OldFriend
+put ambush
+say Somebody on {where} asks after you, by name, with a list.
+found He puts a line through the name before yours.
+do elite The Man With the List
+do chest 2 Gilded
+
+rumour QuietFloor
+put gift
+say They say {where} has one floor on which nothing wakes.
+found Nothing wakes. You start to whisper without knowing why.
+do hush 40
+
+rumour LuckyCorner
+put gift
+say Throw a coin into the third puddle on {where}, they say.
+found You throw it. Something throws back more.
+do boon Lucky
+do filings 120
+
+rumour WideDoor
+put gift
+say The hatch on {where} has been left on the latch.
+found It is on the latch, and a lamp stands beside it.
+do show hatch
+do tonic 1
+do boon Swift
+
+rumour ThinWall
+put gift
+say The walls are thin on {where}. You can hear the neighbors.
+found You hear them all, and where they keep things.
+do show foes
+do show secrets
+
+rumour GoodOmen
+put gift
+say Orla found four feathers and a lens on {where}, in a dream.
+found There are only three feathers.
+do lens 1
+do boon Lucky

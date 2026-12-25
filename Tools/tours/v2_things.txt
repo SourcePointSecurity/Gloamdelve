@@ -1,0 +1,58 @@
+# The crates, chests, shrine, secret, trader, events and the new screens.
+ready 120
+Gloam.God
+Gloam.Crate
+wait 1.5
+shot t01_crate_shut
+report
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+shot t02_crate_opening
+wait 1.5
+shot t03_crate_open
+report
+Gloam.Smash 800
+wait 0.4
+shot t04_smash
+wait 1
+Gloam.Goto chest
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 1.5
+shot t05_chest
+Gloam.Shrine
+wait 1
+shot t06_shrine
+tap Gamepad_FaceButton_Bottom
+wait 1
+Gloam.Goto secret
+wait 1.5
+shot t07_secret
+Gloam.Secrets
+Gloam.Filings 5000
+Gloam.Event TraderBarge
+ready 60
+Gloam.Goto event
+wait 2
+shot t08_trader
+tap Gamepad_FaceButton_Bottom
+wait 1.5
+shot t09_trader_screen
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Right
+wait 0.6
+Gloam.Level 12
+wait 1
+shot t10_levelup
+Gloam.Screen Masteries
+wait 1.2
+shot t11_masteries
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+tap Gamepad_FaceButton_Right
+wait 0.5
+Gloam.Screen NewHero
+wait 1.2
+shot t12_newhero
+report

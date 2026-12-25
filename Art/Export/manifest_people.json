@@ -1,0 +1,562 @@
+{
+ "SM_BailiffClub": {
+  "tris": 1242,
+  "slots": [
+   "Steel",
+   "Wood",
+   "Leather",
+   "Linen"
+  ],
+  "hulls": 0,
+  "size": [
+   16.0,
+   14.3,
+   82.0
+  ]
+ },
+ "SM_BailiffDoor": {
+  "tris": 2540,
+  "slots": [
+   "Wood",
+   "Steel",
+   "Amber",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   20.4,
+   82.0,
+   132.0
+  ]
+ },
+ "SM_BramHammer": {
+  "tris": 308,
+  "slots": [
+   "Steel",
+   "Wood",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   24.0,
+   11.0,
+   46.0
+  ]
+ },
+ "SM_ChoirBaton": {
+  "tris": 710,
+  "slots": [
+   "Bone",
+   "Teal",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   8.4,
+   8.4,
+   84.0
+  ]
+ },
+ "SM_Gull": {
+  "tris": 4140,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Bone",
+   "Teal",
+   "Linen",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   58.0,
+   116.0,
+   22.0
+  ]
+ },
+ "SM_HeldAnchorHook": {
+  "tris": 4054,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Leather",
+   "Wood",
+   "Linen",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   78.0,
+   18.0,
+   160.0
+  ]
+ },
+ "SM_HeldArrow": {
+  "tris": 224,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Steel",
+   "Teal",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   78.0,
+   7.0,
+   6.0
+  ]
+ },
+ "SM_HeldBarbQuiver": {
+  "tris": 2168,
+  "slots": [
+   "Leather",
+   "Linen",
+   "Wood",
+   "Teal",
+   "Brass",
+   "Bone",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   20.0,
+   24.0,
+   74.0
+  ]
+ },
+ "SM_HeldBellHammer": {
+  "tris": 3708,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Leather",
+   "Amber",
+   "Steel"
+  ],
+  "hulls": 0,
+  "size": [
+   66.0,
+   48.0,
+   156.0
+  ]
+ },
+ "SM_HeldBrassBuckler": {
+  "tris": 2898,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Teal",
+   "Leather"
+  ],
+  "hulls": 0,
+  "size": [
+   14.0,
+   48.0,
+   48.0
+  ]
+ },
+ "SM_HeldClapperMaul": {
+  "tris": 3612,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Leather",
+   "Steel",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   46.0,
+   46.0,
+   172.0
+  ]
+ },
+ "SM_HeldGearCase": {
+  "tris": 2118,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Cinder",
+   "Teal",
+   "Leather"
+  ],
+  "hulls": 0,
+  "size": [
+   17.9,
+   36.0,
+   46.0
+  ]
+ },
+ "SM_HeldGlassStilettos": {
+  "tris": 564,
+  "slots": [
+   "Glass",
+   "Leather",
+   "Linen",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   8.4,
+   8.4,
+   64.0
+  ]
+ },
+ "SM_HeldHarpoonGun": {
+  "tris": 3672,
+  "slots": [
+   "Steel",
+   "Linen",
+   "Wood",
+   "Leather",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   124.0,
+   22.0,
+   34.0
+  ]
+ },
+ "SM_HeldHookKnives": {
+  "tris": 1350,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Linen",
+   "Steel",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   27.0,
+   6.0,
+   58.0
+  ]
+ },
+ "SM_HeldHuntersHorn": {
+  "tris": 1708,
+  "slots": [
+   "Bone",
+   "Leather"
+  ],
+  "hulls": 0,
+  "size": [
+   42.0,
+   14.0,
+   26.0
+  ]
+ },
+ "SM_HeldReelBow": {
+  "tris": 3488,
+  "slots": [
+   "Wood",
+   "Bone",
+   "Linen",
+   "Leather",
+   "Steel"
+  ],
+  "hulls": 0,
+  "size": [
+   40.0,
+   12.0,
+   150.0
+  ]
+ },
+ "SM_HeldRivetGun": {
+  "tris": 3426,
+  "slots": [
+   "Steel",
+   "Wood",
+   "Leather",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   53.4,
+   18.0,
+   36.0
+  ]
+ },
+ "SM_HeldSnuffLamp": {
+  "tris": 1046,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Glass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   20.4,
+   15.8,
+   30.0
+  ]
+ },
+ "SM_HeldSpringHammer": {
+  "tris": 3340,
+  "slots": [
+   "Steel",
+   "Wood",
+   "Leather",
+   "Linen",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   37.4,
+   20.0,
+   92.0
+  ]
+ },
+ "SM_HeldThrowingBelt": {
+  "tris": 1196,
+  "slots": [
+   "Leather",
+   "Wood"
+  ],
+  "hulls": 0,
+  "size": [
+   6.6,
+   23.4,
+   40.0
+  ]
+ },
+ "SM_HeldToolRoll": {
+  "tris": 1224,
+  "slots": [
+   "Leather",
+   "Linen",
+   "Steel",
+   "Wood",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   18.0,
+   38.0,
+   17.7
+  ]
+ },
+ "SM_HeldTowerPlate": {
+  "tris": 6430,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Amber",
+   "Leather"
+  ],
+  "hulls": 0,
+  "size": [
+   18.0,
+   64.0,
+   92.0
+  ]
+ },
+ "SM_HeldTwinCrossbow": {
+  "tris": 2900,
+  "slots": [
+   "Wood",
+   "Leather",
+   "Steel",
+   "Linen",
+   "Bone",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   88.0,
+   84.0,
+   26.0
+  ]
+ },
+ "SM_HeldWickKnives": {
+  "tris": 1512,
+  "slots": [
+   "Steel",
+   "Leather",
+   "Linen",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   21.3,
+   7.8,
+   62.0
+  ]
+ },
+ "SM_HeldWindingKey": {
+  "tris": 3042,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Leather",
+   "Linen",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   38.0,
+   9.0,
+   96.0
+  ]
+ },
+ "SM_HoundBody": {
+  "tris": 14366,
+  "slots": [
+   "Fur",
+   "Steel",
+   "Leather",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   104.0,
+   36.0,
+   46.0
+  ]
+ },
+ "SM_HoundHead": {
+  "tris": 8614,
+  "slots": [
+   "Fur",
+   "Leather",
+   "Amber",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   48.0,
+   24.0,
+   32.0
+  ]
+ },
+ "SM_HoundLegB": {
+  "tris": 3206,
+  "slots": [
+   "Fur",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   26.0,
+   14.0,
+   54.0
+  ]
+ },
+ "SM_HoundLegF": {
+  "tris": 3076,
+  "slots": [
+   "Fur",
+   "Bone",
+   "Leather"
+  ],
+  "hulls": 0,
+  "size": [
+   18.0,
+   14.0,
+   54.0
+  ]
+ },
+ "SM_HoundTail": {
+  "tris": 3632,
+  "slots": [
+   "Fur"
+  ],
+  "hulls": 0,
+  "size": [
+   52.0,
+   12.0,
+   18.0
+  ]
+ },
+ "SM_MarrowHook": {
+  "tris": 612,
+  "slots": [
+   "Steel",
+   "Wood"
+  ],
+  "hulls": 0,
+  "size": [
+   16.0,
+   4.4,
+   52.0
+  ]
+ },
+ "SM_OrlaGlass": {
+  "tris": 780,
+  "slots": [
+   "Brass",
+   "Glass",
+   "Leather",
+   "Steel"
+  ],
+  "hulls": 0,
+  "size": [
+   40.0,
+   9.0,
+   9.0
+  ]
+ },
+ "SM_PellLoupe": {
+  "tris": 684,
+  "slots": [
+   "Glass",
+   "Wood",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   5.0,
+   17.0,
+   30.0
+  ]
+ },
+ "SM_PriestCrook": {
+  "tris": 3026,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Steel",
+   "Amber",
+   "Linen"
+  ],
+  "hulls": 0,
+  "size": [
+   34.3,
+   12.6,
+   188.0
+  ]
+ },
+ "SM_RunnerBarrel": {
+  "tris": 2530,
+  "slots": [
+   "Wood",
+   "Steel",
+   "Linen",
+   "Amber",
+   "Cinder"
+  ],
+  "hulls": 0,
+  "size": [
+   46.0,
+   46.0,
+   60.0
+  ]
+ },
+ "SM_TobitMug": {
+  "tris": 710,
+  "slots": [
+   "Steel",
+   "Water"
+  ],
+  "hulls": 0,
+  "size": [
+   15.0,
+   11.0,
+   13.0
+  ]
+ }
+}

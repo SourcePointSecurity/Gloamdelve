@@ -1,0 +1,34 @@
+# Older copies of heroes: the list of heroes, the copies of the first one, the question before one is brought back, the lost heroes.
+# LOOKS ONLY. It never brings a copy back and deletes nothing.
+# Start: Tools\run_tour.ps1 -Tour v3_backups -Extra "-GloamAuto=1 -GloamSeed=1234"
+#   Only like this, with the temporary hero of -GloamAuto, which is never saved. The list shows the heroes kept in Saved\SaveGames of the
+#   project. Do not add a second press of A after the question, and none to the list of heroes.
+# Look for: h01 the heroes, with "Older copies" among the hints at the bottom. h02 the copies by date, and beside them "Now" against
+#   "In this copy". Without copies it says so and h03, h04 show the same page. h04 the question, where "Leave everything as it is" comes
+#   first. h05 the page as before the question. h06 lost heroes, or the list of heroes when none is lost. The log lists every copy
+#   on the disk. Without any hero on the disk only "New hero" is there.
+ready 120
+Gloam.Backups
+Gloam.Screen HeroSelect
+wait 1
+shot h01_heroes
+tap Gamepad_FaceButton_Top
+wait 1
+shot h02_copies
+tap Gamepad_DPad_Down
+wait 0.4
+shot h03_copy_before
+report
+# Only from the page of copies: one press asks, the next would answer. B leaves everything as it is.
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot h04_question
+tap Gamepad_FaceButton_Right
+wait 0.5
+shot h05_left_alone
+tap Gamepad_FaceButton_Right
+wait 0.5
+tap Gamepad_FaceButton_Left
+wait 0.6
+shot h06_lost
+report

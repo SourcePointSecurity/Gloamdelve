@@ -1,0 +1,47 @@
+# Every spell at rank 10 against a small crowd. The hero is temporary.
+ready 120
+Gloam.God
+Gloam.Mana
+Gloam.Level 20
+Gloam.Learn 10 1
+wait 1
+Gloam.Foe BrassUsher
+Gloam.Foe BrassUsher
+Gloam.Foe Siltling
+Gloam.Foe WickAngler
+Gloam.Foe GlassHeron
+wait 0.6
+report
+tap Gamepad_FaceButton_Left
+wait 0.12
+shot s1_x
+tap Gamepad_FaceButton_Top
+wait 0.15
+shot s2_y
+tap Gamepad_RightShoulder
+wait 0.1
+shot s3_rb
+tap Gamepad_LeftShoulder
+wait 0.5
+shot s4_lb
+tap Gamepad_LeftTrigger
+wait 0.5
+shot s5_lt
+report
+Gloam.Learn 10 2
+wait 0.5
+Gloam.Foe Swellcap
+Gloam.Foe ChimeTender
+Gloam.Foe BrassUsher
+wait 0.4
+tap Gamepad_FaceButton_Left
+wait 0.75
+shot s6_x2
+tap Gamepad_FaceButton_Top
+wait 0.6
+shot s7_y2
+tap Gamepad_RightShoulder
+wait 0.6
+shot s8_rb2
+hunt 6
+report

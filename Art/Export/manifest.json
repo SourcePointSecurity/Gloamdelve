@@ -1,0 +1,4299 @@
+{
+ "SM_AnchorFallen": {
+  "tris": 11638,
+  "slots": [
+   "Rust",
+   "Wood",
+   "Steel",
+   "Slate",
+   "Silt",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "412a9131f1dc62db652afa6d01d24290",
+  "size": [
+   320.0,
+   220.0,
+   120.0
+  ],
+  "sill": 0
+ },
+ "SM_AnglerBody": {
+  "tris": 2744,
+  "slots": [
+   "Shell",
+   "Teal",
+   "Amber",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   112.0,
+   70.0,
+   72.0
+  ]
+ },
+ "SM_AnglerFin": {
+  "tris": 740,
+  "slots": [
+   "Teal",
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   50.0,
+   44.0,
+   6.0
+  ]
+ },
+ "SM_AnglerLure": {
+  "tris": 760,
+  "slots": [
+   "Amber",
+   "Shell",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   64.0,
+   14.0,
+   44.0
+  ]
+ },
+ "SM_AnglerTail": {
+  "tris": 1064,
+  "slots": [
+   "Shell",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   70.0,
+   10.0,
+   52.0
+  ]
+ },
+ "SM_ArenaGate": {
+  "tris": 6420,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "57a7eed67435f98a5b0c9b07a60039f2",
+  "size": [
+   40.0,
+   400.0,
+   300.0
+  ],
+  "sill": 0
+ },
+ "SM_ArrivalPlate": {
+  "tris": 3000,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "7c834e2be1ac44df3bdd3c933a343926",
+  "size": [
+   360.0,
+   360.0,
+   12.0
+  ]
+ },
+ "SM_BeastNest": {
+  "tris": 13712,
+  "slots": [
+   "Bone",
+   "Wood",
+   "Kelp",
+   "Slate",
+   "Amber",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "9f1d4e3030fba02f639d4a44917d632f",
+  "size": [
+   220.0,
+   220.0,
+   140.0
+  ]
+ },
+ "SM_BitGlass": {
+  "tris": 56,
+  "slots": [
+   "Glass"
+  ],
+  "hulls": 0,
+  "mark": "35c9049fa09c7bec239bb256efdd1e65",
+  "size": [
+   20.0,
+   12.0,
+   3.0
+  ]
+ },
+ "SM_BitMetal": {
+  "tris": 220,
+  "slots": [
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "94cfff671257e0317eaad3c126556c60",
+  "size": [
+   26.0,
+   14.0,
+   4.0
+  ]
+ },
+ "SM_BitPot": {
+  "tris": 164,
+  "slots": [
+   "Shell"
+  ],
+  "hulls": 0,
+  "mark": "0bdb2b232b71befbae536b12fe00edd4",
+  "size": [
+   22.0,
+   18.0,
+   5.0
+  ]
+ },
+ "SM_BitStone": {
+  "tris": 340,
+  "slots": [
+   "Slate"
+  ],
+  "hulls": 0,
+  "mark": "d9b0d985fb94547feed7d515920623a3",
+  "size": [
+   24.0,
+   20.0,
+   16.0
+  ]
+ },
+ "SM_BitWood": {
+  "tris": 42,
+  "slots": [
+   "Wood",
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "bded39c125034d9e55b1311c085b1b3f",
+  "size": [
+   40.0,
+   10.0,
+   6.0
+  ]
+ },
+ "SM_BloomCrown": {
+  "tris": 10064,
+  "slots": [
+   "Teal",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   320.0,
+   320.0,
+   160.0
+  ]
+ },
+ "SM_BloomHeart": {
+  "tris": 2000,
+  "slots": [
+   "Amber",
+   "Teal",
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   90.0,
+   90.0,
+   90.0
+  ]
+ },
+ "SM_BloomRoot": {
+  "tris": 9750,
+  "slots": [
+   "Silt",
+   "Shell",
+   "Teal",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   360.0,
+   360.0,
+   120.0
+  ]
+ },
+ "SM_BloomStalk": {
+  "tris": 5808,
+  "slots": [
+   "Shell",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   130.0,
+   130.0,
+   260.0
+  ]
+ },
+ "SM_BloomVine": {
+  "tris": 2354,
+  "slots": [
+   "Teal",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   60.0,
+   60.0,
+   300.0
+  ]
+ },
+ "SM_Boiler_Big": {
+  "tris": 12030,
+  "slots": [
+   "Steel",
+   "Rust",
+   "Cinder",
+   "Amber",
+   "Brass",
+   "Shell",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "666a1a615d53517346403f63fce170c4",
+  "size": [
+   260.0,
+   200.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_Breakable": {
+  "tris": 5008,
+  "slots": [
+   "Steel",
+   "Cinder",
+   "Rust",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "a523e9bb9e4ae0e95ff604ae719e9f2c",
+  "size": [
+   80.0,
+   80.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_Clutter": {
+  "tris": 3048,
+  "slots": [
+   "Steel",
+   "Rust",
+   "Cinder",
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "ec619a9c478c91a5774a635c4f845094",
+  "size": [
+   120.0,
+   120.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_Floor": {
+  "tris": 5506,
+  "slots": [
+   "Rust",
+   "Steel"
+  ],
+  "hulls": 1,
+  "mark": "0f06b89db46822099c7c80164795b353",
+  "size": [
+   400.0,
+   400.0,
+   22.67
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_FloorAlt": {
+  "tris": 4212,
+  "slots": [
+   "Steel",
+   "Cinder",
+   "Rust"
+  ],
+  "hulls": 1,
+  "mark": "b80edf60be3c4bc9b258b4a5171505ce",
+  "size": [
+   400.0,
+   400.0,
+   21.5
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_FloorPath": {
+  "tris": 8454,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Wood",
+   "Cinder",
+   "Silt"
+  ],
+  "hulls": 1,
+  "mark": "6dc952ded136cbe1aa941b6d9f911dfe",
+  "size": [
+   400.0,
+   400.0,
+   21.58
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_Light": {
+  "tris": 4476,
+  "slots": [
+   "Steel",
+   "Rust",
+   "Brass",
+   "Shell",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "9ad5200ab2dd52f5dfeb807088a76121",
+  "size": [
+   60.0,
+   60.0,
+   220.0
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_Low": {
+  "tris": 3992,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Cinder",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "ebd7d0e10c98bce8e3a8600729e1d0c3",
+  "size": [
+   160.0,
+   160.0,
+   70.0
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_Pillar": {
+  "tris": 10166,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "cca9ad528866ccef424d648d959d9a2d",
+  "size": [
+   90.0,
+   90.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_Tall": {
+  "tris": 8038,
+  "slots": [
+   "Steel",
+   "Rust",
+   "Brass",
+   "Cinder",
+   "Shell",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "bf4d77cfa019241ef3d42e79e5336b33",
+  "size": [
+   110.0,
+   110.0,
+   280.0
+  ],
+  "sill": 0
+ },
+ "SM_Boiler_Wall": {
+  "tris": 7740,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Cinder"
+  ],
+  "hulls": 1,
+  "mark": "3b48a5d78fc5fd9743e0d06aa90732f8",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Boiler_WallAlt": {
+  "tris": 11456,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Rust",
+   "Shell",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "bae6f0d18f56193e0dd66b208b7a78af",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Boiler_WallLow": {
+  "tris": 2280,
+  "slots": [
+   "Rust",
+   "Steel"
+  ],
+  "hulls": 1,
+  "mark": "09348742479d439ae7f4db7e768fe7c2",
+  "size": [
+   40.0,
+   400.0,
+   60.0
+  ],
+  "sill": 8.0
+ },
+ "SM_BookPile": {
+  "tris": 1240,
+  "slots": [
+   "Cloth",
+   "Shell",
+   "Brass",
+   "Teal",
+   "Slate"
+  ],
+  "hulls": 0,
+  "mark": "b39d67a093869b3b7962ff179c9bb288",
+  "size": [
+   80.0,
+   70.0,
+   50.0
+  ]
+ },
+ "SM_BookTower": {
+  "tris": 11340,
+  "slots": [
+   "Paper",
+   "Cloth",
+   "Brass",
+   "Leather",
+   "Slate",
+   "Linen",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "9bbc1f212ef2e356129e318efaa4fa11",
+  "size": [
+   160.0,
+   160.0,
+   300.0
+  ],
+  "sill": 0
+ },
+ "SM_BrokenDial": {
+  "tris": 1846,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "08a3783d076499080245970f3412eeb0",
+  "size": [
+   160.0,
+   160.0,
+   60.0
+  ]
+ },
+ "SM_Chandelier": {
+  "tris": 13988,
+  "slots": [
+   "Brass",
+   "Rust",
+   "Steel",
+   "Slate",
+   "Amber",
+   "Glass"
+  ],
+  "hulls": 0,
+  "mark": "a63a439020b8d37e3c5cccfa54c670ce",
+  "size": [
+   240.0,
+   240.0,
+   160.0
+  ],
+  "sill": 0
+ },
+ "SM_ChartMark": {
+  "tris": 2272,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Steel",
+   "Shell",
+   "Slate",
+   "Coral",
+   "Amber",
+   "Cloth"
+  ],
+  "hulls": 1,
+  "mark": "f5ad2a6d05aa1238fce7761a794d7d64",
+  "size": [
+   80.0,
+   80.0,
+   150.0
+  ],
+  "sill": 0
+ },
+ "SM_ChimeArm": {
+  "tris": 650,
+  "slots": [
+   "Cloth",
+   "Brass",
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   16.0,
+   16.0,
+   66.0
+  ]
+ },
+ "SM_ChimeBell": {
+  "tris": 1980,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   46.0,
+   46.0,
+   58.0
+  ]
+ },
+ "SM_ChimeHead": {
+  "tris": 1522,
+  "slots": [
+   "Shell",
+   "Amber",
+   "Slate",
+   "Cloth",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   30.0,
+   30.0,
+   38.0
+  ]
+ },
+ "SM_ChimeRobe": {
+  "tris": 2938,
+  "slots": [
+   "Cloth",
+   "Brass",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   64.0,
+   64.0,
+   124.0
+  ]
+ },
+ "SM_ChoirBell": {
+  "tris": 4832,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Rust",
+   "Steel",
+   "Linen",
+   "Cloth"
+  ],
+  "hulls": 1,
+  "mark": "00992249fb23a316269b5be271726c7c",
+  "size": [
+   130.0,
+   130.0,
+   260.0
+  ],
+  "sill": 0
+ },
+ "SM_CornerLow": {
+  "tris": 666,
+  "slots": [
+   "Slate",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "91ed178d69e070e877dab257428712a2",
+  "size": [
+   56.0,
+   56.0,
+   70.0
+  ],
+  "sill": 0
+ },
+ "SM_CornerPost": {
+  "tris": 1410,
+  "slots": [
+   "Slate",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "6021ef59c9c74b22984631951ceea892",
+  "size": [
+   56.0,
+   56.0,
+   330.0
+  ],
+  "sill": 0
+ },
+ "SM_CritterCat": {
+  "tris": 2820,
+  "slots": [
+   "Fur",
+   "Linen",
+   "Coral",
+   "Amber",
+   "Cloth",
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "10fdca36fcf59d50099b16a803d901c0",
+  "size": [
+   46.0,
+   16.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_CritterCrab": {
+  "tris": 1656,
+  "slots": [
+   "Shell",
+   "Coral",
+   "Bone",
+   "Slate"
+  ],
+  "hulls": 0,
+  "mark": "2c96b945ee2045d5dc83e876fadb71c2",
+  "size": [
+   26.0,
+   32.0,
+   12.0
+  ]
+ },
+ "SM_CritterFish": {
+  "tris": 782,
+  "slots": [
+   "Steel",
+   "Glass",
+   "Slate",
+   "Teal"
+  ],
+  "hulls": 0,
+  "mark": "0b6143f4e20196318fc722e50b66a8a9",
+  "size": [
+   30.0,
+   8.0,
+   12.0
+  ]
+ },
+ "SM_CritterGull": {
+  "tris": 1276,
+  "slots": [
+   "Linen",
+   "Amber",
+   "Slate"
+  ],
+  "hulls": 0,
+  "mark": "e7123069b7d4ecfcee976075531fa43c",
+  "size": [
+   40.0,
+   60.0,
+   20.0
+  ],
+  "sill": 0
+ },
+ "SM_CritterMoth": {
+  "tris": 856,
+  "slots": [
+   "Amber",
+   "Fur"
+  ],
+  "hulls": 0,
+  "mark": "61718edd6a8b6428b861ca95d0cabf4a",
+  "size": [
+   18.0,
+   26.0,
+   4.0
+  ]
+ },
+ "SM_CritterRat": {
+  "tris": 1058,
+  "slots": [
+   "Fur",
+   "Skin",
+   "Slate"
+  ],
+  "hulls": 0,
+  "mark": "25bd4bf92dd80c0e1590a9a6e6ea95e9",
+  "size": [
+   34.0,
+   12.0,
+   12.0
+  ]
+ },
+ "SM_DescentHatch": {
+  "tris": 2974,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "72e42a846dbffcb03c00cd44fcc8178e",
+  "size": [
+   360.0,
+   360.0,
+   60.0
+  ]
+ },
+ "SM_DivingSuit": {
+  "tris": 8894,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Rust",
+   "Leather",
+   "Linen",
+   "Steel",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "133cb74704e3c74c14c0447ad84b3e8b",
+  "size": [
+   90.0,
+   90.0,
+   200.0
+  ],
+  "sill": 0
+ },
+ "SM_FloorGrate": {
+  "tris": 5822,
+  "slots": [
+   "Brass",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "6699887c88b4ee72234553f6e7d64166",
+  "size": [
+   400.0,
+   400.0,
+   21.25
+  ],
+  "sill": 0
+ },
+ "SM_FloorSilt": {
+  "tris": 5190,
+  "slots": [
+   "Silt",
+   "Slate",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "33b4901b75e0864e0141213ae63e7cdc",
+  "size": [
+   400.0,
+   400.0,
+   21.24
+  ],
+  "sill": 0
+ },
+ "SM_FloorSlate": {
+  "tris": 4748,
+  "slots": [
+   "Slate",
+   "Silt",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "e85d6b82453c841a14b358062e1d6213",
+  "size": [
+   400.0,
+   400.0,
+   20.38
+  ],
+  "sill": 0
+ },
+ "SM_Fountain": {
+  "tris": 11178,
+  "slots": [
+   "Slate",
+   "Water",
+   "Brass",
+   "Kelp"
+  ],
+  "hulls": 1,
+  "mark": "f9b6871e693111d6f052f00c0820e9c1",
+  "size": [
+   360.0,
+   360.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Big": {
+  "tris": 10308,
+  "slots": [
+   "Ice",
+   "Steel",
+   "Brass",
+   "Rust"
+  ],
+  "hulls": 1,
+  "mark": "fdc270a00debcfc86d72722532dc586e",
+  "size": [
+   260.0,
+   200.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Breakable": {
+  "tris": 4336,
+  "slots": [
+   "Ice",
+   "Steel",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "08990d5db43f88972f0b5442b7d0d332",
+  "size": [
+   80.0,
+   80.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Clutter": {
+  "tris": 1658,
+  "slots": [
+   "Ice",
+   "Steel",
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "d72b6385742affb6190394533ec705e9",
+  "size": [
+   120.0,
+   120.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Floor": {
+  "tris": 6394,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Slate",
+   "Ice"
+  ],
+  "hulls": 1,
+  "mark": "b9634f748f3890937b0717a417a1362a",
+  "size": [
+   400.0,
+   400.0,
+   22.4
+  ],
+  "sill": 0
+ },
+ "SM_Frost_FloorAlt": {
+  "tris": 2656,
+  "slots": [
+   "Ice",
+   "Steel"
+  ],
+  "hulls": 1,
+  "mark": "7268b431cc6e707637d0f68a05695649",
+  "size": [
+   400.0,
+   400.0,
+   22.4
+  ],
+  "sill": 0
+ },
+ "SM_Frost_FloorPath": {
+  "tris": 5672,
+  "slots": [
+   "Steel",
+   "Ice",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "8b9192e424e6fc470be0f6bd321074a9",
+  "size": [
+   400.0,
+   400.0,
+   21.8
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Light": {
+  "tris": 4812,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Rust",
+   "Amber",
+   "Ice"
+  ],
+  "hulls": 1,
+  "mark": "0fc24657fb0c26bed6264fb9506c7f22",
+  "size": [
+   60.0,
+   60.0,
+   220.0
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Low": {
+  "tris": 4416,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Slate",
+   "Rust",
+   "Ice"
+  ],
+  "hulls": 1,
+  "mark": "00b4c002c871d3bca6e98fa8555345cf",
+  "size": [
+   160.0,
+   160.0,
+   70.0
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Pillar": {
+  "tris": 7384,
+  "slots": [
+   "Steel",
+   "Slate",
+   "Brass",
+   "Shell",
+   "Amber",
+   "Ice"
+  ],
+  "hulls": 1,
+  "mark": "50a9e7a5cb1a1fd218b8aab43a67692f",
+  "size": [
+   90.0,
+   90.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Tall": {
+  "tris": 8222,
+  "slots": [
+   "Ice",
+   "Steel",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "020363bbc2efa2192043061d5b5bb1c9",
+  "size": [
+   110.0,
+   110.0,
+   280.0
+  ],
+  "sill": 0
+ },
+ "SM_Frost_Wall": {
+  "tris": 11046,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Slate",
+   "Ice"
+  ],
+  "hulls": 1,
+  "mark": "225251ae3d2394a3d52725857ed3281d",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Frost_WallAlt": {
+  "tris": 13310,
+  "slots": [
+   "Ice",
+   "Steel",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "a017fd7af4911cf44a232cb3426f132b",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Frost_WallLow": {
+  "tris": 6068,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Ice"
+  ],
+  "hulls": 1,
+  "mark": "3f0d50ff2582c86328123cb737163078",
+  "size": [
+   40.0,
+   400.0,
+   60.0
+  ],
+  "sill": 8.0
+ },
+ "SM_FrozenFountain": {
+  "tris": 14686,
+  "slots": [
+   "Ice",
+   "Slate",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "4d117d9c4523b3d184c09fcbf4128aea",
+  "size": [
+   380.0,
+   380.0,
+   280.0
+  ],
+  "sill": 0
+ },
+ "SM_FxBeam": {
+  "tris": 140,
+  "slots": [
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   100.0,
+   100.0,
+   100.0
+  ]
+ },
+ "SM_FxChainLink": {
+  "tris": 408,
+  "slots": [
+   "Steel"
+  ],
+  "hulls": 0,
+  "mark": "015370ca8f5a6f43fc3fd5b8bff79878",
+  "size": [
+   24.0,
+   12.0,
+   8.0
+  ],
+  "sill": 0
+ },
+ "SM_FxDart": {
+  "tris": 188,
+  "slots": [
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   46.0,
+   18.0,
+   18.0
+  ]
+ },
+ "SM_FxDisc": {
+  "tris": 1280,
+  "slots": [
+   "Veil"
+  ],
+  "hulls": 0,
+  "size": [
+   100.0,
+   100.0,
+   2.0
+  ]
+ },
+ "SM_FxHook": {
+  "tris": 1262,
+  "slots": [
+   "Steel",
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "8ede3b9be006435881f849fc8464015d",
+  "size": [
+   50.0,
+   34.0,
+   14.0
+  ],
+  "sill": 0
+ },
+ "SM_FxKnife": {
+  "tris": 758,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Leather",
+   "Coral"
+  ],
+  "hulls": 0,
+  "mark": "359e218cbfce15a74d43560df13a82c6",
+  "size": [
+   46.0,
+   10.0,
+   6.0
+  ],
+  "sill": 0
+ },
+ "SM_FxLamp": {
+  "tris": 2190,
+  "slots": [
+   "Amber",
+   "Brass",
+   "Rust",
+   "Linen"
+  ],
+  "hulls": 0,
+  "mark": "a264127c116561b506758876a3d9ab08",
+  "size": [
+   44.0,
+   44.0,
+   40.0
+  ],
+  "sill": 0
+ },
+ "SM_FxLodestar": {
+  "tris": 2796,
+  "slots": [
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   120.0,
+   120.0,
+   120.0
+  ]
+ },
+ "SM_FxOrreryBall": {
+  "tris": 2184,
+  "slots": [
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   44.0,
+   44.0,
+   44.0
+  ]
+ },
+ "SM_FxRing": {
+  "tris": 864,
+  "slots": [
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   100.0,
+   100.0,
+   4.0
+  ]
+ },
+ "SM_FxShard": {
+  "tris": 8,
+  "slots": [
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   20.0,
+   6.0,
+   6.0
+  ]
+ },
+ "SM_FxShell": {
+  "tris": 1520,
+  "slots": [
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   100.0,
+   100.0,
+   100.0
+  ]
+ },
+ "SM_Gears": {
+  "tris": 13900,
+  "slots": [
+   "Brass",
+   "Rust",
+   "Steel",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "d28c99bc577d1c8f445b4876fdbec4fd",
+  "size": [
+   60.0,
+   340.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_GlobeStand": {
+  "tris": 14156,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Rust",
+   "Slate",
+   "Steel",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "68ad51d0f7505617f2cb8738cd87a7ae",
+  "size": [
+   200.0,
+   200.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_GrowthCluster": {
+  "tris": 2946,
+  "slots": [
+   "Teal",
+   "Shell"
+  ],
+  "hulls": 0,
+  "mark": "3f4b2f6c68cef36aad490240c3028ba4",
+  "size": [
+   120.0,
+   120.0,
+   90.0
+  ]
+ },
+ "SM_GrowthTall": {
+  "tris": 2542,
+  "slots": [
+   "Teal",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "11cd41550a5dda4376b4fc3da7fdb5de",
+  "size": [
+   90.0,
+   90.0,
+   220.0
+  ]
+ },
+ "SM_Halls_Bookcase": {
+  "tris": 13154,
+  "slots": [
+   "Wood",
+   "Slate",
+   "Brass",
+   "Leather",
+   "Cloth",
+   "Teal"
+  ],
+  "hulls": 1,
+  "mark": "b55140e514294510df41c7ba8f11bc82",
+  "size": [
+   60.0,
+   220.0,
+   260.0
+  ],
+  "sill": 0
+ },
+ "SM_Halls_FloorMosaic": {
+  "tris": 7566,
+  "slots": [
+   "Slate",
+   "Silt",
+   "Brass",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "de0ed2f9bbf026715018524f36434fdc",
+  "size": [
+   400.0,
+   400.0,
+   21.8
+  ],
+  "sill": 0
+ },
+ "SM_Halls_FloorWorn": {
+  "tris": 5912,
+  "slots": [
+   "Slate",
+   "Silt",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "1c0ada8e55e336cba7ec9bff371463df",
+  "size": [
+   400.0,
+   400.0,
+   20.85
+  ],
+  "sill": 0
+ },
+ "SM_Halls_Rubble": {
+  "tris": 5508,
+  "slots": [
+   "Slate",
+   "Silt",
+   "Brass",
+   "Wood"
+  ],
+  "hulls": 0,
+  "mark": "cf3b99d726b2ea7255cbb3a4da82bef0",
+  "size": [
+   200.0,
+   200.0,
+   60.0
+  ],
+  "sill": 0
+ },
+ "SM_Halls_Statue": {
+  "tris": 5668,
+  "slots": [
+   "Slate",
+   "Brass",
+   "Amber",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "d29702e8bcc0830bc985165e7690a2f1",
+  "size": [
+   120.0,
+   120.0,
+   300.0
+  ],
+  "sill": 0
+ },
+ "SM_Halls_Table": {
+  "tris": 5718,
+  "slots": [
+   "Wood",
+   "Linen",
+   "Slate",
+   "Brass",
+   "Cloth",
+   "Shell",
+   "Leather",
+   "Amber",
+   "Glass",
+   "Bone"
+  ],
+  "hulls": 1,
+  "mark": "5b84495449e2fca3a86ed35487bbf62b",
+  "size": [
+   200.0,
+   110.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_Halls_Urn": {
+  "tris": 4068,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "01f889e1e06051c1b943cd2fdf30c0ac",
+  "size": [
+   60.0,
+   60.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_HazardCoil": {
+  "tris": 8538,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Teal",
+   "Wood"
+  ],
+  "hulls": 1,
+  "mark": "67e8cd501a0ae8429cc93497f26e3852",
+  "size": [
+   110.0,
+   110.0,
+   150.0
+  ]
+ },
+ "SM_HazardIce": {
+  "tris": 2564,
+  "slots": [
+   "Ice"
+  ],
+  "hulls": 0,
+  "mark": "7a30e7c70c87b96e44f7986d4cce074e",
+  "size": [
+   380.0,
+   380.0,
+   4.0
+  ],
+  "sill": 0
+ },
+ "SM_HazardIcicle": {
+  "tris": 1540,
+  "slots": [
+   "Ice"
+  ],
+  "hulls": 0,
+  "mark": "bde93c1372c905b03c0a8b028bee6c2f",
+  "size": [
+   60.0,
+   60.0,
+   200.0
+  ],
+  "sill": 0
+ },
+ "SM_HazardInkHand": {
+  "tris": 5548,
+  "slots": [
+   "Ink"
+  ],
+  "hulls": 0,
+  "mark": "2e867d89371c590ab01b44b081d935ef",
+  "size": [
+   120.0,
+   120.0,
+   170.0
+  ],
+  "sill": 0
+ },
+ "SM_HazardRift": {
+  "tris": 1056,
+  "slots": [
+   "Glow"
+  ],
+  "hulls": 0,
+  "mark": "281fe15938ee3a6b446b980c9d01a206",
+  "size": [
+   200.0,
+   200.0,
+   8.0
+  ]
+ },
+ "SM_HazardShards": {
+  "tris": 2714,
+  "slots": [
+   "Crystal",
+   "Coral",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "6c719c2f42a1ed7e6669ff474d80f534",
+  "size": [
+   160.0,
+   160.0,
+   90.0
+  ]
+ },
+ "SM_HazardSnare": {
+  "tris": 5154,
+  "slots": [
+   "Kelp",
+   "Bone",
+   "Teal",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "0f2e545b8e7c05e7ebe90e95b8ad27d1",
+  "size": [
+   180.0,
+   180.0,
+   24.0
+  ]
+ },
+ "SM_HazardVent": {
+  "tris": 2472,
+  "slots": [
+   "Rust",
+   "Cinder",
+   "Steel",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "f45efcfdf4dd5c248efff076e34c7f0e",
+  "size": [
+   160.0,
+   160.0,
+   14.0
+  ]
+ },
+ "SM_HeldBrassRod": {
+  "tris": 1056,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   12.0,
+   12.0,
+   90.0
+  ]
+ },
+ "SM_HeldLampstaff": {
+  "tris": 1316,
+  "slots": [
+   "Brass",
+   "Cloth",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   26.0,
+   26.0,
+   170.0
+  ]
+ },
+ "SM_HeldLens": {
+  "tris": 1620,
+  "slots": [
+   "Glass",
+   "Brass",
+   "Cloth"
+  ],
+  "hulls": 0,
+  "size": [
+   8.0,
+   36.0,
+   52.0
+  ]
+ },
+ "SM_HeldLogbook": {
+  "tris": 792,
+  "slots": [
+   "Cloth",
+   "Shell",
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   10.0,
+   30.0,
+   38.0
+  ]
+ },
+ "SM_HeldTideGlobe": {
+  "tris": 1780,
+  "slots": [
+   "Glass",
+   "Teal",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   30.0,
+   30.0,
+   30.0
+  ]
+ },
+ "SM_HeldTuningFork": {
+  "tris": 944,
+  "slots": [
+   "Brass",
+   "Cloth",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   10.0,
+   24.0,
+   110.0
+  ]
+ },
+ "SM_HeronBody": {
+  "tris": 1812,
+  "slots": [
+   "Brass",
+   "Glass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   92.0,
+   50.0,
+   52.0
+  ]
+ },
+ "SM_HeronHead": {
+  "tris": 1334,
+  "slots": [
+   "Glass",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   64.0,
+   24.0,
+   28.0
+  ]
+ },
+ "SM_HeronLeg": {
+  "tris": 496,
+  "slots": [
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   10.0,
+   10.0,
+   104.0
+  ]
+ },
+ "SM_HeronNeck": {
+  "tris": 1296,
+  "slots": [
+   "Brass",
+   "Glass"
+  ],
+  "hulls": 0,
+  "size": [
+   16.0,
+   16.0,
+   82.0
+  ]
+ },
+ "SM_HeronWing": {
+  "tris": 482,
+  "slots": [
+   "Glass",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   76.0,
+   10.0,
+   42.0
+  ]
+ },
+ "SM_IceBlock": {
+  "tris": 3338,
+  "slots": [
+   "Ice",
+   "Brass",
+   "Rust",
+   "Amber",
+   "Wood",
+   "Linen"
+  ],
+  "hulls": 1,
+  "mark": "d4d78e6baee9565e8c86ab057e50aadd",
+  "size": [
+   180.0,
+   180.0,
+   160.0
+  ],
+  "sill": 0
+ },
+ "SM_Icicles": {
+  "tris": 5528,
+  "slots": [
+   "Ice"
+  ],
+  "hulls": 0,
+  "mark": "93c8e9b2621e468a28c9a7bf8ce7f970",
+  "size": [
+   200.0,
+   60.0,
+   140.0
+  ],
+  "sill": 0
+ },
+ "SM_InkVat": {
+  "tris": 6418,
+  "slots": [
+   "Brass",
+   "Ink",
+   "Rust",
+   "Steel",
+   "Slate",
+   "Wood"
+  ],
+  "hulls": 1,
+  "mark": "725430703e2a43170daed67d4e9ca1c6",
+  "size": [
+   220.0,
+   220.0,
+   130.0
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Big": {
+  "tris": 9070,
+  "slots": [
+   "Paper",
+   "Wood",
+   "Brass",
+   "Leather",
+   "Ink",
+   "Glass",
+   "Bone",
+   "Linen",
+   "Cloth",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "5d0acfa6edbc4eb3217b0d9e2ff9d6c6",
+  "size": [
+   260.0,
+   200.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Breakable": {
+  "tris": 4418,
+  "slots": [
+   "Paper",
+   "Wood",
+   "Amber",
+   "Brass",
+   "Cloth",
+   "Linen"
+  ],
+  "hulls": 1,
+  "mark": "a6bf27f171673e20af33937d9b5ee09a",
+  "size": [
+   80.0,
+   80.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Clutter": {
+  "tris": 3006,
+  "slots": [
+   "Paper",
+   "Ink",
+   "Leather",
+   "Cloth",
+   "Brass",
+   "Slate",
+   "Glass",
+   "Linen",
+   "Bone"
+  ],
+  "hulls": 0,
+  "mark": "8e0d0d787dd1c3f1e5b88f77aad0e167",
+  "size": [
+   120.0,
+   120.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Floor": {
+  "tris": 4632,
+  "slots": [
+   "Wood",
+   "Ink",
+   "Brass",
+   "Paper"
+  ],
+  "hulls": 1,
+  "mark": "8c2da7496d80bee67006e87dbbf14573",
+  "size": [
+   400.0,
+   400.0,
+   22.4
+  ],
+  "sill": 0
+ },
+ "SM_Ink_FloorAlt": {
+  "tris": 7534,
+  "slots": [
+   "Paper",
+   "Ink",
+   "Wood",
+   "Brass",
+   "Leather"
+  ],
+  "hulls": 1,
+  "mark": "48adc3b421e5b43cefe9a60d797bfe6a",
+  "size": [
+   400.0,
+   400.0,
+   22.4
+  ],
+  "sill": 0
+ },
+ "SM_Ink_FloorPath": {
+  "tris": 3632,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Ink",
+   "Cloth"
+  ],
+  "hulls": 1,
+  "mark": "7a8d9e0ba64ab3fa2052c0fccea1b196",
+  "size": [
+   400.01,
+   400.0,
+   21.51
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Light": {
+  "tris": 5472,
+  "slots": [
+   "Paper",
+   "Wood",
+   "Brass",
+   "Amber",
+   "Linen",
+   "Cloth"
+  ],
+  "hulls": 1,
+  "mark": "a6f53b9019ed9d36be406afbff19c903",
+  "size": [
+   60.0,
+   60.0,
+   220.0
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Low": {
+  "tris": 4962,
+  "slots": [
+   "Wood",
+   "Ink",
+   "Brass",
+   "Cloth",
+   "Paper",
+   "Leather",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "3a4b3d3c2c5c3e54e23510974f55aeed",
+  "size": [
+   160.0,
+   160.0,
+   70.0
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Pillar": {
+  "tris": 8512,
+  "slots": [
+   "Wood",
+   "Slate",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "0941a68008aec5197de5e6436b96d787",
+  "size": [
+   90.0,
+   90.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Tall": {
+  "tris": 6942,
+  "slots": [
+   "Paper",
+   "Wood",
+   "Ink",
+   "Linen",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "c7fa20ad02c1afc02e3ced611f5fcea2",
+  "size": [
+   110.0,
+   110.0,
+   280.0
+  ],
+  "sill": 0
+ },
+ "SM_Ink_Wall": {
+  "tris": 11284,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Paper",
+   "Cloth",
+   "Leather",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "1fbb236694898329576435b7b87ef4da",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Ink_WallAlt": {
+  "tris": 11884,
+  "slots": [
+   "Paper",
+   "Wood",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "06596f80ef6dd9c3127e91541b92ab14",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Ink_WallLow": {
+  "tris": 7200,
+  "slots": [
+   "Wood",
+   "Paper",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "95c0230fb72ce5892f5da7317a04c0f2",
+  "size": [
+   40.0,
+   400.0,
+   60.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Kelp_Big": {
+  "tris": 13764,
+  "slots": [
+   "Kelp",
+   "Bone",
+   "Teal",
+   "Amber",
+   "Shell",
+   "Basalt"
+  ],
+  "hulls": 1,
+  "mark": "b8aba48a2ec17dfe2e3f519279855b43",
+  "size": [
+   260.0,
+   200.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_Breakable": {
+  "tris": 4506,
+  "slots": [
+   "Kelp",
+   "Amber",
+   "Linen"
+  ],
+  "hulls": 1,
+  "mark": "e58876e3b045c42889a9ed2eabdec06f",
+  "size": [
+   80.0,
+   80.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_Clutter": {
+  "tris": 4546,
+  "slots": [
+   "Kelp",
+   "Basalt",
+   "Coral",
+   "Shell"
+  ],
+  "hulls": 0,
+  "mark": "e4307a92a26d3993714634e8195386e8",
+  "size": [
+   120.0,
+   120.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_Floor": {
+  "tris": 6139,
+  "slots": [
+   "Basalt",
+   "Kelp",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "eafaf018aee8768f25d608f2aeafdd2e",
+  "size": [
+   400.0,
+   400.0,
+   20.92
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_FloorAlt": {
+  "tris": 10234,
+  "slots": [
+   "Kelp",
+   "Basalt",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "e9be5c84b0b15b85c4d979b0e5ec98b5",
+  "size": [
+   400.0,
+   400.0,
+   22.2
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_FloorPath": {
+  "tris": 7460,
+  "slots": [
+   "Basalt",
+   "Kelp"
+  ],
+  "hulls": 1,
+  "mark": "5891dcbe710d90e3cfae4dabe66ced07",
+  "size": [
+   400.0,
+   400.0,
+   20.24
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_Light": {
+  "tris": 3580,
+  "slots": [
+   "Kelp",
+   "Amber",
+   "Teal"
+  ],
+  "hulls": 1,
+  "mark": "b696193fb7becfb39e4462e3a885ed97",
+  "size": [
+   60.0,
+   60.0,
+   220.0
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_Low": {
+  "tris": 5497,
+  "slots": [
+   "Basalt",
+   "Teal",
+   "Kelp",
+   "Coral",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "7d207ab6ccb4612dbaa02cb7cb6c42b8",
+  "size": [
+   160.0,
+   160.0,
+   70.0
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_Pillar": {
+  "tris": 5540,
+  "slots": [
+   "Basalt",
+   "Kelp",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "b33726a580f44114d827aed05925507a",
+  "size": [
+   90.0,
+   90.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_Tall": {
+  "tris": 12176,
+  "slots": [
+   "Kelp",
+   "Basalt",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "370498d92e6dbdcdbfb648c56c6c3131",
+  "size": [
+   110.0,
+   110.0,
+   280.0
+  ],
+  "sill": 0
+ },
+ "SM_Kelp_Wall": {
+  "tris": 8936,
+  "slots": [
+   "Basalt",
+   "Kelp",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "4aa4fb42db844c645f011ea9f90e024d",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Kelp_WallAlt": {
+  "tris": 14832,
+  "slots": [
+   "Kelp",
+   "Basalt",
+   "Teal",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "bc3ab684e744992731d2727a55ac3dc7",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Kelp_WallLow": {
+  "tris": 3360,
+  "slots": [
+   "Basalt",
+   "Kelp"
+  ],
+  "hulls": 1,
+  "mark": "71d66966b443cdc5bdaf0872b6abb064",
+  "size": [
+   40.0,
+   400.0,
+   60.0
+  ],
+  "sill": 8.0
+ },
+ "SM_LanternStand": {
+  "tris": 1566,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "dd84922e4a35ad600fd1b851f1d429fe",
+  "size": [
+   50.0,
+   50.0,
+   220.0
+  ]
+ },
+ "SM_Lever": {
+  "tris": 2062,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Steel",
+   "Rust",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "e80493fca78584cb5d6aeeba5cb358d0",
+  "size": [
+   50.0,
+   50.0,
+   120.0
+  ],
+  "sill": 0
+ },
+ "SM_LeverArm": {
+  "tris": 672,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Cloth"
+  ],
+  "hulls": 0,
+  "mark": "3b347e96da744596430d2cd3f54a52b3",
+  "size": [
+   16.0,
+   16.0,
+   80.0
+  ],
+  "sill": 0
+ },
+ "SM_LiftDeck": {
+  "tris": 10900,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Rust",
+   "Slate"
+  ],
+  "hulls": 0,
+  "mark": "78d92118ad08b2c2f960a043802dad36",
+  "size": [
+   800.0,
+   800.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_LootFilings": {
+  "tris": 2138,
+  "slots": [
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "50919204899819635f4f7e3e5f464881",
+  "size": [
+   30.0,
+   30.0,
+   16.0
+  ]
+ },
+ "SM_LootLens": {
+  "tris": 1374,
+  "slots": [
+   "Glass",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "5b06d0766cdd6028ff44cdd923536671",
+  "size": [
+   26.0,
+   26.0,
+   34.0
+  ],
+  "sill": 0
+ },
+ "SM_LootSatchel": {
+  "tris": 1784,
+  "slots": [
+   "Cloth",
+   "Shell",
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "1d7ff6f270e91ae014c2057d5074669f",
+  "size": [
+   40.0,
+   40.0,
+   30.0
+  ]
+ },
+ "SM_LootTonic": {
+  "tris": 822,
+  "slots": [
+   "Amber",
+   "Brass",
+   "Cloth"
+  ],
+  "hulls": 0,
+  "mark": "c5a92140b369fefb45d2ec6ade4a5128",
+  "size": [
+   18.0,
+   18.0,
+   36.0
+  ]
+ },
+ "SM_MachCoilPost": {
+  "tris": 6202,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Rust",
+   "Slate",
+   "Teal",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "65032dad1047d833e03b9e5259c412c4",
+  "size": [
+   50.0,
+   50.0,
+   170.0
+  ],
+  "sill": 0
+ },
+ "SM_MachEngineArm": {
+  "tris": 1338,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Rust"
+  ],
+  "hulls": 0,
+  "mark": "ededf35a2a803e580cda539975d023c7",
+  "size": [
+   26.0,
+   26.0,
+   76.0
+  ],
+  "sill": 0
+ },
+ "SM_MachEngineBody": {
+  "tris": 6712,
+  "slots": [
+   "Brass",
+   "Rust",
+   "Steel",
+   "Amber",
+   "Shell",
+   "Slate"
+  ],
+  "hulls": 0,
+  "mark": "d1f66592a066411283adf4627ef85a2d",
+  "size": [
+   90.0,
+   80.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_MachEngineLeg": {
+  "tris": 1942,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Rust",
+   "Leather"
+  ],
+  "hulls": 0,
+  "mark": "bc75e21ebed3c4786f9f0285757c592b",
+  "size": [
+   24.0,
+   24.0,
+   70.0
+  ],
+  "sill": 0
+ },
+ "SM_MachMagnet": {
+  "tris": 3894,
+  "slots": [
+   "Steel",
+   "Rust",
+   "Brass",
+   "Coral",
+   "Teal",
+   "Wood"
+  ],
+  "hulls": 0,
+  "mark": "276f44e5b41f109aa144fbfbb6f18116",
+  "size": [
+   80.0,
+   80.0,
+   110.0
+  ],
+  "sill": 0
+ },
+ "SM_MachMouse": {
+  "tris": 4158,
+  "slots": [
+   "Brass",
+   "Rust",
+   "Coral",
+   "Steel",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "a6e9e2c19abf2121400893ce0741f50f",
+  "size": [
+   44.0,
+   22.0,
+   24.0
+  ],
+  "sill": 0
+ },
+ "SM_MachPlanet": {
+  "tris": 4504,
+  "slots": [
+   "Brass",
+   "Rust",
+   "Steel",
+   "Teal",
+   "Slate"
+  ],
+  "hulls": 0,
+  "mark": "cb0ca28b7d19bd99632497787374b89a",
+  "size": [
+   60.0,
+   60.0,
+   60.0
+  ],
+  "sill": 0
+ },
+ "SM_MachTurretBase": {
+  "tris": 2910,
+  "slots": [
+   "Brass",
+   "Steel",
+   "Rust"
+  ],
+  "hulls": 0,
+  "mark": "8233f5e72d37bc9317429da5b0c0f4ed",
+  "size": [
+   70.0,
+   70.0,
+   60.0
+  ],
+  "sill": 0
+ },
+ "SM_MachTurretHead": {
+  "tris": 4048,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Amber",
+   "Rust"
+  ],
+  "hulls": 0,
+  "mark": "da4080b50207a0c9ba8108163537eed7",
+  "size": [
+   90.0,
+   50.0,
+   44.0
+  ],
+  "sill": 0
+ },
+ "SM_MeridianCore": {
+  "tris": 9738,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   160.0,
+   160.0,
+   160.0
+  ]
+ },
+ "SM_MeridianEye": {
+  "tris": 3160,
+  "slots": [
+   "Amber",
+   "Brass",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   64.0,
+   64.0,
+   64.0
+  ]
+ },
+ "SM_MeridianLeg": {
+  "tris": 2984,
+  "slots": [
+   "Brass",
+   "Shell",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   56.0,
+   56.0,
+   210.0
+  ]
+ },
+ "SM_MeridianRingInner": {
+  "tris": 5904,
+  "slots": [
+   "Brass",
+   "Amber",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   280.0,
+   280.0,
+   20.0
+  ]
+ },
+ "SM_MeridianRingOuter": {
+  "tris": 7216,
+  "slots": [
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   380.0,
+   380.0,
+   24.0
+  ]
+ },
+ "SM_Moor_Barrels": {
+  "tris": 8280,
+  "slots": [
+   "Wood",
+   "Rust",
+   "Brass",
+   "Amber",
+   "Linen",
+   "Leather"
+  ],
+  "hulls": 1,
+  "mark": "d248b17f643878aa469dd2fa12f68597",
+  "size": [
+   160.0,
+   160.0,
+   120.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Bell": {
+  "tris": 14118,
+  "slots": [
+   "Brass",
+   "Rust",
+   "Steel",
+   "Amber",
+   "Wood",
+   "Linen",
+   "Leather",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "37529eda32eec30493751771e2e747c5",
+  "size": [
+   280.0,
+   280.0,
+   360.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Boat": {
+  "tris": 8218,
+  "slots": [
+   "Wood",
+   "Rust",
+   "Linen",
+   "Amber",
+   "Cloth",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "b97052db0956b24683883b5431d41def",
+  "size": [
+   460.0,
+   180.0,
+   130.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_ChartTable": {
+  "tris": 7142,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Paper",
+   "Ink",
+   "Cloth",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "328a42250c5454010a56ea76b63cdc88",
+  "size": [
+   160.0,
+   240.0,
+   110.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_FirePit": {
+  "tris": 5704,
+  "slots": [
+   "Slate",
+   "Rust",
+   "Silt",
+   "Cinder",
+   "Wood",
+   "Steel"
+  ],
+  "hulls": 1,
+  "mark": "ad2c7097f2cd877c51580984c4948c17",
+  "size": [
+   170.0,
+   170.0,
+   50.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Forge": {
+  "tris": 10858,
+  "slots": [
+   "Slate",
+   "Cinder",
+   "Rust",
+   "Brass",
+   "Steel",
+   "Wood",
+   "Leather",
+   "Ink"
+  ],
+  "hulls": 1,
+  "mark": "e01b67a4d9f796293cf584071a0b68cb",
+  "size": [
+   200.0,
+   260.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Gantry": {
+  "tris": 12926,
+  "slots": [
+   "Steel",
+   "Rust",
+   "Brass",
+   "Amber",
+   "Linen"
+  ],
+  "hulls": 3,
+  "mark": "da4d84627d59793aa7d5983f4ba9b984",
+  "size": [
+   420.0,
+   120.0,
+   620.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Gramophone": {
+  "tris": 4992,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "bc0437a94474851fe02f66bd8951e3e8",
+  "size": [
+   70.0,
+   90.0,
+   130.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Hut": {
+  "tris": 14526,
+  "slots": [
+   "Wood",
+   "Linen",
+   "Amber",
+   "Rust",
+   "Brass",
+   "Steel",
+   "Cloth",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "a7b59a47c15d942ec1280faba5dbc4cb",
+  "size": [
+   420.0,
+   460.0,
+   420.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_LampString": {
+  "tris": 3470,
+  "slots": [
+   "Amber",
+   "Linen",
+   "Rust",
+   "Brass",
+   "Paper",
+   "Cloth"
+  ],
+  "hulls": 0,
+  "mark": "69cb790d0a42c2eb44034e76ed211dc4",
+  "size": [
+   20.0,
+   400.0,
+   80.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_LensBench": {
+  "tris": 10410,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Slate",
+   "Steel",
+   "Rust",
+   "Leather",
+   "Glass",
+   "Amber",
+   "Crystal",
+   "Teal"
+  ],
+  "hulls": 1,
+  "mark": "d4272b9613b1694e03d98708e121683d",
+  "size": [
+   120.0,
+   220.0,
+   150.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Nets": {
+  "tris": 13094,
+  "slots": [
+   "Linen",
+   "Amber",
+   "Wood",
+   "Cloth",
+   "Teal",
+   "Steel"
+  ],
+  "hulls": 0,
+  "mark": "717f35c7fcd6b3eb1830971bb199d4b0",
+  "size": [
+   200.0,
+   200.0,
+   60.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Post": {
+  "tris": 2614,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Linen",
+   "Rust"
+  ],
+  "hulls": 1,
+  "mark": "956ea2fa20b0d1600bad66aadcac1b61",
+  "size": [
+   40.0,
+   40.0,
+   160.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Raft": {
+  "tris": 3888,
+  "slots": [
+   "Wood",
+   "Rust",
+   "Linen"
+  ],
+  "hulls": 1,
+  "mark": "4ff950e6ae3f484de2fe0d348a05fd8f",
+  "size": [
+   400.0,
+   400.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_RaftWorn": {
+  "tris": 3718,
+  "slots": [
+   "Wood",
+   "Rust",
+   "Steel",
+   "Moss"
+  ],
+  "hulls": 1,
+  "mark": "27aea0a85e513a1a1cef78d9dc94112f",
+  "size": [
+   400.0,
+   400.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Rail": {
+  "tris": 5112,
+  "slots": [
+   "Wood",
+   "Linen",
+   "Cloth"
+  ],
+  "hulls": 1,
+  "mark": "4ad8278a82999f08e49a6d97a7680fd1",
+  "size": [
+   30.0,
+   400.0,
+   100.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Seat": {
+  "tris": 2000,
+  "slots": [
+   "Wood",
+   "Rust",
+   "Cloth",
+   "Linen",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "9a1f5b7798cded846e57f8783aa07e70",
+  "size": [
+   60.0,
+   60.0,
+   46.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Stall": {
+  "tris": 14030,
+  "slots": [
+   "Cloth",
+   "Wood",
+   "Linen",
+   "Leather",
+   "Rust",
+   "Glass",
+   "Teal",
+   "Amber",
+   "Shell",
+   "Brass",
+   "Crystal",
+   "Paper"
+  ],
+  "hulls": 1,
+  "mark": "c5fa9e4335774e9182389c712af5067c",
+  "size": [
+   220.0,
+   320.0,
+   270.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_StashChest": {
+  "tris": 4334,
+  "slots": [
+   "Brass",
+   "Rust",
+   "Wood",
+   "Steel",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "1fa82350ef6d2d121c89ab345868a2be",
+  "size": [
+   110.0,
+   180.0,
+   100.0
+  ],
+  "sill": 0
+ },
+ "SM_Moor_Water": {
+  "tris": 3200,
+  "slots": [
+   "Water"
+  ],
+  "hulls": 0,
+  "mark": "86c149fd28a895ad927aad6e58467256",
+  "size": [
+   4000.0,
+   4000.0,
+   2.0
+  ],
+  "sill": 0
+ },
+ "SM_MurkyFont": {
+  "tris": 2884,
+  "slots": [
+   "Slate",
+   "Teal",
+   "Brass",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "67b42178b1170c44a746144fe28bb6bb",
+  "size": [
+   160.0,
+   160.0,
+   110.0
+  ]
+ },
+ "SM_OilBarrel": {
+  "tris": 1860,
+  "slots": [
+   "Steel",
+   "Coral",
+   "Amber",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "029cd47d0988c9da91d6c4f3e789accd",
+  "size": [
+   80.0,
+   80.0,
+   110.0
+  ],
+  "sill": 0
+ },
+ "SM_OrganPipes": {
+  "tris": 13066,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Rust",
+   "Slate",
+   "Bone",
+   "Shell",
+   "Paper"
+  ],
+  "hulls": 1,
+  "mark": "2338e3ee4419b7a85d8ac7f52c5d1024",
+  "size": [
+   90.0,
+   360.0,
+   340.0
+  ],
+  "sill": 0
+ },
+ "SM_PaperLantern": {
+  "tris": 4188,
+  "slots": [
+   "Paper",
+   "Brass",
+   "Linen",
+   "Amber",
+   "Wood",
+   "Ink",
+   "Cloth"
+  ],
+  "hulls": 0,
+  "mark": "a8ec3283cd6816a9e8595f914ef33c72",
+  "size": [
+   60.0,
+   60.0,
+   80.0
+  ],
+  "sill": 0
+ },
+ "SM_Pillar": {
+  "tris": 6992,
+  "slots": [
+   "Slate",
+   "Brass",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "9c130c0d2f2824d1ed97a0d51ac3c188",
+  "size": [
+   90.0,
+   90.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_PressEngine": {
+  "tris": 9126,
+  "slots": [
+   "Steel",
+   "Brass",
+   "Slate",
+   "Paper",
+   "Rust",
+   "Ink",
+   "Leather",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "bc6cdf2e08f387b349fb74723dbd5556",
+  "size": [
+   300.0,
+   220.0,
+   260.0
+  ],
+  "sill": 0
+ },
+ "SM_PumpEngine": {
+  "tris": 11592,
+  "slots": [
+   "Steel",
+   "Slate",
+   "Wood",
+   "Brass",
+   "Rust",
+   "Shell",
+   "Amber",
+   "Ice"
+  ],
+  "hulls": 1,
+  "mark": "ba9bb107996f281e990984ebbd65a231",
+  "size": [
+   320.0,
+   260.0,
+   300.0
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Big": {
+  "tris": 14884,
+  "slots": [
+   "Bone",
+   "Crystal",
+   "Coral"
+  ],
+  "hulls": 1,
+  "mark": "cd72c6187ad9f3edb69be341f0ea5935",
+  "size": [
+   260.0,
+   200.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Breakable": {
+  "tris": 5314,
+  "slots": [
+   "Bone",
+   "Coral",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "d2b37d80707bfb01e999f26f82126ac7",
+  "size": [
+   80.0,
+   80.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Clutter": {
+  "tris": 6424,
+  "slots": [
+   "Bone",
+   "Shell",
+   "Coral",
+   "Crystal"
+  ],
+  "hulls": 0,
+  "mark": "c641e9aeaf2df86eb12638d4ba040bb0",
+  "size": [
+   120.0,
+   120.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Floor": {
+  "tris": 7152,
+  "slots": [
+   "Coral",
+   "Bone",
+   "Shell",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "925b5de22b37ea19ab478b4537325fbf",
+  "size": [
+   400.0,
+   400.0,
+   23.59
+  ],
+  "sill": 0
+ },
+ "SM_Reef_FloorAlt": {
+  "tris": 8132,
+  "slots": [
+   "Bone",
+   "Coral",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "a208ce67b5886625bb16699921cdafab",
+  "size": [
+   400.0,
+   400.0,
+   22.03
+  ],
+  "sill": 0
+ },
+ "SM_Reef_FloorPath": {
+  "tris": 5934,
+  "slots": [
+   "Coral",
+   "Bone",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "6acb1e675d19d27f6fed3d3ff00fe756",
+  "size": [
+   400.0,
+   400.0,
+   20.6
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Light": {
+  "tris": 5804,
+  "slots": [
+   "Bone",
+   "Coral",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "9fe787262321ced72843bf55d669b879",
+  "size": [
+   60.0,
+   60.0,
+   220.0
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Low": {
+  "tris": 8580,
+  "slots": [
+   "Coral",
+   "Bone",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "185c4092a7f136aa0184ce3d75c65b17",
+  "size": [
+   160.0,
+   160.0,
+   70.0
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Pillar": {
+  "tris": 10130,
+  "slots": [
+   "Coral",
+   "Crystal",
+   "Bone"
+  ],
+  "hulls": 1,
+  "mark": "f276c372057d6d601e45f2e0e39f15df",
+  "size": [
+   90.0,
+   90.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Tall": {
+  "tris": 8420,
+  "slots": [
+   "Bone",
+   "Crystal",
+   "Coral"
+  ],
+  "hulls": 1,
+  "mark": "9b792cce689c45727609f8795502680f",
+  "size": [
+   110.0,
+   110.0,
+   280.0
+  ],
+  "sill": 0
+ },
+ "SM_Reef_Wall": {
+  "tris": 13788,
+  "slots": [
+   "Coral",
+   "Bone",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "03739b69544a4b3637b167712414a42c",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Reef_WallAlt": {
+  "tris": 14262,
+  "slots": [
+   "Bone",
+   "Coral",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "aa3b0108dd3c3ed6a8a077560d349617",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Reef_WallLow": {
+  "tris": 7422,
+  "slots": [
+   "Coral",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "d3bf53b58957a28b876e1c90ea913b08",
+  "size": [
+   40.0,
+   400.0,
+   60.0
+  ],
+  "sill": 8.0
+ },
+ "SM_RollBarrel": {
+  "tris": 3704,
+  "slots": [
+   "Wood",
+   "Rust"
+  ],
+  "hulls": 0,
+  "mark": "658d75e218a849e111c2d870bff546e4",
+  "size": [
+   100.0,
+   100.0,
+   130.0
+  ],
+  "sill": 0
+ },
+ "SM_SeaChest": {
+  "tris": 10700,
+  "slots": [
+   "Brass",
+   "Wood",
+   "Slate",
+   "Amber",
+   "Teal",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "058f873121c4bc43feba6fa785c91f8a",
+  "size": [
+   80.0,
+   120.0,
+   55.0
+  ]
+ },
+ "SM_SeaChestLid": {
+  "tris": 3654,
+  "slots": [
+   "Brass",
+   "Wood"
+  ],
+  "hulls": 0,
+  "mark": "decdf1eb0e6a1fad45f457c4e07b5e6f",
+  "size": [
+   80.0,
+   120.0,
+   28.0
+  ]
+ },
+ "SM_SealedCabinet": {
+  "tris": 1674,
+  "slots": [
+   "Slate",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "fa21a2d60937050c5590f32afb256fff",
+  "size": [
+   90.0,
+   140.0,
+   230.0
+  ]
+ },
+ "SM_SeatRow": {
+  "tris": 5786,
+  "slots": [
+   "Cloth",
+   "Rust",
+   "Wood",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "58de10aff474bde7b7c435ce81c8dc1b",
+  "size": [
+   90.0,
+   360.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_Shrine": {
+  "tris": 12466,
+  "slots": [
+   "Slate",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "51be03ad4b8b37a4ac5ddbfcdbe2af38",
+  "size": [
+   130.0,
+   130.0,
+   210.0
+  ]
+ },
+ "SM_SiltMound": {
+  "tris": 2094,
+  "slots": [
+   "Silt",
+   "Brass",
+   "Slate",
+   "Shell"
+  ],
+  "hulls": 0,
+  "mark": "86dd393378542bf1d2bc8fc24a5e71c2",
+  "size": [
+   180.0,
+   180.0,
+   40.0
+  ]
+ },
+ "SM_SiltlingBody": {
+  "tris": 2300,
+  "slots": [
+   "Silt",
+   "Shell",
+   "Slate",
+   "Brass",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   76.0,
+   60.0,
+   34.0
+  ]
+ },
+ "SM_SiltlingJaw": {
+  "tris": 550,
+  "slots": [
+   "Teal",
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   28.0,
+   32.0,
+   16.0
+  ]
+ },
+ "SM_SiltlingLeg": {
+  "tris": 272,
+  "slots": [
+   "Shell",
+   "Silt"
+  ],
+  "hulls": 0,
+  "size": [
+   10.0,
+   10.0,
+   34.0
+  ]
+ },
+ "SM_SmugglerCart": {
+  "tris": 7374,
+  "slots": [
+   "Wood",
+   "Rust",
+   "Brass",
+   "Leather",
+   "Amber",
+   "Teal",
+   "Cloth",
+   "Linen"
+  ],
+  "hulls": 1,
+  "mark": "33a21a9348ed9e659c6acd34e0b50c3f",
+  "size": [
+   220.0,
+   140.0,
+   150.0
+  ],
+  "sill": 0
+ },
+ "SM_SpecimenCrate": {
+  "tris": 14892,
+  "slots": [
+   "Cloth",
+   "Wood",
+   "Amber",
+   "Brass",
+   "Teal",
+   "Linen"
+  ],
+  "hulls": 1,
+  "mark": "d94513d42ea5cab344894796a82cc2c6",
+  "size": [
+   90.0,
+   90.0,
+   90.0
+  ]
+ },
+ "SM_SpecimenLid": {
+  "tris": 5142,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "adf7e846f3ee9904e653d75acac39b6a",
+  "size": [
+   90.0,
+   90.0,
+   14.0
+  ]
+ },
+ "SM_Stage": {
+  "tris": 9924,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Cloth",
+   "Amber",
+   "Rust",
+   "Coral",
+   "Paper"
+  ],
+  "hulls": 1,
+  "mark": "abba3d2d5057e5517f92bcf31e3c276e",
+  "size": [
+   800.0,
+   400.0,
+   60.0
+  ],
+  "sill": 0
+ },
+ "SM_StageCurtain": {
+  "tris": 11636,
+  "slots": [
+   "Cloth",
+   "Brass",
+   "Wood"
+  ],
+  "hulls": 1,
+  "mark": "4a431900d43509122a3cac4e30339e80",
+  "size": [
+   40.0,
+   400.0,
+   340.0
+  ],
+  "sill": 0
+ },
+ "SM_Star_Big": {
+  "tris": 13934,
+  "slots": [
+   "Brass",
+   "Starstone",
+   "Amber",
+   "Crystal",
+   "Teal"
+  ],
+  "hulls": 1,
+  "mark": "53f5675e8477eca3bb0b97d954402758",
+  "size": [
+   260.0,
+   200.0,
+   240.0
+  ],
+  "sill": 0
+ },
+ "SM_Star_Breakable": {
+  "tris": 4968,
+  "slots": [
+   "Brass",
+   "Starstone",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "47be7d1fcaaf5a69e732329db3804829",
+  "size": [
+   80.0,
+   80.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_Star_Clutter": {
+  "tris": 2796,
+  "slots": [
+   "Brass",
+   "Starstone",
+   "Crystal",
+   "Linen"
+  ],
+  "hulls": 0,
+  "mark": "fa4552398bb1b2434d770390d5a46e97",
+  "size": [
+   120.0,
+   120.0,
+   30.0
+  ],
+  "sill": 0
+ },
+ "SM_Star_Floor": {
+  "tris": 3106,
+  "slots": [
+   "Starstone",
+   "Brass",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "f9a841250e11c456a494fce1b78133cc",
+  "size": [
+   400.0,
+   400.0,
+   21.5
+  ],
+  "sill": 0
+ },
+ "SM_Star_FloorAlt": {
+  "tris": 9904,
+  "slots": [
+   "Brass",
+   "Starstone",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "761cbf078adaf4522591b95acbe01dbc",
+  "size": [
+   400.0,
+   400.0,
+   21.6
+  ],
+  "sill": 0
+ },
+ "SM_Star_FloorPath": {
+  "tris": 4736,
+  "slots": [
+   "Starstone",
+   "Brass",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "d0fdaa9a3d2f258f9310b4c31671d58a",
+  "size": [
+   400.0,
+   400.0,
+   21.5
+  ],
+  "sill": 0
+ },
+ "SM_Star_Light": {
+  "tris": 5282,
+  "slots": [
+   "Brass",
+   "Starstone",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "f7f85c00446ef4757908662ef02bb8cd",
+  "size": [
+   60.0,
+   60.0,
+   220.0
+  ],
+  "sill": 0
+ },
+ "SM_Star_Low": {
+  "tris": 1462,
+  "slots": [
+   "Starstone",
+   "Cinder",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "9f856e439586ce903c03f96ca71419ec",
+  "size": [
+   160.0,
+   160.0,
+   70.0
+  ],
+  "sill": 0
+ },
+ "SM_Star_Pillar": {
+  "tris": 5048,
+  "slots": [
+   "Starstone",
+   "Brass",
+   "Crystal",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "cadd166ede64a488f91307e61bd44c38",
+  "size": [
+   90.0,
+   90.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_Star_Tall": {
+  "tris": 4152,
+  "slots": [
+   "Brass",
+   "Starstone",
+   "Crystal",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "f5d4baf6e51e6e437604470c52ca0d2f",
+  "size": [
+   110.0,
+   110.0,
+   280.0
+  ],
+  "sill": 0
+ },
+ "SM_Star_Wall": {
+  "tris": 9988,
+  "slots": [
+   "Starstone",
+   "Brass",
+   "Crystal",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "e68e9e76d12c3f7b980e1dfd60205108",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Star_WallAlt": {
+  "tris": 10664,
+  "slots": [
+   "Brass",
+   "Starstone",
+   "Amber",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "43c3068038b9cd37bdfa1b3e7a8cfb9e",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_Star_WallLow": {
+  "tris": 8162,
+  "slots": [
+   "Starstone",
+   "Brass",
+   "Crystal"
+  ],
+  "hulls": 1,
+  "mark": "3192b7652b07642fba92510e9122871b",
+  "size": [
+   40.0,
+   400.0,
+   60.0
+  ],
+  "sill": 8.0
+ },
+ "SM_SwellcapCap": {
+  "tris": 2882,
+  "slots": [
+   "Teal",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   104.0,
+   104.0,
+   60.0
+  ]
+ },
+ "SM_SwellcapFoot": {
+  "tris": 572,
+  "slots": [
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   26.0,
+   18.0,
+   16.0
+  ]
+ },
+ "SM_SwellcapStem": {
+  "tris": 2198,
+  "slots": [
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   50.0,
+   50.0,
+   52.0
+  ]
+ },
+ "SM_TallMirror": {
+  "tris": 3328,
+  "slots": [
+   "Glass",
+   "Wood",
+   "Brass",
+   "Teal",
+   "Slate",
+   "Cloth"
+  ],
+  "hulls": 1,
+  "mark": "c3d854f7ab845df1ce05d8bbe07bf146",
+  "size": [
+   30.0,
+   180.0,
+   280.0
+  ],
+  "sill": 0
+ },
+ "SM_Telescope": {
+  "tris": 2930,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Glass"
+  ],
+  "hulls": 1,
+  "mark": "cf0b7ff3abe4d69d802c98ad5d49a710",
+  "size": [
+   240.0,
+   120.0,
+   200.0
+  ]
+ },
+ "SM_TiltRaft": {
+  "tris": 7624,
+  "slots": [
+   "Wood",
+   "Rust",
+   "Linen"
+  ],
+  "hulls": 0,
+  "mark": "85359d24a0a94e6a2bdcd5795d522906",
+  "size": [
+   780.0,
+   780.0,
+   40.0
+  ],
+  "sill": 0
+ },
+ "SM_TinkersBench": {
+  "tris": 2942,
+  "slots": [
+   "Cloth",
+   "Slate",
+   "Brass",
+   "Glass",
+   "Amber",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "079c5a069ca72338e97a644cc4e55b35",
+  "size": [
+   110.0,
+   220.0,
+   120.0
+  ]
+ },
+ "SM_TraderBarge": {
+  "tris": 14744,
+  "slots": [
+   "Wood",
+   "Brass",
+   "Amber",
+   "Cloth",
+   "Linen",
+   "Glass",
+   "Leather",
+   "Shell",
+   "Crystal",
+   "Slate"
+  ],
+  "hulls": 1,
+  "mark": "26ae4e490d403fa5e153b4f2e13d420d",
+  "size": [
+   180.0,
+   320.0,
+   220.0
+  ]
+ },
+ "SM_TraderFolk": {
+  "tris": 9232,
+  "slots": [
+   "Cloth",
+   "Leather",
+   "Brass",
+   "Skin",
+   "Bone",
+   "Slate",
+   "Linen",
+   "Wood",
+   "Amber"
+  ],
+  "hulls": 0,
+  "mark": "d73ae82a4811c2488294f6c6fe2a003b",
+  "size": [
+   70.0,
+   80.0,
+   170.0
+  ]
+ },
+ "SM_TurnLight": {
+  "tris": 6824,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Steel",
+   "Rust",
+   "Glass",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "ea5c23d14c60983b78a69aeffae208d2",
+  "size": [
+   140.0,
+   140.0,
+   300.0
+  ],
+  "sill": 0
+ },
+ "SM_UnwoundClock": {
+  "tris": 2992,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "c7ddb54f9413c01a8cb01cee35463a26",
+  "size": [
+   100.0,
+   160.0,
+   300.0
+  ]
+ },
+ "SM_UsherArm": {
+  "tris": 1360,
+  "slots": [
+   "Brass",
+   "Cloth"
+  ],
+  "hulls": 0,
+  "size": [
+   20.0,
+   20.0,
+   80.0
+  ]
+ },
+ "SM_UsherBody": {
+  "tris": 2424,
+  "slots": [
+   "Brass",
+   "Cloth",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   50.0,
+   72.0,
+   82.0
+  ]
+ },
+ "SM_UsherHead": {
+  "tris": 1590,
+  "slots": [
+   "Brass",
+   "Amber",
+   "Cloth"
+  ],
+  "hulls": 0,
+  "size": [
+   34.0,
+   34.0,
+   44.0
+  ]
+ },
+ "SM_UsherLeg": {
+  "tris": 622,
+  "slots": [
+   "Brass",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   22.0,
+   22.0,
+   84.0
+  ]
+ },
+ "SM_UsherMaul": {
+  "tris": 1406,
+  "slots": [
+   "Slate",
+   "Brass",
+   "Cloth"
+  ],
+  "hulls": 0,
+  "size": [
+   40.0,
+   34.0,
+   130.0
+  ]
+ },
+ "SM_ValveWheel": {
+  "tris": 2452,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "3a957be217b51c6580b8ad691e0d806c",
+  "size": [
+   20.0,
+   90.0,
+   90.0
+  ],
+  "sill": 0
+ },
+ "SM_VaultDoor": {
+  "tris": 12020,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "1852896e9034982d235cdb0801d6f5c5",
+  "size": [
+   50.0,
+   400.0,
+   320.0
+  ]
+ },
+ "SM_VigilLamp": {
+  "tris": 2790,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Silt",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "e92e82e024ff49eecd7bb255a23b9363",
+  "size": [
+   90.0,
+   90.0,
+   200.0
+  ]
+ },
+ "SM_WallArch": {
+  "tris": 9867,
+  "slots": [
+   "Slate",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 3,
+  "mark": "9afac8dd6232c56ebf785bcfefdfe84a",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 0
+ },
+ "SM_WallLow": {
+  "tris": 4132,
+  "slots": [
+   "Slate",
+   "Brass"
+  ],
+  "hulls": 1,
+  "mark": "a2ad0391f323ac56d0ac2e498d26bae9",
+  "size": [
+   40.0,
+   400.0,
+   60.0
+  ],
+  "sill": 8.0
+ },
+ "SM_WallPipes": {
+  "tris": 12234,
+  "slots": [
+   "Slate",
+   "Brass",
+   "Shell",
+   "Amber"
+  ],
+  "hulls": 1,
+  "mark": "b1f8167c6c1578c018488cb341cc62ac",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_WallSlate": {
+  "tris": 10734,
+  "slots": [
+   "Slate",
+   "Brass",
+   "Amber",
+   "Shell"
+  ],
+  "hulls": 1,
+  "mark": "c5503b237f4ba798653d9a1d1085955c",
+  "size": [
+   40.0,
+   400.0,
+   320.0
+  ],
+  "sill": 8.0
+ },
+ "SM_WarmMote": {
+  "tris": 664,
+  "slots": [
+   "Amber",
+   "Brass"
+  ],
+  "hulls": 0,
+  "mark": "7371daa1ba8b88cc230b68fb0b77678d",
+  "size": [
+   24.0,
+   24.0,
+   24.0
+  ]
+ },
+ "SM_WhaleRib": {
+  "tris": 4984,
+  "slots": [
+   "Bone",
+   "Shell",
+   "Kelp",
+   "Silt"
+  ],
+  "hulls": 3,
+  "mark": "d34df0bc624e57f32fd8155906c440a3",
+  "size": [
+   60.0,
+   420.0,
+   420.0
+  ],
+  "sill": 0
+ },
+ "SM_WhaleSkull": {
+  "tris": 13520,
+  "slots": [
+   "Bone",
+   "Shell",
+   "Kelp"
+  ],
+  "hulls": 1,
+  "mark": "3a6d03f61cba1e28d5c8b965f3e75d30",
+  "size": [
+   460.0,
+   260.0,
+   220.0
+  ],
+  "sill": 0
+ },
+ "SM_WispLantern": {
+  "tris": 2936,
+  "slots": [
+   "Amber",
+   "Brass",
+   "Glass"
+  ],
+  "hulls": 0,
+  "mark": "29b072320737a0fb798b08bd402cb639",
+  "size": [
+   40.0,
+   40.0,
+   60.0
+  ]
+ },
+ "SM_WizArm": {
+  "tris": 720,
+  "slots": [
+   "Cloth",
+   "Brass",
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   18.0,
+   18.0,
+   58.0
+  ]
+ },
+ "SM_WizHead": {
+  "tris": 1440,
+  "slots": [
+   "Shell",
+   "Brass",
+   "Amber",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   30.0,
+   28.0,
+   34.0
+  ]
+ },
+ "SM_WizHood": {
+  "tris": 1714,
+  "slots": [
+   "Cloth",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   42.0,
+   40.0,
+   46.0
+  ]
+ },
+ "SM_WizLantern": {
+  "tris": 748,
+  "slots": [
+   "Amber",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   22.0,
+   22.0,
+   36.0
+  ]
+ },
+ "SM_WizLeg": {
+  "tris": 444,
+  "slots": [
+   "Cloth",
+   "Slate",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   20.0,
+   20.0,
+   80.0
+  ]
+ },
+ "SM_WizSkirt": {
+  "tris": 1932,
+  "slots": [
+   "Cloth",
+   "Brass",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   60.0,
+   64.0,
+   78.0
+  ]
+ },
+ "SM_WizTorso": {
+  "tris": 2754,
+  "slots": [
+   "Cloth",
+   "Brass",
+   "Slate",
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   44.0,
+   56.0,
+   62.0
+  ]
+ }
+}

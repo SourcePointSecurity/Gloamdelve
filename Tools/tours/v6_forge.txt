@@ -1,0 +1,70 @@
+# Bram's forge, curses, items that remember, twelve pieces with a story, and the armoury of round eleven.
+# Start: Tools\run_tour.ps1 -Tour v6_forge -Limit 420 -Extra "-GloamAuto=24 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   f1 the tab Forge at home with frame, core, temper and price; the core list has 24, those of Salt and Rootwell under the parts.
+#   f2 a finished piece: name, sure line, the oddity of the core in its own colour. f3 the item card with a curse, and with the memory of
+#      a deed. f4 two endings, one to be chosen. f5 a story piece with its tale.
+#   b1 the bench of an ordinary hero below has no tab Forge; b2 that of the failed apprentice has it, and his first piece is cursed.
+#   a1 the log of Gloam.Arms.Works. Gloam.Trial.Families is 1 since version 1.0: every kind plays its own row, see v7_arms. 0 brings back round five.
+ready 120
+Gloam.PlayAs Wizard 40
+wait 1
+Gloam.Forge.Cores 60
+Gloam.Mooring
+ready 60
+Gloam.Forge.Show
+Gloam.Screen Craft
+wait 1
+shot f1_craft
+tap Gamepad_RightShoulder
+wait 0.8
+shot f1_forge
+tap Gamepad_FaceButton_Bottom
+wait 0.8
+shot f1_core
+Gloam.Screen None
+Gloam.Forge.Make Lampstaff StairSalt over
+Gloam.Screen Satchel
+wait 1
+tap Gamepad_DPad_Right
+wait 0.3
+tap Gamepad_DPad_Left
+wait 0.6
+shot f2_made
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+Gloam.Forge.Curse 1
+Gloam.Forge.Deeds 1000
+wait 0.4
+shot f3_card
+Gloam.Screen None
+Gloam.Screen Craft
+wait 0.6
+tap Gamepad_RightShoulder
+wait 0.8
+shot f4_memory
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot f4_ending
+Gloam.Forge.End 1 1
+Gloam.Screen None
+Gloam.Forge.Story
+Gloam.Screen None
+Gloam.Arms.Works
+Gloam.Arms.Row
+Gloam.Floor 12
+ready 60
+Gloam.Peace 1
+Gloam.Screen Bench
+wait 1
+shot b1_bench_below
+Gloam.Screen None
+Gloam.PlayAs Wizard 40
+Gloam.Forge.Cores 4
+Gloam.Life.Origin Apprentice
+Gloam.Screen Bench
+wait 1
+shot b2_bench_of_the_apprentice
+Gloam.Screen None
+report

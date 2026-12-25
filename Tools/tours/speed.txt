@@ -1,0 +1,18 @@
+# Where does the frame time go?
+ready 120
+Gloam.God
+wait 4
+report
+stat unit
+stat gpu
+wait 5
+shot s1_still
+wait 1
+report
+hunt 6
+report
+shot s2_moving
+stat none
+ProfileGPU
+wait 3
+report

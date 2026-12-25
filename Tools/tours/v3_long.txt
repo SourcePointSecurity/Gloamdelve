@@ -1,0 +1,62 @@
+# Twenty floors in a row, from the Star Vault through the Ink Archive and the Frosted Pumps, with memory reports.
+# Start: Tools\run_tour.ps1 -Tour v3_long -Limit 480 -Extra "-GloamAuto=16"
+#   No -GloamSeed: every floor shall be a different one. It takes two to three minutes.
+# Look for: the log line 'Floor N ready: ... MB used' for every floor from 16 to 36. The last values may be higher than the first, but
+#   must not climb by the same step on every floor. 'worst ms' in the reports counts the loading too. No line may say Error.
+#   Each picture shows another floor with everything loaded: no grey blocks, no missing walls.
+ready 120
+wait 1
+shot n00_begin
+report
+Gloam.FxStats
+Gloam.Dive 20
+wait 8
+ready 60
+shot n01_on_the_way
+report
+wait 8
+ready 60
+shot n02_on_the_way
+report
+wait 8
+ready 60
+shot n03_on_the_way
+report
+wait 8
+ready 60
+shot n04_on_the_way
+report
+wait 8
+ready 60
+shot n05_on_the_way
+report
+wait 8
+ready 60
+shot n06_on_the_way
+report
+wait 8
+ready 60
+shot n07_on_the_way
+report
+wait 8
+ready 60
+shot n08_on_the_way
+report
+wait 8
+ready 60
+shot n09_on_the_way
+report
+wait 8
+ready 60
+shot n10_on_the_way
+report
+# Whatever is left, then rest on the last floor
+wait 25
+ready 60
+wait 4
+shot n11_end
+Gloam.FxStats
+hunt 6
+shot n12_still_alive
+calm
+report

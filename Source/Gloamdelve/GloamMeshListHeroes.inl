@@ -1,0 +1,45 @@
+// Things the heroes hold and the Harrier's animals, in the format of GloamMeshList.inl. OWNER: package 8.
+// Held things stand along Z, or point along +X when they shoot. GloamBody.cpp knows how each one is gripped.
+// Bellwarden
+GLOAM_MESH(SM_HeldClapperMaul, 46, 46, 172, Centre, Tube, Brass, Off)
+GLOAM_MESH(SM_HeldAnchorHook, 78, 18, 160, Centre, Box, Steel, Off)
+GLOAM_MESH(SM_HeldBellHammer, 66, 48, 156, Centre, Tube, Brass, Off)
+GLOAM_MESH(SM_HeldTowerPlate, 18, 64, 92, Centre, Box, Brass, Off)
+GLOAM_MESH(SM_HeldBrassBuckler, 14, 48, 48, Centre, Tube, Brass, Off)
+// Harrier
+GLOAM_MESH(SM_HeldReelBow, 40, 12, 150, Centre, Box, Wood, Off)
+GLOAM_MESH(SM_HeldHarpoonGun, 124, 22, 34, Centre, Box, Steel, Off)
+GLOAM_MESH(SM_HeldTwinCrossbow, 88, 84, 26, Centre, Box, Wood, Off)
+GLOAM_MESH(SM_HeldBarbQuiver, 20, 24, 74, Centre, Tube, Leather, Off)
+GLOAM_MESH(SM_HeldHuntersHorn, 42, 14, 26, Centre, Cone, Bone, Off)
+// The hound and the clockwork gull
+GLOAM_MESH(SM_HoundBody, 104, 36, 46, Centre, Ball, Fur, Off)
+GLOAM_MESH(SM_HoundHead, 48, 24, 32, Centre, Ball, Fur, Off)
+GLOAM_MESH(SM_HoundLegF, 18, 14, 54, Top, Tube, Fur, Off)
+GLOAM_MESH(SM_HoundLegB, 26, 14, 54, Top, Tube, Fur, Off)
+GLOAM_MESH(SM_HoundTail, 52, 12, 18, Centre, Cone, Fur, Off)
+GLOAM_MESH(SM_Gull, 58, 116, 22, Centre, Box, Brass, Off)
+// Wickblade. One knife each: the body shows it in both hands
+GLOAM_MESH(SM_HeldWickKnives, 21.3, 7.8, 62, Centre, Box, Steel, Off)
+GLOAM_MESH(SM_HeldHookKnives, 27, 6, 58, Centre, Box, Brass, Off)
+GLOAM_MESH(SM_HeldGlassStilettos, 8.4, 8.4, 64, Centre, Cone, Glass, Off)
+GLOAM_MESH(SM_HeldSnuffLamp, 20.4, 15.8, 30, Centre, Tube, Brass, Off)
+GLOAM_MESH(SM_HeldThrowingBelt, 6.6, 23.4, 40, Centre, Box, Leather, Off)
+// Clockwright
+GLOAM_MESH(SM_HeldWindingKey, 38, 9, 96, Centre, Tube, Brass, Off)
+GLOAM_MESH(SM_HeldRivetGun, 53.4, 18, 36, Centre, Box, Steel, Off)
+GLOAM_MESH(SM_HeldSpringHammer, 37.4, 20, 92, Centre, Tube, Steel, Off)
+GLOAM_MESH(SM_HeldToolRoll, 18, 38, 17.7, Centre, Tube, Leather, Off)
+GLOAM_MESH(SM_HeldGearCase, 17.9, 36, 46, Centre, Box, Brass, Off)
+// What the Harrier draws, and what foes and the people of the Mooring carry
+GLOAM_MESH(SM_HeldArrow, 78, 7, 6, Centre, Tube, Wood, Off)
+GLOAM_MESH(SM_BailiffDoor, 20.4, 82, 132, Centre, Box, Wood, Off)
+GLOAM_MESH(SM_BailiffClub, 16, 14.3, 82, Centre, Tube, Steel, Off)
+GLOAM_MESH(SM_PriestCrook, 34.3, 12.6, 188, Centre, Tube, Brass, Off)
+GLOAM_MESH(SM_RunnerBarrel, 46, 46, 60, Centre, Tube, Wood, Off)
+GLOAM_MESH(SM_ChoirBaton, 8.4, 8.4, 84, Centre, Cone, Bone, Off)
+GLOAM_MESH(SM_OrlaGlass, 40, 9, 9, Centre, Tube, Brass, Off)
+GLOAM_MESH(SM_BramHammer, 24, 11, 46, Centre, Box, Steel, Off)
+GLOAM_MESH(SM_PellLoupe, 5, 17, 30, Centre, Tube, Glass, Off)
+GLOAM_MESH(SM_MarrowHook, 16, 4.4, 52, Centre, Cone, Steel, Off)
+GLOAM_MESH(SM_TobitMug, 15, 11, 13, Centre, Tube, Steel, Off)

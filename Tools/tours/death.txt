@@ -1,0 +1,17 @@
+# A new hero far too deep: the fall, the death screen and the retry.
+ready 120
+wait 1
+report
+hunt 22
+wait 3
+report
+shot d1_death
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+ready 60
+wait 1
+report
+axis Gamepad_LeftX 1
+wait 0.6
+calm
+report

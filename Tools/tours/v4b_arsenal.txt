@@ -1,0 +1,543 @@
+# The arsenal: twenty new weapons in the hand, a set for each class, the weights of armour, new lines and powers.
+# Start: Tools\run_tour.ps1 -Tour v4b_arsenal -Limit 420 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: for every class four pictures of the basic attack that differ at a glance (count of shots, width of the swing, reach, speed).
+#   The log names each weapon with its trait (Gloam.Arsenal.Next) and Gloam.Arsenal.Report gives damage, time and reach.
+#   *_card: the brass line under the numbers of the card says what the thing does; no text leaves its box; new bases show the picture
+#   of an older one until they have their own. *_set: "4 of 4" on the card. x1: a hero in heavy armour; the Gloam.Sheet lines of the three
+#   weights differ in armour and speed. x3: three lines that ask for something. The last report must not say "nobody is there".
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.Mana
+Gloam.Arsenal.List
+# --- Wizard
+Gloam.PlayAs Wizard 40
+wait 1.5
+Gloam.Learn 10
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot w1_a
+wait 0.9
+shot w1_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot w2_a
+wait 0.9
+shot w2_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot w3_a
+wait 0.9
+shot w3_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot w4_a
+wait 0.9
+shot w4_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Set LongReckoning
+wait 0.4
+Gloam.Screen Satchel
+wait 0.8
+shot w5_set_card
+Gloam.Screen None
+wait 0.4
+Gloam.Swarm BrassUsher 7
+wait 0.7
+Gloam.Cast TidalRing
+wait 0.35
+shot w6_set_skill
+wait 0.6
+Gloam.Cast VoltTether
+wait 0.35
+shot w7_set_skill
+wait 0.6
+Gloam.Cast GlassLance
+wait 0.35
+shot w8_set_skill
+wait 0.6
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Power ThawingDart
+Gloam.Arsenal.Power KiteSparks
+Gloam.Swarm BrassUsher 6
+wait 0.7
+Gloam.Cast TidalRing
+wait 0.5
+Gloam.Cast VoltTether
+wait 0.5
+Gloam.Cast GlassLance
+wait 0.5
+down Gamepad_RightTrigger
+wait 0.8
+shot w9_powers
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 0.5
+# --- Bellwarden
+Gloam.PlayAs Bellwarden 40
+wait 1.5
+Gloam.Learn 10
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot b1_a
+wait 0.9
+shot b1_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot b2_a
+wait 0.9
+shot b2_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot b3_a
+wait 0.9
+shot b3_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot b4_a
+wait 0.9
+shot b4_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Set IronTide
+wait 0.4
+Gloam.Screen Satchel
+wait 0.8
+shot b5_set_card
+Gloam.Screen None
+wait 0.4
+Gloam.Swarm BrassUsher 7
+wait 0.7
+Gloam.Cast AnchorToss
+wait 0.35
+shot b6_set_skill
+wait 0.6
+Gloam.Cast BrassGuard
+wait 0.35
+shot b7_set_skill
+wait 0.6
+Gloam.Cast BellSlam
+wait 0.35
+shot b8_set_skill
+wait 0.6
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Power TollingAnchor
+Gloam.Arsenal.Power ClosedGate
+Gloam.Swarm BrassUsher 6
+wait 0.7
+Gloam.Cast AnchorToss
+wait 0.5
+Gloam.Cast BrassGuard
+wait 0.5
+Gloam.Cast BellSlam
+wait 0.5
+down Gamepad_RightTrigger
+wait 0.8
+shot b9_powers
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 0.5
+# --- Harrier
+Gloam.PlayAs Harrier 40
+wait 1.5
+Gloam.Learn 10
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot h1_a
+wait 0.9
+shot h1_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot h2_a
+wait 0.9
+shot h2_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot h3_a
+wait 0.9
+shot h3_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot h4_a
+wait 0.9
+shot h4_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Set MarshWalker
+wait 0.4
+Gloam.Screen Satchel
+wait 0.8
+shot h5_set_card
+Gloam.Screen None
+wait 0.4
+Gloam.Swarm BrassUsher 7
+wait 0.7
+Gloam.Cast BarbRain
+wait 0.35
+shot h6_set_skill
+wait 0.6
+Gloam.Cast PinningHarpoon
+wait 0.35
+shot h7_set_skill
+wait 0.6
+Gloam.Cast FanVolley
+wait 0.35
+shot h8_set_skill
+wait 0.6
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Power HarpoonersDebt
+Gloam.Arsenal.Power StrayGull
+Gloam.Swarm BrassUsher 6
+wait 0.7
+Gloam.Cast BarbRain
+wait 0.5
+Gloam.Cast PinningHarpoon
+wait 0.5
+Gloam.Cast FanVolley
+wait 0.5
+down Gamepad_RightTrigger
+wait 0.8
+shot h9_powers
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 0.5
+# --- Wickblade
+Gloam.PlayAs Wickblade 40
+wait 1.5
+Gloam.Learn 10
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot k1_a
+wait 0.9
+shot k1_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot k2_a
+wait 0.9
+shot k2_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot k3_a
+wait 0.9
+shot k3_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot k4_a
+wait 0.9
+shot k4_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Set MothsGarb
+wait 0.4
+Gloam.Screen Satchel
+wait 0.8
+shot k5_set_card
+Gloam.Screen None
+wait 0.4
+Gloam.Swarm BrassUsher 7
+wait 0.7
+Gloam.Cast HookAndPull
+wait 0.35
+shot k6_set_skill
+wait 0.6
+Gloam.Cast FlickerStep
+wait 0.35
+shot k7_set_skill
+wait 0.6
+Gloam.Cast ThousandWicks
+wait 0.35
+shot k8_set_skill
+wait 0.6
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Power BurntShadow
+Gloam.Arsenal.Power WideNet
+Gloam.Swarm BrassUsher 6
+wait 0.7
+Gloam.Cast HookAndPull
+wait 0.5
+Gloam.Cast FlickerStep
+wait 0.5
+Gloam.Cast ThousandWicks
+wait 0.5
+down Gamepad_RightTrigger
+wait 0.8
+shot k9_powers
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 0.5
+# --- Clockwright
+Gloam.PlayAs Clockwright 40
+wait 1.5
+Gloam.Learn 10
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot c1_a
+wait 0.9
+shot c1_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot c2_a
+wait 0.9
+shot c2_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot c3_a
+wait 0.9
+shot c3_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Next
+Gloam.Swarm BrassUsher 5
+wait 0.7
+down Gamepad_RightTrigger
+wait 0.7
+shot c4_a
+wait 0.9
+shot c4_b
+wait 0.6
+up Gamepad_RightTrigger
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Set NightShift
+wait 0.4
+Gloam.Screen Satchel
+wait 0.8
+shot c5_set_card
+Gloam.Screen None
+wait 0.4
+Gloam.Swarm BrassUsher 7
+wait 0.7
+Gloam.Cast SpitterTurret
+wait 0.35
+shot c6_set_skill
+wait 0.6
+Gloam.Cast ClockworkMice
+wait 0.35
+shot c7_set_skill
+wait 0.6
+Gloam.Cast MagnetCrank
+wait 0.35
+shot c8_set_skill
+wait 0.6
+Gloam.Arsenal.Report
+Gloam.KillAll
+wait 0.5
+Gloam.Arsenal.Power ForemansChalk
+Gloam.Arsenal.Power SalvageCrank
+Gloam.Swarm BrassUsher 6
+wait 0.7
+Gloam.Cast SpitterTurret
+wait 0.5
+Gloam.Cast ClockworkMice
+wait 0.5
+Gloam.Cast MagnetCrank
+wait 0.5
+down Gamepad_RightTrigger
+wait 0.8
+shot c9_powers
+up Gamepad_RightTrigger
+report
+Gloam.KillAll
+wait 0.5
+# --- Armour by weight, and lines that ask for something
+Gloam.PlayAs Bellwarden 40
+wait 1.5
+Gloam.Arsenal.Weight heavy
+Gloam.Sheet
+Gloam.Screen Satchel
+wait 0.8
+shot x1_heavy
+Gloam.Screen None
+wait 0.4
+Gloam.Arsenal.Weight middle
+Gloam.Sheet
+Gloam.Arsenal.Weight light
+Gloam.Sheet
+tap Gamepad_FaceButton_Right
+wait 0.3
+Gloam.Arsenal.Report
+shot x2_light_after_dodge
+Gloam.Arsenal.Lines BrokenCompass AfterDodge VersusLone LowHealth
+Gloam.Arsenal.Lines KnottedRing VersusOpen LowGauge Weave
+Gloam.Screen Satchel
+wait 0.8
+shot x3_lines
+Gloam.Screen None
+wait 0.4
+Gloam.Peace 0
+Gloam.Swarm Siltling 8
+hunt 8
+shot x4_fight
+Gloam.Arsenal.Report
+report

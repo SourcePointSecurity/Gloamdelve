@@ -1,0 +1,51 @@
+# Round four: things that break, swing and fall. The same moments with the old look (d..a) and the new one (d..b).
+# Start: Tools\run_tour.ps1 -Tour v4_debris -Extra "-GloamAuto=6 -GloamSeed=1234"
+# Look for: d1b pieces of the crates and urns themselves, with rough inner faces, flying away from the hero. d2b they lie still, none on
+#   loot. d3b most have sunk away. d4b one of each thing in the air. d5b a dark crack with loose stones and no bright colour. d6b chains and
+#   pennants on the far walls hang aslant. d7b the fallen lie away from the hero, on their backs when they were struck from the front.
+#   The lines "debris:" in the log must name no missing art, and the count of pieces must stay below 40, 110 or 220 by level.
+ready 120
+Gloam.God
+Gloam.Debris.Report
+Gloam.Look.Shards 0
+Gloam.Crate
+wait 1
+Gloam.Smash 700
+wait 0.25
+shot d1a_smash_old
+wait 2
+Gloam.Look.Shards 1
+Gloam.Crate
+wait 1
+Gloam.Smash 700
+wait 0.25
+shot d1b_smash_new
+wait 2
+shot d2b_lying
+Gloam.Debris.Report
+wait 14
+shot d3b_sunk
+Gloam.Debris.Break 1.5
+wait 0.3
+shot d4b_all
+Gloam.Debris.Report
+wait 3
+Gloam.Debris.Crack 260
+wait 0.35
+shot d5b_crack
+wait 2
+Gloam.Debris.Stir 1500
+wait 0.2
+shot d6b_swinging
+Gloam.Debris.Report
+Gloam.Look.Topple 0
+Gloam.Foe Siltling
+hunt 8
+shot d7a_fallen_old
+Gloam.Look.Topple 1
+Gloam.Foe Siltling
+hunt 8
+shot d7b_fallen_new
+calm
+Gloam.Debris.Report
+Gloam.FxStats

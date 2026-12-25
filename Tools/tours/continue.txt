@@ -1,0 +1,10 @@
+# The hero saved by title.txt must come back after a restart.
+wait 5
+shot c1_title
+tap Gamepad_FaceButton_Bottom
+wait 2
+report
+shot c2_after_a
+ready 40
+wait 1
+report

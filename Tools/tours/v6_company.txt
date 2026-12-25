@@ -1,0 +1,92 @@
+# Trust, secrets, leaving and coming back, manners, young animals, jobs, remarks.
+# Start: Tools\run_tour.ps1 -Tour v6_company -Limit 540 -Extra "-GloamAuto=22 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   s1 Wenna tells her secret in a calm moment, line after line. e1 at 100 the page offers her two endings.
+#   l1 Isolt goes in a cloud of dust and a line says why. l2 after some floors a line says that she is back.
+#   m1 to m3 near, ahead, away: nobody stands in a door. y* the eight young ones: size, colour, gait; no capsule in the ground.
+#   n1 the nest, and k1 the kennel at the harbour with whoever lives there. g1 the guards of a job that ended in trouble.
+#   j1 the jobs. b1 the hero with the origin of the beast friend has a young animal along from the first floor, and animals drop no filings.
+#   The log: COMPANION, 8 to 15 percent of all harm.
+ready 120
+Gloam.God
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Floor 22
+ready 60
+Gloam.Peace 1
+Gloam.Companion.Come Wenna
+Gloam.Company.Trust Wenna 45
+wait 2
+Gloam.Company.Talk
+wait 3
+shot s1_secret
+wait 8
+Gloam.Company.Trust Wenna 100
+Gloam.Company.Page Wenna
+wait 1
+shot e1_page
+Gloam.Screen None
+Gloam.Company.Manner 0
+wait 2
+shot m1_near
+Gloam.Company.Manner 1
+wait 2
+shot m2_ahead
+Gloam.Company.Manner 2
+wait 2
+shot m3_away
+Gloam.Companion.Come Isolt
+Gloam.Company.Trust Isolt -12
+Gloam.Company.Deed RoomUsed
+wait 3
+shot l1_leaves
+Gloam.Company.Floors 8
+wait 2
+shot l2_back
+Gloam.Company.Report
+Gloam.Company.Young Hound 30
+wait 1.5
+shot y1_hound
+Gloam.Company.Young Crab 30
+wait 1.5
+shot y2_crab
+Gloam.Company.Young Jelly 30
+wait 1.5
+shot y3_jelly
+Gloam.Company.Young Boar 30
+wait 1.5
+shot y4_boar
+Gloam.Company.Young Owl 30
+wait 1.5
+shot y5_owl
+Gloam.Company.Young Eel 30
+wait 1.5
+shot y6_eel
+Gloam.Company.Young Ray 30
+wait 1.5
+shot y7_ray
+Gloam.Company.Young Moth 30
+wait 1.5
+shot y8_moth
+Gloam.Company.Nest
+wait 1
+shot n1_nest
+Gloam.Company.Guards
+wait 1.5
+shot g1_guards
+Gloam.PlayAs Wizard 3
+Gloam.Life.Origin BeastFriend
+Gloam.Floor 3
+ready 60
+wait 2
+shot b1_beast_friend
+Gloam.Mooring
+ready 60
+wait 2
+shot k1_kennel
+Gloam.Company.Page
+wait 1
+shot j1_page
+Gloam.Screen None
+report

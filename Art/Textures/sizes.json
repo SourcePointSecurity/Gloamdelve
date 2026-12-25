@@ -1,0 +1,168 @@
+{
+ "Amber": {
+  "mark": 1326168488,
+  "relief": 0.233,
+  "rough": 0.301,
+  "size": 90
+ },
+ "Basalt": {
+  "mark": 1803635587,
+  "relief": 1.078,
+  "rough": 0.552,
+  "size": 280
+ },
+ "Bone": {
+  "mark": 1793282786,
+  "relief": 0.488,
+  "rough": 0.602,
+  "size": 110
+ },
+ "Brass": {
+  "mark": 2757653593,
+  "relief": 0.524,
+  "rough": 0.42,
+  "size": 170
+ },
+ "Cinder": {
+  "mark": 4030521455,
+  "relief": 1.347,
+  "rough": 0.86,
+  "size": 200
+ },
+ "Cloth": {
+  "mark": 3368986812,
+  "relief": 0.525,
+  "rough": 0.83,
+  "size": 70
+ },
+ "Coral": {
+  "mark": 3940386232,
+  "relief": 1.071,
+  "rough": 0.674,
+  "size": 210
+ },
+ "Crystal": {
+  "mark": 826474838,
+  "relief": 0.301,
+  "rough": 0.099,
+  "size": 130
+ },
+ "Fur": {
+  "mark": 2147406224,
+  "relief": 0.544,
+  "rough": 0.765,
+  "size": 45
+ },
+ "Glass": {
+  "mark": 2940591590,
+  "relief": 0.264,
+  "rough": 0.097,
+  "size": 120
+ },
+ "Ice": {
+  "mark": 897118037,
+  "relief": 0.892,
+  "rough": 0.252,
+  "size": 230
+ },
+ "Ink": {
+  "mark": 105074150,
+  "relief": 6.451,
+  "rough": 0.098,
+  "size": 210
+ },
+ "Kelp": {
+  "mark": 4151923071,
+  "relief": 0.53,
+  "rough": 0.372,
+  "size": 130
+ },
+ "Leather": {
+  "mark": 2608115205,
+  "relief": 0.281,
+  "rough": 0.549,
+  "size": 80
+ },
+ "Linen": {
+  "mark": 1905224565,
+  "relief": 0.408,
+  "rough": 0.846,
+  "size": 60
+ },
+ "Marks": {
+  "mark": 2672425543,
+  "size": 0
+ },
+ "Moss": {
+  "mark": 3489784096,
+  "relief": 0.758,
+  "rough": 0.915,
+  "size": 105
+ },
+ "Paper": {
+  "mark": 3329273252,
+  "relief": 0.579,
+  "rough": 0.792,
+  "size": 120
+ },
+ "Rust": {
+  "mark": 2946609654,
+  "relief": 0.778,
+  "rough": 0.764,
+  "size": 240
+ },
+ "Shell": {
+  "mark": 3324735095,
+  "relief": 0.238,
+  "rough": 0.544,
+  "size": 120
+ },
+ "Silt": {
+  "mark": 3862925378,
+  "relief": 1.526,
+  "rough": 0.817,
+  "size": 230
+ },
+ "Skin": {
+  "mark": 695478159,
+  "relief": 0.064,
+  "rough": 0.534,
+  "size": 40
+ },
+ "Slate": {
+  "mark": 1169347657,
+  "relief": 4.497,
+  "rough": 0.551,
+  "size": 260
+ },
+ "Starstone": {
+  "mark": 993649970,
+  "relief": 0.494,
+  "rough": 0.304,
+  "size": 300
+ },
+ "Steel": {
+  "mark": 443847245,
+  "relief": 0.553,
+  "rough": 0.366,
+  "size": 170
+ },
+ "Teal": {
+  "mark": 922385313,
+  "relief": 0.458,
+  "rough": 0.447,
+  "size": 110
+ },
+ "Water": {
+  "mark": 1421550161,
+  "relief": 5.908,
+  "rough": 0.06,
+  "size": 420
+ },
+ "Wood": {
+  "mark": 4043200009,
+  "relief": 0.164,
+  "rough": 0.638,
+  "size": 160
+ }
+}

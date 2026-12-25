@@ -1,0 +1,126 @@
+# The 24 people of the house on the deck, six at a time: body, head, gear on the back, coat, trim and hands of their own.
+# Start: Tools\run_tour.ps1 -Tour v6_crew -Limit 600 -Extra "-GloamAuto=20 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for: heads upright on the neck, gear on the back and not in the breast, nobody gray or checkered, no two alike. The names stand over the hats.
+ready 120
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Life.Origin Clerk
+Gloam.Mooring
+ready 60
+Gloam.Home.Bed Hanne 1
+Gloam.Home.Bed Dov 1
+Gloam.Home.Bed Ysmay 1
+Gloam.Home.Bed Corrin 1
+Gloam.Home.Bed Bettany 1
+Gloam.Home.Bed Dunns 1
+wait 2
+Gloam.Home.Walk Hanne
+wait 1.2
+shot crew_Hanne
+Gloam.Home.Walk Dov
+wait 1.2
+shot crew_Dov
+Gloam.Home.Walk Ysmay
+wait 1.2
+shot crew_Ysmay
+Gloam.Home.Walk Corrin
+wait 1.2
+shot crew_Corrin
+Gloam.Home.Walk Bettany
+wait 1.2
+shot crew_Bettany
+Gloam.Home.Walk Dunns
+wait 1.2
+shot crew_Dunns
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Life.Origin Clerk
+Gloam.Mooring
+ready 60
+Gloam.Home.Bed Weir 1
+Gloam.Home.Bed Ebba 1
+Gloam.Home.Bed Nineteen 1
+Gloam.Home.Bed Mirelle 1
+Gloam.Home.Bed Tam 1
+Gloam.Home.Bed Grist 1
+wait 2
+Gloam.Home.Walk Weir
+wait 1.2
+shot crew_Weir
+Gloam.Home.Walk Ebba
+wait 1.2
+shot crew_Ebba
+Gloam.Home.Walk Nineteen
+wait 1.2
+shot crew_Nineteen
+Gloam.Home.Walk Mirelle
+wait 1.2
+shot crew_Mirelle
+Gloam.Home.Walk Tam
+wait 1.2
+shot crew_Tam
+Gloam.Home.Walk Grist
+wait 1.2
+shot crew_Grist
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Life.Origin Clerk
+Gloam.Mooring
+ready 60
+Gloam.Home.Bed Bo 1
+Gloam.Home.Bed Lune 1
+Gloam.Home.Bed Quince 1
+Gloam.Home.Bed Pallas 1
+Gloam.Home.Bed Sark 1
+Gloam.Home.Bed Jory 1
+wait 2
+Gloam.Home.Walk Bo
+wait 1.2
+shot crew_Bo
+Gloam.Home.Walk Lune
+wait 1.2
+shot crew_Lune
+Gloam.Home.Walk Quince
+wait 1.2
+shot crew_Quince
+Gloam.Home.Walk Pallas
+wait 1.2
+shot crew_Pallas
+Gloam.Home.Walk Sark
+wait 1.2
+shot crew_Sark
+Gloam.Home.Walk Jory
+wait 1.2
+shot crew_Jory
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Life.Origin Clerk
+Gloam.Mooring
+ready 60
+Gloam.Home.Bed Nim 1
+Gloam.Home.Bed Osk 1
+Gloam.Home.Bed Thessa 1
+Gloam.Home.Bed Perrin 1
+Gloam.Home.Bed Una 1
+Gloam.Home.Bed Passenger 1
+wait 2
+Gloam.Home.Walk Nim
+wait 1.2
+shot crew_Nim
+Gloam.Home.Walk Osk
+wait 1.2
+shot crew_Osk
+Gloam.Home.Walk Thessa
+wait 1.2
+shot crew_Thessa
+Gloam.Home.Walk Perrin
+wait 1.2
+shot crew_Perrin
+Gloam.Home.Walk Una
+wait 1.2
+shot crew_Una
+Gloam.Home.Walk Passenger
+wait 1.2
+shot crew_Passenger
+report

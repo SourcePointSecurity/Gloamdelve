@@ -1,0 +1,131 @@
+# The set pieces of the Drowned Halls: one room after the other.
+# Start: Tools\run_tour.ps1 -Tour v3_rooms1 -Limit 420 -Extra "-GloamAuto=8 -GloamSeed=1234"
+#   It loads a floor for each room, so it takes a little longer than the other tours.
+# Look for: two pictures of each room, before and just after everything in it was set off. The big thing stands whole on the floor, the
+#   hero is beside it and not inside it, and the second picture shows a change where the room has something to use. A log line
+#   'No room of this floor can hold' means the floor was too small for that room; its pictures then show another place.
+ready 120
+# --- DrownedHalls
+Gloam.Biome DrownedHalls
+ready 60
+Gloam.Room Whale
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_01_whale
+Gloam.Works all
+wait 0.7
+shot r1_01_whale_used
+Gloam.Room TiltRaft
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_02_tiltraft
+Gloam.Works all
+wait 0.7
+shot r1_02_tiltraft_used
+Gloam.Room Lift
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_03_lift
+Gloam.Works all
+wait 0.7
+shot r1_03_lift_used
+Gloam.Room TurnLight
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_04_turnlight
+Gloam.Works all
+wait 0.7
+shot r1_04_turnlight_used
+Gloam.Room Theatre
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_05_theatre
+Gloam.Works all
+wait 0.7
+shot r1_05_theatre_used
+Gloam.Room Fountain
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_06_fountain
+Gloam.Works all
+wait 0.7
+shot r1_06_fountain_used
+Gloam.Room OrganLoft
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_07_organloft
+Gloam.Works all
+wait 0.7
+shot r1_07_organloft_used
+Gloam.Room GearHall
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_08_gearhall
+Gloam.Works all
+wait 0.7
+shot r1_08_gearhall_used
+Gloam.Room BookTowers
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_09_booktowers
+Gloam.Works all
+wait 0.7
+shot r1_09_booktowers_used
+Gloam.Room GlobeRoom
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_10_globeroom
+Gloam.Works all
+wait 0.7
+shot r1_10_globeroom_used
+Gloam.Room DiveStore
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_11_divestore
+Gloam.Works all
+wait 0.7
+shot r1_11_divestore_used
+Gloam.Room AnchorYard
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Works room
+wait 1.2
+shot r1_12_anchoryard
+Gloam.Works all
+wait 0.7
+shot r1_12_anchoryard_used
+report

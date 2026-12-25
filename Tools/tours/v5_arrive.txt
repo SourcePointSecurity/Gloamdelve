@@ -1,0 +1,66 @@
+# Arriving without a stutter: reading ahead near a hatch, everything drawn once behind the cover, packs that come one by one, and the meter.
+# Start: Tools\run_tour.ps1 -Tour v5_arrive -Limit 420 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: the lines that begin with ARRIVE in the log.
+#   "ready after" stays under 2.5 s from the second floor on (the first one of the program also makes shaders and may take longer).
+#   "first minutes: longest picture" stays under 50 ms; if not, the same line names the longest work in that picture.
+#   "ahead: <region>, ... things there" grows after s02 while the hero stands near the hatch, and the next "ready after" line says
+#   how many of them had been read ahead. "stopped to save memory" is right on a computer with little free memory, and no fault.
+#   s03 shows rows of small shapes before the camera: what was read, as the eye behind the cover holds it up.
+#   If the region behind the hatch is the one of this floor, nothing is read ahead, "held" is what counts, and the line after going
+#   down says so by "found their region there already". Reading another region is what s06 shows in any case.
+#   The two lines "TOUR facts" around the way down have to name two floors. If not, the tour did not get down, and s04 and s05 say nothing.
+#   "waited .. s for the graphics card" is near 0 once the driver knows the pipelines, and long only after an install or a new driver. "gave up" must not be there.
+#   "made N pipelines late" counts what play had to make itself: near 0 is right. "objects in memory" must not rise from floor to floor.
+#   Compare: put Gloam.Arrive.On 0 in the first line after ready and run it again.
+ready 120
+Gloam.Peace 1
+wait 1
+Gloam.Arrive.Report reset
+shot s01_first_floor
+# Near the hatch, in a calm moment
+Gloam.Goto exit
+wait 8
+Gloam.Arrive.Report
+shot s02_by_the_hatch
+Gloam.Arrive.Shapes
+wait 1
+shot s03_what_was_read
+wait 6
+# Down, and the first minute there with foes awake
+Gloam.Peace 0
+report
+exit 30
+tap Gamepad_FaceButton_Bottom
+wait 1.2
+# Where there are two or three plates their page is open now, and going down is a long press. Where there is one, this does nothing.
+tap Gamepad_FaceButton_Bottom 1.8
+wait 0.5
+ready 60
+report
+shot s04_first_picture
+hunt 45
+wait 1
+Gloam.Arrive.Report
+Gloam.Feel.Report
+shot s05_after_a_minute
+# A region that no hatch leads to, asked for by hand, and then loaded
+Gloam.Peace 1
+Gloam.Arrive.Ahead FrostedPumps
+wait 12
+Gloam.Arrive.Report
+Gloam.Biome FrostedPumps
+wait 1
+ready 60
+shot s06_asked_for
+Gloam.Arrive.Report
+# The same depth again: its region is held already
+Gloam.Hurt 5
+wait 0.8
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+ready 60
+Gloam.Arrive.Learned
+Gloam.Arrive.Report
+report

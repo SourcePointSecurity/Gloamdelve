@@ -1,0 +1,105 @@
+# The Mooring: arriving, the people, each of their pages, the chest, the bell, and the ride down.
+# Start: Tools\run_tour.ps1 -Tour v3_mooring -Extra "-GloamAuto=1 -GloamSeed=1234"
+# Look for: m01 a warm harbour with a fire, people and the bell. m02 to m07 each show the page of the person walked to
+#   (contracts, grinder, bench, trader, chest, bell), with that person's name on top. If one shows the harbour instead, the hero
+#   missed that person. m08 lists floor 17 and the landings 15, 10 and 5. m10 is an ordinary floor again. Nothing is saved.
+ready 120
+Gloam.Class Wizard 22 17
+ready 60
+Gloam.Filings 4000
+Gloam.GiveLens Split 2
+Gloam.GiveLens Split 2
+Gloam.Item Gilded 17
+Gloam.Mooring
+ready 60
+wait 1.5
+shot m01_arrive
+wait 4
+shot m01b_welcome
+report
+# Orla: contracts
+Gloam.Goto exit
+wait 0.4
+axis Gamepad_LeftX -0.42
+axis Gamepad_LeftY 0.91
+wait 1.6
+calm
+wait 0.3
+shot m02_orla
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot m02b_contracts
+tap Gamepad_FaceButton_Right
+wait 0.4
+# Pell: lenses
+Gloam.Goto exit
+wait 0.4
+axis Gamepad_LeftX -0.95
+axis Gamepad_LeftY 0.31
+wait 1.8
+calm
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot m03_pell_grinder
+tap Gamepad_FaceButton_Right
+wait 0.4
+# Bram: the bench
+Gloam.Goto exit
+wait 0.4
+axis Gamepad_LeftX -0.97
+axis Gamepad_LeftY -0.23
+wait 2.7
+calm
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot m04_bram_bench
+tap Gamepad_FaceButton_Right
+wait 0.4
+# Marrow: the trader
+Gloam.Goto exit
+wait 0.4
+axis Gamepad_LeftX 0.97
+axis Gamepad_LeftY -0.23
+wait 2.7
+calm
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot m05_marrow_trader
+tap Gamepad_FaceButton_Right
+wait 0.4
+# The chest, and Tobit beside it
+Gloam.Goto exit
+wait 0.4
+axis Gamepad_LeftX 0.90
+axis Gamepad_LeftY 0.43
+wait 1.9
+calm
+wait 0.3
+shot m06_tobit
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot m06b_chest
+tap Gamepad_FaceButton_Right
+wait 0.4
+report
+# The bell: the page, contracts from there, then down to the floor of the hero
+Gloam.Goto exit
+wait 0.4
+axis Gamepad_LeftY 1
+wait 1.1
+calm
+wait 0.3
+shot m07_bell
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot m08_bell_page
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+shot m09_ride
+ready 60
+wait 1
+shot m10_down
+report

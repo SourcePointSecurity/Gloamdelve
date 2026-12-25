@@ -1,0 +1,36 @@
+# One look at each region, with its weather and hazards, and the frame time.
+ready 120
+Gloam.God
+Gloam.Biome KelpGardens
+ready 60
+wait 3
+report
+shot b1_kelp
+Gloam.Goto hazard
+wait 2
+shot b1_kelp_hazard
+Gloam.Biome BoilerDeeps
+ready 60
+wait 3
+report
+shot b2_boiler
+Gloam.Goto hazard
+wait 2
+shot b2_boiler_hazard
+Gloam.Biome GlassReef
+ready 60
+wait 3
+report
+shot b3_reef
+Gloam.Goto hazard
+wait 2
+shot b3_reef_hazard
+Gloam.Biome StarVault
+ready 60
+wait 3
+report
+shot b4_star
+hunt 8
+shot b4_star_fight
+report
+Gloam.FxStats

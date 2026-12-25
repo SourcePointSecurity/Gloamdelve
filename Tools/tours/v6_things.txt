@@ -1,0 +1,149 @@
+# What version 6 brought to look at: the hero's room, trophies, cat, ring, practice yard, camp in three states, strangers, faces at the errands.
+# Start: Tools\run_tour.ps1 -Tour v6_things -Limit 600 -Extra "-GloamAuto=20 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   r1 to r3 three things stand before the hut with their front to the camera, eight trophies on their stand, none in the wall or the rail.
+#   b1 the ring: posts with pads inward, ropes between them, open towards the fire. y1 the yard with its board, desk and dummies.
+#   e1 to e5 the giver of an errand looks out at the left of the sheet, the words stand beside him.
+#   s1 Hook Man and Lamp Thief, s2 Madam Tally with stamp and ledger. p1 the letters of the powers on their small crates.
+#   k1 the camp cold, k2 burning, k3 the page with pictures of the dishes, k4 a guest with his face. l1 pictures of food, clothes and story pieces.
+ready 120
+Gloam.PlayAs Wizard 30
+wait 1
+Gloam.Life.Origin Clerk
+Gloam.Mooring
+ready 60
+Gloam.Home.Bed Bo 2
+Gloam.Home.Things
+wait 1
+Gloam.Stand -1150 1250
+wait 1.5
+shot r1_room
+Gloam.Stand -1050 1450
+wait 1.5
+shot r2_rack
+Gloam.Stand -1400 1300
+Gloam.Home.Things 0
+wait 1.5
+shot r4_things_0
+Gloam.Home.Things 3
+wait 1.5
+shot r4_things_3
+Gloam.Home.Things 6
+wait 1.5
+shot r4_things_6
+Gloam.Home.Things 9
+wait 1.5
+shot r4_things_9
+Gloam.Home.Page 2
+wait 1
+shot r3_page
+Gloam.Screen None
+Gloam.Stand -900 -700
+wait 1
+Gloam.Home.Bout
+wait 2.5
+shot b1_ring
+wait 12
+Gloam.Errands.Page Orla
+wait 1
+shot e1_orla
+Gloam.Screen None
+Gloam.Errands.Page Bram
+wait 1
+shot e2_bram
+Gloam.Screen None
+Gloam.Errands.Page Pell
+wait 1
+shot e3_pell
+Gloam.Screen None
+Gloam.Errands.Page Marrow
+wait 1
+shot e4_marrow
+Gloam.Screen None
+Gloam.Errands.Page Tobit
+wait 1
+shot e5_tobit
+Gloam.Screen None
+Gloam.Practice go
+ready 60
+wait 1.5
+shot y1_yard
+hunt 5
+shot y2_yard
+Gloam.Practice leave
+ready 60
+Gloam.Floor 14
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Foe HookMan
+Gloam.Foe LampThief
+wait 1.5
+shot s1_free_hands
+Gloam.KillAll
+wait 1
+Gloam.Collector
+wait 2
+Gloam.Choices.Walk
+wait 1
+shot s2_tally
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot s3_tally_talk
+tap Gamepad_FaceButton_Right
+wait 1
+Gloam.Commission low
+wait 1.2
+shot p1_letters
+Gloam.Commission walk
+wait 1
+shot p2_letter
+Gloam.Larder 3
+Gloam.Camp
+wait 1.5
+shot k1_camp
+Gloam.Camp light
+wait 1.5
+shot k2_burning
+tap Gamepad_FaceButton_Bottom 3
+wait 1.2
+shot k3_page
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot k3_foods
+tap Gamepad_FaceButton_Right
+wait 0.4
+tap Gamepad_FaceButton_Right
+Gloam.Screen None
+Gloam.Camp LampWoman
+wait 1.5
+shot k4_guest
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot k5_guest_talk
+Gloam.Screen None
+Gloam.Arms.Give OilskinOvershoes 12
+Gloam.Arms.Give FeltCoat 12
+Gloam.Arms.Give FeltGloves 12
+Gloam.Arms.Give GullfeatherCloak 12
+Gloam.Arms.Give NetCoif 12
+Gloam.Arms.Give DiversJacket 12
+Gloam.Arms.Give UshersShako 12
+Gloam.Arms.Give BoilerHelm 12
+Gloam.Arms.Give BellCasque 12
+Gloam.Arms.Give BellmetalCuirass 12
+Gloam.Arms.Give BarnacleMantle 12
+Gloam.Arms.Give BarnacleBoots 12
+Gloam.Arms.Give BailiffsDoor 12
+Gloam.Arms.Give ShutterHelm 12
+Gloam.Arms.Give GatekeepersGloves 12
+Gloam.Arms.Give TideGong 12
+Gloam.Arms.Give EelFork 12
+Gloam.Arms.Give JarOfEels 12
+Gloam.Arms.Give BrassRat 12
+Gloam.Screen Satchel
+wait 1
+shot l1_satchel
+Gloam.Screen None
+report

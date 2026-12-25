@@ -1,0 +1,616 @@
+# The three halls of every boss, the states of the regions in a hall, and floors where two regions grow into each other.
+# Start: Tools\run_tour.ps1 -Tour v5_arenas -Limit 1500 -Extra "-GloamAuto=4 -GloamSeed=1234"
+# Look for: h_<boss>_<hall>a is the hall from its middle, b from one side. No two halls of one boss may look alike, nothing solid may
+#   stand between the gate and him, and nothing may stick out of a wall. s_... the states: marks and pools keep to the walls. In
+#   s_gone_cold and s_overpressure compare the lines ARENA in the log: the marked places run at 0.60 and 1.50. f_... marks with free floor
+#   round them after the first and the second turn. b_... the border: pieces in the colours of the old region stand at the tall walls,
+#   its lamps shine in its own colour, and nothing stands in a doorway. The log says BORDER with regions, pattern, pieces and foes.
+ready 120
+Gloam.Arenas.Go OldMeridian 0
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_meridian_0a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_meridian_0b
+Gloam.Arenas.Report
+Gloam.Arenas.Go OldMeridian 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_meridian_1a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_meridian_1b
+Gloam.Arenas.Report
+Gloam.Arenas.Go OldMeridian 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_meridian_2a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_meridian_2b
+Gloam.Arenas.Report
+Gloam.Arenas.Go Underbloom 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_bloom_1a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_bloom_1b
+Gloam.Arenas.Report
+Gloam.Arenas.Go Underbloom 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_bloom_2a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_bloom_2b
+Gloam.Arenas.Report
+Gloam.Arenas.Go Lampwright 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_lamp_1a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_lamp_1b
+Gloam.Arenas.Report
+Gloam.Arenas.Go Lampwright 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_lamp_2a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_lamp_2b
+Gloam.Arenas.Report
+Gloam.Arenas.Go MotherNacre 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_nacre_1a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_nacre_1b
+Gloam.Arenas.Report
+Gloam.Arenas.Go MotherNacre 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_nacre_2a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_nacre_2b
+Gloam.Arenas.Report
+Gloam.Arenas.Go ChoirmasterEbb 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_ebb_1a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_ebb_1b
+Gloam.Arenas.Report
+Gloam.Arenas.Go ChoirmasterEbb 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_ebb_2a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_ebb_2b
+Gloam.Arenas.Report
+Gloam.Arenas.Go OrphanEngine 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_engine_1a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_engine_1b
+Gloam.Arenas.Report
+Gloam.Arenas.Go OrphanEngine 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_engine_2a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_engine_2b
+Gloam.Arenas.Report
+Gloam.Arenas.Go MayorOfTin 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_mayor_1a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_mayor_1b
+Gloam.Arenas.Report
+Gloam.Arenas.Go MayorOfTin 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_mayor_2a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_mayor_2b
+Gloam.Arenas.Report
+Gloam.Arenas.Go TheDream 0
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_dream_0a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_dream_0b
+Gloam.Arenas.Report
+Gloam.Arenas.Go TheDream 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_dream_1a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_dream_1b
+Gloam.Arenas.Report
+Gloam.Arenas.Go TheDream 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 0.6
+wait 1.6
+shot h_dream_2a
+Gloam.Arenas.Look 90 0.85
+wait 1.2
+shot h_dream_2b
+Gloam.Arenas.Report
+report
+# Marked places after his first and his second turn, and a chandelier that falls by itself
+Gloam.Arenas.Go ChoirmasterEbb 2
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 90 0.8
+wait 1.2
+Gloam.Arena 1
+wait 0.8
+shot f_first_turn
+wait 1.4
+shot f_first_strike
+Gloam.Arena 2
+wait 0.7
+shot f_second_turn
+wait 2
+report
+# The states. Gloam.Arenas.State makes the same boss floor again in the region that knows the state
+Gloam.Arenas.Hall 0
+Gloam.Arenas.State LowWater
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 1.9
+wait 1.6
+shot s_low_water
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 2
+Gloam.Arenas.State HighWater
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_high_water
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 0
+Gloam.Arenas.State Silted
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 1.9
+wait 1.6
+shot s_silted
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State DyingBack
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_dying_back
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 0
+Gloam.Arenas.State Overgrown
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 1.9
+wait 1.6
+shot s_overgrown
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State GoneCold
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_gone_cold
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 2
+Gloam.Arenas.State Overpressure
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_overpressure
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State Leaking
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_leaking
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 2
+Gloam.Arenas.State Singing
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_singing
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State Milky
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_milky
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 2
+Gloam.Arenas.State Turning
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_turning
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 0
+Gloam.Arenas.State FallenStar
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 1.9
+wait 1.6
+shot s_fallen_star
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State InkFlood
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_ink_flood
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 2
+Gloam.Arenas.State Burnt
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_burnt
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State Thaw
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_thaw
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 0
+Gloam.Arenas.State PumpsRunning
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 0 1.9
+wait 1.6
+shot s_pumps_running
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 2
+Gloam.Arenas.State LampsLit
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_lamps_lit
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State LampsOut
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_lamps_out
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 2
+Gloam.Arenas.State CrackedBell
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_cracked_bell
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State Mirror
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_mirror
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 2
+Gloam.Arenas.State InBud
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_in_bud
+Gloam.Arenas.Report
+Gloam.Arenas.Hall 1
+Gloam.Arenas.State Drought
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Arenas.Look 60 0.8
+wait 1.6
+shot s_drought
+Gloam.Arenas.Report
+Gloam.Arenas.State off
+Gloam.Arenas.Hall off
+report
+# Borders: which region it grows into, then the one that grows
+Gloam.Borders.Force frost
+Gloam.Biome KelpGardens
+ready 60
+Gloam.Borders.Go frost 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_frost_in_kelpgardens_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_frost_in_kelpgardens_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_frost_in_kelpgardens_3
+Gloam.Borders.Force ink
+Gloam.Biome BoilerDeeps
+ready 60
+Gloam.Borders.Go ink 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_ink_in_boilerdeeps_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_ink_in_boilerdeeps_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_ink_in_boilerdeeps_3
+Gloam.Borders.Force reef
+Gloam.Biome InkArchive
+ready 60
+Gloam.Borders.Go reef 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_reef_in_inkarchive_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_reef_in_inkarchive_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_reef_in_inkarchive_3
+Gloam.Borders.Force star
+Gloam.Biome GlassReef
+ready 60
+Gloam.Borders.Go star 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_star_in_glassreef_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_star_in_glassreef_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_star_in_glassreef_3
+Gloam.Borders.Force kelp
+Gloam.Biome StarVault
+ready 60
+Gloam.Borders.Go kelp 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_kelp_in_starvault_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_kelp_in_starvault_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_kelp_in_starvault_3
+Gloam.Borders.Force boiler
+Gloam.Biome FrostedPumps
+ready 60
+Gloam.Borders.Go boiler 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_boiler_in_frostedpumps_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_boiler_in_frostedpumps_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_boiler_in_frostedpumps_3
+Gloam.Borders.Force maw
+Gloam.Biome Town
+ready 60
+Gloam.Borders.Go maw 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_maw_in_town_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_maw_in_town_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_maw_in_town_3
+Gloam.Borders.Force town
+Gloam.Biome Maw
+ready 60
+Gloam.Borders.Go town 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_town_in_maw_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_town_in_maw_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_town_in_maw_3
+Gloam.Borders.Force root
+Gloam.Biome Salt
+ready 60
+Gloam.Borders.Go root 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_root_in_salt_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_root_in_salt_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_root_in_salt_3
+Gloam.Borders.Force salt
+Gloam.Biome Rootwell
+ready 60
+Gloam.Borders.Go salt 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_salt_in_rootwell_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_salt_in_rootwell_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_salt_in_rootwell_3
+Gloam.Borders.Force halls
+Gloam.Biome KelpGardens
+ready 60
+Gloam.Borders.Go halls 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Borders.Report
+Gloam.Borders.Room 0
+wait 1.4
+shot b_halls_in_kelpgardens_1
+Gloam.Borders.Room 1
+wait 1.2
+shot b_halls_in_kelpgardens_2
+Gloam.Borders.Hazard
+wait 1.2
+shot b_halls_in_kelpgardens_3
+report
+Gloam.Borders.Force off

@@ -1,0 +1,182 @@
+# The two bosses from floor 36 on, attack by attack, with the weak moment of each, and the attack that each of the six old ones has got
+# with water or oil on the floor.
+# Start: Tools\run_tour.ps1 -Tour v4b_bosses -Limit 600 -Extra "-GloamAuto=4 -GloamSeed=1234"
+# Look for: m0 the Mayor of Tin with the roof of his hat up, m1..m7 the marks of an attack with free floor between them and the machine
+#   that belongs to it (a tram, brass hands on the floor, wheels that leap). m8 his key turning and his doors half open, m9 the doors
+#   wide open and sparks. m10 the last third: doors ajar. d0 the Dream coming out of the floor with things hanging over the rim.
+#   d8: several of it, and only ONE has a dark patch on the floor beside it. d9: that one with its face turned away. d10 another
+#   region hangs over the rim. In o1..o6 water or oil lies on the floor before the coral marks fill up.
+#   The log lists all boss floors of this hero. The hero cannot die here. A boss takes a moment to begin the wished attack, so a
+#   picture may still show the one before: that is not an error by itself.
+ready 120
+Gloam.Bosses.Order
+Gloam.BossMood None
+Gloam.Boss MayorOfTin
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Goto exit
+wait 1.4
+shot m0_mayor_enters
+wait 1.4
+Gloam.BossMove TramLine
+wait 3.4
+shot m1_tram
+Gloam.BossMove ClockHands
+wait 4.5
+shot m2_clock
+Gloam.BossMove Carousel
+wait 5
+shot m3_carousel
+Gloam.BossMove Overture
+wait 5
+shot m4_overture
+Gloam.BossMove ByLaw
+wait 5
+shot m5_bylaw
+Gloam.BossMove March
+wait 5
+shot m6_march
+Gloam.BossMove WireFall
+wait 5
+shot m7_wires
+report
+wait 3
+Gloam.Bosses.Wind
+wait 1.2
+shot m8_wound
+wait 3
+Gloam.Bosses.Open 5
+wait 1.2
+shot m9_open
+wait 5
+Gloam.BossStage 1
+wait 4
+Gloam.Bosses.Tram
+wait 1.7
+shot m9b_own_tram
+wait 3
+Gloam.BossStage 2
+wait 4
+shot m10_overwound
+report
+Gloam.KillAll
+wait 1
+shot m11_falls
+calm
+wait 3
+Gloam.Boss TheDream
+ready 60
+Gloam.God
+Gloam.Mana
+Gloam.Goto exit
+wait 1.4
+shot d0_dream_rises
+wait 1.4
+Gloam.BossMove FoldingWalls
+wait 3.4
+shot d1_walls
+Gloam.BossMove OpenDoor
+wait 4.5
+shot d2_doors
+Gloam.Bosses.Shadows
+wait 2
+shot d8_shadows
+Gloam.Bosses.Find
+wait 1.2
+shot d9_bared
+wait 5
+Gloam.BossMove TossedThings
+wait 4
+shot d3_things
+Gloam.BossMove Memories
+wait 5
+shot d4_memories
+Gloam.BossMove Breath
+wait 5
+shot d5_breath
+Gloam.BossMove Lullaby
+wait 5
+shot d6_lullaby
+Gloam.BossMove MistCall
+wait 5
+shot d7_mist
+Gloam.Bosses.Room
+wait 2
+shot d10_room
+report
+Gloam.BossStage 1
+wait 5
+Gloam.BossStage 2
+wait 4
+shot d11_last_third
+report
+Gloam.KillAll
+wait 1
+shot d12_falls
+calm
+wait 3
+Gloam.Boss OldMeridian
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+Gloam.BossMove LiveLevel
+wait 3
+shot o1_meridian_level
+calm
+Gloam.KillAll
+wait 3
+Gloam.Boss Underbloom
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+Gloam.BossMove SapFire
+wait 3
+shot o2_bloom_sap
+calm
+Gloam.KillAll
+wait 3
+Gloam.Boss Lampwright
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+Gloam.BossMove OilRing
+wait 3
+shot o3_lampwright_oil
+calm
+Gloam.KillAll
+wait 3
+Gloam.Boss MotherNacre
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+Gloam.BossMove Streams
+wait 3
+shot o4_nacre_streams
+calm
+Gloam.KillAll
+wait 3
+Gloam.Boss ChoirmasterEbb
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+Gloam.BossMove HighTide
+wait 3.6
+shot o5_ebb_tide
+calm
+Gloam.KillAll
+wait 3
+Gloam.Boss OrphanEngine
+ready 60
+Gloam.God
+Gloam.Goto exit
+wait 2.6
+Gloam.BossMove Quench
+wait 3
+shot o6_engine_quench
+report

@@ -1,0 +1,70 @@
+# The class pictures: does the drawn face belong to the body that walks about? Hero choice, second calling, build panel and satchel head.
+# Start: Tools\run_tour.ps1 -Tour v6_faces -Limit 300 -Extra "-GloamAuto=1 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for: a1 the five classes when a new hero is made. f_<Class> the body from the front, right after it walked towards the camera.
+#   s_<Class> the satchel: the small picture of the class in its head, the hero's own figure in the ring, all nine slots free of it. c1 the second calling with the faces of the others.
+ready 120
+Gloam.Peace 1
+Gloam.Screen NewHero
+wait 1.2
+shot a1_new_hero
+Gloam.Screen None
+Gloam.PlayAs Wizard 30
+wait 1.5
+axis Gamepad_LeftY -1
+wait 0.5
+calm
+wait 0.5
+shot f_Wizard
+Gloam.Screen Satchel
+wait 0.8
+shot s_Wizard
+Gloam.Screen Calling
+wait 0.8
+shot c1_calling
+Gloam.Screen None
+Gloam.PlayAs Harrier 30
+wait 1.5
+axis Gamepad_LeftY -1
+wait 0.5
+calm
+wait 0.5
+shot f_Harrier
+Gloam.Screen Satchel
+wait 0.8
+shot s_Harrier
+Gloam.Screen None
+Gloam.PlayAs Bellwarden 30
+wait 1.5
+axis Gamepad_LeftY -1
+wait 0.5
+calm
+wait 0.5
+shot f_Bellwarden
+Gloam.Screen Satchel
+wait 0.8
+shot s_Bellwarden
+Gloam.Screen None
+Gloam.PlayAs Wickblade 30
+wait 1.5
+axis Gamepad_LeftY -1
+wait 0.5
+calm
+wait 0.5
+shot f_Wickblade
+Gloam.Screen Satchel
+wait 0.8
+shot s_Wickblade
+Gloam.Screen None
+Gloam.PlayAs Clockwright 30
+wait 1.5
+axis Gamepad_LeftY -1
+wait 0.5
+calm
+wait 0.5
+shot f_Clockwright
+Gloam.Screen Satchel
+wait 5
+shot s_Clockwright
+Gloam.Screen None
+report

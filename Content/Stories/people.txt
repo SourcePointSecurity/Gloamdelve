@@ -1,0 +1,236 @@
+# Those who kneel, the lenders and their collector. Talks are found by the first part of their id: Kneel*, Lender*, Collector*.
+# The answers of a Kneel talk are always LetGo, Ask, Take and Come; what they do stands in Rules/GloamStoryCore.cpp.
+
+talk KneelBailiff
+speaker Shield Bailiff
+stand SK_Bailiff Kneel
+say He puts his door down flat and kneels on it.
+say "I was told to stand here. Nobody said until when."
+
+talk KneelDiver
+speaker Drowned Diver
+stand SK_Diver Kneel
+say He opens his helmet. A cup of water runs out, and a sigh.
+say "My air is nearly gone. Please be quick, or be kind."
+
+talk KneelCantor
+speaker Tide Cantor
+stand SK_Cantor Kneel
+say The reed falls. Without the singing you hear how young the voice is.
+say "I only know the third verse. I never liked it."
+
+talk KneelPriest
+speaker Wick Priest
+stand SK_Priest Kneel
+say He covers his own lamp with his hand and bows his head.
+say "Do it in the dark, if you must. I prefer that."
+
+talk KneelRunner
+speaker Bomb Runner
+stand SK_Runner Kneel
+say She sets the barrel down very, very carefully.
+say "That one is a dud," she says. "So am I. Truce?"
+
+talk KneelAny1
+speaker The Last One
+stand SK_Diver Kneel
+say The leader has fallen. This one looks at the empty place.
+say "He said we could not lose. He said a lot of things."
+
+talk KneelAny2
+speaker The Last One
+stand SK_Runner Kneel
+say The weapon lands between you. The hands go up, open, shaking.
+say "I have a sister on floor two. She thinks I am a baker."
+
+talk KneelAny3
+speaker The Last One
+stand SK_Priest Kneel
+say No words. Only a look at the way out, and then at you.
+say Somewhere a lamp drips. You both listen to it.
+
+echo SparedReturns
+form help
+mood good
+when 3 8
+why The one you let go has not gone far.
+speaker Somebody You Spared
+stand SK_Runner Guard
+say "I am still not a baker," says a voice beside you.
+do helper SK_Runner
+
+echo SparedLetter
+form letter
+mood good
+when 2 6
+why The one you let go has learned to write.
+speaker Somebody You Spared
+say "I am home. Behind the grating by the stairs is what I hid."
+do open
+do show chests
+do filings 80
+
+echo SparedFriends
+form ambush
+mood bad
+when 2 6
+why The one you let go has told his friends where you walk.
+speaker Old Comrades
+say He would rather not have. But they asked, and they asked twice.
+do ambush people 4
+
+echo RobbedComesBack
+form elite
+mood bad
+when 2 6
+why The one you robbed on his knees has got up.
+speaker Somebody You Robbed
+say You took the thing and left the grudge. He has brought the grudge.
+do elite The One Who Knelt
+
+# ------------------------------------------------------------ debts
+
+talk LenderDown
+speaker The Trader
+stand SM_TraderFolk
+say "You are short," says the trader. It is not a question.
+say "Take it now. Six floors. A fifth on top. I never forget."
+
+talk LenderHome
+speaker Marrow
+say "Lend you something? I would rather sell you something."
+say "Six floors. A fifth on top. After that it is not me who comes."
+
+talk CollectorLate
+speaker Madam Tally
+stand SK_MadamTally Guard
+say "Good evening. Six floors, I believe, and a little more."
+say "I take filings. I never take things. I am not a thief."
+
+talk CollectorAgain
+speaker Madam Tally
+stand SK_MadamTally Guard
+say "You again. Me again. Shall we be sensible this time?"
+say She has a new hat, and the same very large hammer.
+
+# ------------------------------------------------------------ what comes after an origin: once, on floors 3 to 10
+# The ids are those of Rules/GloamOrigins.cpp. A debtor has no echo here: the collector of the debt is his.
+
+echo OldPromise
+form visitor
+mood mixed
+when 2 8
+why An old friend has come to collect a promise.
+speaker Your Oldest Friend
+stand SK_Harrier Talk
+say "We were nine," she says. "You said: whatever you need, whenever."
+say "Well. I need it now."
+answer Keep | Keep the promise, whatever it is | filings 70 | She has kept hers, too
+do person Dov
+do loot 1 Gilded
+do helper SK_Harrier
+reply It is only the fare home. She stays for one more fight.
+answer Later | Ask for more time | | She knows that answer
+do fight people 2
+reply "That is what you said then," she says, and lets the others in.
+
+echo EmptyDesk
+form visitor
+mood bad
+when 2 8
+why The Brass Office has not forgotten your desk.
+speaker Your Old Superior
+stand SK_Bailiff Talk
+say "Your desk is as you left it. Your ink has dried."
+say "There are six years of forms to sign."
+answer Sign | Sign one of them | filings 60 | He leaves with a signature
+do power Office 6
+reply He blows on the ink. It is, he says, a beautiful hand.
+answer Resign | Resign again, more clearly | | He has brought help with the forms
+do fight ShieldBailiff 2
+do power Office -4
+reply "In triplicate, then," he says, and lifts the door.
+
+echo OldHymn
+form room
+mood mixed
+when 2 8
+why Somebody is singing the hymn you were taught.
+speaker The Old Hymn
+say You know the words. You know what comes after them, too.
+do heal 40
+do ambush TideCantor 2
+
+echo ThirdTime
+form price
+mood mixed
+when 2 8
+why The water remembers you. It has counted to two.
+speaker The Water
+say It rises to your knees, looks at you, and thinks better of it.
+do heal -15
+do boon Lucky
+do tonic 1
+
+echo LastCargo
+form elite
+mood bad
+when 2 8
+why Somebody wants the last cargo back.
+speaker The Buyer
+say He paid in advance. That was four years ago. He has kept the slip.
+do elite The One Who Paid in Advance
+do chest 2 Etched
+
+echo OpenCage
+form help
+mood good
+when 2 8
+why You once left a cage open. Something has remembered it.
+speaker An Old Acquaintance
+say It has grown. It still has the bent ear.
+do carry 2
+do heal 15
+
+echo OldMaster
+form visitor
+mood mixed
+when 2 8
+why Your old master has come to look at your work.
+speaker Your Old Master
+stand SK_Clockwright Talk
+say "Show me your hands," he says. He turns them over twice.
+say "Hm," he says. In eleven years you never heard him say more.
+do parts 4
+do lens 1
+
+echo DarkTower
+form room
+mood bad
+when 2 8
+why The tower you once kept has gone dark, and blames you.
+speaker The Dark Tower
+say On this floor the lamps go out as you come near.
+do dark 50
+do ambush WickAngler 3
+
+echo Second
+form elite
+mood mixed
+when 2 8
+why The second of the man you beat wants his own turn.
+speaker The Second
+say "He never got up properly," says a voice. "I have practiced since."
+do elite The Second
+do chest 2 Gilded
+
+echo LostGalley
+form gift
+mood good
+when 2 8
+why A crate from your lost galley has washed up here.
+speaker A Kitchen Crate
+say The good knife, the bad knife, and the spice nobody could name.
+do tonic 2
+do boon Hale
+do loot 1 Etched

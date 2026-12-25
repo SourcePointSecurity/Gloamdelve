@@ -1,0 +1,179 @@
+# The great machines (5-F1): before and after for the sluice, the furnace in a cold and in a hot region, and the fan. Then ponds (5-F4).
+# Start: Tools\run_tour.ps1 -Tour v5_machines -Limit 900 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Gloam.Machines.Report writes one line 'Machine ...' each time: it must end with 'all hatches can be reached', and say 'chest yes'.
+# Look for:
+#   *_1 the machine with the hero before its handle, the hint at the edge. *_2 what shuts the good chest: dark deep water, a wall of ice, slag.
+#   *_3 and *_5 show the same place before and after: it must look like another place. *_4 a coral ring where a way is about to be shut, and the
+#   line about the change with its bar at the top. *_6 the hero stands at the chest: its way is open now.
+#   sluice_7 bubbles run along a passage. sluice_8 and 9 knee-deep and too deep after the way back. furnace: ice before, puddles after. slag: black heaps before, none
+#   after, and glowing pools where a crust was. fan_7 green fog that lies on the floor. fan_*: a raft lies still on dark water, later elsewhere.
+#   pond_1 from the edge inwards: pale and flat, then green-blue and higher, then nearly black. The three have to be told apart at once.
+#   pond_2 the hero stands in the knee-deep. At the end the log has 'Machine tried': it must not say NOT SOUND.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.Below.Journey Walk
+# --- sluice
+Gloam.Machines.Next Sluice
+Gloam.Biome DrownedHalls
+Gloam.Floor 8
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1
+Gloam.Machines.Report
+Gloam.Machines.Go machine
+wait 1.5
+shot sluice_1_machine
+Gloam.Machines.Go chest
+wait 1.2
+shot sluice_2_chest_shut
+Gloam.Machines.Go change
+wait 1.2
+shot sluice_3_before
+Gloam.Machines.Use
+wait 1.2
+shot sluice_4_turning
+wait 24
+Gloam.Machines.Report
+shot sluice_5_after
+Gloam.Machines.Go chest
+wait 1.2
+shot sluice_6_chest_open
+Gloam.Waters.Report
+Gloam.Machines.Use
+wait 5
+Gloam.Waters.Go run
+wait 0.6
+shot sluice_7_current
+wait 20
+Gloam.Waters.Go knee
+wait 1
+shot sluice_8_knee
+Gloam.Waters.Go deep
+wait 1
+shot sluice_9_deep
+# --- furnace
+Gloam.Machines.Next Furnace
+Gloam.Biome FrostedPumps
+Gloam.Floor 18
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1
+Gloam.Machines.Report
+Gloam.Machines.Go machine
+wait 1.5
+shot furnace_1_machine
+Gloam.Machines.Go chest
+wait 1.2
+shot furnace_2_chest_shut
+Gloam.Machines.Go change
+wait 1.2
+shot furnace_3_before
+Gloam.Machines.Use
+wait 1.2
+shot furnace_4_turning
+wait 24
+Gloam.Machines.Report
+shot furnace_5_after
+Gloam.Machines.Go chest
+wait 1.2
+shot furnace_6_chest_open
+# --- slag
+Gloam.Machines.Next Furnace
+Gloam.Biome BoilerDeeps
+Gloam.Floor 13
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1
+Gloam.Machines.Report
+Gloam.Machines.Go machine
+wait 1.5
+shot slag_1_machine
+Gloam.Machines.Go chest
+wait 1.2
+shot slag_2_chest_shut
+Gloam.Machines.Go change
+wait 1.2
+shot slag_3_before
+Gloam.Machines.Use
+wait 1.2
+shot slag_4_turning
+wait 24
+Gloam.Machines.Report
+shot slag_5_after
+Gloam.Machines.Go chest
+wait 1.2
+shot slag_6_chest_open
+Gloam.Waters.Go molten
+wait 1
+shot slag_7_molten
+# --- fan
+Gloam.Machines.Next Fan
+Gloam.Biome KelpGardens
+Gloam.Floor 11
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1
+Gloam.Machines.Report
+Gloam.Machines.Go machine
+wait 1.5
+shot fan_1_machine
+Gloam.Machines.Go chest
+wait 1.2
+shot fan_2_chest_shut
+Gloam.Machines.Go change
+wait 1.2
+shot fan_3_before
+Gloam.Machines.Use
+wait 1.2
+shot fan_4_turning
+wait 24
+Gloam.Machines.Report
+shot fan_5_after
+Gloam.Machines.Go chest
+wait 1.2
+shot fan_6_chest_open
+Gloam.Machines.Use
+wait 24
+Gloam.Waters.Go fog
+wait 1
+shot fan_7_fog
+Gloam.Waters.Go raft
+wait 1
+shot fan_8_raft
+# --- Every way ten times over
+Gloam.Machines.Next Sluice
+Gloam.Biome DrownedHalls
+Gloam.Floor 9
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Machines.Try 10
+wait 150
+report
+# --- A pond
+Gloam.Machines.Next None
+Gloam.Waters.Pond
+Gloam.Biome KelpGardens
+Gloam.Floor 7
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1
+Gloam.Waters.Report
+Gloam.Waters.Go deep
+wait 1.2
+shot pond_1_edge
+Gloam.Waters.Go knee
+wait 1.2
+shot pond_2_knee
+axis Gamepad_LeftY 1
+wait 0.8
+shot pond_3_wading
+axis Gamepad_LeftY 0
+Gloam.Machines.Next
+report

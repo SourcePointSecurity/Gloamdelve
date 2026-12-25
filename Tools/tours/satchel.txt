@@ -1,0 +1,64 @@
+# Equip, lock, salvage and drop, then learn a spell, put it on a button and cast it, with the pad.
+ready 120
+Gloam.God
+Gloam.Level 6
+Gloam.Item Storied 6
+Gloam.Item Gilded 6
+Gloam.Item Etched 6
+Gloam.Item Plain 6
+wait 0.5
+report
+tap Gamepad_Special_Left
+wait 0.6
+shot i1_open
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+report
+tap Gamepad_DPad_Right
+wait 0.2
+tap Gamepad_FaceButton_Top
+wait 0.3
+down Gamepad_FaceButton_Left
+wait 1.4
+up Gamepad_FaceButton_Left
+wait 0.3
+report
+shot i3_locked_kept
+tap Gamepad_DPad_Right
+wait 0.2
+down Gamepad_FaceButton_Left
+wait 1.4
+up Gamepad_FaceButton_Left
+wait 0.3
+report
+shot i4_salvaged
+tap Gamepad_LeftTrigger
+wait 0.4
+report
+shot i5_dropped
+tap Gamepad_FaceButton_Right
+wait 0.8
+report
+shot i5b_on_floor
+tap Gamepad_DPad_Left
+wait 0.6
+tap Gamepad_DPad_Down
+wait 0.2
+tap Gamepad_DPad_Down
+wait 0.2
+tap Gamepad_FaceButton_Left
+wait 0.4
+shot i7_learned
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot i8_assign
+tap Gamepad_FaceButton_Top
+wait 0.4
+shot i9_assigned
+tap Gamepad_FaceButton_Right
+wait 0.8
+report
+tap Gamepad_FaceButton_Top
+wait 0.15
+shot i11_cast
+report

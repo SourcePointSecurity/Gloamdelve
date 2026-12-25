@@ -1,0 +1,66 @@
+# Lenses: get some, join two, set two on one skill, and see that skill change.
+# Start: Tools\run_tour.ps1 -Tour v3_lenses -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: l01 a single lamp dart. l02 three loose lenses in the tray. l03 the two Split lenses have become one of quality 3.
+#   l04 both places of Lamp Dart filled and new numbers. l05 more darts at once, in the colour of fire. l06 a wider Tidal Ring in volt.
+#   l07 the skill page tells of the lenses. l08 a lens lying on the ground.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 20
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 5
+wait 0.6
+Gloam.Cast LampDart
+wait 0.2
+shot l01_dart_plain
+wait 0.4
+Gloam.Cast TidalRing
+wait 0.35
+shot l01b_ring_plain
+Gloam.GiveLens Split 2
+Gloam.GiveLens Split 2
+Gloam.GiveLens Ember 3
+wait 0.5
+Gloam.Screen Lenses
+wait 0.7
+shot l02_page
+# A jumps to the first fitting lens, X joins it with its twin, A sets it
+tap Gamepad_FaceButton_Bottom
+wait 0.3
+tap Gamepad_FaceButton_Left
+wait 0.5
+shot l03_joined
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+tap Gamepad_DPad_Right
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+shot l04_both_set
+report
+tap Gamepad_FaceButton_Top
+wait 0.6
+shot l07_skill_page
+Gloam.Screen None
+wait 0.4
+Gloam.Cast LampDart
+wait 0.2
+shot l05_dart_split_ember
+wait 0.5
+# The same through the console, which also writes the numbers to the log
+Gloam.Lens TidalRing none
+Gloam.Lens TidalRing Broad 5 Volt 5
+Gloam.Cast TidalRing
+wait 0.35
+shot l06_ring_broad_volt
+wait 0.6
+Gloam.DropLens 2
+wait 1
+shot l08_on_the_ground
+report

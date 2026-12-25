@@ -1,0 +1,79 @@
+# Fights that begin out of a talk, one after the other, on two floors: a wide one and a narrow one.
+# Start: Tools\run_tour.ps1 -Tour v7_talkfight -Limit 360 -Extra "-GloamAuto=9 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   a1 the box with its answers, the first one in focus. a2 the reply. a3 the box is closed and two bailiffs stand 4 m away or more,
+#      awake, in a puff of smoke; a4 they fight. The same for b (an echo: three ushers) and for c on another floor.
+#   The log: "CHOICES a fight out of a talk: 2 of 2 ShieldBailiff have come". Fewer than were asked for: there was no room.
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Crossing DoorKnocks
+wait 1.5
+Gloam.Choices.Walk
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot a1_answers
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+shot a2_reply
+Gloam.Peace 0
+tap Gamepad_FaceButton_Bottom
+wait 1.2
+shot a3_they_come
+wait 4
+shot a4_fight
+hunt 20
+Gloam.Choices
+Gloam.KillAll
+Gloam.Peace 1
+wait 1
+Gloam.Echo LedgerDue
+wait 1.5
+Gloam.Choices.Walk
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+tap Gamepad_DPad_Down
+wait 0.4
+shot b1_answers
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+Gloam.Peace 0
+tap Gamepad_FaceButton_Bottom
+wait 1.2
+shot b3_they_come
+hunt 20
+Gloam.KillAll
+Gloam.Floor 14
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Crossing DoorKnocks
+wait 1.5
+Gloam.Choices.Walk
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+Gloam.Peace 0
+tap Gamepad_FaceButton_Bottom
+wait 1.2
+shot c3_they_come
+hunt 15
+Gloam.Choices
+report

@@ -1,0 +1,16 @@
+# A copy of a version one hero must load, get its mastery points once, and keep its gear.
+# Start: Tools\run_tour.ps1 -Tour oldsave -Extra "-GloamOldSave"
+#   The flag does nothing; it only keeps the temporary hero away. Put a COPY of a hero into Saved\SaveGames of a trial copy first: the game writes to it.
+wait 5
+shot o1_title
+tap Gamepad_FaceButton_Bottom
+ready 60
+wait 2
+report
+Gloam.Sheet
+shot o2_play
+tap Gamepad_Special_Left
+wait 1
+shot o3_satchel
+tap Gamepad_FaceButton_Right
+wait 3

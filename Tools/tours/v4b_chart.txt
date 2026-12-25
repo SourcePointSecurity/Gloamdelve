@@ -1,0 +1,180 @@
+# The chart: choosing a road, the walked way, the crossing, every road on its floors, prizes, the table at the Mooring, floor 36 and 51.
+# Start: Tools\run_tour.ps1 -Tour v4b_chart -Limit 540 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: c01 a tall sheet with the way so far above and three roads below that meet at one boss with a name; the card at the right
+#   says three things, what waits, the region and the boss. c02 the next road is lit. c03 the walked way as one line with a landing
+#   after every fifth floor. c04 the ink runs down the road while A is held. c05 the banner names the road. r*: Gilded names an omen
+#   under the floor and has more elites, Hunting has groups with a leader and the bounty of a marked beast, Trader a barge or a bench on
+#   floor 12, Still a quieter floor. x1 the crossing: "Stay" is lit first. x2 the other road, and floor 14 is on it.
+#   p1 three things to choose from, p2 the roads after it. s1 one tonic more than usual in the row and a full gauge.
+#   m1 the table at the Mooring with its own words, m2 the page from there, m3 the torn roads after a choice, m4 the bell asks nothing now.
+#   k1 "Have Marrow keep it" in the bottom line of the trader, k2 "kept for you" on the offer.
+#   d1 Bellglass Town and The Sleeper on two of three roads after floor 35. d2 four roads from floor 51 on, the drowned one at the right.
+#   w1 a way of sixty stretches: only the last forty stand there, and nothing overlaps.
+#   The log prints what each road gives (Gloam.Chart.Walk): the last column must lie within a fifth from the best to the poorest.
+ready 120
+Gloam.God
+Gloam.Peace 1
+# --- Numbers
+Gloam.Chart.Walk 8 400
+Gloam.Chart.Walk 23 400
+Gloam.Chart.Walk 58 400
+# --- Choosing
+Gloam.Chart.Way 3
+Gloam.Chart.Open
+wait 1
+shot c01_chart
+tap Gamepad_DPad_Right
+wait 0.4
+shot c02_next_road
+tap Gamepad_FaceButton_Top
+wait 0.6
+shot c03_way
+tap Gamepad_DPad_Up
+wait 0.3
+tap Gamepad_FaceButton_Right
+wait 0.4
+down Gamepad_FaceButton_Bottom
+wait 0.25
+shot c04_held
+wait 0.5
+up Gamepad_FaceButton_Bottom
+wait 0.5
+Gloam.Chart.Report
+tap Gamepad_FaceButton_Right
+wait 0.4
+# --- The five on their floors
+Gloam.Chart.Road Gilded 11
+ready 60
+wait 1.2
+shot c05_gilded_banner
+Gloam.God
+Gloam.Peace 0
+hunt 6
+shot r1_gilded_fight
+calm
+Gloam.Chart.Road Hunting 12
+ready 60
+Gloam.God
+wait 1.2
+shot r2_hunting
+hunt 8
+shot r3_hunting_group
+calm
+Gloam.Chart.Road Still 11
+ready 60
+Gloam.God
+wait 1.2
+Gloam.Goto secret
+wait 0.6
+shot r4_still_hidden
+Gloam.Chart.Road Trader 12
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1
+Gloam.Goto event
+wait 0.8
+shot r5_trader_event
+report
+# --- The crossing on the third floor
+Gloam.Chart.Road Gilded 13
+ready 60
+Gloam.God
+wait 0.6
+Gloam.Chart.Open hatch
+wait 0.8
+shot x1_crossing
+tap Gamepad_DPad_Right
+wait 0.4
+shot x2_other_road
+down Gamepad_FaceButton_Bottom
+wait 0.7
+up Gamepad_FaceButton_Bottom
+ready 60
+wait 1.2
+shot x3_floor14
+Gloam.Chart.Report
+# --- What waits at the end
+Gloam.Chart.Reward Gilded
+Gloam.Chart.Open
+wait 1
+shot p1_three_things
+tap Gamepad_DPad_Right
+wait 0.3
+down Gamepad_FaceButton_Bottom
+wait 0.7
+up Gamepad_FaceButton_Bottom
+wait 0.6
+shot p2_roads_after
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Chart.Reward Hunting
+Gloam.Chart.Reward Still
+Gloam.Floor 21
+ready 60
+wait 1.5
+shot s1_still_gift
+# --- At the Mooring
+Gloam.Chart.Way 3
+Gloam.Mooring
+ready 60
+wait 1
+Gloam.Chart.Table
+wait 0.8
+shot m1_table
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot m2_from_the_table
+down Gamepad_FaceButton_Bottom
+wait 0.7
+up Gamepad_FaceButton_Bottom
+wait 0.6
+shot m3_chosen
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Chart.Open bell
+wait 0.4
+shot m4_bell_asks_nothing
+# --- Marrow keeps two
+Gloam.Filings 100000
+Gloam.Chart.Reward Trader
+Gloam.Mooring
+ready 60
+wait 0.6
+Gloam.Screen Trader
+wait 0.6
+shot k1_may_keep
+tap Gamepad_FaceButton_Top
+wait 0.5
+shot k2_kept
+tap Gamepad_FaceButton_Right
+wait 0.4
+# --- Deep
+Gloam.Chart.Way 7
+Gloam.Chart.Report
+Gloam.Chart.Open
+wait 1
+shot d1_after_35
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Chart.Roll 11 4
+Gloam.Chart.Open
+wait 1
+shot d2_drowned_and_four
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Chart.Road Drowned 52
+ready 60
+Gloam.God
+Gloam.Peace 0
+wait 1.2
+hunt 6
+shot d3_drowned_floor
+calm
+Gloam.Chart.Way 60
+Gloam.Chart.Open
+wait 0.8
+tap Gamepad_FaceButton_Top
+wait 0.6
+shot w1_long_way
+report

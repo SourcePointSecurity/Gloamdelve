@@ -1,0 +1,1410 @@
+{
+ "SM_AnglerBody": {
+  "tris": 6212,
+  "slots": [
+   "Shell",
+   "Teal",
+   "Amber",
+   "Bone",
+   "Slate",
+   "Glass"
+  ],
+  "hulls": 0,
+  "size": [
+   112.0,
+   70.0,
+   72.0
+  ]
+ },
+ "SM_BoarArm": {
+  "tris": 716,
+  "slots": [
+   "Fur"
+  ],
+  "hulls": 0,
+  "size": [
+   30.7,
+   21.0,
+   40.6
+  ]
+ },
+ "SM_BoarChest": {
+  "tris": 6204,
+  "slots": [
+   "Fur",
+   "Rust",
+   "Steel",
+   "Coral"
+  ],
+  "hulls": 0,
+  "size": [
+   126.3,
+   79.5,
+   107.5
+  ]
+ },
+ "SM_BoarFore": {
+  "tris": 612,
+  "slots": [
+   "Fur",
+   "Slate",
+   "Rust"
+  ],
+  "hulls": 0,
+  "size": [
+   16.9,
+   18.2,
+   37.3
+  ]
+ },
+ "SM_BoarHaunch": {
+  "tris": 3372,
+  "slots": [
+   "Fur",
+   "Rust",
+   "Steel"
+  ],
+  "hulls": 0,
+  "size": [
+   98.9,
+   61.4,
+   84.8
+  ]
+ },
+ "SM_BoarHead": {
+  "tris": 5084,
+  "slots": [
+   "Fur",
+   "Skin",
+   "Slate",
+   "Bone",
+   "Amber",
+   "Glass",
+   "Rust",
+   "Steel"
+  ],
+  "hulls": 0,
+  "size": [
+   101.3,
+   58.4,
+   60.9
+  ]
+ },
+ "SM_BoarJaw": {
+  "tris": 856,
+  "slots": [
+   "Fur",
+   "Skin",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   53.0,
+   23.2,
+   20.6
+  ]
+ },
+ "SM_BoarShank": {
+  "tris": 612,
+  "slots": [
+   "Fur",
+   "Slate",
+   "Rust"
+  ],
+  "hulls": 0,
+  "size": [
+   17.7,
+   18.2,
+   40.8
+  ]
+ },
+ "SM_BoarTail": {
+  "tris": 248,
+  "slots": [
+   "Fur"
+  ],
+  "hulls": 0,
+  "size": [
+   41.4,
+   6.6,
+   11.2
+  ]
+ },
+ "SM_BoarThigh": {
+  "tris": 844,
+  "slots": [
+   "Fur"
+  ],
+  "hulls": 0,
+  "size": [
+   44.8,
+   30.5,
+   43.9
+  ]
+ },
+ "SM_CantorReed": {
+  "tris": 1840,
+  "slots": [
+   "Bone",
+   "Brass",
+   "Linen",
+   "Kelp",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   14.0,
+   34.0,
+   150.0
+  ]
+ },
+ "SM_CrabArm": {
+  "tris": 764,
+  "slots": [
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   48.0,
+   24.0,
+   24.0
+  ]
+ },
+ "SM_CrabClaw": {
+  "tris": 1926,
+  "slots": [
+   "Shell",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   74.0,
+   36.0,
+   46.0
+  ]
+ },
+ "SM_CrabEye": {
+  "tris": 442,
+  "slots": [
+   "Shell",
+   "Slate",
+   "Amber",
+   "Glass"
+  ],
+  "hulls": 0,
+  "size": [
+   11.0,
+   11.0,
+   24.0
+  ]
+ },
+ "SM_CrabLantern": {
+  "tris": 2194,
+  "slots": [
+   "Amber",
+   "Shell",
+   "Brass",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   60.0,
+   60.0,
+   52.0
+  ]
+ },
+ "SM_CrabPincer": {
+  "tris": 834,
+  "slots": [
+   "Shell",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   46.0,
+   16.0,
+   18.0
+  ]
+ },
+ "SM_CrabShell": {
+  "tris": 3804,
+  "slots": [
+   "Shell",
+   "Bone",
+   "Kelp"
+  ],
+  "hulls": 0,
+  "size": [
+   98.0,
+   126.0,
+   56.0
+  ]
+ },
+ "SM_CrabShin": {
+  "tris": 506,
+  "slots": [
+   "Shell",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   14.0,
+   13.0,
+   54.0
+  ]
+ },
+ "SM_CrabThigh": {
+  "tris": 580,
+  "slots": [
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   17.0,
+   15.0,
+   42.0
+  ]
+ },
+ "SM_DiverBody": {
+  "tris": 2820,
+  "slots": [
+   "Leather",
+   "Brass",
+   "Slate",
+   "Rust",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   52.0,
+   66.0,
+   74.0
+  ]
+ },
+ "SM_DiverHarpoon": {
+  "tris": 1282,
+  "slots": [
+   "Steel",
+   "Rust",
+   "Brass",
+   "Linen"
+  ],
+  "hulls": 0,
+  "size": [
+   16.0,
+   12.0,
+   190.0
+  ]
+ },
+ "SM_DiverHelm": {
+  "tris": 2636,
+  "slots": [
+   "Brass",
+   "Glass",
+   "Amber",
+   "Kelp",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   42.0,
+   44.0,
+   46.0
+  ]
+ },
+ "SM_DiverRope": {
+  "tris": 612,
+  "slots": [
+   "Linen"
+  ],
+  "hulls": 0,
+  "size": [
+   100.0,
+   3.0,
+   3.0
+  ]
+ },
+ "SM_EelBody": {
+  "tris": 1216,
+  "slots": [
+   "Skin",
+   "Teal",
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   46.0,
+   28.0,
+   42.0
+  ]
+ },
+ "SM_EelFrill": {
+  "tris": 2492,
+  "slots": [
+   "Teal",
+   "Bone",
+   "Coral"
+  ],
+  "hulls": 0,
+  "size": [
+   26.0,
+   74.0,
+   62.0
+  ]
+ },
+ "SM_EelHead": {
+  "tris": 2656,
+  "slots": [
+   "Skin",
+   "Glow",
+   "Slate",
+   "Bone",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   54.0,
+   30.0,
+   28.0
+  ]
+ },
+ "SM_EelJaw": {
+  "tris": 876,
+  "slots": [
+   "Skin",
+   "Coral",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   40.0,
+   22.0,
+   12.0
+  ]
+ },
+ "SM_EelSlim": {
+  "tris": 1216,
+  "slots": [
+   "Skin",
+   "Teal",
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   46.0,
+   20.0,
+   34.0
+  ]
+ },
+ "SM_EelTail": {
+  "tris": 1092,
+  "slots": [
+   "Skin",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   64.0,
+   9.0,
+   34.0
+  ]
+ },
+ "SM_EeletBody": {
+  "tris": 476,
+  "slots": [
+   "Steel",
+   "Crystal",
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   28.0,
+   8.2,
+   17.4
+  ]
+ },
+ "SM_EeletFin": {
+  "tris": 274,
+  "slots": [
+   "Steel",
+   "Crystal"
+  ],
+  "hulls": 0,
+  "size": [
+   15.8,
+   18.7,
+   2.5
+  ]
+ },
+ "SM_EeletHead": {
+  "tris": 976,
+  "slots": [
+   "Steel",
+   "Glow",
+   "Slate",
+   "Bone",
+   "Crystal"
+  ],
+  "hulls": 0,
+  "size": [
+   29.4,
+   11.4,
+   16.7
+  ]
+ },
+ "SM_EeletTail": {
+  "tris": 556,
+  "slots": [
+   "Steel",
+   "Crystal"
+  ],
+  "hulls": 0,
+  "size": [
+   44.1,
+   5.9,
+   19.1
+  ]
+ },
+ "SM_EngineBoiler": {
+  "tris": 14532,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Brass",
+   "Cinder",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   246.3,
+   230.0,
+   230.0
+  ]
+ },
+ "SM_EngineCoal": {
+  "tris": 168,
+  "slots": [
+   "Cinder"
+  ],
+  "hulls": 0,
+  "size": [
+   46.7,
+   44.7,
+   41.1
+  ]
+ },
+ "SM_EngineCore": {
+  "tris": 3992,
+  "slots": [
+   "Amber",
+   "Cinder",
+   "Rust"
+  ],
+  "hulls": 0,
+  "size": [
+   92.1,
+   92.1,
+   98.0
+  ]
+ },
+ "SM_EngineDoor": {
+  "tris": 2430,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   31.7,
+   137.8,
+   132.0
+  ]
+ },
+ "SM_EngineShin": {
+  "tris": 2276,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   89.9,
+   89.9,
+   160.3
+  ]
+ },
+ "SM_EngineStack": {
+  "tris": 1764,
+  "slots": [
+   "Rust",
+   "Brass",
+   "Cinder",
+   "Steel"
+  ],
+  "hulls": 0,
+  "size": [
+   88.0,
+   89.4,
+   105.5
+  ]
+ },
+ "SM_EngineStump": {
+  "tris": 1046,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Brass",
+   "Cinder"
+  ],
+  "hulls": 0,
+  "size": [
+   52.0,
+   60.0,
+   82.6
+  ]
+ },
+ "SM_EngineThigh": {
+  "tris": 1268,
+  "slots": [
+   "Rust",
+   "Steel",
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   58.2,
+   60.0,
+   142.4
+  ]
+ },
+ "SM_HeronShin": {
+  "tris": 906,
+  "slots": [
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   22.0,
+   18.0,
+   56.0
+  ]
+ },
+ "SM_HeronThigh": {
+  "tris": 346,
+  "slots": [
+   "Brass",
+   "Glass"
+  ],
+  "hulls": 0,
+  "size": [
+   14.0,
+   13.0,
+   54.0
+  ]
+ },
+ "SM_JellyArm": {
+  "tris": 2144,
+  "slots": [
+   "Glass"
+  ],
+  "hulls": 0,
+  "size": [
+   28.0,
+   26.6,
+   74.4
+  ]
+ },
+ "SM_JellyBell": {
+  "tris": 4872,
+  "slots": [
+   "Glass",
+   "Teal",
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   108.4,
+   108.4,
+   59.6
+  ]
+ },
+ "SM_JellyThread": {
+  "tris": 624,
+  "slots": [
+   "Glass",
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   6.5,
+   5.4,
+   96.1
+  ]
+ },
+ "SM_KelpArm": {
+  "tris": 546,
+  "slots": [
+   "Fur"
+  ],
+  "hulls": 0,
+  "size": [
+   18.0,
+   13.0,
+   32.0
+  ]
+ },
+ "SM_KelpChest": {
+  "tris": 2844,
+  "slots": [
+   "Fur",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   62.0,
+   38.0,
+   46.0
+  ]
+ },
+ "SM_KelpCollar": {
+  "tris": 746,
+  "slots": [
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   20.0,
+   32.0,
+   38.0
+  ]
+ },
+ "SM_KelpFore": {
+  "tris": 768,
+  "slots": [
+   "Fur",
+   "Bone",
+   "Kelp"
+  ],
+  "hulls": 0,
+  "size": [
+   19.0,
+   13.0,
+   34.0
+  ]
+ },
+ "SM_KelpHaunch": {
+  "tris": 2088,
+  "slots": [
+   "Fur",
+   "Bone",
+   "Kelp"
+  ],
+  "hulls": 0,
+  "size": [
+   60.0,
+   34.0,
+   38.0
+  ]
+ },
+ "SM_KelpHead": {
+  "tris": 2622,
+  "slots": [
+   "Fur",
+   "Slate",
+   "Amber",
+   "Bone",
+   "Kelp"
+  ],
+  "hulls": 0,
+  "size": [
+   50.0,
+   27.0,
+   30.0
+  ]
+ },
+ "SM_KelpJaw": {
+  "tris": 660,
+  "slots": [
+   "Fur",
+   "Skin",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   30.0,
+   14.0,
+   9.0
+  ]
+ },
+ "SM_KelpMane": {
+  "tris": 2416,
+  "slots": [
+   "Kelp",
+   "Fur"
+  ],
+  "hulls": 0,
+  "size": [
+   60.0,
+   44.0,
+   34.0
+  ]
+ },
+ "SM_KelpNeck": {
+  "tris": 2212,
+  "slots": [
+   "Fur",
+   "Teal"
+  ],
+  "hulls": 0,
+  "size": [
+   42.0,
+   26.0,
+   36.0
+  ]
+ },
+ "SM_KelpShank": {
+  "tris": 802,
+  "slots": [
+   "Fur",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   28.0,
+   13.0,
+   38.0
+  ]
+ },
+ "SM_KelpTail": {
+  "tris": 560,
+  "slots": [
+   "Fur",
+   "Kelp"
+  ],
+  "hulls": 0,
+  "size": [
+   36.0,
+   10.0,
+   10.0
+  ]
+ },
+ "SM_KelpThigh": {
+  "tris": 620,
+  "slots": [
+   "Fur"
+  ],
+  "hulls": 0,
+  "size": [
+   28.0,
+   15.0,
+   34.0
+  ]
+ },
+ "SM_LampwrightBody": {
+  "tris": 10170,
+  "slots": [
+   "Leather",
+   "Brass",
+   "Steel",
+   "Glass",
+   "Bone",
+   "Amber",
+   "Rust"
+  ],
+  "hulls": 0,
+  "size": [
+   120.0,
+   170.0,
+   170.0
+  ]
+ },
+ "SM_LampwrightHead": {
+  "tris": 2184,
+  "slots": [
+   "Brass",
+   "Rust",
+   "Glass",
+   "Amber",
+   "Slate",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   64.0,
+   66.0,
+   78.0
+  ]
+ },
+ "SM_LampwrightLamp": {
+  "tris": 4504,
+  "slots": [
+   "Amber",
+   "Rust",
+   "Brass",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   84.0,
+   84.0,
+   120.0
+  ]
+ },
+ "SM_LampwrightLink": {
+  "tris": 268,
+  "slots": [
+   "Rust"
+  ],
+  "hulls": 0,
+  "size": [
+   12.0,
+   20.0,
+   34.0
+  ]
+ },
+ "SM_LampwrightPost": {
+  "tris": 2158,
+  "slots": [
+   "Brass",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   80.0,
+   80.0,
+   170.0
+  ]
+ },
+ "SM_MeridianShin": {
+  "tris": 2562,
+  "slots": [
+   "Brass",
+   "Slate",
+   "Steel"
+  ],
+  "hulls": 0,
+  "size": [
+   62.0,
+   58.0,
+   136.0
+  ]
+ },
+ "SM_MeridianThigh": {
+  "tris": 1424,
+  "slots": [
+   "Brass",
+   "Steel"
+  ],
+  "hulls": 0,
+  "size": [
+   46.0,
+   48.0,
+   124.0
+  ]
+ },
+ "SM_MothBody": {
+  "tris": 1872,
+  "slots": [
+   "Fur",
+   "Amber",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   40.0,
+   17.0,
+   18.0
+  ]
+ },
+ "SM_MothFeeler": {
+  "tris": 472,
+  "slots": [
+   "Fur"
+  ],
+  "hulls": 0,
+  "size": [
+   22.0,
+   9.0,
+   7.0
+  ]
+ },
+ "SM_MothHindwing": {
+  "tris": 1286,
+  "slots": [
+   "Cinder",
+   "Fur",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   34.0,
+   36.0,
+   4.0
+  ]
+ },
+ "SM_MothWing": {
+  "tris": 1286,
+  "slots": [
+   "Cinder",
+   "Fur",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   40.0,
+   52.0,
+   5.0
+  ]
+ },
+ "SM_NacreArm": {
+  "tris": 1390,
+  "slots": [
+   "Shell",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   110.0,
+   46.0,
+   46.0
+  ]
+ },
+ "SM_NacreClaw": {
+  "tris": 3464,
+  "slots": [
+   "Shell",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   160.0,
+   72.0,
+   92.0
+  ]
+ },
+ "SM_NacreEye": {
+  "tris": 1326,
+  "slots": [
+   "Amber",
+   "Skin",
+   "Slate",
+   "Glass"
+  ],
+  "hulls": 0,
+  "size": [
+   34.0,
+   18.0,
+   34.0
+  ]
+ },
+ "SM_NacreFeeler": {
+  "tris": 976,
+  "slots": [
+   "Skin",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   84.0,
+   22.0,
+   22.0
+  ]
+ },
+ "SM_NacreFeelerTip": {
+  "tris": 1070,
+  "slots": [
+   "Skin",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   78.0,
+   14.0,
+   14.0
+  ]
+ },
+ "SM_NacreHood": {
+  "tris": 4864,
+  "slots": [
+   "Skin",
+   "Slate",
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   130.0,
+   150.0,
+   110.0
+  ]
+ },
+ "SM_NacrePearl": {
+  "tris": 864,
+  "slots": [
+   "Bone",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   56.0,
+   56.0,
+   56.0
+  ]
+ },
+ "SM_NacrePincer": {
+  "tris": 1396,
+  "slots": [
+   "Shell",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   100.0,
+   32.0,
+   36.0
+  ]
+ },
+ "SM_NacreShell": {
+  "tris": 12894,
+  "slots": [
+   "Shell",
+   "Bone",
+   "Rust",
+   "Kelp"
+  ],
+  "hulls": 0,
+  "size": [
+   310.0,
+   190.0,
+   290.0
+  ]
+ },
+ "SM_NacreShin": {
+  "tris": 914,
+  "slots": [
+   "Shell",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   30.0,
+   28.0,
+   124.0
+  ]
+ },
+ "SM_NacreThigh": {
+  "tris": 1022,
+  "slots": [
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   36.0,
+   32.0,
+   96.0
+  ]
+ },
+ "SM_OwlBody": {
+  "tris": 6882,
+  "slots": [
+   "Linen",
+   "Starstone"
+  ],
+  "hulls": 0,
+  "size": [
+   70.3,
+   50.0,
+   38.8
+  ]
+ },
+ "SM_OwlFoot": {
+  "tris": 852,
+  "slots": [
+   "Linen",
+   "Bone",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   29.0,
+   14.1,
+   27.6
+  ]
+ },
+ "SM_OwlHead": {
+  "tris": 6724,
+  "slots": [
+   "Linen",
+   "Starstone",
+   "Amber",
+   "Slate",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   45.9,
+   51.8,
+   45.4
+  ]
+ },
+ "SM_OwlTail": {
+  "tris": 1852,
+  "slots": [
+   "Linen",
+   "Bone",
+   "Starstone"
+  ],
+  "hulls": 0,
+  "size": [
+   54.0,
+   46.7,
+   4.6
+  ]
+ },
+ "SM_OwlTip": {
+  "tris": 2486,
+  "slots": [
+   "Linen",
+   "Bone",
+   "Starstone",
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   54.9,
+   86.6,
+   7.8
+  ]
+ },
+ "SM_OwlWing": {
+  "tris": 4364,
+  "slots": [
+   "Linen",
+   "Bone",
+   "Starstone",
+   "Glow"
+  ],
+  "hulls": 0,
+  "size": [
+   59.5,
+   100.8,
+   14.2
+  ]
+ },
+ "SM_RayBody": {
+  "tris": 2836,
+  "slots": [
+   "Skin",
+   "Amber",
+   "Slate",
+   "Glass",
+   "Teal",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   116.0,
+   48.0,
+   30.0
+  ]
+ },
+ "SM_RayHorn": {
+  "tris": 140,
+  "slots": [
+   "Skin"
+  ],
+  "hulls": 0,
+  "size": [
+   30.0,
+   9.0,
+   9.0
+  ]
+ },
+ "SM_RayTail": {
+  "tris": 336,
+  "slots": [
+   "Skin",
+   "Bone"
+  ],
+  "hulls": 0,
+  "size": [
+   74.0,
+   9.0,
+   9.0
+  ]
+ },
+ "SM_RayTip": {
+  "tris": 476,
+  "slots": [
+   "Skin"
+  ],
+  "hulls": 0,
+  "size": [
+   66.0,
+   48.0,
+   8.0
+  ]
+ },
+ "SM_RayWing": {
+  "tris": 620,
+  "slots": [
+   "Skin"
+  ],
+  "hulls": 0,
+  "size": [
+   100.0,
+   62.0,
+   13.0
+  ]
+ },
+ "SM_SiltlingBody": {
+  "tris": 4284,
+  "slots": [
+   "Silt",
+   "Shell",
+   "Slate",
+   "Brass",
+   "Bone",
+   "Teal",
+   "Glass"
+  ],
+  "hulls": 0,
+  "size": [
+   76.0,
+   60.0,
+   34.0
+  ]
+ },
+ "SM_SiltlingShin": {
+  "tris": 270,
+  "slots": [
+   "Shell",
+   "Silt"
+  ],
+  "hulls": 0,
+  "size": [
+   11.0,
+   9.0,
+   34.0
+  ]
+ },
+ "SM_SiltlingThigh": {
+  "tris": 340,
+  "slots": [
+   "Silt",
+   "Shell",
+   "Slate"
+  ],
+  "hulls": 0,
+  "size": [
+   14.0,
+   12.0,
+   24.0
+  ]
+ },
+ "SM_SwellcapCap": {
+  "tris": 6954,
+  "slots": [
+   "Teal",
+   "Amber",
+   "Shell"
+  ],
+  "hulls": 0,
+  "size": [
+   104.0,
+   104.0,
+   60.0
+  ]
+ },
+ "SM_SwellcapStem": {
+  "tris": 3162,
+  "slots": [
+   "Shell",
+   "Amber",
+   "Slate",
+   "Glass"
+  ],
+  "hulls": 0,
+  "size": [
+   50.0,
+   50.0,
+   52.0
+  ]
+ },
+ "SM_UrchinBody": {
+  "tris": 5530,
+  "slots": [
+   "Shell",
+   "Teal",
+   "Amber"
+  ],
+  "hulls": 0,
+  "size": [
+   80.0,
+   80.0,
+   54.0
+  ]
+ },
+ "SM_UrchinCrown": {
+  "tris": 988,
+  "slots": [
+   "Crystal"
+  ],
+  "hulls": 0,
+  "size": [
+   84.0,
+   84.0,
+   62.0
+  ]
+ },
+ "SM_UrchinSpike": {
+  "tris": 82,
+  "slots": [
+   "Crystal"
+  ],
+  "hulls": 0,
+  "size": [
+   48.0,
+   8.0,
+   8.0
+  ]
+ },
+ "SM_UrchinSpines": {
+  "tris": 1216,
+  "slots": [
+   "Crystal"
+  ],
+  "hulls": 0,
+  "size": [
+   136.0,
+   136.0,
+   66.0
+  ]
+ },
+ "SM_UsherShin": {
+  "tris": 770,
+  "slots": [
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   30.0,
+   20.0,
+   46.0
+  ]
+ },
+ "SM_UsherThigh": {
+  "tris": 1074,
+  "slots": [
+   "Brass"
+  ],
+  "hulls": 0,
+  "size": [
+   20.0,
+   20.0,
+   46.0
+  ]
+ }
+}

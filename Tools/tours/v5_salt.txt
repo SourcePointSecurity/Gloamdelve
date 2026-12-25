@@ -1,0 +1,184 @@
+# The Salt Stair of round five: thin crust, finds, five hulls, wind and booms, its three working rooms, and its three states.
+# Start: Tools\run_tour.ps1 -Tour v5_salt -Limit 600 -Extra "-GloamAuto=8 -GloamSeed=1234"
+#   It loads a floor for each state and each room, so it takes a little longer than the other tours. A floor has one to three of the five
+#   hulls: 'There is no gunboat on this floor' in the log is no fault as long as every hull was in one of the reports.
+# Look for: arrive under an open sky, no ceiling. crust: a smooth damp piece in the ridged salt; crust_warn a coral square over it, cracked;
+#   crust_hole tilted plates round dark brine and no hero in it; crust_in: he stands beside the hole, not in it. dig_find amber glints;
+#   dig_done: something lies on firm ground. mound a heap with 'Dig'. ship_*: walls on the far side, knee high ones towards the camera, the hero
+#   can be seen inside, both ends open; *_used shows a change: nets on the ground before bow and stern, a line and then smoke over the bow.
+#   boom_warn a coral circle round the mast, boom_swing the spar turned, dust. vane: its arrow points the way the dust flies.
+#   mill_used: the arrow of the next vane has turned a quarter. pans_used a blue ring; rig_used a chest beside the hoist.
+#   In the log 'The Salt Stair:' must say crust, finds, booms and 1 to 3 ships, and 'holds 6' after a night of frost. It must never say 'the grid is
+#   not whole'. dust: nothing to be seen beyond a few steps. Gloam.Salt.Report must not say 'is missing'.
+ready 120
+Gloam.Peace 1
+Gloam.Salt.Go plain 17
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+shot arrive
+Gloam.Salt.Report
+# --- Crust and what lies under it
+Gloam.Salt.Crust
+wait 1.2
+shot crust
+Gloam.Salt.Crust now
+wait 0.6
+shot crust_warn
+wait 1.2
+shot crust_hole
+Gloam.Salt.Crust in
+wait 2.2
+shot crust_in
+Gloam.Salt.Dig
+wait 1.2
+shot dig_find
+Gloam.Salt.Dig now
+wait 1.4
+shot dig_done
+Gloam.Salt.Dig mound
+wait 1.2
+shot mound
+Gloam.Salt.Dig mound now
+wait 1.4
+shot mound_done
+# --- Wind
+Gloam.Salt.Vane
+wait 1.5
+shot vane
+Gloam.Salt.Boom now
+wait 2.4
+shot boom_warn
+wait 0.9
+shot boom_swing
+wait 1.5
+Gloam.Salt.Report
+report
+# --- Ships
+Gloam.Salt.Ship ribs
+wait 1.2
+shot ship_ribs
+Gloam.Salt.Ship netter now
+wait 1.6
+shot ship_netter_used
+Gloam.Salt.Ship tender now
+wait 1
+shot ship_tender
+# --- The two ships the first floor has not
+Gloam.Seed 555
+wait 1
+ready 60
+Gloam.Salt.Go plain 17
+wait 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Salt.Ship ferry now
+wait 1.2
+shot ship_ferry
+Gloam.Seed 777
+wait 1
+ready 60
+Gloam.Salt.Go plain 17
+wait 1
+ready 60
+Gloam.God
+Gloam.Peace 1
+Gloam.Salt.Ship gunboat now
+wait 0.7
+shot ship_gunboat_warn
+wait 0.7
+shot ship_gunboat_used
+Gloam.Salt.Report
+Gloam.Seed 1234
+wait 1
+ready 60
+Gloam.Room StrandedShip
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Salt.Ship
+wait 1.2
+shot r_ship
+Gloam.Salt.Ship now
+wait 1.5
+shot r_ship_used
+Gloam.Salt.Report
+Gloam.Room SaltMill
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Salt.Room mill
+wait 1.2
+shot r_mill
+Gloam.Salt.Room mill now
+wait 2
+shot r_mill_used
+Gloam.Salt.Vane
+wait 1.5
+shot vane_turned
+Gloam.Room SaltPans
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Salt.Room pans
+wait 1.2
+shot r_pans
+Gloam.Salt.Room pans now
+wait 0.4
+shot r_pans_used
+Gloam.Room DigSite
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 1.5
+Gloam.Salt.Room rig
+wait 1.2
+shot r_rig
+Gloam.Salt.Room rig now
+wait 1.1
+Gloam.Salt.Room rig now
+wait 1.1
+Gloam.Salt.Room rig now
+wait 1.1
+Gloam.Salt.Room rig now
+wait 1
+shot r_rig_used
+wait 2
+shot r_rig_guests
+Gloam.Room nothing
+# --- The three states
+Gloam.Salt.Go DustWind
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+shot dust
+Gloam.Salt.Gust
+wait 2.5
+shot dust_gust
+Gloam.Salt.Report
+Gloam.Salt.Go Mirror
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+shot mirror
+Gloam.Salt.Report
+Gloam.Salt.Go NightFrost
+ready 60
+Gloam.God
+Gloam.Peace 1
+wait 2
+shot frost
+Gloam.Salt.Crust
+wait 1.2
+shot frost_crust
+Gloam.Salt.Report
+report
+Gloam.Condition off
+ready 60

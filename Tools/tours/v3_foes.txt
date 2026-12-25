@@ -1,0 +1,139 @@
+# Each of the seven new foes: standing, winding up, striking, falling. Then all of them awake at once.
+# Start: Tools\run_tour.ps1 -Tour v3_foes -Extra "-GloamAuto=22 -GloamSeed=1234"
+# Look for: every foe has its own shape and stands on (or floats over) the floor. The wind-up can be read at a glance and differs
+#   from the strike. The fall leaves a body or pieces, never a frozen standing figure. f8 is the fight: warnings on the floor, and the
+#   hero is not hidden behind them.
+ready 120
+Gloam.Peace 1
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.4
+calm
+Gloam.Foe BellJelly
+wait 0.9
+shot f1_jelly_stands
+Gloam.Pose Windup 1.2
+wait 0.7
+shot f1b_jelly_windup
+Gloam.Pose Strike 0.8
+wait 0.3
+shot f1c_jelly_strike
+wait 0.4
+Gloam.KillAll
+wait 0.5
+shot f1d_jelly_falls
+wait 1
+Gloam.Foe RustBoar
+wait 0.9
+shot f2_boar_stands
+Gloam.Pose Windup 1.2
+wait 0.7
+shot f2b_boar_windup
+Gloam.Pose Strike 0.8
+wait 0.3
+shot f2c_boar_strike
+wait 0.4
+Gloam.KillAll
+wait 0.5
+shot f2d_boar_falls
+wait 1
+Gloam.Foe MirrorEelet
+wait 0.9
+shot f3_eelet_stands
+Gloam.Pose Windup 1.2
+wait 0.7
+shot f3b_eelet_windup
+Gloam.Pose Strike 0.8
+wait 0.3
+shot f3c_eelet_strike
+wait 0.4
+Gloam.KillAll
+wait 0.5
+shot f3d_eelet_falls
+wait 1
+Gloam.Foe StarOwl
+wait 0.9
+shot f4_owl_stands
+Gloam.Pose Windup 1.2
+wait 0.7
+shot f4b_owl_windup
+Gloam.Pose Strike 0.8
+wait 0.3
+shot f4c_owl_strike
+wait 0.4
+Gloam.KillAll
+wait 0.5
+shot f4d_owl_falls
+wait 1
+report
+Gloam.Foe ShieldBailiff
+wait 0.9
+shot f5_bailiff_stands
+Gloam.Pose Windup 1.2
+wait 0.7
+shot f5b_bailiff_windup
+Gloam.Pose Strike 0.8
+wait 0.3
+shot f5c_bailiff_strike
+wait 0.4
+Gloam.KillAll
+wait 0.5
+shot f5d_bailiff_falls
+wait 1
+Gloam.Foe WickPriest
+wait 0.9
+shot f6_priest_stands
+Gloam.Pose Windup 1.2
+wait 0.7
+shot f6b_priest_windup
+Gloam.Pose Strike 0.8
+wait 0.3
+shot f6c_priest_strike
+wait 0.4
+Gloam.KillAll
+wait 0.5
+shot f6d_priest_falls
+wait 1
+Gloam.Foe BombRunner
+wait 0.9
+shot f7_runner_stands
+Gloam.Pose Windup 1.2
+wait 0.7
+shot f7b_runner_windup
+Gloam.Pose Strike 0.8
+wait 0.3
+shot f7c_runner_strike
+wait 0.4
+Gloam.KillAll
+wait 0.5
+shot f7d_runner_falls
+wait 1
+report
+# All awake
+Gloam.Peace 0
+Gloam.Foe BellJelly
+Gloam.Foe RustBoar
+Gloam.Foe MirrorEelet
+Gloam.Foe StarOwl
+Gloam.Foe ShieldBailiff
+Gloam.Foe WickPriest
+Gloam.Foe BombRunner
+wait 1.5
+shot f8_all_awake
+hunt 4
+shot f8b_fight
+hunt 5
+shot f8c_fight
+calm
+report
+# An elite with one of the new traits
+Gloam.Foe ShieldBailiff Mirrored
+Gloam.Foe RustBoar Volatile
+wait 1.2
+shot f9_elites
+hunt 4
+shot f9b_elites
+calm
+report

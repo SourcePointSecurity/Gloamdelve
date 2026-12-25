@@ -1,0 +1,42 @@
+# The hints of the first half hour, one after the other, on floor 1 and at the harbor. "forget" makes the game believe nobody has played yet.
+# Start: Tools\run_tour.ps1 -Tour first_run -Limit 300 -Extra "-GloamAuto=1 -GloamSeed=1234"
+# Look for: one badge with one line, low in the middle, never two at once, never over the prompt of a thing. f1 how to walk; f2 to f8 the
+#   others as they are asked for; f9 none of them comes back once they have been learned (Gloam.Lessons report writes which ones).
+# Gloam.Firsts writes the list of what is first shown on which floor.
+ready 120
+Gloam.Lessons forget
+wait 3
+report
+shot f1_move
+axis Gamepad_LeftY 1
+wait 1.0
+calm
+wait 3
+Gloam.Lessons report
+Gloam.Lessons show hit
+wait 1
+shot f2_hit
+Gloam.Lessons show dodge
+wait 1
+shot f3_dodge
+Gloam.Lessons show skill
+wait 1
+shot f4_skill
+Gloam.Lessons show loot
+wait 1
+shot f5_loot
+Gloam.Lessons show wear
+wait 1
+shot f6_wear
+Gloam.Lessons show level
+wait 1
+shot f7_level
+Gloam.Lessons show hatch
+wait 1
+shot f8_hatch
+hunt 20
+Gloam.Lessons report
+shot f9_after
+Gloam.Firsts
+wait 1
+report

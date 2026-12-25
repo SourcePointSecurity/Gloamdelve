@@ -1,0 +1,83 @@
+# The Clockwright: each of the eight skills just after its strike, then a real fight.
+# Start: Tools\run_tour.ps1 -Tour v3_clockwright -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: machines stand on the floor and point at the foes, the arc between the posts (k05), more light or speed on wound-up
+#   machines (k06), the Walking Engine (k07), foes drawn together (k08), the orrery overhead (k09). The Tension gauge falls with
+#   each machine. k12: all machines folded. Never more than six machines.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Clockwright 20
+Gloam.Learn 10
+Gloam.God
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.4
+calm
+shot k00_idle
+Gloam.Swarm BrassUsher 5
+wait 0.6
+Gloam.Lock
+wait 0.3
+report
+down Gamepad_RightTrigger
+wait 0.35
+shot k01_rivet
+up Gamepad_RightTrigger
+wait 0.4
+Gloam.Cast SpitterTurret
+wait 0.25
+shot k02_turret_built
+wait 1.2
+shot k03_turret_fires
+Gloam.Cast ClockworkMice
+wait 0.5
+shot k04_mice
+wait 0.8
+Gloam.Cast CoilPost
+wait 0.6
+axis Gamepad_LeftX 1
+wait 0.6
+calm
+wait 0.1
+Gloam.Cast CoilPost
+wait 0.9
+shot k05_coil_arc
+Gloam.Machines
+Gloam.Cast Overwind
+wait 0.5
+shot k06_overwind
+wait 0.6
+Gloam.Swarm BrassUsher 4
+wait 0.4
+Gloam.Cast WalkingEngine
+wait 1.2
+shot k07_engine
+wait 0.8
+Gloam.Cast MagnetCrank
+wait 0.6
+shot k08_magnet
+wait 0.6
+Gloam.Cast GreatOrrery
+wait 0.8
+shot k09_orrery
+wait 1.5
+shot k09b_orrery_later
+report
+# A fight, with everything awake
+Gloam.Peace 0
+Gloam.Swarm Siltling 8
+Gloam.Swarm GutterEel 3
+Gloam.Cast SpitterTurret
+wait 0.6
+Gloam.Cast WalkingEngine
+hunt 3
+shot k10_fight
+Gloam.Cast Overwind
+hunt 3
+shot k11_fight
+calm
+Gloam.Machines
+report
+Gloam.Machines fold
+wait 0.4
+shot k12_folded
+report

@@ -1,0 +1,238 @@
+# Doors, the locked wing, the rest room, the way into a side delve, and all twelve side delves (5-C4, 5-C5, 5-E3).
+# Start: Tools\run_tour.ps1 -Tour v5_side -Limit 1200 -Extra "-GloamAuto=9 -GloamSeed=1234"
+# Look for:
+#   d1 a door of two leaves that fill the opening, not stretched. d2 the same door open. l1 the lock of the wing in brass, l2 its key, l3 the way free.
+#   r1 the fire of the rest room. e1 the way down into a side delve: a small door, a well or a boat. The well is round and seems deep; it leans towards the camera.
+#   c_<kind>_1 the first room, _2 what the kind is about. sluice_3 water lies on the stones, its edges do not hover. nave_2 panes, nave_3 the hole of a broken one:
+#   its walls go straight down as the camera sees them. stamping_3 the press falls on four ropes and lies in its ring.
+ready 120
+Gloam.God
+Gloam.Peace 1
+# --- a locked wing: this seed has room for one
+Gloam.Seed 21
+wait 1
+ready 60
+Gloam.Extras wing
+wait 1
+ready 60
+Gloam.Peace 1
+Gloam.Wing
+wait 2.2
+shot l1_lock
+Gloam.Wing key
+wait 2.2
+shot l2_key
+Gloam.Wing have
+wait 3
+shot l3_open
+Gloam.Seed 1234
+wait 1
+ready 60
+Gloam.Biome InkArchive
+Gloam.Style Galleries
+wait 1
+ready 60
+Gloam.Extras wing rest side
+wait 1
+ready 60
+Gloam.Doors
+wait 2.2
+shot d1_door
+axis Gamepad_LeftY 0.6
+wait 1.0
+calm
+wait 0.8
+shot d2_open
+Gloam.Rest
+wait 2.2
+shot r1_fire
+Gloam.Side door
+wait 2.2
+shot e1_way_in
+# --- the cold cellar, and the others: each in another land
+Gloam.Side ColdCellar
+wait 1
+ready 60
+wait 3
+shot c_cellar_1
+Gloam.Side at Fire
+wait 1.6
+shot c_cellar_2
+Gloam.Side back
+wait 1
+ready 60
+# --- the ferryman's cut
+Gloam.Side FerrymansCut
+wait 1
+ready 60
+wait 3
+shot c_cut_1
+Gloam.Side at Wheel
+wait 1.6
+shot c_cut_2
+tap Gamepad_FaceButton_Bottom
+wait 7
+shot c_cut_3
+wait 9
+shot c_cut_4
+Gloam.Side back
+wait 1
+ready 60
+# --- the lamp cell
+Gloam.Biome Town
+wait 1
+ready 60
+Gloam.Side LampCell
+wait 1
+ready 60
+wait 3
+shot c_lamp_1
+Gloam.Side at Lamp
+wait 1.6
+shot c_lamp_2
+Gloam.Side at Hook
+wait 1.6
+shot c_lamp_3
+Gloam.Side back
+wait 1
+ready 60
+# --- the counting house
+Gloam.Side CountingHouse
+wait 1
+ready 60
+wait 3
+shot c_counting_1
+Gloam.Side at Chest
+wait 1.6
+shot c_counting_2
+Gloam.Side at Prize
+wait 1.6
+shot c_counting_3
+Gloam.Side back
+wait 1
+ready 60
+# --- the drowned stair
+Gloam.Biome DrownedHalls
+wait 1
+ready 60
+Gloam.Side DrownedStair
+wait 1
+ready 60
+wait 3
+shot c_stair_1
+Gloam.Side at AirBell
+wait 1.6
+shot c_stair_2
+Gloam.Side back
+wait 1
+ready 60
+# --- the upside hall
+Gloam.Side UpsideHall
+wait 1
+ready 60
+wait 3
+shot c_upside_1
+wait 8
+shot c_upside_2
+Gloam.Side back
+wait 1
+ready 60
+# --- the old floor
+Gloam.Side OldFloor
+wait 1
+ready 60
+wait 3
+shot c_old_1
+Gloam.Side at Prize
+wait 1.6
+shot c_old_2
+Gloam.Side back
+wait 1
+ready 60
+# --- the beast market
+Gloam.Biome FrostedPumps
+wait 1
+ready 60
+Gloam.Side BeastMarket
+wait 1
+ready 60
+wait 3
+shot c_market_1
+Gloam.Side at Cage
+wait 1.6
+shot c_market_2
+Gloam.Side at PairLever
+wait 1.6
+shot c_market_3
+Gloam.Side back
+wait 1
+ready 60
+# --- the quiet ward
+Gloam.Side QuietWard
+wait 1
+ready 60
+wait 3
+shot c_ward_1
+Gloam.Side at Purse
+wait 1.6
+shot c_ward_2
+Gloam.Side back
+wait 1
+ready 60
+# --- the sluice
+Gloam.Biome DrownedHalls
+wait 1
+ready 60
+Gloam.Side Sluice
+wait 1
+ready 60
+wait 3
+shot c_sluice_1
+Gloam.Side at Prize
+wait 1.6
+shot c_sluice_2
+tap Gamepad_FaceButton_Bottom
+wait 6
+shot c_sluice_3
+wait 12
+shot c_sluice_4
+Gloam.Side back
+wait 1
+ready 60
+# --- the glass nave
+Gloam.Side GlassNave
+wait 1
+ready 60
+wait 3
+shot c_nave_1
+Gloam.Side at Pane 2
+wait 0.3
+shot c_nave_2
+axis Gamepad_LeftX 1
+wait 1.1
+calm
+wait 0.4
+shot c_nave_3
+Gloam.Side back
+wait 1
+ready 60
+# --- the stamping hall
+Gloam.Biome BoilerDeeps
+wait 1
+ready 60
+Gloam.Side StampingHall
+wait 1
+ready 60
+wait 3
+shot c_stamping_1
+Gloam.Side at PressLever
+wait 1.2
+shot c_stamping_2
+tap Gamepad_FaceButton_Bottom
+wait 0.85
+shot c_stamping_3
+wait 0.2
+shot c_stamping_4
+wait 0.6
+shot c_stamping_5
+report

@@ -1,0 +1,111 @@
+# Bram's bench: three tabs. Gear made after a pattern, and things improved in five steps.
+# Start: Tools\run_tour.ps1 -Tour v4b_craft -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for: the tabs Rework, Make, Improve at the top. m*: six rows of a pattern, what is sure and what is likelier, the bill at the
+#   right, then the finished thing with arrows against what is worn. i*: before and after of every line, five pips, three lines to
+#   choose from at step 3, three powers at step 5 with the text of the marked one, "+5" behind the name and in the corner of its cell.
+#   s1: the satchel card says "Borrowed: ..., at 60%". n1: in the delve the Make tab is missing. Nothing may overlap or be cut off.
+#   The log tells the worth: a Gilded thing at step 5 is worth about 20, a fresh Storied one about 19.5.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.Level 20
+Gloam.Mooring
+ready 60
+wait 2
+Gloam.Craft.Parts 300 200000
+Gloam.Craft.Sets
+# --- Making
+Gloam.Craft.Show make
+wait 0.8
+shot m1_pattern
+tap Gamepad_DPad_Right
+wait 0.3
+shot m2_gilded
+tap Gamepad_DPad_Right
+wait 0.3
+tap Gamepad_DPad_Down
+wait 0.2
+tap Gamepad_DPad_Right
+wait 0.4
+shot m3_matched_set
+tap Gamepad_DPad_Up
+wait 0.2
+tap Gamepad_DPad_Left
+wait 0.3
+tap Gamepad_DPad_Up
+wait 0.3
+down Gamepad_FaceButton_Bottom
+wait 0.9
+up Gamepad_FaceButton_Bottom
+wait 0.4
+shot m4_made
+report
+# --- Improving with the pad
+tap Gamepad_RightShoulder
+wait 0.6
+shot i1_improve_tab
+Gloam.Craft.Improve p1 2
+Gloam.Craft.Show improve
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot i2_marked
+# --- By command: a weapon for a borrowed power, a set piece, a Storied, a Moonlit and an Abyssal thing
+Gloam.Craft.Make gilded 1 ReefSplinter BoarTusk
+Gloam.Craft.Improve p2 2
+Gloam.Craft.Make KelpKing 3 VaultSilver Quill
+Gloam.Craft.Improve p3 5 1
+Gloam.Item Storied 20
+Gloam.Craft.Improve p4 5 2
+Gloam.Item Moonlit 20
+Gloam.Craft.Improve p5 5 3
+Gloam.Item Abyssal 20
+Gloam.Craft.Improve p6 5 1
+Gloam.Craft.Parts 300 200000
+Gloam.Craft.Show improve
+wait 0.8
+shot i3_all_kinds
+tap Gamepad_DPad_Right
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot i4_three_lines
+tap Gamepad_DPad_Down
+wait 0.2
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+shot i5_chosen
+down Gamepad_FaceButton_Bottom
+wait 0.9
+up Gamepad_FaceButton_Bottom
+wait 0.3
+shot i6_step_three
+Gloam.Craft.Improve p2 1
+wait 0.3
+shot i7_three_powers
+Gloam.Craft.Improve p2 1 1
+wait 0.3
+shot i8_step_five
+report
+# --- The old bench and the satchel
+tap Gamepad_RightShoulder
+wait 0.6
+shot b1_rework_tab
+Gloam.Screen Satchel
+wait 0.8
+tap Gamepad_DPad_Right
+wait 0.4
+shot s1_satchel_card
+Gloam.Screen None
+wait 0.5
+# --- Below, without Bram
+Gloam.Craft.Parts 3 200
+Gloam.Floor 5
+ready 60
+wait 2
+Gloam.Craft.Show make
+wait 0.8
+shot n1_below_poor
+Gloam.Screen None
+wait 0.5
+report

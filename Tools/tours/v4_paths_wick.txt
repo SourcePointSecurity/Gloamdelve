@@ -1,0 +1,247 @@
+# Skill paths of the Wickblade, all sixteen, one after another. RustBoar is a large foe, the others count as small.
+# Start: Tools\run_tour.ps1 -Tour v4_paths_wick -Limit 300 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# Look for:
+#   a1 Crossed Wicks: close to one foe, who glows more and more. a2 Long Wick: two knives on burning cords, far from the hands.
+#   b1 The Way Back: a small lamp where he stood. b2 he is there again, a line of light through the foe.
+#   b3 Changed Places: the small foe stands where the hero was, with stars over it. b4 a large one: he stands behind it.
+#   c1 Kicked Lamp lies on the floor, c2 it has been struck and flies or bursts. c3 Hung Lamp above its circle, c4 tongues of flame.
+#   d1 Knives Home: knives stand in the floor behind the foes, d2 they fly home. d3, d4 Over the Shoulder: the roll, and behind them.
+#   e1 Long Dark: a dark hero whom nobody follows. e2 Second Shadow: two figures cut one foe from two sides.
+#   f1 Swing Line: the hook in the air, f2 he hangs on it. f3 Two Hooks: the crash, f4 two or three foes on a chain.
+#   g1 One Long Line: a line of light on the floor, g2 it flares up. g3, g4 All for One: round and round one foe.
+#   h1 Short Fuse: lights on all of them, h2 the bursts. h3 Slow Candle grows, h4 the pillar of light when it is blown out.
+#   The log has a line 'Gloam.Trial.PathMeter' for the old cut and its two paths. Compare the damage without crits:
+#   the three should lie within a third of each other. The count of 'old lances' means nothing here.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wickblade 60
+wait 1.5
+Gloam.Learn 10 1
+Gloam.God
+Gloam.Mana
+axis Gamepad_RightY 1
+wait 0.4
+calm
+# --- Wick Cut: the old way, then both paths against one foe that cannot fall
+Gloam.Trial.Path WickCut 0
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Trial.PathMeter 6
+down Gamepad_RightTrigger
+wait 6.2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path WickCut 1
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Trial.PathMeter 6
+down Gamepad_RightTrigger
+wait 4
+shot a1_crossed_wicks
+wait 2.2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path WickCut 2
+Gloam.Swarm BrassUsher 1
+wait 0.8
+Gloam.Trial.PathMeter 6
+down Gamepad_RightTrigger
+wait 1.45
+shot a2_long_wick
+wait 4.8
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+# --- Flicker Step
+Gloam.Trial.Path FlickerStep 1
+Gloam.Swarm RustBoar 1
+wait 0.8
+tap Gamepad_FaceButton_Left
+wait 0.6
+shot b1_lamp_left
+tap Gamepad_FaceButton_Left
+wait 0.1
+shot b2_way_back
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path FlickerStep 2
+Gloam.Swarm BrassUsher 3
+wait 0.8
+Gloam.Cast FlickerStep
+wait 0.3
+shot b3_changed_places
+Gloam.KillAll
+wait 2
+Gloam.Swarm RustBoar 1
+wait 0.8
+Gloam.Cast FlickerStep
+wait 0.2
+shot b4_behind_large
+Gloam.KillAll
+wait 2
+# --- Lamp Toss. The cuts strike the lamp, so the foes stand close
+Gloam.Trial.Path LampToss 1
+Gloam.Swarm BrassUsher 5
+wait 0.8
+Gloam.Cast LampToss
+wait 0.6
+shot c1_lamp_lies
+Gloam.Cast HeelTurn
+wait 0.25
+shot c2_lamp_kicked
+wait 0.6
+down Gamepad_RightTrigger
+wait 2
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path LampToss 2
+Gloam.Swarm BrassUsher 5
+wait 0.8
+Gloam.Cast LampToss
+wait 0.6
+shot c3_lamp_hangs
+down Gamepad_RightTrigger
+wait 1.2
+shot c4_tongues
+wait 3.5
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+# --- Heel Turn
+Gloam.Trial.Path HeelTurn 1
+Gloam.Swarm BrassUsher 5
+wait 0.8
+tap Gamepad_RightShoulder
+wait 1
+shot d1_knives_stand
+tap Gamepad_RightShoulder
+wait 0.14
+shot d2_knives_home
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path HeelTurn 2
+Gloam.Swarm BrassUsher 5
+wait 0.8
+Gloam.Cast HeelTurn
+wait 0.2
+shot d3_over_them
+wait 0.25
+shot d4_behind_them
+Gloam.KillAll
+wait 2
+# --- Gutter Out. Peace is off for the first, or nobody would follow him anyway
+Gloam.Trial.Path GutterOut 1
+Gloam.Swarm BrassUsher 4
+wait 0.5
+Gloam.Peace 0
+Gloam.Cast GutterOut
+axis Gamepad_LeftX 0.8
+wait 1.3
+shot e1_long_dark
+axis Gamepad_LeftX 0
+calm
+wait 0.3
+tap Gamepad_RightTrigger
+wait 0.5
+Gloam.Peace 1
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path GutterOut 2
+Gloam.Swarm BrassUsher 3
+wait 0.8
+Gloam.Cast GutterOut
+wait 0.4
+down Gamepad_RightTrigger
+wait 1.2
+shot e2_second_shadow
+wait 1.5
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+# --- Hook and Pull
+Gloam.Trial.Path HookAndPull 1
+Gloam.Cast HookAndPull
+wait 0.24
+shot f1_hook_flies
+wait 0.25
+shot f2_hero_flies
+wait 1
+Gloam.Swarm BrassUsher 3
+wait 0.8
+Gloam.Cast HookAndPull
+wait 1.2
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path HookAndPull 2
+Gloam.Swarm BrassUsher 5
+wait 0.8
+Gloam.Cast HookAndPull
+wait 0.5
+shot f3_two_hooks_crash
+wait 0.5
+shot f4_two_hooks_chain
+down Gamepad_RightTrigger
+wait 1.5
+up Gamepad_RightTrigger
+Gloam.KillAll
+wait 2
+# --- Page two: Thousand Wicks and Last Light
+Gloam.Learn 10 2
+wait 0.4
+Gloam.Trial.Path ThousandWicks 1
+Gloam.Swarm BrassUsher 6
+wait 0.8
+Gloam.Cast ThousandWicks
+axis Gamepad_LeftY 1
+wait 0.9
+shot g1_line_drawn
+axis Gamepad_LeftY -1
+wait 1.02
+shot g2_line_flares
+axis Gamepad_LeftY 0
+calm
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path ThousandWicks 2
+Gloam.Swarm RustBoar 1
+wait 0.8
+Gloam.Mana
+down Gamepad_FaceButton_Left
+wait 1
+shot g3_all_for_one
+wait 0.7
+shot g4_all_for_one
+wait 0.5
+up Gamepad_FaceButton_Left
+wait 0.5
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path LastLight 1
+Gloam.Swarm BrassUsher 8
+wait 0.8
+Gloam.Cast LastLight
+wait 0.8
+shot h1_short_fuse
+wait 1.1
+shot h2_short_fuse_bursts
+wait 1
+Gloam.KillAll
+wait 2
+Gloam.Trial.Path LastLight 2
+Gloam.Swarm RustBoar 1
+wait 0.8
+Gloam.Cast LastLight
+down Gamepad_RightTrigger
+wait 2.2
+shot h3_slow_candle
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.12
+shot h4_candle_blown_out
+wait 1
+report
+Gloam.Trial.Paths 0
+Gloam.KillAll

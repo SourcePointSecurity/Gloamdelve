@@ -1,0 +1,145 @@
+# The map of round five: one page for each level, signs with shapes, water as it is now, the hero's own mark, the small map.
+# Start: Tools\run_tour.ps1 -Tour v5_map -Limit 420 -Extra "-GloamAuto=9 -GloamSeed=1234"
+# Look for:
+#   m01 the small map by L3 on a floor just begun: only what has been seen. m02 the page of the same floor: heading, sky and hour at the
+#   right, the card, the signs on this map. m03 one of every sign and water of both depths, every shape can be told from the others without
+#   its colour. m04 and m05 the cursor went on to other signs, the card says what they are. m06 the same signs on the map over the view,
+#   m07 on the small map. The page opens with the cross down, as it does in play.
+#   m08 a floor of three levels, whole: three names above the map, the one he stands on lit. m09 the level below it, turned with RB. m10 the upper one, back with LB twice.
+#   m11 the hero's own mark where he stands, the card names it. m12 the mark is gone again after A. m13 the cursor walked by the stick or the
+#   cross. m14 Y laid the map over the view. m15 the small map after he took way 0 of the report: it shows the other level.
+#   (When the log says "That way cannot be used now", way 0 begins on another level: take its number from the report.)
+#   m16 hatches whose plates were read. m17 a floor with a locked wing, a rest room and a side delve. m18 a pond: deep water with two waves.
+#   m19 inside a side delve: its own map, and no button for a mark. m20 the page at the Mooring: heading "The Mooring", no mark there either.
+#   The log: lines "MAP ..." with counts and times. A new sheet and the signs stay well below one millisecond each.
+#   No page may be black, no word may run out of its plate.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.PlayAs Wizard 45
+wait 1
+# --- A floor just begun
+Gloam.Floor 9
+ready 60
+wait 2
+shot m01_small_begun
+tap Gamepad_DPad_Down 0.1
+wait 0.8
+shot m02_page_begun
+# --- One of every sign
+Gloam.Map.Whole 1
+Gloam.Map.Sample 1
+wait 0.8
+shot m03_every_sign
+Gloam.Map.Next 3
+wait 0.4
+shot m04_a_sign
+tap Gamepad_FaceButton_Left 0.1
+wait 0.4
+tap Gamepad_FaceButton_Left 0.1
+wait 0.4
+shot m05_two_signs_on
+Gloam.Map.Over 1
+wait 0.8
+shot m06_over_the_view
+Gloam.Map.Over 0
+wait 0.8
+shot m07_small_every_sign
+Gloam.Map.Sample 0
+Gloam.Map.Report
+# --- Three levels
+Gloam.Trial.Levels 3
+Gloam.Floor 21
+ready 60
+wait 2
+Gloam.Levels.Report
+Gloam.Map.Report
+Gloam.Map.Open
+wait 0.8
+shot m08_level_one
+tap Gamepad_RightShoulder 0.1
+wait 0.6
+shot m09_level_two
+tap Gamepad_LeftShoulder 0.1
+wait 0.4
+tap Gamepad_LeftShoulder 0.1
+wait 0.6
+shot m10_level_three
+tap Gamepad_FaceButton_Right 0.1
+wait 0.6
+Gloam.Map.Open
+wait 0.6
+# --- His own mark: set where he stands, taken away, and set somewhere else
+tap Gamepad_FaceButton_Bottom 0.1
+wait 0.6
+shot m11_own_mark
+tap Gamepad_FaceButton_Bottom 0.1
+wait 0.6
+shot m12_mark_gone
+down Gamepad_DPad_Down
+wait 0.9
+up Gamepad_DPad_Down
+wait 0.3
+shot m13_cursor_walked
+Gloam.Map.Mark
+tap Gamepad_FaceButton_Top 0.1
+wait 0.8
+shot m14_laid_over
+Gloam.Map.Over 0
+Gloam.Levels.Go 0
+wait 3
+shot m15_small_other_level
+# --- Hatches with plates
+Gloam.Trial.Levels 0
+Gloam.Floor 12
+ready 60
+wait 2
+Gloam.Hatches read
+Gloam.Map.Open
+wait 0.8
+Gloam.Map.Next
+wait 0.4
+shot m16_hatches
+Gloam.Map.Over 0
+# --- Wing, rest room, side delve
+Gloam.Extras wing rest side
+ready 60
+wait 2
+Gloam.Map.Report
+Gloam.Map.Open
+wait 0.8
+Gloam.Map.Next 2
+wait 0.4
+shot m17_wing_rest_side
+Gloam.Map.Over 0
+# --- Water
+Gloam.Waters.Pond
+Gloam.Floor 14
+ready 60
+wait 2
+Gloam.Map.Report
+Gloam.Map.Open
+wait 0.8
+shot m18_pond
+Gloam.Map.Over 0
+# --- Inside a side delve
+Gloam.Side door
+wait 2
+Gloam.Side ColdCellar
+wait 4
+Gloam.Map.Open
+wait 0.8
+shot m19_side_delve
+Gloam.Map.Over 0
+Gloam.Side back
+wait 3
+# --- At home
+Gloam.Map.Whole 0
+Gloam.Mooring
+ready 60
+wait 2
+tap Gamepad_DPad_Down 0.1
+wait 0.8
+shot m20_mooring
+report
+exit 1

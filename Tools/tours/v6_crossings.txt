@@ -1,0 +1,74 @@
+# Crossings, echoes, rumours, foes that kneel, the lender and her collector.
+# Start: Tools\run_tour.ps1 -Tour v6_crossings -Limit 480 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   x1 the driver's cart: he stands on free ground, the prompt is there. x2 the talk: picture, lines, up to four answers with hint and price.
+#      B leaves and he can be asked again. A fight begins only after the box is closed. x3 what the answer brings.
+#   e1 an echo names what he once did. r1 a rumour that is true stands there.
+#   k1 a foe on his knees with a light over him; one blow and he falls and gives what he would have given; walk away and he runs.
+#   l1 the lender's three sums. l2 Madam Tally with her people: before her words nobody strikes.
+#   The log of Gloam.Choices: two crossings in one descent, never one on a floor with a boss.
+#   With a companion along, he has a word about the answer (subject Answer).
+ready 120
+Gloam.God
+Gloam.Stories
+Gloam.Peace 1
+Gloam.Choices
+Gloam.Crossing HangingCart
+wait 1.5
+shot x1_crossing
+Gloam.Choices.Walk
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot x2_talk
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot x3_answers
+tap Gamepad_DPad_Down
+wait 0.4
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+shot x4_reply
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+tap Gamepad_FaceButton_Right
+wait 0.6
+Gloam.Echo KnockerHome
+wait 1.5
+shot e1_echo
+Gloam.Choices.Walk
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 2
+shot e2_echo_talk
+tap Gamepad_FaceButton_Right
+wait 0.6
+Gloam.Rumour
+Gloam.Lender
+wait 1
+shot l1_lender
+tap Gamepad_FaceButton_Right
+wait 0.8
+Gloam.Collector
+wait 2
+Gloam.Choices.Walk
+wait 0.6
+shot l2_collector
+tap Gamepad_FaceButton_Bottom
+wait 1
+shot l3_collector_talk
+tap Gamepad_FaceButton_Right
+Gloam.Peace 0
+wait 1
+Gloam.Foe DrownedDiver
+wait 1
+Gloam.Kneel
+wait 0.6
+shot k1_kneels
+wait 1
+Gloam.Peace 1
+Gloam.Choices
+report

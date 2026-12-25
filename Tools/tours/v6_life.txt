@@ -1,0 +1,58 @@
+# Origins, habits, marks, scars, memories and builds: the three cards, the page of the life, falling with a scar, four builds.
+# Start: Tools\run_tour.ps1 -Tour v6_life -Limit 420 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   c1 three cards side by side, no text leaves its card, gift in one colour and price in the other. c2 the page of the life with origin,
+#      four habits, twelve marks and scars. c3 the four hooks for builds.
+#   s1 the page after a fall names the scar; s2 the fourth button offers it, and the bar of experience goes down only without it.
+#   b1 the log says how long a change of build took: under 500 ms.
+#   m1 with "Light fingers" (Reflex70, side 2) a dodge through an elite puts one thing into the satchel, once for each elite.
+#   Texts must say the new numbers: Overflow once in 25 seconds, Twice as quick every 18 seconds, Three colours 14%, Give it back a third.
+ready 120
+Gloam.PlayAs Wizard 60
+wait 1
+Gloam.Life.Origin
+Gloam.Life.Habit
+Gloam.Life.Mark
+Gloam.Life.Scar
+Gloam.Life.Page cards
+wait 1.5
+shot c1_cards
+Gloam.Screen None
+wait 0.4
+Gloam.Life.Origin Clerk
+Gloam.Life.Habit LongStare 1
+Gloam.Life.Habit OneSong 2
+Gloam.Life.Habit FarWalker 3
+Gloam.Life.Habit QuickVisitor 4
+Gloam.Life.Mark Clarity40 1
+Gloam.Life.Mark Reflex70 1
+Gloam.Life.Page
+wait 1.2
+shot c2_life
+Gloam.Life.Page builds
+wait 1
+shot c3_builds
+Gloam.Life.Build keep 1
+Gloam.Life.Build on 1
+wait 0.8
+shot b1_build
+Gloam.Screen None
+wait 0.4
+Gloam.Life
+# A fall
+Gloam.Floor 9
+ready 60
+Gloam.Hurt 5
+wait 2
+shot s1_fallen
+tap Gamepad_FaceButton_Top
+wait 1
+shot s2_scar_offered
+tap Gamepad_FaceButton_Right
+wait 0.6
+tap Gamepad_FaceButton_Bottom
+wait 1
+ready 60
+Gloam.Life.Tally
+report

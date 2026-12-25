@@ -1,0 +1,41 @@
+# What the joining tied together: the fourth card, the doctor's scars, the forge below, the den's story, the talk at the fire, the notices.
+# Start: Tools\run_tour.ps1 -Tour v6_hands -Limit 420 -Extra "-GloamAuto=30 -GloamSeed=1234"
+# The hero of a tour is never saved.
+# Look for:
+#   d1 four cards of 430 wide next to each other when Bettany lives at the harbour (service MoreCards), all texts inside their cards.
+#   d2 the acts of the doctor. A scar "opened again" gives and takes half as much more, for good, and is not offered twice.
+#   g1 the companion's secret or a word when the hero talks at the camp, not the quiet line of round four every time.
+#   With the origin Nobody people begin a step cooler; with the beast friend a young animal walks along; with the apprentice the forge
+#   stands at every bench. The log lines of Gloam.Home and Gloam.Life show it.
+ready 120
+Gloam.PlayAs Wizard 40
+wait 1
+Gloam.Mooring
+ready 60
+Gloam.Home.Meet 12
+Gloam.Home.Bed Bettany 2
+Gloam.Home.Bed Pallas 2
+Gloam.Home
+Gloam.Life.Origin Clerk
+Gloam.Life.Page cards
+wait 1.2
+shot d1_four_cards
+Gloam.Screen None
+Gloam.Life.Scar BurnedHand
+Gloam.Home.Page 0 Pallas
+wait 1
+shot d2_doctor
+Gloam.Screen None
+Gloam.Companion.Come Wenna
+Gloam.Company.Trust Wenna 45
+Gloam.Floor 11
+ready 60
+Gloam.Peace 1
+Gloam.Camp
+wait 1.5
+Gloam.Company.Talk
+wait 3
+shot g1_camp_talk
+Gloam.Home
+Gloam.Life
+report

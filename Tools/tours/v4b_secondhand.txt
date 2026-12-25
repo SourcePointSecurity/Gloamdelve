@@ -1,0 +1,793 @@
+# The second calling in play: the hand that turns, the tool of light, the option, and all twenty pairs.
+# Start: Tools\run_tour.ps1 -Tour v4b_secondhand -Limit 900 -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: hand_01 own skills in front, the borrowed ones small. hand_02 after a short press of L3 they have changed places.
+#   hand_03 a bell or an anchor of light in the fist, the staff out of sight. hand_04 L3 held: the map, and the hand has not turned.
+#   hand_05 turned back. again_01 the lance stands in a foe, the hand is turned, its small plate is large and says again;
+#   again_02 X set it off, no borrowed skill went off with it. pair_NN one picture for each pair; what to see stands above each part.
+#   The log has a line "Gloam.SecondHand: ..." for each: "the knot has worked N times" should be above zero wherever foes were met.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 60
+Gloam.Learn 8
+Gloam.God
+Gloam.SecondHand.Take Bellwarden AnchorToss BellSlam DeepToll 10
+wait 0.5
+shot hand_01_own
+tap Gamepad_LeftThumbstick
+wait 0.4
+shot hand_02_second
+Gloam.SecondHand.State
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 3
+wait 0.8
+tap Gamepad_FaceButton_Top
+wait 0.15
+shot hand_03_tool_of_light
+wait 1
+down Gamepad_LeftThumbstick
+wait 0.7
+shot hand_04_map
+up Gamepad_LeftThumbstick
+wait 0.3
+Gloam.SecondHand.State
+tap Gamepad_LeftThumbstick
+wait 0.4
+shot hand_05_back
+Gloam.KillAll
+wait 2
+# --- A hidden skill that waits for its second press
+Gloam.Trial.Path GlassLance 2
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 1
+wait 0.8
+tap Gamepad_FaceButton_Left
+wait 0.6
+tap Gamepad_LeftThumbstick
+wait 0.4
+shot again_01_waits
+Gloam.SecondHand.State
+tap Gamepad_FaceButton_Left
+wait 0.15
+shot again_02_burst
+wait 0.6
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 2
+# --- 1 Wizard with Bellwarden: hand glows after the borrowed blow; the next dart is stronger
+Gloam.PlayAs Wizard 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Bellwarden AnchorToss BellSlam DeepToll 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_01_wizard_bellwarden_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_01_wizard_bellwarden_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 2 Wizard with Harrier: the first own spell on a pinned foe gives half its mana back
+Gloam.PlayAs Wizard 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Harrier ReelSnare PinningHarpoon HoundCall 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_02_wizard_harrier_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_02_wizard_harrier_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 3 Wizard with Wickblade: the lance right after a borrowed skill starts sooner
+Gloam.PlayAs Wizard 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Wickblade HookAndPull LampToss HeelTurn 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_03_wizard_wickblade_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_03_wizard_wickblade_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 4 Wizard with Clockwright: machines turn to the foe that a dart struck
+Gloam.PlayAs Wizard 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Clockwright SpitterTurret CoilPost WalkingEngine 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_04_wizard_clockwright_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_04_wizard_clockwright_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.Machines state
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 5 Bellwarden with Wizard: Pressure rises by 10 when a spell strikes three
+Gloam.PlayAs Bellwarden 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Wizard GlassLance TidalRing Lodestar 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_05_bellwarden_wizard_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_05_bellwarden_wizard_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 6 Bellwarden with Harrier: the third blow staggers pinned foes
+Gloam.PlayAs Bellwarden 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Harrier ReelSnare PinningHarpoon HoundCall 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_06_bellwarden_harrier_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_06_bellwarden_harrier_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 7 Bellwarden with Wickblade: a hooked foe burns when the maul meets it
+Gloam.PlayAs Bellwarden 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Wickblade HookAndPull LampToss HeelTurn 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_07_bellwarden_wickblade_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_07_bellwarden_wickblade_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 8 Bellwarden with Clockwright: a ring round the machine that the maul touched, and it works faster
+Gloam.PlayAs Bellwarden 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Clockwright SpitterTurret CoilPost WalkingEngine 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_08_bellwarden_clockwright_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_08_bellwarden_clockwright_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.Machines state
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 9 Harrier with Wizard: the first bolt has the colour of the spell
+Gloam.PlayAs Harrier 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Wizard GlassLance TidalRing Lodestar 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_09_harrier_wizard_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_09_harrier_wizard_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 10 Harrier with Bellwarden: bolts push foes that stand close
+Gloam.PlayAs Harrier 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Bellwarden AnchorToss BellSlam DeepToll 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_10_harrier_bellwarden_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_10_harrier_bellwarden_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 11 Harrier with Wickblade: the first bolt is a bright crit
+Gloam.PlayAs Harrier 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Wickblade HookAndPull LampToss HeelTurn 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_11_harrier_wickblade_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_11_harrier_wickblade_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 12 Harrier with Clockwright: arcs run from the coil post to the snare
+Gloam.PlayAs Harrier 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Clockwright SpitterTurret CoilPost WalkingEngine 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_12_harrier_clockwright_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_12_harrier_clockwright_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.Machines state
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 13 Wickblade with Wizard: Flow rises by 14 for the borrowed spell
+Gloam.PlayAs Wickblade 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Wizard GlassLance TidalRing Lodestar 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_13_wickblade_wizard_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_13_wickblade_wizard_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 14 Wickblade with Bellwarden: above 60 Flow a borrowed skill stops small foes
+Gloam.PlayAs Wickblade 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Bellwarden AnchorToss BellSlam DeepToll 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_14_wickblade_bellwarden_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_14_wickblade_bellwarden_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 15 Wickblade with Harrier: every cut on a pinned foe is a wide one
+Gloam.PlayAs Wickblade 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Harrier ReelSnare PinningHarpoon HoundCall 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_15_wickblade_harrier_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_15_wickblade_harrier_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 16 Wickblade with Clockwright: a cut that meets the turret bursts
+Gloam.PlayAs Wickblade 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Clockwright SpitterTurret CoilPost WalkingEngine 10
+wait 0.3
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_16_wickblade_clockwright_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_16_wickblade_clockwright_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.Machines state
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 17 Clockwright with Wizard: the machine that the lance passes sends a thin one
+Gloam.PlayAs Clockwright 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Wizard GlassLance TidalRing Lodestar 10
+wait 0.3
+Gloam.Machines all
+wait 5
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_17_clockwright_wizard_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_17_clockwright_wizard_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 18 Clockwright with Bellwarden: a ring round each machine near by: it is mended
+Gloam.PlayAs Clockwright 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Bellwarden AnchorToss BellSlam DeepToll 10
+wait 0.3
+Gloam.Machines all
+wait 5
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_18_clockwright_bellwarden_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_18_clockwright_bellwarden_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 19 Clockwright with Harrier: the count of machines goes up with the hound
+Gloam.PlayAs Clockwright 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Harrier ReelSnare PinningHarpoon HoundCall 10
+wait 0.3
+Gloam.Machines all
+wait 5
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_19_clockwright_harrier_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_19_clockwright_harrier_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+# --- 20 Clockwright with Wickblade: folding does nothing; a machine that has run down leaves a flame
+Gloam.PlayAs Clockwright 60
+Gloam.Learn 8
+Gloam.SecondHand.Take Wickblade HookAndPull LampToss HeelTurn 10
+wait 0.3
+Gloam.Machines all
+wait 5
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm Siltling 6
+wait 0.6
+Gloam.SecondHand.Cast 1
+wait 0.25
+shot pair_20_clockwright_wickblade_a
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Top
+wait 0.6
+Gloam.SecondHand.Cast 2
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+shot pair_20_clockwright_wickblade_b
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.Cast 3
+wait 0.25
+down Gamepad_RightTrigger
+wait 0.9
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Left
+wait 0.5
+Gloam.SecondHand.State
+Gloam.KillAll
+wait 1
+report
+wait 0.5

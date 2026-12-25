@@ -1,0 +1,80 @@
+# Hands on the controller: cast while walking, dodge out of a cast, lock on and flick, L3.
+# Start: Tools\run_tour.ps1 -Tour v3_controls -Extra "-GloamAuto=8 -GloamSeed=1234"
+# Look for: c01 legs walk while the arms cast. In the log Gloam.Feel gives the speed: above zero right after the cast. c02 the hero is
+#   in the dodge, not in the cast. c03 a mark under one foe, c04 the mark under another foe, c05 no mark. c06 the map while L3 is held in
+#   a fight. c07 the Masteries page, because points are unspent and the fight is over. c08 the game again.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 20
+Gloam.Learn 5
+Gloam.God
+Gloam.Mana
+wait 0.5
+report
+axis Gamepad_LeftY 1
+axis Gamepad_RightX 1
+wait 0.3
+tap Gamepad_FaceButton_Left
+Gloam.Feel
+shot c01_walk_and_cast
+down Gamepad_RightTrigger
+wait 0.4
+Gloam.Feel
+shot c01b_walk_and_shoot
+up Gamepad_RightTrigger
+axis Gamepad_LeftY -1
+axis Gamepad_RightX 0
+wait 0.5
+tap Gamepad_FaceButton_Top
+wait 0.03
+tap Gamepad_FaceButton_Right
+Gloam.Feel
+shot c02_dodge_out_of_cast
+calm
+wait 0.5
+report
+# Lock on, flick to the next one, let go
+axis Gamepad_RightY 1
+wait 0.3
+calm
+Gloam.Swarm BrassUsher 3
+wait 0.8
+tap Gamepad_RightThumbstick
+wait 0.3
+Gloam.Feel
+shot c03_locked
+axis Gamepad_RightX 1
+wait 0.15
+axis Gamepad_RightX 0
+wait 0.4
+shot c04_flicked_right
+axis Gamepad_RightX -1
+wait 0.15
+axis Gamepad_RightX 0
+wait 0.4
+shot c04b_flicked_left
+axis Gamepad_LeftX 1
+wait 0.6
+shot c04c_circling
+calm
+tap Gamepad_RightThumbstick
+wait 0.3
+shot c05_let_go
+report
+# L3 in a fight, and after it
+down Gamepad_RightTrigger
+wait 0.8
+up Gamepad_RightTrigger
+down Gamepad_LeftThumbstick
+wait 0.4
+shot c06_peek_map
+up Gamepad_LeftThumbstick
+Gloam.KillAll
+wait 5.5
+tap Gamepad_LeftThumbstick
+wait 0.6
+shot c07_masteries
+tap Gamepad_FaceButton_Right
+wait 0.5
+shot c08_back
+report
