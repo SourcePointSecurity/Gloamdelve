@@ -95,14 +95,20 @@ You pick a hero, go down, fight, find better gear, and go deeper. There is no la
 
 ## The heroes
 
-| | |
-|---|---|
-| <img src="Docs/Images/hero_wizard.jpg" alt="Wizard"> | <img src="Docs/Images/hero_bellwarden.jpg" alt="Bellwarden"> |
-| **Wizard.** Strikes hard and wide from afar, breaks easily | **Bellwarden.** Wades in with a great maul |
-| <img src="Docs/Images/hero_harrier.jpg" alt="Harrier"> | <img src="Docs/Images/hero_wickblade.jpg" alt="Wickblade"> |
-| **Harrier.** Always moving, with a bow, traps and a hound | **Wickblade.** Two burning knives, in and out |
-| <img src="Docs/Images/hero_clockwright.jpg" alt="Clockwright"> | <img src="Docs/Images/satchel.jpg" alt="The satchel"> |
-| **Clockwright.** Builds small machines and stands behind them | **The satchel.** Every item shows what it would change |
+<table>
+<tr>
+<td width="50%" valign="top"><img src="Docs/Images/hero_wizard.jpg" alt="Wizard" width="100%"><br><b>Wizard.</b> Strikes hard and wide from afar, breaks easily</td>
+<td width="50%" valign="top"><img src="Docs/Images/hero_bellwarden.jpg" alt="Bellwarden" width="100%"><br><b>Bellwarden.</b> Wades in with a great maul</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="Docs/Images/hero_harrier.jpg" alt="Harrier" width="100%"><br><b>Harrier.</b> Always moving, with a bow, traps and a hound</td>
+<td width="50%" valign="top"><img src="Docs/Images/hero_wickblade.jpg" alt="Wickblade" width="100%"><br><b>Wickblade.</b> Two burning knives, in and out</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="Docs/Images/hero_clockwright.jpg" alt="Clockwright" width="100%"><br><b>Clockwright.</b> Builds small machines and stands behind them</td>
+<td width="50%" valign="top"><img src="Docs/Images/satchel.jpg" alt="The satchel" width="100%"><br><b>The satchel.</b> Every item shows what it would change</td>
+</tr>
+</table>
 
 ## The regions
 
