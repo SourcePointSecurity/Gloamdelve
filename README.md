@@ -3,16 +3,78 @@
 <h1 align="center">Gloamdelve</h1>
 
 <p align="center"><b>The sea came in. The machine still turns. Go down.</b><br>
-An endless action RPG for Windows, made for a controller. Every floor is random, and there is always another one below.</p>
+An endless action RPG for Windows, made for a controller.<br>Every floor is random, and there is always another one below.</p>
 
 <p align="center">
-<a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v1.0"><img alt="Download 1.0" src="https://img.shields.io/badge/DOWNLOAD-1.0-ffc478?style=for-the-badge"></a>
-<img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%2F%2011-2b5f8a?style=for-the-badge">
-<img alt="Unreal Engine 5.9" src="https://img.shields.io/badge/Unreal%20Engine-5.9-333?style=for-the-badge">
-<img alt="Controller" src="https://img.shields.io/badge/Controller-ready-3a7d44?style=for-the-badge">
+<a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Install-Gloamdelve.bat"><img alt="Download the game" src="https://img.shields.io/badge/%E2%96%BC%20%20DOWNLOAD%20THE%20GAME-Windows-ffc478?style=for-the-badge&labelColor=8a4b12" height="46"></a>
+&nbsp;
+<a href="Docs/Video/Gloamdelve-trailer.mp4"><img alt="Watch the trailer" src="https://img.shields.io/badge/%E2%96%B6%20%20WATCH%20THE%20TRAILER-60%20seconds-2b7fb8?style=for-the-badge&labelColor=12384f" height="46"></a>
 </p>
 
-<p align="center"><img src="Docs/Images/action.webp" alt="Skills in action" width="720"></p>
+<p align="center"><img src="Docs/Images/action.webp" alt="Highlights from the trailer" width="100%"></p>
+
+## Play it in 3 steps
+
+1. **[Download the installer](https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Install-Gloamdelve.bat)** and put it in the folder where you want the game.
+2. **Double-click `Install-Gloamdelve.bat`.** It downloads the ready-to-run game (4.4 GB), checks it and unpacks it.
+3. **Press Y to play.** Next time, start `Gloamdelve.exe` in the new folder `Gloamdelve 1.0`.
+
+Nothing to build and nothing else to install. Plug in an Xbox controller, or use keyboard and mouse.
+
+> **You need:** Windows 10 or 11 (64-bit), a graphics card with about 2.5 GB of free memory, and 14 GB of free disk space during the download. The game keeps 4.5 GB of it. After that it needs no internet.
+
+<details>
+<summary><b>Windows shows a "Windows protected your PC" box</b></summary>
+<br>
+The installer is not signed with a paid certificate, so Windows may warn you the first time. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>. It is a short text file: right-click it and choose Edit to read what it does.
+</details>
+
+<details>
+<summary><b>I would rather download everything myself</b></summary>
+<br>
+
+1. From the [1.0 release](https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v1.0), download `Gloamdelve-1.0.zip.001`, `.002` and `.003` into the same folder.
+2. Put `Install-Gloamdelve.bat` beside them and double-click it. It uses the parts that are already there. Or install [7-Zip](https://www.7-zip.org) and extract the `.001` file; it finds the other two by itself.
+3. Open the folder `Gloamdelve 1.0` and start `Gloamdelve.exe`.
+
+</details>
+
+<details>
+<summary><b>The game runs slowly or does not start</b></summary>
+<br>
+
+- Under Options, set Picture quality to Small, and close other programs that use the graphics card.
+- Update the driver of your graphics card.
+- If Windows says a file named VCRUNTIME or MSVCP is missing, run `Engine\Extras\Redist\en-us\vc_redist.x64.exe` in the game's folder once.
+
+</details>
+
+<details>
+<summary><b>Remove the game</b></summary>
+<br>
+Delete its folder. Your heroes are kept in <code>%LOCALAPPDATA%\Gloamdelve\Saved</code>; delete that folder too if you want them gone.
+</details>
+
+## Watch the trailer
+
+<p align="center"><a href="Docs/Video/Gloamdelve-trailer.mp4"><img src="Docs/Images/trailer.jpg" alt="Play the trailer" width="100%"></a></p>
+
+<p align="center">60 seconds of real gameplay. <a href="Docs/Video/Gloamdelve-trailer.mp4">Watch it here</a> or <a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Gloamdelve-hype-video.mp4">download it in full HD</a> (204 MB). It has fast cuts and flashing lights.</p>
+
+## Controls
+
+| Controller | Does | Keyboard |
+|---|---|---|
+| Left stick / right stick | Move / aim | W A S D / mouse |
+| RT | Basic attack | Left click |
+| X, Y, RB, LB, LT | Your five skills | Right click, 1, 2, 3, 4 |
+| B | Dodge | Space |
+| A | Use, talk, pick up | E |
+| D-pad up / down | Drink a tonic / map | Q / Tab |
+| D-pad left / right | Skills / attributes | K / C |
+| Back / Start | Satchel / pause | I / Esc |
+
+The full guide, with everything about lenses, the forge, item colors and tides, is in **[HOW TO PLAY](HOW%20TO%20PLAY.md)**.
 
 ## What it is
 
@@ -30,59 +92,6 @@ You pick a hero, go down, fight, find better gear, and go deeper. There is no la
 - **No internet needed.** The game sends nothing anywhere
 
 <p align="center"><img src="Docs/Images/play.jpg" alt="Playing the Wizard in the Glass Reef" width="100%"></p>
-
-## Download and play
-
-You need Windows 10 or 11 (64-bit), a graphics card with about 2.5 GB of free memory, and about 15 GB of free disk space while installing. The game itself takes 4.5 GB.
-
-1. Open the [**1.0 release**](https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v1.0) and download these four files **into the same folder**:
-   - `Gloamdelve-1.0.zip.001`
-   - `Gloamdelve-1.0.zip.002`
-   - `Gloamdelve-1.0.zip.003`
-   - `Put-Gloamdelve-together.bat`
-2. Double-click **`Put-Gloamdelve-together.bat`**. It joins the three parts, checks that nothing is damaged, and unpacks the game.
-3. Open the new folder **`Gloamdelve 1.0`** and start **`Gloamdelve.exe`**.
-
-You can delete the downloaded parts afterwards. To remove the game, delete its folder.
-
-<details>
-<summary><b>Windows shows a blue "Windows protected your PC" box</b></summary>
-<br>
-The game is not signed with a paid certificate, so Windows may warn about it the first time. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.
-</details>
-
-<details>
-<summary><b>I would rather not run a .bat file</b></summary>
-<br>
-Install <a href="https://www.7-zip.org">7-Zip</a>, right-click <code>Gloamdelve-1.0.zip.001</code> and extract it. 7-Zip finds the other two parts by itself.
-</details>
-
-<details>
-<summary><b>It runs slowly or does not start</b></summary>
-<br>
-<ul>
-<li>Under Options, set Picture quality to Small, and close other programs that use the graphics card.</li>
-<li>Update the driver of your graphics card.</li>
-<li>If Windows says a file named VCRUNTIME or MSVCP is missing, run <code>Engine\Extras\Redist\en-us\vc_redist.x64.exe</code> in the game's folder once.</li>
-</ul>
-</details>
-
-## Controls
-
-Plug in an Xbox controller, before or during play. Keyboard and mouse work too.
-
-| Controller | Does | Keyboard |
-|---|---|---|
-| Left stick / right stick | Move / aim | W A S D / mouse |
-| RT | Basic attack | Left click |
-| X, Y, RB, LB, LT | Your five skills | Right click, 1, 2, 3, 4 |
-| B | Dodge | Space |
-| A | Use, talk, pick up | E |
-| D-pad up / down | Drink a tonic / map | Q / Tab |
-| D-pad left / right | Skills / attributes | K / C |
-| Back / Start | Satchel / pause | I / Esc |
-
-The full guide, with everything about lenses, the forge, item colors and tides, is in **[HOW TO PLAY](HOW%20TO%20PLAY.md)**.
 
 ## The heroes
 
