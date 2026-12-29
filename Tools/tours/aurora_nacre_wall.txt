@@ -1,0 +1,39 @@
+# Isolated temporary -GloamAuto=5 -GloamSeed=1234 hero.
+# Two real oblique charges from clear approaches in the current generated arena.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.BossMood Lights
+Gloam.Boss MotherNacre
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck MotherNacre enter
+Gloam.Trial.Guard 1
+nacrebank 1
+Gloam.BossMove Charge
+nacre 10
+wait 0.18
+shot nacrewall_01_windup
+Gloam.Trial.Answer
+nacretrack 4.35
+shot nacrewall_02_recovery
+Gloam.Entrance
+nacrebank 2
+Gloam.BossMove Charge
+nacre 10
+wait 0.25
+shot nacrewall_03_return
+nacretrack 0.92
+shot nacrewall_04_approach
+nacretrack 0.68
+shot nacrewall_05_rebound
+nacretrack 1.55
+Gloam.KillAll
+wait 0.75
+Gloam.BossCheck MotherNacre down
+Gloam.BossMood None
+report
+calm

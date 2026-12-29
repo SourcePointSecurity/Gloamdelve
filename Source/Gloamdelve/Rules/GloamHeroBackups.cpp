@@ -260,7 +260,7 @@ void FGloamBackups::SetAside(const FString& Name) const
 	}
 }
 
-bool FGloamBackups::Restore(const FString& Name, int32 Number, const FDateTime& Utc) const
+bool FGloamBackups::Restore(const FString& Name, int32 Number, const FDateTime& Utc, const TArray<uint8>& Playable) const
 {
 	const TArray<FGloamBackupEntry> List = Entries(Name);
 	const FGloamBackupEntry* Wanted = List.FindByPredicate([Number](const FGloamBackupEntry& One) { return One.Number == Number; });
@@ -280,6 +280,9 @@ bool FGloamBackups::Restore(const FString& Name, int32 Number, const FDateTime& 
 		UE_LOG(LogGloam, Warning, TEXT("The present state of %s could not be kept, so nothing was changed."), *Name);
 		return false;
 	}
+	// Keep the supported secondary too. The requested bytes are already in memory,
+	// so pruning a full shelf cannot take the requested copy away mid-restore.
+	if (!Playable.IsEmpty() && Playable != Present && Keep(Name, Playable, Utc) == EGloamKept::Failed) { return false; }
 	// The present state is safe by now. The _bak first, so that a power cut leaves the old file or the new one.
 	if (!Put(LivePath(Name + GloamSaveLocal::BackupEnd), Bytes) || !Put(LivePath(Name), Bytes))
 	{

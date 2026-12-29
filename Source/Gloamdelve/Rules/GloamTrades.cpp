@@ -1,4 +1,5 @@
 #include "GloamTrades.h"
+#include "Rules/GloamAtlas.h"
 
 #include "World/GloamLayout.h"
 #include "Math/RandomStream.h"
@@ -13,8 +14,8 @@ namespace GloamTradesLocal
 	constexpr int32 FarSteps = 14;                      // cells between the two ends of a rope, at least
 	constexpr int32 Apart = 5;                          // steps between two places
 
-	constexpr uint32 In(EGloamBiome A) { return 1u << static_cast<uint32>(A); }
-	template <typename... T> constexpr uint32 In(EGloamBiome A, T... More) { return In(A) | In(More...); }
+	constexpr FGloamBiomeMask In(EGloamBiome A) { return FGloamBiomeMask::Bit(A); }
+	template <typename... T> constexpr FGloamBiomeMask In(EGloamBiome A, T... More) { return In(A) | In(More...); }
 
 	FRandomStream Dice(uint32 A, uint32 B, uint32 C) { return FRandomStream(static_cast<int32>(HashCombine(HashCombine(A, B), C))); }
 
@@ -197,7 +198,7 @@ const TArray<GloamTrades::FKind>& GloamTrades::Kinds()
 	{
 		TArray<FKind> Out;
 		auto Put = [&Out](const TCHAR* Id, FName Trade, int32 Grade, int32 Points, float Seconds, EStand Stand, const FText& Name, const FText& Verb, const FText& Gives,
-			const TCHAR* Mesh, const FVector& Scale, uint32 Likes) -> FKind&
+			const TCHAR* Mesh, const FVector& Scale, FGloamBiomeMask Likes) -> FKind&
 		{
 			FKind& One = Out.AddDefaulted_GetRef();
 			One.Id = FName(Id);
@@ -320,7 +321,7 @@ TArray<FName> GloamTrades::Deal(const FGround& Ground, const FGloamTradesSave& S
 		Card.Kind = &Kind;
 		Card.bNow = Kind.Grade <= Grade;
 		const float Roll = Dice(static_cast<uint32>(Ground.Seed), DealDice, WordOf(Kind.Id)).FRand();
-		Card.Weight = Roll * ((Kind.Likes >> static_cast<uint32>(FMath::Clamp(Ground.Biome, 0, 31)) & 1u) != 0 ? 1.4f : 1.f);
+		Card.Weight = Roll * ((Kind.Likes & GloamAtlas::Mask(static_cast<EGloamBiome>(FMath::Clamp(Ground.Biome, 0, GloamCount<EGloamBiome>() - 1)))) != 0 ? 1.4f : 1.f);
 		if (IsOwn(Save, Kind.Trade)) { Card.Weight += 0.12f; }
 		// The newer, the further back. Sixteen kinds ago weighs nothing any more.
 		int32 Ago = INDEX_NONE;

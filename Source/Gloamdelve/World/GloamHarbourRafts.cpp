@@ -422,6 +422,35 @@ void AGloamHarbourRafts::AddCases()
 		const FVector Lies = bOwn && !Inside.IsNone() ? At : At + FVector(0.0, 0.0, CaseHeight);
 		AddPiece(EGloamPlace::Museum, 2, Inside.IsNone() ? GloamParts::StandIn(CaseOrder[Index]) : Inside, FTransform(Looks, Lies), Inside.IsNone() ? EMotion::Turn : EMotion::Still);
 	}
+	// Four stepped rows on each side. Preserve the outer forty cases and the eight
+	// original showcases. The inner pair fits twelve smaller plinths on each side.
+	const FName Plinth = GloamHarbourRafts::Pick(TEXT("SM_Harbour_Museum3_Stand"));
+	int32 Slot = -1;
+	for (int32 Index = GloamIndex(EGloamPart::KilnAnchor); Index < GloamCount<EGloamPart>(); ++Index)
+	{
+		const EGloamPart Token = static_cast<EGloamPart>(Index);
+		if (GloamParts::GroupOf(Token) != GloamParts::EGroup::Boss) { continue; }
+		++Slot;
+		if (!Harbour.Tokens.Contains(Token)) { continue; }
+		const bool bOuter = Slot < 40;
+		const int32 Across = bOuter ? 10 : 12;
+		const int32 Local = bOuter ? Slot : Slot - 40;
+		const int32 Shelf = (bOuter ? 0 : 2) + Local / (Across * 2);
+		const bool bRight = Local % (Across * 2) >= Across;
+		static constexpr double Levels[] = { 90., 57., 39., 21. };
+		static constexpr double Sides[] = { 199., 154., 111., 73. };
+		if (Shelf >= UE_ARRAY_COUNT(Levels)) { continue; }
+		const double Height = Levels[Shelf];
+		const double Side = Sides[Shelf];
+		const FRotator Looks(0.f, bRight ? -90.f : 90.f, 0.f);
+		const FVector At((bOuter ? -20. : -38.) + (bOuter ? 32. : 28.) * (Local % Across), bRight ? Side : -Side, 0.);
+		const double Width = bOuter ? 1. : 0.87;
+		const FVector Scale = Plinth.IsNone() ? FVector(0.42 * Width, 0.42 * Width, Height / 46.) : FVector(0.375 * Width, 0.375 * Width, Height / 110.);
+		AddPiece(EGloamPlace::Museum, 2, Plinth.IsNone() ? FName(TEXT("SM_Moor_Seat")) : Plinth, FTransform(Looks, At, Scale), EMotion::Still);
+		const FName Inside = GloamHarbourRafts::Pick(GloamParts::Mesh(Token).ToString());
+		AddPiece(EGloamPlace::Museum, 2, Inside.IsNone() ? GloamParts::StandIn(Token) : Inside,
+			FTransform(Looks, At + FVector(0., 0., Height), FVector(0.65 * Width)), EMotion::Still);
+	}
 	if (Harbour.Stages.FindRef(EGloamPlace::Museum) >= 3 && Harbour.Hangs.IsValid())
 	{
 		AddPiece(EGloamPlace::Museum, 3, FName(TEXT("SM_LootSatchel")), FTransform(FRotator::ZeroRotator, bStand ? FVector(96.0, 0.0, 115.0) : FVector(210.0, 0.0, 112.0)), EMotion::Turn);

@@ -1,13 +1,16 @@
 #include "Ui/GloamCallingPage.h"
 
 #include "GloamController.h"
+#include "InputCoreTypes.h"
 #include "GloamHero.h"
 #include "GloamRules.h"
 #include "GloamUi.h"
 #include "Rules/GloamCalling.h"
 #include "Ui/GloamHeroParts.h"
+#include "Ui/GloamMenus.h"
 #include "Ui/GloamPages4.h"
 #include "Ui/GloamWords.h"
+#include "Misc/AutomationTest.h"
 
 namespace GloamCallingPageLocal
 {
@@ -31,11 +34,15 @@ namespace GloamCallingPageLocal
 void UGloamCallingPage::Opened()
 {
 	const UGloamHero* Who = Hero();
+	BuildRoster(Who ? Who->HeroClass() : EGloamHeroClass::Wizard, Who);
+}
+
+void UGloamCallingPage::BuildRoster(EGloamHeroClass Own, const UGloamHero* Who)
+{
 	Classes.Reset();
 	Hands.Reset();
 	Shown = 0;
 	Looked = 0;
-	const EGloamHeroClass Own = Who ? Who->HeroClass() : EGloamHeroClass::Wizard;
 	for (int32 i = 0; i < GloamCount<EGloamHeroClass>(); ++i)
 	{
 		const EGloamHeroClass Each = static_cast<EGloamHeroClass>(i);
@@ -105,8 +112,13 @@ bool UGloamCallingPage::Steer(int32 Id, EGloamKey Direction)
 	const int32 Skills = GloamCalling::Lends(Which()).Num();
 	if (Id >= ClassBase && Id < ClassBase + Classes.Num())
 	{
-		if (Direction == EGloamKey::Up) { SetFocus(FMath::Max(static_cast<int32>(ClassBase), Id - 1)); }
-		else if (Direction == EGloamKey::Down) { SetFocus(FMath::Min(ClassBase + Classes.Num() - 1, Id + 1)); }
+		if (Direction == EGloamKey::Up || Direction == EGloamKey::Down)
+		{
+			const int32 Delta = Direction == EGloamKey::Up ? -1 : 1;
+			const int32 Next = (Id - ClassBase + Delta + Classes.Num()) % Classes.Num();
+			if (Next / GloamMenus::PerPage != Shown / GloamMenus::PerPage) { ShowClass(Next, false); }
+			else { SetFocus(ClassBase + Next); }
+		}
 		else if (Direction == EGloamKey::Right) { SetFocus(SkillBase + Looked); }
 		return true;
 	}
@@ -134,6 +146,31 @@ bool UGloamCallingPage::Steer(int32 Id, EGloamKey Direction)
 	return false;
 }
 
+void UGloamCallingPage::ShowClass(int32 Next, bool bKeepSkill)
+{
+	if (!Classes.IsValidIndex(Next)) { return; }
+	const int32 Focus = FocusNow();
+	const bool bOnSkill = bKeepSkill && Focus >= SkillBase && Focus < SkillBase + GloamCalling::Lends(Which()).Num();
+	Shown = Next;
+	Looked = bOnSkill ? FMath::Clamp(Looked, 0, FMath::Max(0, GloamCalling::Lends(Which()).Num() - 1)) : 0;
+	// Clear the old pointer rectangles before an immediate click or held D-pad repeat.
+	if (Host) { Host->Turned(bOnSkill ? SkillBase + Looked : ClassBase + Shown); }
+	Cue(EGloamCue::UiMove);
+}
+
+bool UGloamCallingPage::RawKey(const FKey& Key)
+{
+	if (Key != EKeys::PageUp && Key != EKeys::PageDown) { return false; }
+	Press(Key == EKeys::PageUp ? EGloamKey::Prev : EGloamKey::Next);
+	return true;
+}
+
+void UGloamCallingPage::Scroll(float Amount)
+{
+	const EGloamKey Key = GloamMenus::ScrollRoster(Amount, Host && Host->IsPad(), NextStickTurn);
+	if (Key != EGloamKey::None) { Press(Key); }
+}
+
 void UGloamCallingPage::Press(EGloamKey Key)
 {
 	const int32 Id = FocusNow();
@@ -141,12 +178,11 @@ void UGloamCallingPage::Press(EGloamKey Key)
 	else if (Key == EGloamKey::Mark) { NextButton(Id >= PlaceBase && Id < PlaceBase + Three && Hands.IsValidIndex(Shown) ? Hands[Shown].On[Id - PlaceBase] : SkillAt(Looked)); }
 	else if ((Key == EGloamKey::Prev || Key == EGloamKey::Next) && Classes.Num() > 0)
 	{
-		// The shoulders go from class to class, from wherever one is.
-		Shown = (Shown + (Key == EGloamKey::Next ? 1 : Classes.Num() - 1)) % Classes.Num();
-		Looked = 0;
-		Cue(EGloamCue::UiMove);
-		if (Id >= ClassBase && Id < ClassBase + Classes.Num()) { SetFocus(ClassBase + Shown); }
-		else if (Id >= SkillBase && Id < PlaceBase) { SetFocus(SkillBase); }
+		ShowClass(GloamMenus::TurnRoster(Shown, Classes.Num(), Key), true);
+	}
+	else if (Key == EGloamKey::Drop)
+	{
+		if (const UGloamHero* Who = Hero()) { ShowClass(Classes.IndexOfByKey(Who->Data().Calling), false); }
 	}
 }
 
@@ -193,6 +229,7 @@ void UGloamCallingPage::NextButton(EGloamSpell Spell)
 	if (There == INDEX_NONE) { Deny(TEXT("Choose the skill first, then its button.")); return; }
 	const int32 Next = (There + 1) % Three;
 	Swap(Hands[Shown].On[There], Hands[Shown].On[Next]);
+	if (FocusNow() == PlaceBase + There && Host && Host->IsPad()) { SetFocus(PlaceBase + Next); }
 	Cue(EGloamCue::UiMove);
 }
 
@@ -236,14 +273,26 @@ void UGloamCallingPage::DrawClass(FGloamGui& G, const UGloamHero& Who, int32 Ind
 	G.Plate(R, bLit ? Lit : bHere ? FLinearColor(0.050f, 0.045f, 0.036f) : Raised, bHere ? Tone : BrassDim, 18.f, CutTL | CutBR, bHere ? 3.f : 2.f);
 	// Whoever is looked at leans a little toward the fire.
 	const float Sway = bHere ? 3.f * FMath::Sin(static_cast<float>(FMath::Fmod(G.Time, 1000.0)) * 1.7f) : 0.f;
-	const FVector2f Face(R.Left + 92.f + Sway, (R.Top + R.Bottom) * 0.5f);
-	if (bHere) { for (int32 i = 4; i > 0; --i) { G.Disc(Face, 26.f * i, WithAlpha(Tone, 0.03f * G.Pulse())); } }
-	G.Picture(GloamHeroParts::EnumIcon(TEXT("T_Portrait_"), Each), GloamClassText::Word(Each), FSlateRect(Face.X - 78.f, Face.Y - 78.f, Face.X + 78.f, Face.Y + 78.f), Tone, bHere ? 1.f : 0.6f);
-	const float X = R.Left + 186.f;
-	const float Right = R.Right - 20.f;
-	G.Fit(FSlateRect(X, Face.Y - 62.f, Right, Face.Y - 20.f), GloamClassText::Word(Each), 27.f, bHere ? Amber : Ink, EGloamAlign::Left, EGloamFace::Bold);
-	G.Fit(FSlateRect(X, Face.Y - 18.f, Right, Face.Y + 16.f), GloamCalling::Pair(Who.HeroClass(), Each).Name.ToString(), 21.f, bHere ? Ink : InkDim);
-	if (Who.Data().Calling == Each) { G.Fit(FSlateRect(X, Face.Y + 22.f, Right, Face.Y + 52.f), TEXT("Yours now"), 18.f, Teal); }
+	const float Half = FMath::Min(78.f, (R.Bottom - R.Top) * 0.42f);
+	const FVector2f Face(R.Left + Half + 16.f + Sway, (R.Top + R.Bottom) * 0.5f);
+	const bool bOwn = Who.Data().Calling == Each;
+	if (bHere) { for (int32 i = 4; i > 0; --i) { G.Disc(Face, Half * 0.28f * i, WithAlpha(Tone, 0.03f * G.Pulse())); } }
+	G.Picture(GloamHeroParts::EnumIcon(TEXT("T_Portrait_"), Each), GloamClassText::Word(Each), FSlateRect(Face.X - Half, Face.Y - Half, Face.X + Half, Face.Y + Half), Tone, bHere ? 1.f : 0.65f);
+	const float X = R.Left + 2.f * Half + 34.f;
+	const float Right = R.Right - 19.f;
+	int32 Draft = 0;
+	for (EGloamSpell Spell : Hands[Index].On) { if (Spell != EGloamSpell::None) { ++Draft; } }
+	G.Fit(FSlateRect(X, Face.Y - 34.f, Right - 96.f, Face.Y + 1.f), GloamClassText::Word(Each), 22.f, bHere ? Amber : Ink, EGloamAlign::Left, EGloamFace::Bold);
+	G.Fit(FSlateRect(X, Face.Y + 1.f, Right - 58.f, Face.Y + 32.f), GloamCalling::Pair(Who.HeroClass(), Each).Name.ToString(), 18.f, bHere ? Ink : InkDim);
+	if (bOwn) { G.Fit(FSlateRect(Right - 92.f, Face.Y - 34.f, Right, Face.Y + 1.f), TEXT("Equipped"), 16.f, Teal, EGloamAlign::Right); }
+	// A draft belongs to its class, so a player can compare builds across all three pages.
+	if (Draft > 0 || bHere)
+	{
+		for (int32 i = 0; i < Three; ++i)
+		{
+			G.Disc(FVector2f(Right - 39.f + i * 16.f, Face.Y + 16.f), 4.5f, i < Draft ? Amber : BrassDim);
+		}
+	}
 	if (bLit) { G.FocusFrame(R, 20.f); }
 }
 
@@ -315,7 +364,8 @@ void UGloamCallingPage::DrawPair(FGloamGui& G, const UGloamHero& Who) const
 	}
 
 	G.Rule(X + 5.f, 650.f, KnotWide - 5.f);
-	G.Fit(FSlateRect(X, 656.f, Right, 688.f), TEXT("Your second hand"), 20.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
+	const TArray<EGloamSpell> List = Picked();
+	G.Fit(FSlateRect(X, 656.f, Right, 688.f), FString::Printf(TEXT("Your second hand    %d / %d"), List.Num(), Three), 20.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
 	for (int32 i = 0; i < Three; ++i)
 	{
 		const EGloamSpell On = Hands.IsValidIndex(Shown) ? Hands[Shown].On[i] : EGloamSpell::None;
@@ -329,7 +379,6 @@ void UGloamCallingPage::DrawPair(FGloamGui& G, const UGloamHero& Who) const
 		if (bLit) { G.FocusFrame(R, 14.f); }
 	}
 
-	const TArray<EGloamSpell> List = Picked();
 	const FText Why = GloamCalling::WhyNot(Who.Data(), Which(), List);
 	const int32 Price = List.Num() == Three ? GloamCalling::PriceOf(Who.Data(), Which(), List) : GloamCalling::Cost(Who.Data());
 	const int32 Points = List.Num() == Three ? GloamCalling::PointsBack(Who.Data(), Which(), List) : 0;
@@ -347,14 +396,17 @@ void UGloamCallingPage::Draw(FGloamGui& G)
 	for (int32 i = 6; i > 0; --i) { G.Disc(FVector2f(960.f, 1120.f), 150.f * i, WithAlpha(Amber, 0.010f * G.Pulse())); }
 	const UGloamHero* Who = Hero();
 	G.Fit(FSlateRect(48.f, 26.f, 900.f, 70.f), TEXT("BY THE FIRE"), 30.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
-	G.Fit(FSlateRect(48.f, 68.f, 1240.f, 98.f), Who && !GloamCalling::MayChoose(Who->Data()) ? FString::Printf(TEXT("From level %d on you can learn three skills of another class here. Look around."), GloamCalling::FirstLevel)
-		: FString(TEXT("Learn three skills of another class. Your own class stays what it is.")), 18.f, InkDim);
-	G.Rule(54.f, 104.f, 1100.f);
+	G.Fit(FSlateRect(48.f, 68.f, 858.f, 98.f), Who && !GloamCalling::MayChoose(Who->Data()) ? FString::Printf(TEXT("Preview second callings. You can choose one at level %d."), GloamCalling::FirstLevel)
+		: FString(TEXT("Borrow three skills from another class. Choose up to one great skill.")), 18.f, InkDim);
+	G.Rule(54.f, 104.f, 780.f);
 	if (!Who || Classes.Num() == 0) { G.Prompts({ { EGloamKey::Back, TEXT("Back") } }); return; }
 	GloamHeroParts::Purse(G, 1872.f, 62.f, Who->Data().Filings);
 
-	const float Pitch = 872.f / Classes.Num();
-	for (int32 i = 0; i < Classes.Num(); ++i) { DrawClass(G, *Who, i, Box(48.f, 122.f + i * Pitch, 560.f, Pitch - 12.f)); }
+	GloamMenus::RosterPager(G, 894.f, 36.f, Shown, Classes.Num(), false);
+	const int32 First = (Shown / GloamMenus::PerPage) * GloamMenus::PerPage;
+	const int32 End = FMath::Min(First + GloamMenus::PerPage, Classes.Num());
+	const float Pitch = 872.f / GloamMenus::PerPage;
+	for (int32 i = First; i < End; ++i) { DrawClass(G, *Who, i, Box(48.f, 122.f + (i - First) * Pitch, 560.f, Pitch - 8.f)); }
 	const int32 Skills = GloamCalling::Lends(Which()).Num();
 	const float Rung = 872.f / FMath::Max(1, Skills);
 	for (int32 i = 0; i < Skills; ++i) { DrawSkill(G, *Who, i, Box(636.f, 122.f + i * Rung, 608.f, Rung - 12.f)); }
@@ -368,9 +420,63 @@ void UGloamCallingPage::Draw(FGloamGui& G)
 		: bOnPlace ? TEXT("Take it out") : TEXT("Choose"), 0.f, false });
 	if (PlaceOf(SkillAt(Looked)) != INDEX_NONE || bOnPlace) { List.Add({ EGloamKey::Mark, TEXT("Another button") }); }
 	List.Add({ EGloamKey::Act, TEXT("Take this calling") });
-	List.Add({ EGloamKey::Next, TEXT("Next class") });
+	if (Who->Data().Calling != EGloamHeroClass::Count && Who->Data().Calling != Which())
+	{
+		List.Add({ EGloamKey::Drop, TEXT("Find equipped calling") });
+	}
 	List.Add({ EGloamKey::Back, bOnClass ? TEXT("Back") : TEXT("To the classes") });
 	G.Prompts(List);
 }
 
 TSharedPtr<FGloamPage> MakeGloamCallingPage() { return MakeShared<UGloamCallingPage>(); }
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamCallingSelectorTest, "Gloamdelve.Ui.CallingSelector",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+
+bool FGloamCallingSelectorTest::RunTest(const FString& Parameters)
+{
+	using FPage = UGloamCallingPage;
+	constexpr int32 Count = GloamCount<EGloamHeroClass>();
+	int32 Pairs = 0;
+	for (int32 i = 0; i < Count; ++i)
+	{
+		FPage Page;
+		const EGloamHeroClass Own = static_cast<EGloamHeroClass>(i);
+		Page.BuildRoster(Own, nullptr);
+		TestEqual(TEXT("One entry per other calling"), Page.Classes.Num(), Count - 1);
+		if (Page.Classes.Num() != Count - 1) { return false; }
+		TestFalse(TEXT("Cannot borrow from yourself"), Page.Classes.Contains(Own));
+		TSet<EGloamHeroClass> Seen;
+		for (int32 k = 0; k < Page.Classes.Num(); ++k)
+		{
+			Page.Focused(FPage::ClassBase + k, true);
+			const EGloamHeroClass Other = Page.Which();
+			Seen.Add(Other);
+			const EGloamSpell First = Page.SkillAt(0);
+			TestTrue(TEXT("Skill exists"), First != EGloamSpell::None);
+			if (First == EGloamSpell::None) { return false; }
+			Page.Accept(FPage::SkillBase, true);
+			TestTrue(TEXT("Accepting a skill keeps its class"), Page.Which() == Other);
+			TestEqual(TEXT("First spell assigned"), Page.PlaceOf(First), 0);
+			Page.NextButton(First);
+			TestEqual(TEXT("Spell moved to next button"), Page.PlaceOf(First), 1);
+			Page.Press(EGloamKey::Next);
+			TestTrue(TEXT("Right bumper shows another page"), Page.Shown / GloamMenus::PerPage != k / GloamMenus::PerPage);
+			TestTrue(TEXT("Valid class after paging"), Page.Which() != EGloamHeroClass::Count);
+			Page.Accept(FPage::ClassBase + k, false);
+			TestEqual(TEXT("Draft survived a page change"), Page.PlaceOf(First), 1);
+			Page.Accept(FPage::PlaceBase + 1, true);
+			TestTrue(TEXT("Removing a skill clears the draft"), Page.Picked().IsEmpty());
+		}
+		Page.Focused(FPage::ClassBase, true);
+		Page.Steer(FPage::ClassBase, EGloamKey::Up);
+		TestEqual(TEXT("Up wraps to the last entry"), Page.Shown, Count - 2);
+		Page.Steer(Page.FirstFocus(), EGloamKey::Down);
+		TestEqual(TEXT("Down wraps to the first entry"), Page.Shown, 0);
+		Pairs += Seen.Num();
+	}
+	TestEqual(TEXT("Every ordered class pair can be configured"), Pairs, Count * (Count - 1));
+	return true;
+}
+#endif

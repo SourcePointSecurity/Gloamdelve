@@ -1,9 +1,9 @@
-"""Makes the folder that players get out of what Unreal packaged. Called by Tools/package.ps1 -Config Shipping.
+"""Makes the folder that players get out of what Unreal packaged. Called by Tools/vigil_package.ps1 -Config Shipping.
 
   python Tools/release/make_release.py <packaged Windows folder> <release folder>
 
-Moves the files (nothing is copied twice), leaves out what only developers need, and puts the two pages beside the game.
-A release folder that is there already is replaced, but never one that holds saves.
+Moves the files (nothing is copied twice), leaves out what only developers need, and installs the offline guides beside the game.
+Use a fresh destination so an earlier release and its saves are always preserved.
 """
 import fnmatch, shutil, subprocess, sys
 from pathlib import Path
@@ -29,17 +29,19 @@ def main():
     if not (made / "Gloamdelve.exe").exists(): sys.exit(f"no game in {made}")
     real = made / "Gloamdelve/Binaries/Win64/Gloamdelve-Win64-Shipping.exe"
     if not real.exists(): sys.exit(f"{real} is not there: this was not packaged as Shipping")
-    if to.exists():
-        if next(to.rglob("*.sav"), None): sys.exit(f"{to} holds saves. Move them away first; nothing was changed.")
-        if not (to / "Gloamdelve.exe").exists() and any(to.iterdir()): sys.exit(f"{to} is not a folder of the game. Nothing was changed.")
+    if to.exists(): sys.exit(f"{to} exists. Choose a fresh release directory.")
     gone = 0
     for p in list(unwanted(made)):
         gone += p.stat().st_size; p.unlink(); print("left out:", p.relative_to(made).as_posix())
     for p in sorted((q for q in made.rglob("*") if q.is_dir()), key=lambda q: -len(q.parts)):
         if not any(p.iterdir()): p.rmdir()
     subprocess.run([sys.executable, str(HERE / "make_pages.py"), str(made)], check=True)
+    subprocess.run([sys.executable, str(HERE / "bestiary.py"), str(made), "--weapon-match"], check=True)
+    subprocess.run([sys.executable, str(HERE / "field_guide.py"), str(made), "--jobs", "2"], check=True)
+    subprocess.run([sys.executable, str(HERE / "atlas.py"), str(made)], check=True)
+    subprocess.run([sys.executable, str(HERE / "encounters.py"), "--target", str(made)], check=True)
+    subprocess.run([sys.executable, str(HERE / "whats_new.py"), str(made)], check=True)
     stamp(made / "Gloamdelve.exe")
-    if to.exists(): shutil.rmtree(to)
     to.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(made), str(to))
     size = sum(p.stat().st_size for p in to.rglob("*") if p.is_file())

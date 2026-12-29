@@ -1,0 +1,23 @@
+# Use an isolated copy of an earlier QA profile with a save, no autostart.
+wait 8
+shot upgrade_title
+tap Gamepad_FaceButton_Bottom
+ready 150
+wait 4
+report
+Gloam.Sheet
+Gloam.God
+Gloam.Mana
+wait 0.7
+shot upgrade_play
+tap Gamepad_FaceButton_Left 0.41
+wait 1.4
+tap Gamepad_FaceButton_Top 0.41
+wait 1.3
+report
+tap Gamepad_DPad_Left
+wait 1
+shot upgrade_skills
+tap Gamepad_FaceButton_Right
+wait 0.6
+report

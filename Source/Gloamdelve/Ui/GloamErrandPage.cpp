@@ -228,7 +228,7 @@ void UGloamErrandPage::Refresh()
 	case EPart::Order:
 		for (int32 Index = 0; Index < GloamRules::Sets().Num(); ++Index)
 		{
-			if (GloamRules::Sets()[Index].ClassMask & (1u << static_cast<uint32>(Data.HeroClass))) { Picks.Add(Index); }
+			if (GloamRules::Sets()[Index].ClassMask & (1ull << static_cast<uint32>(Data.HeroClass))) { Picks.Add(Index); }
 		}
 		break;
 	case EPart::Sell:
@@ -650,8 +650,8 @@ void UGloamErrandPage::DrawPick(FGloamGui& G, const UGloamHero& Who) const
 		return;
 	}
 
-	const int32 Columns = Part == EPart::Lens ? 5 : 2;
-	const float StepX = Part == EPart::Lens ? 364.f : 912.f;
+	const int32 Columns = Part == EPart::Lens ? 6 : 2;
+	const float StepX = Part == EPart::Lens ? 304.f : 912.f;
 	const float StepY = Part == EPart::Lens ? 176.f : FMath::Min(150.f, 780.f / FMath::Max(1, FMath::DivideAndRoundUp(Picks.Num(), Columns)));
 	for (int32 Index = 0; Index < Picks.Num(); ++Index)
 	{
@@ -666,8 +666,8 @@ void UGloamErrandPage::DrawPick(FGloamGui& G, const UGloamHero& Who) const
 			Lens.Kind = static_cast<EGloamLens>(Picks[Index]);
 			const FName Now = GloamErrands::NowOf(Data, Talker());
 			Lens.Quality = GloamErrands::Wants(Now, Wanting) == GloamErrands::EWants::LensFive ? 5 : 3;
-			GloamHeroParts::LensPicture(G, Lens, Box(R.Left + 16.f, R.Top + 24.f, 116.f, 116.f));
-			G.ParaIn(FSlateRect(R.Left + 146.f, R.Top + 40.f, R.Right - 14.f, R.Bottom - 20.f), GloamRules::Lens(Lens.Kind).Name.ToString(), 24.f, GloamRules::Lens(Lens.Kind).Colour, EGloamFace::Bold);
+			GloamHeroParts::LensPicture(G, Lens, Box(R.Left + 12.f, R.Top + 31.f, 102.f, 102.f));
+			G.Fit(FSlateRect(R.Left + 122.f, R.Top + 40.f, R.Right - 14.f, R.Bottom - 40.f), GloamRules::Lens(Lens.Kind).Name.ToString(), 23.f, GloamRules::Lens(Lens.Kind).Colour, EGloamAlign::Left, EGloamFace::Bold);
 		}
 		else
 		{

@@ -384,8 +384,11 @@ def render_icons(jobs, out, sheet, size=SIZE, samples=96, columns=9, check_edges
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)
         image = bpy.data.images.load(path)
-        px = np.array(image.pixels[:], dtype=np.float32).reshape(size, size, 4)
-        pictures.append(px)
+        px = np.empty(size*size*4, dtype=np.float32)
+        image.pixels.foreach_get(px)
+        px.shape = (size, size, 4)
+        bpy.data.images.remove(image)
+        if sheet: pictures.append(px)
         cover = float((px[..., 3] > 0.5).mean())
         clear = float(px[0, :, 3].max() + px[-1, :, 3].max() + px[:, 0, 3].max() + px[:, -1, 3].max())
         print(f"ICON {name:<24} tris {len(obj.data.polygons):>5} cover {cover:.2f}")

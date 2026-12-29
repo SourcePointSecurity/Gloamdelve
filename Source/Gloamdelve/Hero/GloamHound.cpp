@@ -174,7 +174,7 @@ float AGloamHound::FilterHit(FGloamHit& Hit, AActor* Causer)
 			Bark(1.35f);
 		}
 	}
-	return bSteadfast ? FMath::Min(Final, FMath::Max(Health - 1.f, 0.f)) : Final;
+	return bSteadfast ? LeaveOneHealth(Final) : Final;
 }
 
 void AGloamHound::Fall(AActor* Causer)

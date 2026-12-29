@@ -1,4 +1,5 @@
 #include "Foes/GloamWild.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamBrain.h"
 #include "Gloamdelve.h"
@@ -245,7 +246,7 @@ float UGloamWild::Plan(AGloamGameMode& Mode, float Budget, TArray<TArray<FIntPoi
 
 	FDice Dice;
 	Dice.Seed(HashCombine(static_cast<uint32>(Info.Seed), 0x5EAu));
-	const uint32 Home = 1u << static_cast<uint32>(Info.Biome);
+	const FGloamBiomeMask Home = GloamAtlas::Mask(Info.Biome);
 	const bool bOnlyGroups = GloamChart::Of(Info.Road).bAllGroups;          // on such a road every pack has a leader
 	float Spent = 0.f;
 	uint32 Taken = 0;

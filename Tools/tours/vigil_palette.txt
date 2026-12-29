@@ -1,0 +1,93 @@
+# A shopping trip, routed with real gamepad input in an isolated profile.
+ready 120
+Gloam.Catalogue
+Gloam.God
+Gloam.Mana
+Gloam.Peace 1
+DisableAllScreenMessages
+wait .8
+calm
+Gloam.KillAll
+wait .4
+Gloam.Goto exit
+wait .8
+Gloam.PlayAs Wizard 35
+Gloam.Filings 15000
+wait .9
+Gloam.Screen LensGrinder
+wait .8
+shot lens_00_first
+tap Gamepad_DPad_Down
+wait .25
+tap Gamepad_DPad_Down
+wait .25
+tap Gamepad_DPad_Down
+wait .25
+tap Gamepad_DPad_Down
+wait .25
+tap Gamepad_DPad_Down
+wait .25
+tap Gamepad_DPad_Down
+wait .25
+tap Gamepad_DPad_Right
+wait .42
+shot lens_01_earth
+# A tap is never enough to spend currency.
+tap Gamepad_FaceButton_Bottom
+wait .34
+down Gamepad_FaceButton_Bottom
+wait .58
+up Gamepad_FaceButton_Bottom
+wait .38
+tap Gamepad_DPad_Right
+wait .34
+shot lens_02_wind
+down Gamepad_FaceButton_Bottom
+wait .58
+up Gamepad_FaceButton_Bottom
+wait .45
+report
+shot lens_03_owned
+tap Gamepad_FaceButton_Top
+wait .5
+tap Gamepad_FaceButton_Bottom
+wait .34
+shot lens_04_fitting
+tap Gamepad_FaceButton_Bottom
+wait .34
+tap Gamepad_DPad_Down
+wait .3
+tap Gamepad_FaceButton_Bottom
+wait .3
+tap Gamepad_FaceButton_Bottom
+wait .58
+report
+shot lens_05_set
+tap Gamepad_FaceButton_Right
+wait .55
+axis Gamepad_RightY -1
+wait .38
+Gloam.Swarm BrassUsher 1 200 225 0 discovery
+wait .4
+tap Gamepad_RightThumbstick
+wait .35
+tap Gamepad_RightTrigger
+wait .8
+tap Gamepad_FaceButton_Left
+wait .68
+shot lens_06_hit
+calm
+wait .8
+tap Gamepad_Special_Right
+wait .44
+tap Gamepad_RightShoulder
+wait .5
+shot lens_07_pair
+tap Gamepad_FaceButton_Top
+wait .45
+shot lens_08_untried
+tap Gamepad_FaceButton_Right
+wait .3
+tap Gamepad_FaceButton_Right
+wait .4
+report

@@ -12,6 +12,15 @@
 #include "Rules/GloamFindSounds.h"
 #include "Rules/GloamParts.h"
 #include "Ui/GloamForgePage.h"
+#include "Ui/GloamAtlasGrid.h"
+#include "GloamAssets.h"
+#include "Rules/GloamFieldBook.h"
+#include "Engine/Texture2D.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
 #include "Ui/GloamHeroParts.h"
 #include "Ui/GloamHeroScreens.h"
 #include "Ui/GloamPages4.h"
@@ -28,6 +37,7 @@ namespace GloamCraftPageLocal
 	constexpr int32 RowBase = 30;
 	constexpr int32 PackBase = 100;
 	constexpr int32 WornBase = 200;
+	constexpr int32 MaterialBase = 300;
 
 	// The rows of a pattern, from above.
 	constexpr int32 RowKind = 0;
@@ -49,6 +59,83 @@ namespace GloamCraftPageLocal
 	// Kept while the game runs, so that whoever comes back finds the last pattern and the last tab.
 	ETab OpenOn = ETab::Improve;
 	GloamCraft::FPattern Wish;
+
+	// Parts were appended between boss trophies over several versions. The shelf always uses Atlas order.
+	EGloamPart MaterialAt(int32 Index)
+	{
+		return GloamParts::OfRegion(static_cast<EGloamBiome>(Index));
+	}
+
+	int32 MaterialIndex(EGloamPart Part)
+	{
+		const EGloamBiome Here = GloamParts::BiomeOf(Part);
+		return Here < EGloamBiome::Count ? GloamIndex(Here) : 0;
+	}
+
+	// Cold editor texture builds can finish after a page has opened. Use the matching hand-drawn
+	// chart sign until that texture is ready, instead of an empty slot or an engine checkerboard.
+	void MaterialPicture(FGloamGui& G, EGloamPart Part, const FSlateRect& R, float Alpha = 1.f)
+	{
+		const FName Name = GloamParts::Icon(Part);
+		UGloamAssets* Assets = UGloamAssets::Get(G.Ui);
+		const UTexture* Texture = Assets ? Assets->Icon(Name) : nullptr;
+		bool bReady = Texture && Texture->GetResource();
+#if WITH_EDITOR
+		bReady = bReady && !Texture->IsDefaultTexture();
+#endif
+		if (bReady)
+		{
+			G.Picture(Name, FString(), R, GloamParts::Colour(Part), Alpha);
+			return;
+		}
+		const auto* Page = GloamFieldBook::Find(GloamFieldBook::IdOf(GloamParts::BiomeOf(Part)));
+		if (!Page) { return; }
+		const FLinearColor Tint = WithAlpha(Brass, Alpha);
+		const float Scale = (R.Right - R.Left) * .034f;
+		const FVector2f Mid((R.Left + R.Right) * .5f, (R.Top + R.Bottom) * .5f);
+		for (const auto& Stroke : GloamFieldBook::ReadSign(Page->Sign))
+		{
+			if (Stroke.Points.Num() == 1)
+			{
+				const FVector2f At = Mid + Stroke.Points[0] * Scale;
+				if (Stroke.bDot) { G.Disc(At, FMath::Max(1.5f, Stroke.Radius * Scale), Tint); }
+				else { G.Arc(At, Stroke.Radius * Scale, 0.f, 360.f, Tint, 2.5f); }
+			}
+			for (int32 I = 1; I < Stroke.Points.Num(); ++I)
+			{
+				G.Line(Mid + Stroke.Points[I-1] * Scale, Mid + Stroke.Points[I] * Scale, Tint, 2.5f);
+			}
+		}
+	}
+
+	int32 MaterialNeed(const FGloamHeroSave& Save, const GloamCraft::FPattern& Pattern)
+	{
+		return GloamCraft::Price(Save, Pattern).Parts.FindRef(Pattern.Region);
+	}
+
+	int32 NextStock(const FGloamHeroSave& Save, int32 Here, int32 By, int32 Need)
+	{
+		constexpr int32 Count = GloamAtlasGrid::Regions;
+		for (int32 Steps = 1; Steps <= Count; ++Steps)
+		{
+			const int32 Index = (Here + By * Steps + Count) % Count;
+			if (GloamParts::Have(Save, MaterialAt(Index)) >= Need) { return Index; }
+		}
+		return INDEX_NONE;
+	}
+
+	void TraceMaterial(const TCHAR* What, int32 Index, const FGloamHeroSave& Save)
+	{
+#if !UE_BUILD_SHIPPING
+		FString Tour;
+		if (FParse::Value(FCommandLine::Get(), TEXT("-GloamTour="), Tour))
+		{
+			UE_LOG(LogGloam, Display, TEXT("Atlas materials %s region %d pattern %d stock %d need %d filings %d"),
+				What, Index + 1, MaterialIndex(Wish.Region) + 1, GloamParts::Have(Save, MaterialAt(Index)),
+				MaterialNeed(Save, Wish), Save.Filings);
+		}
+#endif
+	}
 
 	bool IsPack(int32 Id, const FGloamHeroSave& Hero) { return Id >= PackBase && Id < PackBase + FMath::Min(Hero.Pack.Num(), 100); }
 	bool IsWorn(int32 Id) { return Id > WornBase && Id < WornBase + GloamCount<EGloamSlot>(); }
@@ -196,6 +283,8 @@ bool UGloamCraftPage::AtHome() const
 void UGloamCraftPage::Opened()
 {
 	using namespace GloamCraftPageLocal;
+	Material = INDEX_NONE;
+	WarmedMaterials = 0;
 	Tab = OpenOn == ETab::Make && !AtHome() ? ETab::Improve : OpenOn;
 	const UGloamHero* Who = Hero();
 	if (!Who) { return; }
@@ -223,6 +312,7 @@ int32 UGloamCraftPage::IdOf(int32 Where) const
 
 int32 UGloamCraftPage::FirstFocus() const
 {
+	if (Material != INDEX_NONE) { return GloamCraftPageLocal::MaterialBase + Material; }
 	return Tab == GloamCraftPages::ETab::Make ? GloamCraftPageLocal::RowBase : IdOf(Place);
 }
 
@@ -245,6 +335,15 @@ void UGloamCraftPage::Focused(int32 Id, bool bByPad)
 {
 	using namespace GloamCraftPageLocal;
 	const UGloamHero* Who = Hero();
+	if (Material != INDEX_NONE)
+	{
+		if (Id >= MaterialBase && Id < MaterialBase + GloamAtlasGrid::Regions)
+		{
+			Material = Id - MaterialBase;
+			if (Who) { TraceMaterial(TEXT("focus"), Material, Who->Data()); }
+		}
+		return;
+	}
 	if (!bByPad || !Who || Tab != ETab::Improve) { return; }
 	if (IsPack(Id, Who->Data())) { Choose(Id - PackBase); }
 	else if (IsWorn(Id)) { Choose(GloamCraft::WornFrom + Id - WornBase); }
@@ -271,6 +370,15 @@ void UGloamCraftPage::Accept(int32 Id, bool bByPad)
 	using namespace GloamCraftPageLocal;
 	const UGloamHero* Who = Hero();
 	if (!Who) { return; }
+	if (Material != INDEX_NONE)
+	{
+		if (Id >= MaterialBase && Id < MaterialBase + GloamAtlasGrid::Regions)
+		{
+			Material = Id - MaterialBase;
+			CloseMaterials(true);
+		}
+		return;
+	}
 	if (GloamCraftPages::TabAt(Id) != ETab::Count) { Show(GloamCraftPages::TabAt(Id)); return; }
 	if (Tab == ETab::Make)
 	{
@@ -297,7 +405,27 @@ void UGloamCraftPage::Accept(int32 Id, bool bByPad)
 void UGloamCraftPage::Press(EGloamKey Key)
 {
 	using namespace GloamCraftPageLocal;
-	if (Key == EGloamKey::Prev || Key == EGloamKey::Next) { Show(GloamCraftPages::Beside(Tab, Key == EGloamKey::Next ? 1 : -1, AtHome(), Hero() && GloamForge::OpenAt(Hero()->Data(), AtHome()))); }
+	if (Material != INDEX_NONE)
+	{
+		if (Key == EGloamKey::Mark) { SetFocus(MaterialBase + GloamAtlasGrid::TurnPage(Material)); }
+		else if ((Key == EGloamKey::Prev || Key == EGloamKey::Next) && Hero())
+		{
+			const FGloamHeroSave& Save = Hero()->Data();
+			const int32 Next = NextStock(Save, Material, Key == EGloamKey::Prev ? -1 : 1, MaterialNeed(Save, Wish));
+			if (Next == INDEX_NONE) { Deny(TEXT("No stack has enough for that quality.")); }
+			else if (Next == Material) { Say(TEXT("Only this stack has enough."), Teal); }
+			else { SetFocus(MaterialBase + Next); }
+		}
+		return;
+	}
+	if (Key == EGloamKey::Mark && Tab == ETab::Make)
+	{
+		BeforeMaterials = FocusNow();
+		Material = MaterialIndex(Wish.Region);
+		if (Host) { Host->Turned(MaterialBase + Material); }
+		Cue(EGloamCue::PageRustle);
+	}
+	else if (Key == EGloamKey::Prev || Key == EGloamKey::Next) { Show(GloamCraftPages::Beside(Tab, Key == EGloamKey::Next ? 1 : -1, AtHome(), Hero() && GloamForge::OpenAt(Hero()->Data(), AtHome()))); }
 	else if (Key == EGloamKey::Act && Tab == ETab::Make) { Make(); }
 	else if (Key == EGloamKey::Act) { Improve(); }
 }
@@ -309,6 +437,11 @@ bool UGloamCraftPage::Steer(int32 Id, EGloamKey Direction)
 	if (!Who) { return false; }
 	const bool bUpDown = Direction == EGloamKey::Up || Direction == EGloamKey::Down;
 	const int32 By = Direction == EGloamKey::Down || Direction == EGloamKey::Right ? 1 : -1;
+	if (Material != INDEX_NONE)
+	{
+		SetFocus(MaterialBase + GloamAtlasGrid::Step(Material, bUpDown ? 0 : By, bUpDown ? By : 0));
+		return true;
+	}
 	if (Tab == ETab::Make)
 	{
 		// One column: the rows and the button below them. Left and right change the row.
@@ -349,6 +482,7 @@ void UGloamCraftPage::Draw(FGloamGui& G)
 	using namespace GloamCraftPageLocal;
 	GloamHeroParts::Dark(G);
 	const UGloamHero* Who = Hero();
+	if (Who && Material != INDEX_NONE) { DrawMaterials(G, *Who); return; }
 	const bool bHome = AtHome();
 	GloamHeroParts::KeeperHeading(G, EGloamFolk::Bram, TEXT("Tinker's Bench"), bHome);
 	if (!Who) { G.Prompts({ { EGloamKey::Back, TEXT("Back") } }); return; }
@@ -621,7 +755,7 @@ void UGloamCraftPage::DrawChange(FGloamGui& G, const UGloamHero& Who)
 		const auto Verdict = [&](float At, const TCHAR* Name, float Change)
 		{
 			GloamHeroParts::ChangeArrow(G, FVector2f(At + 9.f, Y + 14.f), 8.f, Change);
-			const FString Words = FMath::Abs(Change) < 0.0005f ? FString(Name) : FString::Printf(TEXT("%s %s%.1f%%"), Name, Change > 0.f ? TEXT("+") : TEXT("-"), FMath::Abs(Change) * 100.f);
+			const FString Words = FMath::Abs(Change) < 0.0005f ? FString(Name) : FString(Name) + TEXT(" ") + GloamStyle::SignedPercent(Change, 1);
 			G.Fit(FSlateRect(At + 24.f, Y, At + Room * 0.5f - 6.f, Y + 28.f), Words, 18.f, FMath::Abs(Change) < 0.0005f ? InkDim : Change > 0.f ? Teal : Worse);
 		};
 		Verdict(X, TEXT("Damage"), View.Damage);
@@ -731,7 +865,7 @@ void UGloamCraftPage::RefreshPlan(const FGloamGui& G, const UGloamHero& Who)
 	using namespace GloamCraftPageLocal;
 	const FGloamHeroSave& Save = Who.Data();
 	uint32 Stamp = HashCombine(StampOf(Save), HashCombine(GetTypeHash(Wish.Base), GetTypeHash(Wish.Set)));      // names are only told apart within this run
-	Stamp = HashCombine(Stamp, static_cast<uint32>(GloamIndex(Wish.Rarity) * 10000 + GloamIndex(Wish.Region) * 100 + GloamIndex(Wish.Foe)));
+	Stamp = HashCombine(Stamp, (static_cast<uint32>(Wish.Rarity) << 16) | (static_cast<uint32>(Wish.Region) << 8) | static_cast<uint32>(Wish.Foe));
 	int32 Empty = 0;
 	for (const FGloamItem& Item : Save.Pack) { Empty += Item.IsValid() ? 0 : 1; }
 	Stamp = HashCombine(Stamp, GetTypeHash(Empty)) | 1u;
@@ -769,6 +903,12 @@ void UGloamCraftPage::RefreshPlan(const FGloamGui& G, const UGloamHero& Who)
 void UGloamCraftPage::DrawMake(FGloamGui& G, const UGloamHero& Who)
 {
 	using namespace GloamCraftPageLocal;
+	// Start one icon at a time while the player reads the recipe. Only warm the selected page.
+	if (WarmedMaterials < GloamAtlasGrid::PerPage)
+	{
+		const int32 Page = GloamAtlasGrid::Page(MaterialIndex(Wish.Region));
+		G.HasPicture(GloamParts::Icon(MaterialAt(Page * GloamAtlasGrid::PerPage + WarmedMaterials++)));
+	}
 	RefreshPlan(G, Who);
 	const FGloamHeroSave& Save = Who.Data();
 	const FGloamItemBase* Base = GloamRules::FindBase(Wish.Base);
@@ -875,9 +1015,127 @@ void UGloamCraftPage::DrawMake(FGloamGui& G, const UGloamHero& Who)
 	TArray<FGloamPrompt> List;
 	if (G.Focus == MakeId) { List.Add({ EGloamKey::Accept, TEXT("Make it (hold)"), 0.f, false }); }
 	else { List.Add({ EGloamKey::Accept, TEXT("Next (or left and right)"), 0.f, false }); }
+	List.Add({ EGloamKey::Mark, TEXT("Region materials") });
 	List.Add({ EGloamKey::Act, TEXT("Make it (hold)"), HoldSeconds });
 	List.Add({ EGloamKey::Back, TEXT("Back") });
 	G.Prompts(List);
+}
+
+void UGloamCraftPage::Back()
+{
+	if (Material != INDEX_NONE) { CloseMaterials(false); }
+	else { FGloamPage::Back(); }
+}
+
+void UGloamCraftPage::CloseMaterials(bool bUse)
+{
+	using namespace GloamCraftPageLocal;
+	if (bUse && Wish.Region != MaterialAt(Material))
+	{
+		Wish.Region = MaterialAt(Material);
+		Made.Clear();
+		Fresh = 0.f;
+	}
+	if (Hero()) { TraceMaterial(bUse ? TEXT("choose") : TEXT("cancel"), Material, Hero()->Data()); }
+	Material = INDEX_NONE;
+	const bool bRestore = BeforeMaterials == MakeId || (BeforeMaterials >= RowBase && BeforeMaterials < RowBase + RowCount);
+	if (Host) { Host->Turned(bUse || !bRestore ? RowBase + RowRegion : BeforeMaterials); }
+	Cue(bUse ? EGloamCue::UiAccept : EGloamCue::PageRustle);
+}
+
+void UGloamCraftPage::DrawMaterials(FGloamGui& G, const UGloamHero& Who)
+{
+	using namespace GloamCraftPageLocal;
+	const FGloamHeroSave& Save = Who.Data();
+	const int32 PageNo = GloamAtlasGrid::Page(Material);
+	const int32 First = PageNo * GloamAtlasGrid::PerPage;
+	const int32 Need = MaterialNeed(Save, Wish);
+	int32 Enough = 0;
+	for (int32 I = 0; I < GloamAtlasGrid::Regions; ++I)
+	{
+		if (GloamParts::Have(Save, MaterialAt(I)) >= Need) { ++Enough; }
+	}
+	G.Heading(48.f, 40.f, FString::Printf(TEXT("Region materials     %d / %d"), PageNo + 1, GloamAtlasGrid::Pages));
+	const float Browse = 660.f + G.Badge(660.f, 63.f, G.bPad ? TEXT("D-pad") : TEXT("Arrows")) + 12.f;
+	G.Fit(FSlateRect(Browse, 38.f, 870.f, 88.f), TEXT("Browse"), 18.f, Ink);
+	G.Disc(FVector2f(904.f, 63.f), 6.f, Teal);
+	G.Fit(FSlateRect(922.f, 38.f, 1402.f, 88.f), FString::Printf(TEXT("Enough for %s   (%d needed)"),
+		*GloamRules::RarityName(Wish.Rarity).ToString(), Need), 19.f, Ink);
+	G.Fit(FSlateRect(1412.f, 38.f, 1872.f, 88.f), FString::Printf(TEXT("%d / %d stacks ready"), Enough,
+		GloamAtlasGrid::Regions), 23.f, Amber, EGloamAlign::Right, EGloamFace::Bold);
+
+	// Same order and turns as Orla's Atlas. A thin amber bar marks the ingredient in the current pattern.
+	// The Mooring speaker and two lines of subtitles occupy the lower left, even over a menu.
+	const FSlateRect Sheet(48.f, 112.f, 1236.f, 866.f);
+	G.Plate(Sheet, GloamStyle::Plate, BrassDim, 18.f, CutTL | CutBR);
+	const float Width = (Sheet.Right - Sheet.Left - 36.f) / GloamAtlasGrid::Across;
+	const float Height = (Sheet.Bottom - Sheet.Top - 36.f) / GloamAtlasGrid::RowsPerPage;
+	for (int32 I = First; I < First + GloamAtlasGrid::PerPage; ++I)
+	{
+		const EGloamPart Part = MaterialAt(I);
+		const int32 Have = GloamParts::Have(Save, Part);
+		const float X = Sheet.Left + 18.f + (I % GloamAtlasGrid::Across) * Width;
+		const float Y = Sheet.Top + 18.f + ((I - First) / GloamAtlasGrid::Across) * Height;
+		const FSlateRect R = Grow(Box(X, Y, Width, Height), -6.f);
+		const bool bHere = I == Material;
+		G.Hot(MaterialBase + I, R);
+		G.Plate(R, bHere ? Lit : Raised, bHere ? Amber : BrassDim, 10.f, CutAll);
+		if (Part == Wish.Region) { G.Rect(Box(X + Width * 0.25f, R.Bottom - 5.f, Width * 0.5f, 3.f), Amber); }
+		MaterialPicture(G, Part, Box(X + 32.f, R.Top + 1.f, 71.f, 71.f), Have || bHere ? 1.f : 0.55f);
+		G.Fit(Box(R.Right - 66.f, R.Top + 16.f, 58.f, 34.f), FString::FromInt(Have), 21.f,
+			Have >= Need ? Teal : Have ? Ink : InkDim, EGloamAlign::Right, EGloamFace::Bold);
+		if (Have >= Need) { G.Disc(FVector2f(R.Right - 21.f, R.Top + 66.f), 5.f, Teal); }
+		G.Fit(FSlateRect(R.Left + 6.f, R.Top + 71.f, R.Right - 6.f, R.Bottom - 6.f),
+			GloamParts::Name(Part).ToString(), 17.f, bHere ? Amber : Ink, EGloamAlign::Centre, EGloamFace::Bold);
+		if (bHere) { G.FocusFrame(R); }
+	}
+
+	const EGloamPart Part = MaterialAt(Material);
+	const int32 Have = GloamParts::Have(Save, Part);
+	const EGloamBiome Region = static_cast<EGloamBiome>(Material);
+	const FGloamItemBase* Base = GloamRules::FindBase(Wish.Base);
+	const int32 Level = GloamCraft::MadeLevel(Save);
+	const EGloamStat Sure = GloamCraft::SureStat(Wish.Base, Part, Save.HeroClass);
+	constexpr float X = 1292.f;
+	constexpr float Room = 548.f;
+	G.Plate(FSlateRect(1260.f, Sheet.Top, 1872.f, Sheet.Bottom), GloamStyle::Plate, BrassDim, 18.f, CutTL | CutBR);
+	MaterialPicture(G, Part, Box(X, 141.f, 148.f, 148.f));
+	G.Fit(Box(X + 165.f, 148.f, Room - 165.f, 48.f), GloamParts::Name(Part).ToString(), 27.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+	G.Fit(Box(X + 165.f, 199.f, Room - 165.f, 42.f), GloamRules::BiomeName(Region).ToString(), 22.f, Ink);
+	G.Fit(Box(X + 165.f, 248.f, Room - 165.f, 35.f), FString::Printf(TEXT("Region %02d     %s"), Material + 1,
+		GloamAtlas::Cleared(Save.Below.Seals(), Region) ? TEXT("Seal collected") : TEXT("Seal missing")), 18.f, InkDim);
+	G.Rule(X, 308.f, Room);
+	G.Fit(Box(X, 328.f, Room, 42.f), FString::Printf(TEXT("%d in your bag      %d required"), Have, Need),
+		23.f, Have >= Need ? Teal : Ink, EGloamAlign::Left, EGloamFace::Bold);
+	const FString State = Have < Need ? FString::Printf(TEXT("Gather %d more to use this material."), Need - Have)
+		: FString::Printf(TEXT("After one craft, %d will remain."), Have - Need);
+	G.Fit(Box(X, 372.f, Room, 38.f), State, 19.f, Have < Need ? Coral : Ink);
+	G.Rule(X, 431.f, Room);
+	G.Fit(Box(X, 450.f, Room, 42.f), Base ? Base->Name.ToString() : FString(TEXT("Pattern")), 24.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+	G.Fit(Box(X, 492.f, Room, 38.f), FString::Printf(TEXT("%s   /   Level %d   /   Guaranteed stat"),
+		*GloamRules::RarityName(Wish.Rarity).ToString(), Level), 19.f, Brass);
+	if (Sure != EGloamStat::Count)
+	{
+		FGloamAffix Low;
+		Low.Stat = Sure;
+		Low.Value = GloamRulesInner::AffixAt(Sure, Level, 0.f);
+		FGloamAffix High = Low;
+		High.Value = GloamRulesInner::AffixAt(Sure, Level, 1.f);
+		G.Fit(Box(X, 548.f, Room, 42.f), G.StatWords(Low), 24.f, Teal, EGloamAlign::Left, EGloamFace::Bold);
+		G.Fit(Box(X, 594.f, Room, 42.f), FString(TEXT("up to ")) + G.StatWords(High), 22.f, Ink);
+	}
+	else { G.Fit(Box(X, 548.f, Room, 42.f), TEXT("No fixed stat for this item."), 22.f, Ink); }
+	G.Rule(X, 661.f, Room);
+	G.Fit(Box(X, 680.f, Room, 38.f), TEXT("Where to find it"), 22.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
+	G.Para(X, 730.f, Room, GloamParts::Where(Part).ToString(), 19.f, Ink, 3);
+	// Leave the rightmost 596 pixels to a long weather or reward notification.
+	G.Plate(FSlateRect(840.f, 884.f, 1296.f, 992.f), GloamStyle::Plate, BrassDim, 14.f, CutTL | CutBR);
+	MaterialPicture(G, Wish.Region, Box(854.f, 896.f, 84.f, 84.f));
+	G.Fit(Box(951.f, 894.f, 327.f, 40.f), FString(TEXT("Pattern    ")) + GloamParts::Name(Wish.Region).ToString(),
+		19.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+	G.Fit(Box(951.f, 937.f, 327.f, 40.f), TEXT("Preview uses no materials."), 17.f, Ink);
+	G.Prompts({ { EGloamKey::Accept, TEXT("Use in pattern"), 0.f, false }, { EGloamKey::Prev, TEXT("Previous ready") },
+		{ EGloamKey::Next, TEXT("Next ready") }, { EGloamKey::Mark, TEXT("Turn page") }, { EGloamKey::Back, TEXT("Cancel") } });
 }
 
 void UGloamCraftPage::Make()
@@ -901,6 +1159,45 @@ void UGloamCraftPage::Make()
 }
 
 TSharedPtr<FGloamPage> MakeGloamCraftPage() { return MakeShared<UGloamCraftPage>(); }
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamMaterialShelfTest, "Gloamdelve.Atlas.MaterialShelf",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamMaterialShelfTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamCraftPageLocal;
+	FGloamHeroSave Save;
+	GloamCraft::FPattern Recipe;
+	constexpr int32 Last = GloamAtlasGrid::Regions - 1;
+	for (int32 I = 0; I <= Last; ++I)
+	{
+		const EGloamPart Part = MaterialAt(I);
+		if (GloamParts::GroupOf(Part) != GloamParts::EGroup::Region || MaterialIndex(Part) != I)
+		{
+			AddError(FString::Printf(TEXT("Material missing from cell %d"), I + 1));
+			return false;
+		}
+	}
+	TestTrue(TEXT("Empty bag has no ready choice"), NextStock(Save, Last, 1, 4) == INDEX_NONE && NextStock(Save, 0, -1, 4) == INDEX_NONE);
+	for (const EGloamRarity Quality : { EGloamRarity::Etched, EGloamRarity::Gilded, EGloamRarity::Matched })
+	{
+		Recipe.Rarity = Quality;
+		Recipe.Region = MaterialAt(64);
+		const int32 Need = MaterialNeed(Save, Recipe);
+		TestEqual(TEXT("The picker uses the actual price"), Need, Quality == EGloamRarity::Etched ? 4 : Quality == EGloamRarity::Gilded ? 8 : 14);
+		Save.Parts.Reset();
+		GloamParts::Add(Save, MaterialAt(63), Need - 1);
+		GloamParts::Add(Save, MaterialAt(64), Need);
+		TestTrue(TEXT("Only one ready stack, across the word boundary"), NextStock(Save, 0, 1, Need) == 64 && NextStock(Save, 64, -1, Need) == 64);
+		GloamParts::Add(Save, MaterialAt(0), Need);
+		GloamParts::Add(Save, MaterialAt(Last), Need + 3);
+		TestTrue(TEXT("Both shoulders wrap"), NextStock(Save, Last, 1, Need) == 0 && NextStock(Save, 0, -1, Need) == Last);
+		TestTrue(TEXT("Ready selection skips short stacks both ways"), NextStock(Save, 0, 1, Need) == 64 && NextStock(Save, Last, -1, Need) == 64);
+		TestTrue(TEXT("Preview and jumps spend nothing"), GloamParts::Have(Save, MaterialAt(64)) == Need && GloamParts::Have(Save, MaterialAt(Last)) == Need + 3);
+	}
+	return true;
+}
+#endif
 
 // ---------------------------------------------------------------- Console
 

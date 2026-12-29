@@ -1425,10 +1425,7 @@ void AGloamPlanets::Tick(float DeltaTime)
 			FGloamHit Hit = Plan.Hit;
 			Hit.Origin = Home;
 			Hit.PushSpeed = 60.f;
-			if (Plan.bScorches)
-			{
-				Hit.Element = EGloamElement::Ember;             // Pocket Sun
-			}
+			Hit.bAlsoScorch = Plan.bScorches;
 			if (UGloamFx* Fx = UGloamFx::Get(this))
 			{
 				Fx->Sparks(At + FVector(0.0, 0.0, 95.0), (Spot - Before).GetSafeNormal2D(), 7, Hit.Element);

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="1152" viewBox="0 0 72 72">
+<defs>
+ <linearGradient id="brass" x1="0" y1=".24" x2=".86" y2=".87">
+  <stop stop-color="#fee8b3"/><stop offset=".11" stop-color="#bf945a"/>
+  <stop offset=".26" stop-color="#74553b"/><stop offset=".43" stop-color="#e9c888"/>
+  <stop offset=".52" stop-color="#fff1bf"/><stop offset=".58" stop-color="#c1965c"/>
+  <stop offset=".71" stop-color="#7f5d36"/><stop offset=".9" stop-color="#a57942"/>
+  <stop offset="1" stop-color="#eac076"/>
+ </linearGradient>
+ <radialGradient id="enamel" fx=".36" fy=".26" r=".65">
+  <stop stop-color="#385052" stop-opacity=".75"/>
+  <stop offset=".5" stop-color="#152328" stop-opacity=".87"/>
+  <stop offset=".91" stop-color="#091013"/><stop offset="1" stop-color="#081013"/>
+ </radialGradient>
+ <linearGradient id="shine" x1=".22" y1="0" x2=".34" y2="1">
+  <stop stop-color="#fff4d3" stop-opacity=".35"/>
+  <stop offset=".22" stop-color="#90e5ff" stop-opacity=".09"/>
+  <stop offset="1" stop-color="#cceaff" stop-opacity="0"/>
+ </linearGradient>
+ <radialGradient id="stud" cx=".3" cy=".24" r=".65">
+  <stop stop-color="#fffce1"/><stop offset=".4" stop-color="#eabc76"/>
+  <stop offset=".86" stop-color="#81542b"/><stop offset="1" stop-color="#492910"/>
+ </radialGradient>
+</defs>
+<path d="M12.5 1.75H70.25V59.5L59.5 70.25H1.75V12.5Z" fill="url(#enamel)" stroke="#17100a" stroke-width="1.4"/>
+<path d="M13 2.25H69.75V59L59 69.75H2.25V13Z" stroke="url(#brass)" stroke-width="2.5" fill="none"/>
+<path d="M14 4H68V58L58 68H4V14Z" stroke="#372318" fill="none" stroke-width="1"/>
+<path d="M14.5 5H67V57.5L57.5 67H5V14.5Z" stroke="url(#brass)" stroke-width=".7" opacity=".7" fill="none"/>
+<path d="M14.5 5.7H66V21Q40 18 5.7 40V14.5Z" fill="url(#shine)"/>
+<path d="M3.5 23V14L14 3.5H24L16 6 6 16Z M68.5 49V58L58 68.5H48L56 66 66 56Z" fill="url(#brass)" stroke="#4b3016" stroke-width=".6"/>
+<path d="M5 57L8 64 15 67H5Z M57 5L64 8 67 15V5Z" fill="url(#brass)" stroke="#6f4f33" stroke-width=".75"/>
+<path d="M2 30V19M28 2H42M70 44V53M51 70H57M3 12L12 3" stroke="#fff5cd" opacity=".8" stroke-width=".9" fill="none"/>
+<circle cx="5.2" cy="66.8" r="2.5" stroke="#322214" stroke-width=".6" fill="url(#stud)"/>
+<circle cx="66.8" cy="5.2" r="2.5" stroke="#322214" stroke-width=".6" fill="url(#stud)"/>
+</svg>

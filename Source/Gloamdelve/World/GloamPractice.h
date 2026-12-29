@@ -83,17 +83,25 @@ public:
 	int32 DummyFloor() const { return Floor; }
 	void SetDummyFloor(int32 Wanted);
 	bool Strikes() const { return bStrikes; }
-	void SetStrikes(bool bWanted) { bStrikes = bWanted; }
+	void SetStrikes(bool bWanted) { bStrikes = bWanted; SyncTargets(); }
 	int32 Build() const { return Meter.Build(); }
 	void SetBuild(int32 Which);                             // sets the present one aside and puts on the other; a new one begins as a copy
 	bool HasBuild(int32 Which) const { return Builds[Which].IsValid() || Which == Meter.Build(); }
 	bool MayGrow() const;
-	void Grow();                                            // level 40 with all its points
+	void Grow();                                            // next practice milestone with its earned points
+	int32 NextLevel() const;
 	bool TakeBack();                                        // all points of the build
 
 	const GloamPracticeCore::FMeter& Counts() const { return Meter; }
 	FString Report() const;                                 // for the console and the machine test
-	void Clear() { Meter.Clear(); }
+	void Clear()
+	{
+		// Clearing the board must not re-label a borrowed B or C as build A.
+		const int32 Which = Meter.Build();
+		Meter.Clear();
+		Meter.SetBuild(Which);
+		SyncTargets();
+	}
 
 	// ---- Hooks
 	static void DummyHurt(AGloamDummy& Who, float Amount, float Wasted, const FGloamHit& Hit, bool bEnds);
@@ -104,6 +112,7 @@ public:
 
 private:
 	void Put(int32 Which);
+	void SyncTargets() { Meter.SetTargets({Floor, CrowdSize(), Condition, bStrikes}); }
 
 	bool bOn = false;
 	bool bBack = false;

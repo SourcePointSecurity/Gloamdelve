@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Bestiary · Gloamdelve</title>
+<style>
+:root{--sea:#84d9c5;--gold:#ebc78b;--ink:#f6f0e3;--muted:#afc1bc;--line:#354946;--dark:#0c1619;--pane:#122226;--shade:#192e30}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif;background:radial-gradient(ellipse at 8% 0%,#214040,transparent 53%),var(--dark)}
+h1,h2,h3,p,blockquote{margin:0}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:#102024;padding:.55rem .8rem;min-height:42px}
+button,select{cursor:pointer}
+button:hover,a:hover{color:var(--gold);border-color:var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{color:var(--sea);border-color:var(--sea);background:#193735}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+a{color:var(--sea);text-underline-offset:4px}
+small,.sub{color:var(--muted);font-size:.88rem}
+[hidden]{display:none!important}
+#book{max-width:1580px;margin:auto;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 clamp(14px,2.2vw,36px)}
+header,footer,nav,.flex,.heading,.tools,.labels,.stepper{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:17px 0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(26px,2.3vw,40px)}
+.eyebrow,h3{letter-spacing:.14em;font-size:.74rem;font-weight:700;text-transform:uppercase;color:var(--gold)}
+nav{gap:18px;flex-wrap:wrap}#pad{font-size:.9rem;padding:5px 10px;min-height:34px}
+nav a{font-size:.95rem;text-decoration:none}
+main{display:grid;grid-template-columns:clamp(330px,30%,434px) minmax(0,1fr);gap:18px;min-height:0}
+aside,article,dialog{border:1px solid var(--line);border-radius:12px;background:var(--pane);box-shadow:0 12px 30px #0002;overflow:hidden}
+aside{display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;min-height:0}
+.tools,.labels{gap:5px;padding:14px 12px 0}
+.tools button,.labels button{padding:.4rem .23rem;flex:1;white-space:nowrap;font-size:.88rem;font-weight:600}
+.tools button.active{background:var(--gold);color:#152528;border-color:var(--gold)}
+.filters{display:grid;gap:9px;margin:12px 12px 0}
+.search{display:grid;grid-template-columns:1fr auto;gap:6px}
+input,select{width:100%;min-width:0;font-size:.94rem;background:#0b181b}
+input::placeholder{color:var(--muted)}
+.labels{padding-top:8px}
+.labels button{background:none;border-color:transparent;color:var(--muted);font-size:.84rem;min-height:36px}
+.labels button[aria-pressed=true]{border-color:var(--line);background:var(--shade);color:var(--sea)}
+#status{display:flex;justify-content:space-between;align-items:center;padding:9px 16px 7px;min-height:41px}
+#clear{color:var(--gold);padding:0;background:none;border:none;min-height:auto;font-size:.85rem}
+#list,#entry{overflow-y:auto;scrollbar-color:#51716b transparent;scrollbar-width:thin}
+#list{padding:3px 9px 9px;scroll-padding:6px}
+.row{display:flex;align-items:center;width:100%;text-align:left;gap:12px;padding:10px;min-height:69px;border:1px solid transparent;border-bottom-color:#284044;border-radius:5px;background:none}
+.row span{flex:1;font-weight:600;font-size:1rem}
+.row small{display:block;font-weight:400;font-size:.82rem;margin-top:1px}
+.row[aria-current=true]{background:linear-gradient(90deg,#214948,#192f31);border-color:#457e70;box-shadow:inset 3px 0 var(--sea)}
+.row svg{width:42px;height:42px;flex:none;color:var(--muted)}
+.row[aria-current=true] svg,.row:hover svg{color:var(--gold)}
+.row b{color:var(--gold)}
+.stepper{padding:9px 14px;justify-content:space-between;border-top:1px solid var(--line)}
+.stepper button{padding:4px 12px;min-height:36px;font-size:.85rem}
+#entry{position:relative}
+.cover{position:relative;min-height:184px;display:flex;align-items:center;gap:clamp(12px,2.5vw,42px);padding:23px clamp(18px,3vw,45px);border-bottom:1px solid #6d6246;background:#0c1719;isolation:isolate}
+.scene{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2;opacity:.65}
+.cover:after{content:"";background:linear-gradient(95deg,#0c191ccb 10%,#071316ed 52%,#0813159c);position:absolute;inset:0;z-index:-1}
+.seal{color:var(--gold);width:clamp(122px,11.5vw,188px);aspect-ratio:1;border:1px solid #e0bc7299;border-radius:50%;flex:none;padding:12px;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#21413f,#0c1a1ddb 70%);box-shadow:0 0 0 5px #12211f70,inset 0 0 30px #0008}
+.seal:after{position:absolute;inset:5px;border:1px dashed #d2b27585;content:"";border-radius:50%}
+.seal svg{width:90%;filter:drop-shadow(0 3px 7px #d4ac5844)}
+h2{font-size:clamp(32px,3.5vw,59px);margin:7px 0}
+.place{color:#d5e6de;font-size:.98rem}
+.place a{display:inline-block;margin:2px 14px 0 0}
+.details{padding:clamp(16px,2vw,34px);display:grid;gap:19px}
+.details p{max-width:74ch}
+.heading{justify-content:space-between;gap:10px}
+#pin{white-space:nowrap;color:var(--gold)}
+#pin[aria-pressed=true]{color:var(--sea)}
+.intro{font:clamp(18px,1.45vw,23px)/1.5 Georgia,serif;color:#e5e9e1}
+#reveal{font-weight:650;min-height:49px}
+#reveal:not([aria-pressed=true]){color:#10201f;background:var(--gold);border-color:var(--gold)}
+#reveal:hover{box-shadow:0 0 0 2px var(--gold)}
+#reveal kbd{color:inherit;border-color:currentColor}
+#answers{display:grid;gap:16px}
+.answer{background:#183734;border-left:3px solid var(--sea);padding:16px 20px;color:#e5f8ed;border-radius:0 6px 6px 0}
+.answer h3{color:var(--sea)}
+h3{margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px}
+.box{padding:16px 18px;border-radius:7px;border:1px solid var(--line);background:#0e1c1f}
+.box p+p{margin-top:7px}
+strong{color:var(--gold);font-weight:600}
+.pair{display:flex;align-items:center;gap:15px}
+.pair img{width:76px;height:76px;object-fit:contain;flex:none}
+.pair span{display:block}
+.guard{text-align:left;color:var(--sea);text-decoration:underline;text-underline-offset:4px;min-height:0;padding:2px;background:none;border:none}
+blockquote{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding:15px 0 4px;font:italic 17px/1.5 Georgia,serif;color:#c3cfc8}
+blockquote img{width:69px;height:69px;object-fit:contain;flex:none}
+blockquote small{font:600 .8rem "Segoe UI",sans-serif;color:var(--gold);display:block;margin-top:5px}
+summary{cursor:pointer;color:var(--sea);padding:7px 0}
+dl{display:grid;gap:10px;grid-template-columns:auto 1fr}dt{color:var(--gold)}dd{margin:0}
+footer{padding:16px 0;justify-content:center;flex-wrap:wrap;font-size:.84rem;color:var(--muted);gap:8px 23px}
+kbd{display:inline-block;min-width:22px;line-height:20px;text-align:center;margin-right:5px;padding:1px 5px;border:1px solid #64847e;color:var(--sea);font:600 .8rem/1.5 "Segoe UI",sans-serif;border-radius:5px}
+.empty{padding:28px 16px;color:var(--muted)}
+dialog{max-width:min(92vw,600px);width:100%;padding:24px;color:var(--ink);overflow:auto}
+dialog::backdrop{background:#031012da}
+#letters{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+#letters button.focus{background:var(--gold);color:#0d171a}
+#query{overflow-wrap:anywhere;font-size:1.4rem;margin:14px 0;color:var(--sea);min-height:2rem}
+#padstatus{font-size:.79rem;color:var(--muted)}
+@media(min-width:841px) and (max-height:740px){header,footer{padding:8px 0}.tools,.labels{padding-top:6px}.filters{gap:4px;margin-top:6px}.row{min-height:54px;padding:6px}.cover{min-height:145px;padding:14px 22px}.seal{width:116px}.details{gap:11px;padding:15px 20px}h1{font-size:26px}}
+@media(max-width:840px),(max-height:530px){#book{display:block;height:auto}header{flex-wrap:wrap;gap:8px}nav{gap:15px;flex-wrap:wrap}main{grid-template-columns:1fr;gap:13px}aside{grid-template-rows:auto auto auto auto minmax(87px,24vh) auto}.row{padding:5px 8px;min-height:54px}.row svg{width:36px}.cover{padding:18px;min-height:140px}.seal{width:92px;padding:8px}.filters{display:flex;flex-wrap:wrap}.filters>*{flex:1 1 200px}.details{gap:12px}.stepper{padding:6px 12px}#entry{overflow:visible}#padstatus{display:none}footer{gap:8px 12px}}
+@media(max-width:480px){#book{padding:0 8px}.cover{padding:14px}.seal{width:74px}h2{font-size:27px}.eyebrow{font-size:.67rem}.labels button{font-size:.78rem}#pin{font-size:.87rem}.intro{font-size:18px}.place{font-size:.88rem}.filters{gap:5px}.tools{padding-top:10px}dl{display:block}dd{margin:0 0 10px}}
+</style>
+</head>
+<body>
+<div id="book">
+<header><div><div class="eyebrow">Gloamdelve &nbsp; / &nbsp; Field notes</div><h1>The Bestiary</h1></div>
+<nav><div class="flex"><button id="pad" aria-pressed="false">Use Xbox</button><span id="padstatus" role="status"></span></div><a href="ATLAS.html">Region atlas</a><a href="FIELD_GUIDE.html">Field guide</a><a href="HOW%20TO%20PLAY.html">How to play</a></nav></header>
+<main>
+<aside aria-label="Creature index">
+<div class="tools" id="tabs"></div>
+<div class="filters">
+<div class="search"><input type="search" id="find" aria-label="Search by name or region" placeholder="Find a name or region" autocomplete="off" maxlength="64"><button id="type" aria-label="On-screen keyboard" title="On-screen keyboard">⌨</button></div>
+<select aria-label="Region" id="region"><option value="">All regions</option></select>
+</div>
+<div id="roles" class="labels"></div>
+<div id="status"><small id="count" role="status"></small><button id="clear">Reset filters</button></div>
+<div id="list" aria-label="Matches"></div>
+<div class="stepper"><button id="prev">‹ Back</button><small id="number"></small><button id="next">Next ›</button></div>
+</aside>
+<article id="entry" tabindex="0" aria-label="Selected encounter">
+<div id="none" class="empty" hidden></div>
+<div id="sheet">
+<div class="cover"><img id="scene" class="scene" alt=""><div id="seal" class="seal"></div>
+<div><div class="eyebrow" id="kind"></div><h2 id="name" aria-live="polite"></h2><div class="place" id="places"></div></div></div>
+<div class="details">
+<div class="heading"><h3>What to watch for</h3><button id="pin"></button></div>
+<p class="intro" id="observation"></p>
+<button id="reveal" aria-controls="answers"></button>
+<div class="sub" id="safe">Counters, loot and later phases stay hidden until you reveal them.</div>
+<div id="answers" hidden></div>
+</div></div>
+</article></main>
+<footer id="help"></footer>
+</div>
+<dialog id="keyboard" aria-label="On-screen search">
+<div class="heading"><h3>Find a creature</h3><button id="cancel">Cancel</button></div>
+<div id="query"></div><div id="letters"></div>
+<div class="flex"><button id="space">Space</button><button id="erase">Delete</button><button id="apply">Search</button></div>
+<p class="sub" style="margin-top:14px">D-pad to move · A to type · X to delete · Y to search · B to cancel</p>
+</dialog>
+<noscript>Turn on JavaScript to browse the offline bestiary.</noscript>
+<script type="application/json" id="source">@@DATA@@</script>
+<script type="application/json" id="art">@@ART@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {entries,regions,moods}=JSON.parse(el('source').textContent),art=JSON.parse(el('art').textContent);
+const byId=new Map(entries.map(c=>[c.id,c]));
+const key="gloamdelve.hunt.v2";
+let pins=new Set(),stored=true;
+try{pins=new Set(JSON.parse(localStorage.getItem(key)||"[]").filter(x=>byId.has(x)))}catch{stored=false}
+const labels=["Monsters","Bosses","Pinned"],types=[["All","Regular","Support","Heavy"],["All","Original","First visit","Return visit"],["All","Monsters","Bosses"]];
+const decks=[entries.filter(x=>!x.boss),entries.filter(x=>x.boss),[]];
+const names=Object.keys(regions),turns=names.slice(0,11).filter(z=>z!=="Town"&&z!=="Maw");
+const normal=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+const clean=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const start=byId.get(location.hash.slice(1));
+let tab=start&&start.boss?1:0,role=0,index=0,visible=[],open=false,usingPad=false;
+const small=()=>matchMedia("(max-width:840px),(max-height:530px)").matches;
+function picture(c){
+  return '<svg viewBox="-13 -13 26 26" fill="none" stroke="currentColor" stroke-width=".55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+
+    c.emblem.map(([mark,...p])=>mark==="l"?'<polyline points="'+p.join(" ")+'"/>':
+      '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="'+(mark==="d"?"currentColor":"none")+'"/>').join("")+'</svg>';
+}
+function groups(){
+  decks[2]=entries.filter(c=>pins.has(c.id));
+  el("tabs").innerHTML=labels.map((label,n)=>'<button data-tab="'+n+'" aria-pressed="'+(n===tab)+'" class="'+(n===tab?"active":"")+'">'+label+' '+decks[n].length+'</button>').join("");
+  el('roles').innerHTML=types[tab].map((t,n)=>'<button data-role="'+n+'" aria-pressed="'+(n===role)+'">'+t+'</button>').join("");
+}
+function options(c){return c.regions.length?c.regions:c.boss?turns:names}
+function fits(c,query,zone){
+  const flag=types[tab][role];
+  if(role && (tab===2?(c.boss?2:1)!==role:flag==="Heavy"?!c.heavy:c.role!==flag))return false;
+  if(zone&&!options(c).includes(zone))return false;
+  if(!query)return true;
+  let search=[c.name,c.role,...c.regions.map(k=>regions[k])];
+  if(open)search.push(c.part,c.signature||"",c.element||"",c.weapon?.strong||"",c.weapon?.hide||"");
+  return search.some(term=>normal(term).includes(query));
+}
+function render(prefer){
+  groups();
+  visible=decks[tab].filter(c=>fits(c,normal(el('find').value),el('region').value));
+  index=Math.max(0,visible.findIndex(c=>c.id===prefer));
+  el('list').innerHTML=visible.map((c,i)=>'<button class="row" data-i="'+i+'">'+picture(c)+'<span>'+clean(c.name)+'<small>'+sub(c)+'</small></span>'+(pins.has(c.id)?'<b aria-label="Pinned">★</b>':'')+'</button>').join("");
+  el('count').textContent=visible.length+" of "+decks[tab].length+" "+(tab===2?"pinned":labels[tab].toLowerCase());
+  el('none').textContent=tab===2&&!pins.size?"Pin an encounter with X or the star on its page. Your list stays on this device.":"No matches here. Try a different tab or reset your filters.";
+  el('none').hidden=!!visible.length;
+  el('sheet').hidden=!visible.length;
+  el('clear').hidden=!el('find').value&&!role&&!el('region').value;
+  el('next').disabled=el('prev').disabled=visible.length<2;
+  select(index);
+}
+function sub(c){
+  const where=c.regions.length?regions[c.regions[0]]:c.boss?"Rotating":"Widespread";
+  return clean(c.role+" · "+where);
+}
+function select(n,focus=false){
+  index=visible.length?(n+visible.length)%visible.length:0;
+  el('number').textContent=visible.length?(index+1)+" / "+visible.length:"0 / 0";
+  const c=visible[index]; if(!c)return;
+  const list=el('list');
+  for(let i=0;i<list.children.length;i++){
+    const row=list.children[i];row.setAttribute("aria-current",i===index);row.tabIndex=i===index?0:-1;
+  }
+  const row=list.children[index];
+  if(!row)return;
+  const top=row.offsetTop-list.offsetTop;
+  if(top<list.scrollTop)list.scrollTop=top;
+  else if(top+row.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=top+row.offsetHeight-list.clientHeight;
+  el("entry").scrollTop=0;
+  el("scene").src=art[el("region").value||c.regions[0]||names[0]];
+  el("seal").innerHTML=picture(c);
+  el("kind").textContent=c.boss?"Boss · "+c.role+" · "+c.element:
+    c.role+(c.heavy&&c.role!=="Heavy"?" · Heavy":"")+" · Packs from floor "+c.floor;
+  el("name").textContent=c.name;
+  el("places").innerHTML=c.regions.length?c.regions.map(k=>'<a href="ATLAS.html#'+k+'">'+clean(regions[k])+'</a>').join(""):c.boss?"Rotating encounter · Check the chart before choosing your road.":"Widespread · Can join packs across the chart.";
+  el('observation').textContent=(!open&&c.id==="TheDream")?"Some clues here reveal the journey’s ending. Open the tactics when ready.":c.observation;
+  el('pin').setAttribute("aria-pressed",pins.has(c.id));
+  el('pin').textContent=(pins.has(c.id)?"★ Pinned":"☆ Pin")+(stored?"":" · Session");
+  el('reveal').innerHTML='<kbd>A</kbd>'+(open?"Hide tactics and loot":"Reveal tactics and loot");
+  el('reveal').setAttribute('aria-pressed',open);
+  el('find').placeholder=open?"Name, region, move or loot":"Find a name or region";
+  el('safe').hidden=open;
+  el('answers').hidden=!open;
+  el('answers').innerHTML=open?answers(c):"";
+  if(focus&&small())el('entry').scrollIntoView({block:"start"});
+}
+function box(title,content){
+  return '<div class="box"><h3>'+title+'</h3>'+content+'</div>';
+}
+function answers(c){
+  const a=clean,guard=byId.get(c.guard),w=c.weapon;
+  let s='<div class="answer"><h3>'+a(c.signature||"Counterplay")+'</h3>';
+  if(c.tell)s+='<p><strong>'+a(c.tell)+'</strong></p>';
+  s+='<p>'+a(c.counter)+'</p></div>';
+  if(w)s+=box("Weapon match",'<p>'+w.hide+(w.hide==="Hard"?" shell":" hide")+' · <strong>'+w.strong+' +15%</strong> · '+w.weak+' −10% on direct basic attacks</p>');
+  if(c.opening){
+    s+='<div class="grid">'+box("Gold opening",'<p><strong>+30% for '+c.opening+' s</strong></p><p>After the signature, strike while the boss shows Exposed.</p>')+
+      box("Possible guard",'<button class="guard" data-guard="'+guard.id+'">'+a(guard.name)+' ↗</button><p>'+a(guard.counter)+'</p>')+'</div>';
+  }
+  if(c.boss){
+    s+=box("The three phases",'<p>Watch for a new attack order at <strong>66% and 33% health</strong>. With Short of temper the changes come at 85% and 55%.</p>'+
+      '<p class="sub">'+(c.signature?"The signature is always in the draw. ":"")+'Each fight draws '+c.drawn+' of these '+c.moves.length+' moves. Range can change their order.</p><p>'+a(c.moves.join(" · "))+'</p>'+
+      '<details><summary>Read the eight possible boss moods</summary><dl>'+moods.map(([m,t])=>'<dt>'+a(m)+'</dt><dd>'+a(t)+'</dd>').join("")+'</dl></details>');
+  }else if(c.patterns){
+    s+='<div class="grid">'+c.patterns.map(p=>{
+      const extra={Mend:"Can heal allies",Haste:"Can quicken allies",Sidestep:"Moves sideways",Withdraw:"Pulls back",Return:"Watch the return",Pool:"Leaves a pool",Brace:"Get around its front during windup"};
+      const gap=p.follow==="Brace"?1.75:["Roll","Open"].includes(p.follow)?1.46:0;
+      return box(a(p.name),'<p>'+p.element+' · '+p.shape+'</p>'+(extra[p.follow]?'<p>'+extra[p.follow]+'.</p>':'')+
+        (gap?'<p><strong>+36% damage for '+gap+' s</strong> when it opens.</p>':''));
+    }).join("")+'</div>';
+  }
+  s+='<div class="box pair"><img alt="" src="'+art["T_Icon_Part_"+c.token]+'"><div><h3>'+(c.boss?'Museum token':'Possible material')+'</h3><strong>'+a(c.part)+'</strong>'+
+    (c.boss?'<span class="sub">Display the token at the stage two Museum.</span>':'')+'</div></div>';
+  return s+'<blockquote><img alt="" src="'+art["T_Talk_"+c.author]+'"><div>“'+a(c.quote)+'”<small>'+a(c.author)+' · Field Book</small></div></blockquote>';
+}
+function reset(){el('region').value="";el('find').value="";role=0}
+function change(n){tab=(n+3)%3;role=0;render()}
+function toggle(){
+  if(!visible.length)return;
+  open=!open;
+  if(!open&&el("find").value&&!fits(visible[index],normal(el("find").value),el("region").value))el("find").value="";
+  render(visible[index].id);
+  if(open)el('reveal').scrollIntoView({block:"nearest"});
+}
+function pin(){
+  const id=visible[index]?.id;if(!id)return;
+  if(pins.has(id))pins.delete(id);else pins.add(id);
+  try{localStorage.setItem(key,JSON.stringify([...pins]))}catch{stored=false}
+  const at=index;
+  render(id);
+  if(tab===2&&!pins.has(id)&&visible.length)select(Math.min(at,visible.length-1));
+}
+const dialog=el("keyboard"),chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+let pos=0,typed="";
+function keys(){
+  el("query").textContent=typed||"Type a name";
+  el("letters").innerHTML=Array.from(chars,(s,i)=>'<button class="'+(pos===i?"focus":"")+'" data-key="'+i+'">'+s+'</button>').join("");
+}
+function search(){typed=el("find").value;pos=0;keys();dialog.showModal()}
+function action(cmd){
+  if(dialog.open){
+    if(cmd==="Y"){dialog.close();el("find").value=typed;render();return}
+    if(cmd==="B"){dialog.close();return}
+    if(cmd==="A"&&typed.length<64)typed+=chars[pos];
+    if(cmd==="X")typed=typed.slice(0,-1);
+    pos=(pos+({Up:-6,Down:6,Left:-1,Right:1}[cmd]||0)+36)%36;
+    keys();return;
+  }
+  const active=visible[index]?.id;
+  switch(cmd){
+    case "Up":case "Down":select(index+(cmd==="Up"?-1:1),true);break;
+    case "Left":case "Right":{const l=types[tab].length;role=(role+(cmd==="Left"?-1:1)+l)%l;render(active);break}
+    case "Prev":case "Next":change(tab+(cmd==="Prev"?-1:1));break;
+    case "Skip":case "Rewind":select(Math.min(Math.max(0,index+(cmd==="Skip"?8:-8)),visible.length-1),true);break;
+    case "X":pin();break;
+    case "Y":search();break;
+    case "A":toggle();break;
+    case "B":if(open&&visible.length)toggle();else{reset();open=false;render(active)}break;
+  }
+}
+document.addEventListener("click",event=>{
+  const target=event.target.closest("button");if(!target)return;
+  const d=target.dataset;
+  if("i" in d)select(+d.i,true);
+  if("tab" in d)change(+d.tab);
+  if("role" in d){role=+d.role;render()}
+  if("guard" in d){reset();tab=0;render(d.guard)}
+  if("key" in d){pos=+d.key;action("A")}
+});
+for(const [id,cmd] of Object.entries({prev:"Up",next:"Down",type:"Y",cancel:"B",apply:"Y",erase:"X",pin:"X",reveal:"A"}))el(id).onclick=()=>action(cmd);
+el("space").onclick=()=>{if(typed.length<64)typed+=" ";keys()};
+el("clear").onclick=()=>{reset();render()};
+el('find').oninput=()=>render();
+el('region').onchange=()=>render();
+function help(pad){
+  usingPad=pad;
+
+  const map=pad?[["↑ ↓","Choose"],["← →","Filter"],["LB RB","Tabs"],["LT RT","Jump"],["A","Tactics"],["X","Pin"],["Y","Search"],["B","Back"],["RS","Scroll"]]:
+    [["↑ ↓","Choose"],["← →","Filter"],["Q E","Tabs"],["PgUp PgDn","Jump"],["A","Tactics"],["X","Pin"],["/","Search"],["Esc","Back"]];
+  el("help").innerHTML=map.map(([k,t])=>'<span><kbd>'+k+'</kbd>'+t+'</span>').join("");
+}
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(usingPad)help(false);
+  const k=e.key.toLowerCase();
+  if(dialog.open){
+    if(k==="escape")return;
+    if(k.length===1&&/^[a-z0-9 ]$/.test(k)){typed=(typed+k).slice(0,64);keys();e.preventDefault();return}
+  }else if(e.target===el("find")||e.target===el("region")){
+    if(k==="escape"||k==="enter"){if(k==="escape"&&e.target===el("find")){e.target.value="";render()}e.target.blur();e.preventDefault()}return;
+  }else if(k==="/"){el("find").focus();el("find").select();e.preventDefault();return}
+  const cmd={arrowup:"Up",arrowdown:"Down",arrowleft:"Left",arrowright:"Right",pageup:"Rewind",pagedown:"Skip",q:"Prev",e:"Next",a:"A",x:"X",y:"Y",escape:"B",backspace:"X",enter:"Y"}[k];
+  if(!cmd||(!dialog.open&&["enter","backspace"].includes(k)))return;
+  e.preventDefault();
+  if(!e.repeat||cmd.length>1)action(cmd);
+});
+const controls={0:"A",1:"B",2:"X",3:"Y",4:"Prev",5:"Next",6:"Rewind",7:"Skip",12:"Up",13:"Down",14:"Left",15:"Right"};
+let held={},stamp=0,enabled=false,scheduled;
+function stop(reason=""){
+  enabled=false;held={};if(scheduled)cancelAnimationFrame(scheduled);
+  el("padstatus").textContent=reason;
+  el("pad").textContent=reason||"Use Xbox";
+  el("pad").disabled=!!reason;
+  el("pad").setAttribute("aria-pressed",false);
+  help(false);
+}
+el("pad").onclick=()=>{
+  if(enabled){stop();return}
+  enabled=true;
+  el("pad").textContent="Xbox off";
+  el("pad").setAttribute("aria-pressed",true);
+  scheduled=requestAnimationFrame(poll);
+};
+function poll(time){
+  let pad;
+  try{pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p&&p.mapping==="standard"&&p.connected!==false)}catch{stop("Xbox unavailable");return}
+  const state=pad?"Xbox connected":"Press a pad button";
+  if(el("padstatus").textContent!==state)el("padstatus").textContent=state;
+  if(document.hidden||!pad){held={};if(!pad&&usingPad)help(false)}
+  else{
+    const frames=Math.max(0,Math.min(50,time-stamp));
+    const now=new Set();
+    for(const [n,cmd] of Object.entries(controls))if(pad.buttons[n]?.pressed||pad.buttons[n]?.value>.6)now.add(cmd);
+    if(Math.abs(pad.axes[1])>.6)now.add(pad.axes[1]<0?"Up":"Down");
+    else if(Math.abs(pad.axes[0])>.6)now.add(pad.axes[0]<0?"Left":"Right");
+    for(const c in held)if(!now.has(c))delete held[c];
+    for(const c of now){
+      if(held[c]===undefined||(c.length>1&&time>=held[c])){
+        if(!usingPad)help(true);
+        if(!dialog.open)document.activeElement?.blur();
+        action(c);
+        held[c]=time+(held[c]===undefined?390:150);
+      }
+    }
+    const y=pad.axes[3]||0;
+    if(Math.abs(y)>.21&&!dialog.open)(small()?window:el('entry')).scrollBy(0,y*frames*.95);
+  }
+  stamp=time;if(enabled)scheduled=requestAnimationFrame(poll);
+}
+for(const code of [...names].sort((a,b)=>regions[a].localeCompare(regions[b],"en")))el('region').add(new Option(regions[code],code));
+help(false);render(start?.id);
+if(!navigator.getGamepads)stop("Xbox unavailable");
+</script>
+</body>
+</html>

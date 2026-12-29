@@ -17,6 +17,20 @@ namespace GloamPracticePageLocal
 	constexpr int32 DoorCount = UE_ARRAY_COUNT(Doors);
 	const TCHAR* const Letters[] = { TEXT("A"), TEXT("B"), TEXT("C") };
 
+	// Opening the desk pauses the world, including the idle timer which
+	// finalizes a run. Let the latest damage be inspected immediately.
+	int32 CurrentRows(const GloamPracticeCore::FMeter& Meter)
+	{
+		return Meter.IsRunning() && Meter.Run().Sum > 0.0 ? 1 : 0;
+	}
+
+	const GloamPracticeCore::FRun& AtRow(const GloamPracticeCore::FMeter& Meter, int32 Row)
+	{
+		const int32 Live = CurrentRows(Meter);
+		const int32 Index = Row >= 0 && Row < Meter.NumKept() + Live ? Row : 0;
+		return Index < Live ? Meter.Run() : Meter.Kept(Index - Live);
+	}
+
 	FString SkillName(int32 Skill)
 	{
 		return Skill == 0 ? FString(TEXT("Fire, friends and others")) : GloamRules::Spell(static_cast<EGloamSpell>(Skill)).Name.ToString();
@@ -38,11 +52,14 @@ void FGloamPracticePage::Turn(int32 Row, int32 By)
 	case FloorRow: Practice->SetDummyFloor(Practice->DummyFloor() + By); break;
 	case StrikeRow: Practice->SetStrikes(!Practice->Strikes()); break;
 	case GrowRow:
+	{
 		if (!Practice->MayGrow()) { Deny(TEXT("This hero is grown already.")); return; }
+		const int32 Goal = Practice->NextLevel();
 		Practice->Grow();
 		Cue(EGloamCue::MasteryGained);
-		Say(TEXT("Lent to you until you row home: all points of level 40"), GloamStyle::Amber);
+		Say(FString::Printf(TEXT("Level %d until you row home. Spend the new points in your build."), Goal), GloamStyle::Amber);
 		return;
+	}
 	default:
 		if (!Practice->TakeBack()) { Deny(TEXT("Nothing is spent yet.")); return; }
 		Cue(EGloamCue::UiAccept);
@@ -75,7 +92,13 @@ void FGloamPracticePage::Press(EGloamKey Key)
 {
 	UGloamPractice* Practice = UGloamPractice::Get(Host);
 	if (!Practice || !Practice->IsOn()) { return; }
-	if (Key == EGloamKey::Mark) { Practice->Clear(); Cue(EGloamCue::PageRustle); }
+	if (Key == EGloamKey::Act && FocusNow() == RowBase + FloorRow)
+	{
+		const int32 Floor = Practice->DummyFloor();
+		Practice->SetDummyFloor(Floor == GloamPracticeCore::MostFloor ? 1 : (Floor / 60 + 1) * 60);
+		Cue(EGloamCue::UiAccept);
+	}
+	else if (Key == EGloamKey::Mark) { Practice->Clear(); Cue(EGloamCue::PageRustle); }
 	else if (Key == EGloamKey::Prev || Key == EGloamKey::Next)
 	{
 		if (FocusNow() == RowBase + FloorRow) { Practice->SetDummyFloor(Practice->DummyFloor() + (Key == EGloamKey::Next ? 10 : -10)); Cue(EGloamCue::UiAccept); }
@@ -89,7 +112,7 @@ const GloamPracticeCore::FRun& FGloamPracticePage::ShownRun(const UGloamPractice
 {
 	const int32 Row = FocusNow() - RunBase;
 	const GloamPracticeCore::FMeter& Meter = Practice.Counts();
-	return Row >= 0 && Row < Meter.NumKept() ? Meter.Kept(Row) : Meter.Run();
+	return GloamPracticePageLocal::AtRow(Meter, Row);
 }
 
 void FGloamPracticePage::DrawRow(FGloamGui& G, const UGloamPractice& Practice, int32 Row, const FSlateRect& R) const
@@ -111,7 +134,10 @@ void FGloamPracticePage::DrawRow(FGloamGui& G, const UGloamPractice& Practice, i
 	case CrowdRow:  Label = TEXT("Crowd"); Value = FString::FromInt(Practice.CrowdSize()); break;
 	case FloorRow:  Label = TEXT("As hard as on floor"); Value = FString::FromInt(Practice.DummyFloor()); break;
 	case StrikeRow: Label = TEXT("The Swinging Arm"); Value = Practice.Strikes() ? TEXT("strikes back") : TEXT("hangs still"); break;
-	case GrowRow:   Label = TEXT("Try it grown, at level 40"); Value = Practice.MayGrow() ? FString() : FString(TEXT("done")); bTurns = false; break;
+	case GrowRow:
+		Label = Practice.MayGrow() ? FString::Printf(TEXT("Borrow points up to level %d"), Practice.NextLevel()) : FString(TEXT("All practice levels reached"));
+		bTurns = false;
+		break;
 	default:        Label = TEXT("Take all points back"); bTurns = false; break;
 	}
 	G.Hot(Id, R);
@@ -136,29 +162,43 @@ void FGloamPracticePage::DrawRuns(FGloamGui& G, const UGloamPractice& Practice, 
 	const GloamPracticeCore::FMeter& Meter = Practice.Counts();
 	const float X = R.Left + 30.f;
 	const float Room = R.Right - R.Left - 60.f;
-	if (Meter.NumKept() == 0)
+	const int32 Visible = FMath::Min(Meter.NumKept() + CurrentRows(Meter), GloamPracticeCore::KeptRuns);
+	if (Visible == 0)
 	{
-		G.Para(X, R.Top + 30.f, Room, TEXT("Nothing has been counted yet. Close this and strike something: a run begins with your first blow and ends three seconds after the last."), 21.f, Ink);
+		G.Para(X, R.Top + 30.f, Room, TEXT("Close the desk and hit a target. Your run ends after three seconds without a hit."), 21.f, Ink);
+		const TCHAR* Steps[] = { TEXT("01    Choose your targets"), TEXT("02    Try a new build"), TEXT("03    Compare your results") };
+		const TCHAR* Help[] = {
+			TEXT("Set the floor and crowd size. Wet, oiled and cold dummies let you test different elemental effects. The swinging arm helps you practice dodging."),
+			TEXT("Train on build A, then pick a free letter to copy it. Borrow levels up to 150, spend points or change your skills. Switch back to A at any time."),
+			TEXT("Attack for five seconds or longer on each build. Leave the targets unchanged. The board keeps six runs and shows the skills that dealt the most damage.")
+		};
+		for (int32 Index = 0; Index < 3; ++Index)
+		{
+			const float Y = R.Top + 144.f + 216.f * Index;
+			G.Rule(X, Y, Room);
+			G.Fit(Box(X, Y + 18.f, Room, 44.f), Steps[Index], 25.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+			G.Para(X, Y + 76.f, Room - 52.f, Help[Index], 22.f, Ink, 4);
+		}
 		return;
 	}
 
 	// The runs, the newest first.
-	const TCHAR* const Heads[] = { TEXT("Build"), TEXT("A second"), TEXT("Best 5 s"), TEXT("Seconds"), TEXT("Hits"), TEXT("Crits"), TEXT("Fell"), TEXT("Opened"), TEXT("Taken") };
+	const TCHAR* const Heads[] = { TEXT("Build"), TEXT("DPS"), TEXT("Best 5 s"), TEXT("Seconds"), TEXT("Hits"), TEXT("Crits"), TEXT("Kills"), TEXT("Staggers"), TEXT("Taken") };
 	constexpr int32 Columns = UE_ARRAY_COUNT(Heads);
 	const float Wide = Room / Columns;
 	for (int32 Column = 0; Column < Columns; ++Column) { G.Fit(FSlateRect(X + Column * Wide, R.Top + 18.f, X + (Column + 1) * Wide - 6.f, R.Top + 50.f), Heads[Column], 17.f, InkDim, EGloamAlign::Centre); }
 	float Y = R.Top + 54.f;
 	const GloamPracticeCore::FRun& Shown = ShownRun(Practice);
-	for (int32 Back = 0; Back < Meter.NumKept(); ++Back)
+	for (int32 Back = 0; Back < Visible; ++Back)
 	{
-		const GloamPracticeCore::FRun& Run = Meter.Kept(Back);
+		const GloamPracticeCore::FRun& Run = AtRow(Meter, Back);
 		const FSlateRect Row(X, Y, X + Room, Y + 46.f);
 		G.Hot(RunBase + Back, Row);
 		const bool bLit = G.Is(RunBase + Back);
 		if (bLit || Run.Number == Shown.Number) { G.Plate(Row, Lit, bLit ? Brass : BrassDim, 8.f, CutTL | CutBR, 1.5f); }
 		const FString Cells[] =
 		{
-			Letters[Run.Build], Short(Run.PerSecond()), Short(Run.BestPerSecond()), FString::Printf(TEXT("%.0f"), Run.Seconds()), FString::FromInt(Run.Hits),
+			Back == 0 && CurrentRows(Meter) ? FString::Printf(TEXT("%s  Live"), Letters[Run.Build]) : FString(Letters[Run.Build]), Short(Run.PerSecond()), Short(Run.BestPerSecond()), FString::Printf(TEXT("%.0f"), Run.Seconds()), FString::FromInt(Run.Hits),
 			Percent(Run.CritShare()), FString::FromInt(Run.Falls), FString::FromInt(Run.Openings), Short(Run.Taken)
 		};
 		static_assert(UE_ARRAY_COUNT(Cells) == UE_ARRAY_COUNT(Heads));
@@ -173,6 +213,11 @@ void FGloamPracticePage::DrawRuns(FGloamGui& G, const UGloamPractice& Practice, 
 
 	// What each skill did in the chosen one.
 	Y = R.Top + 54.f + GloamPracticeCore::KeptRuns * 50.f + 20.f;
+	const auto& T = Shown.Targets;
+	const FString ContextLine = FString::Printf(TEXT("Build %s    /    Floor %d    /    %d targets    /    %hs    /    %s"), Letters[Shown.Build], T.Floor, T.Crowd,
+		GloamPracticeCore::StateName(T.State), T.bStrikes ? TEXT("Arm active") : TEXT("Arm idle"));
+	G.Fit(Box(X, Y, Room, 28.f), ContextLine, 19.f, Teal, EGloamAlign::Left, EGloamFace::Bold);
+	Y += 38.f;
 	G.Rule(X + 5.f, Y, Room);
 	Y += 18.f;
 	int Top[6];
@@ -195,7 +240,8 @@ void FGloamPracticePage::DrawRuns(FGloamGui& G, const UGloamPractice& Practice, 
 	float More = 0.f;
 	const bool bTwo = Meter.Compare(Better, Other, More);
 	const FString Verdict = bTwo ? FString::Printf(TEXT("Build %s does %s more damage a second than build %s, each in its best run."), Letters[Better], *Percent(More), Letters[Other])
-		: FString(TEXT("Give build A and build B a run of five seconds each, and this line compares them."));
+		: CurrentRows(Meter) ? FString(TEXT("Live run. Close the desk and wait three seconds after the last hit to record it."))
+		: FString(TEXT("Test two builds for at least five seconds each. Keep the dummy settings the same to compare damage."));
 	G.Rule(X + 5.f, R.Bottom - 92.f, Room);
 	G.Para(X, R.Bottom - 74.f, Room, Verdict, 20.f, bTwo ? Teal : InkDim, 2);
 	if (Shown.Deaths > 0) { G.Fit(FSlateRect(X, R.Bottom - 124.f, X + Room, R.Bottom - 96.f), Shown.Deaths == 1 ? FString(TEXT("Once you would have fallen.")) : FString::Printf(TEXT("%d times you would have fallen."), Shown.Deaths), 18.f, Coral); }
@@ -227,10 +273,42 @@ void FGloamPracticePage::Draw(FGloamGui& G)
 	const int32 Row = G.Focus - RowBase;
 	if (Row >= 0 && Row < RowCount) { List.Add({ EGloamKey::Accept, Row < GrowRow ? TEXT("Turn") : TEXT("Do it"), 0.f, false }); }
 	else if (G.Focus >= DoorBase && G.Focus < DoorBase + DoorCount) { List.Add({ EGloamKey::Accept, TEXT("Open"), 0.f, false }); }
-	List.Add({ EGloamKey::Next, Row == FloorRow ? TEXT("Ten floors") : TEXT("Next build") });
+	if (Row == FloorRow)
+	{
+		List.Add({ EGloamKey::Prev, TEXT("Back 10") });
+		List.Add({ EGloamKey::Next, TEXT("Ahead 10") });
+		List.Add({ EGloamKey::Act, Practice->DummyFloor() == GloamPracticeCore::MostFloor ? TEXT("Floor 1") : TEXT("Next 60") });
+	}
+	else { List.Add({ EGloamKey::Next, TEXT("Next build") }); }
 	List.Add({ EGloamKey::Mark, TEXT("Wipe the board"), 0.4f });
 	List.Add({ EGloamKey::Back, TEXT("Back") });
 	G.Prompts(List);
 }
 
 TSharedPtr<FGloamPage> MakeGloamPracticePage() { return MakeShared<FGloamPracticePage>(); }
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamRaftLiveTest, "Gloamdelve.Vigil.Practice.LiveBoard",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+
+bool FGloamRaftLiveTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamPracticePageLocal;
+	GloamPracticeCore::FMeter Meter;
+	TestEqual(TEXT("Empty at first"), CurrentRows(Meter), 0);
+	Meter.Took(0., 4.f, false);
+	TestEqual(TEXT("Just taking fire has no outgoing damage"), CurrentRows(Meter), 0);
+	for (int32 I=0; I<9; ++I)
+	{
+		Meter.Struck(I*10.0+1.0, 480-I, 100.f+I, 0.f, false, true);
+		TestEqual(TEXT("Show in-progress attack"), CurrentRows(Meter), 1);
+		TestEqual(TEXT("Live row on top"), AtRow(Meter, 0).Number, I+1);
+		if (I) { TestEqual(TEXT("Newest saved row second"), AtRow(Meter, 1).Number, I); }
+		Meter.Step(I*10.0+4.5);
+		TestEqual(TEXT("No duplicate when timer expires"), CurrentRows(Meter), 0);
+		TestEqual(TEXT("Completed row stays on top"), AtRow(Meter, 0).Number, I+1);
+	}
+	return true;
+}
+#endif

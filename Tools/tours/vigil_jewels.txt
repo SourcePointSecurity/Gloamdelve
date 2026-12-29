@@ -1,0 +1,58 @@
+# New jewelry in all three satchel rows. Includes complete and individual class motifs.
+ready 120
+Gloam.God
+Gloam.Peace 1
+DisableAllScreenMessages
+Gloam.PlayAs Harrier 65
+wait .65
+Gloam.Arms.Give HeliacSignet 65
+Gloam.Arms.Give HorizonBand 65
+Gloam.Arms.Give DaybreakRing 65
+Gloam.Arms.Give MeridianChain 65
+Gloam.Arms.Give HeliacPendant 65
+Gloam.Arms.Give FogboundSignet 65
+Gloam.Arms.Give WindwornRing 65
+Gloam.Arms.Give MonarchChain 65
+Gloam.Arms.Give CroakerPendant 65
+Gloam.Arms.Give ApparitionBand 65
+Gloam.Arms.Give RainmakerRing 65
+Gloam.Arms.Give SolsticeChain 65
+Gloam.Arms.Give HoneycombPendant 65
+Gloam.Arms.Give EruptionPendant 65
+Gloam.Arms.Give HarpyPendant 65
+Gloam.Arms.Give TollgateSignet 65
+Gloam.Arms.Give SkipperBand 65
+Gloam.Arms.Give SkyfireChain 65
+Gloam.Arms.Give PolypsRing 65
+Gloam.Arms.Give SeastarPendant 65
+Gloam.Arms.Give MammothSignet 65
+Gloam.Arms.Give GrottoBand 65
+Gloam.Arms.Give TelegraphRing 65
+Gloam.Arms.Give ConduitChain 65
+wait .4
+tap Gamepad_Special_Left
+wait 2.5
+shot jewel_01_first
+tap Gamepad_DPad_Right
+wait .38
+shot jewel_02_item
+tap Gamepad_DPad_Right
+wait .38
+shot jewel_03_item
+tap Gamepad_DPad_Right
+wait .38
+shot jewel_04_item
+tap Gamepad_DPad_Right
+wait .38
+shot jewel_05_item
+tap Gamepad_DPad_Down
+wait .35
+shot jewel_06_next
+tap Gamepad_DPad_Down
+wait .4
+shot jewel_07_third
+tap Gamepad_FaceButton_Right
+wait .4
+tap Gamepad_FaceButton_Right
+wait .4
+report

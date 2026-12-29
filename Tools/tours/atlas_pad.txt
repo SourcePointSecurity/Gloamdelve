@@ -1,0 +1,84 @@
+# Tools/run_tour.ps1 -Tour atlas_pad -Limit 210 -Extra "-GloamAuto=1 -GloamSeed=1234"
+# On a fresh temporary hero start at Drowned Halls. Visit both pages and the end of each mask word.
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Chart.Roll 1 3
+Gloam.Chart.Open
+wait 0.4
+shot atlas_pad_chart
+tap Gamepad_LeftShoulder 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_01_halls
+tap Gamepad_FaceButton_Left 0.13
+wait 0.4
+shot atlas_pad_01_notes
+tap Gamepad_FaceButton_Left 0.13
+wait 0.4
+tap Gamepad_FaceButton_Top 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_37_whale_road
+tap Gamepad_FaceButton_Left 0.13
+wait 0.4
+shot atlas_pad_37_notes
+tap Gamepad_FaceButton_Left 0.13
+wait 0.4
+tap Gamepad_DPad_Down 0.13
+wait 0.18
+tap Gamepad_DPad_Down 0.13
+wait 0.18
+tap Gamepad_DPad_Down 0.13
+wait 0.18
+tap Gamepad_DPad_Down 0.13
+wait 0.18
+tap Gamepad_DPad_Right 0.13
+wait 0.18
+tap Gamepad_DPad_Right 0.13
+wait 0.18
+tap Gamepad_DPad_Right 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_64_dye_works
+tap Gamepad_DPad_Right 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_65_sword_garden
+tap Gamepad_DPad_Down 0.13
+wait 0.18
+tap Gamepad_DPad_Right 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_72_anchor
+tap Gamepad_FaceButton_Left 0.13
+wait 0.4
+shot atlas_pad_72_notes
+tap Gamepad_FaceButton_Left 0.13
+wait 0.4
+tap Gamepad_RightShoulder 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_next_missing
+tap Gamepad_FaceButton_Right 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_back_to_chart
+tap Gamepad_FaceButton_Right 0.13
+wait 0.18
+Gloam.Chart.Roll 8 3
+Gloam.Chart.Open
+wait 0.6
+tap Gamepad_LeftShoulder 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_on_offer
+tap Gamepad_FaceButton_Left 0.13
+wait 0.4
+shot atlas_pad_offer_notes
+tap Gamepad_FaceButton_Bottom 0.13
+wait 0.18
+wait 0.4
+shot atlas_pad_focused_road
+Gloam.Chart.Report
+report

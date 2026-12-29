@@ -1,4 +1,5 @@
 #include "Foes/GloamPack.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamAssets.h"
 #include "GloamBody.h"
@@ -40,25 +41,25 @@ namespace GloamPackLocal
 	static_assert(static_cast<int32>(EGloamGroup::Count) <= IdStep, "a pack's number has no room for more groups");
 	static_assert(GloamPackRules::FireWarning + 0.5f >= GloamFair::Needs(GloamFair::OutOfCircle(GloamPackRules::FireRadius)), "Word There, a barrel: 240 to walk, 0.98 of 1.5 s");
 
-	constexpr uint32 HomeBit(EGloamBiome Biome) { return 1u << static_cast<uint32>(Biome); }
+	constexpr FGloamBiomeMask HomeBit(EGloamBiome Biome) { return FGloamBiomeMask::Bit(Biome); }
 
 	// The deep floors mix the groups, so the names say who they are and not where they live.
 	TArray<FGloamGroupRow> MakeRows()
 	{
 		using K = EGloamFoeKind;
 		using R = EGloamPackRole;
-		constexpr uint32 Halls = HomeBit(EGloamBiome::DrownedHalls);
-		constexpr uint32 Kelp = HomeBit(EGloamBiome::KelpGardens);
-		constexpr uint32 Boiler = HomeBit(EGloamBiome::BoilerDeeps);
-		constexpr uint32 Reef = HomeBit(EGloamBiome::GlassReef);
-		constexpr uint32 Star = HomeBit(EGloamBiome::StarVault);
-		constexpr uint32 Ink = HomeBit(EGloamBiome::InkArchive);
-		constexpr uint32 Frost = HomeBit(EGloamBiome::FrostedPumps);
-		constexpr uint32 Salt = HomeBit(EGloamBiome::Salt);
-		constexpr uint32 Root = HomeBit(EGloamBiome::Rootwell);
+		constexpr FGloamBiomeMask Halls = HomeBit(EGloamBiome::DrownedHalls);
+		constexpr FGloamBiomeMask Kelp = HomeBit(EGloamBiome::KelpGardens);
+		constexpr FGloamBiomeMask Boiler = HomeBit(EGloamBiome::BoilerDeeps);
+		constexpr FGloamBiomeMask Reef = HomeBit(EGloamBiome::GlassReef);
+		constexpr FGloamBiomeMask Star = HomeBit(EGloamBiome::StarVault);
+		constexpr FGloamBiomeMask Ink = HomeBit(EGloamBiome::InkArchive);
+		constexpr FGloamBiomeMask Frost = HomeBit(EGloamBiome::FrostedPumps);
+		constexpr FGloamBiomeMask Salt = HomeBit(EGloamBiome::Salt);
+		constexpr FGloamBiomeMask Root = HomeBit(EGloamBiome::Rootwell);
 		TArray<FGloamGroupRow> Out;
 		Out.SetNum(static_cast<int32>(EGloamGroup::Count));
-		auto Put = [&Out](EGloamGroup Which, int32 From, uint32 Homes, K Leader, const FText& Name) -> FGloamGroupRow&
+		auto Put = [&Out](EGloamGroup Which, int32 From, FGloamBiomeMask Homes, K Leader, const FText& Name) -> FGloamGroupRow&
 		{
 			FGloamGroupRow& Made = Out[static_cast<int32>(Which)];
 			Made.Group = Which;
@@ -74,11 +75,11 @@ namespace GloamPackLocal
 			Row.LeaderHealth = 2.f;
 			Row.Members = { { K::KelpHound, R::Runner, 3, 5 } };
 		}
-		Put(EGloamGroup::SerjeantsWatch, GloamPackRules::FromFloor, ~0u, K::ShieldBailiff, NSLOCTEXT("GloamPack", "Leader", "The Lamp Serjeant"))
+		Put(EGloamGroup::SerjeantsWatch, GloamPackRules::FromFloor, FGloamBiomeMask::Full(), K::ShieldBailiff, NSLOCTEXT("GloamPack", "Leader", "The Lamp Serjeant"))
 			.Members = { { K::WickPriest, R::Healer, 1, 1 }, { K::KelpHound, R::Runner, 2, 3 } };
 		Put(EGloamGroup::BoarDrive, 8, Boiler | Halls | Frost, K::RustBoar, NSLOCTEXT("GloamPack", "LeadBoar", "The Drove Boar"))
 			.Members = { { K::Swellcap, R::Free, 4, 6 }, { K::KelpHound, R::Runner, 1, 1 } };
-		Put(EGloamGroup::SunkenChoir, 9, ~0u, K::TideCantor, NSLOCTEXT("GloamPack", "LeadChoir", "The First Voice"))
+		Put(EGloamGroup::SunkenChoir, 9, FGloamBiomeMask::Full(), K::TideCantor, NSLOCTEXT("GloamPack", "LeadChoir", "The First Voice"))
 			.Members = { { K::DrownedDiver, R::Shield, 2, 2 }, { K::Siltling, R::Runner, 3, 5 } };
 		Put(EGloamGroup::SalvageCrew, 10, Boiler | Halls | Frost | Ink | Salt, K::DrownedDiver, NSLOCTEXT("GloamPack", "LeadCrew", "The Foreman Below"))
 			.Members = { { K::BombRunner, R::Runner, 2, 2 }, { K::BrassUsher, R::Shield, 1, 1 }, { K::WickAngler, R::Shooter, 1, 1 } };
@@ -228,7 +229,7 @@ float GloamPackRules::Price(TConstArrayView<FGloamFoeSpawn> Spawns)
 
 EGloamGroup GloamPackRules::Pick(int32 Floor, EGloamBiome Biome, uint32 Without, FRandomStream& Rng)
 {
-	const uint32 Here = GloamPackLocal::HomeBit(Biome);
+	const FGloamBiomeMask Here = GloamAtlas::Mask(Biome);
 	int32 Weights[static_cast<int32>(EGloamGroup::Count)] = {};
 	int32 Sum = 0;
 	for (int32 i = 0; i < static_cast<int32>(EGloamGroup::Count); ++i)
@@ -237,7 +238,7 @@ EGloamGroup GloamPackRules::Pick(int32 Floor, EGloamBiome Biome, uint32 Without,
 		const bool bHome = (Each.Homes & Here) != 0;
 		if (Floor < Each.FromFloor || (Without & (1u << i)) != 0 || (!bHome && (Each.bOnlyHome || Floor < EveryoneFrom))) { continue; }
 		// Who lives here comes more often than a guest, and most often who lives nowhere else.
-		Weights[i] = !bHome ? 1 : (Each.bOnlyHome ? 5 : (Each.Homes == ~0u ? 2 : 3));
+		Weights[i] = !bHome ? 1 : (Each.bOnlyHome ? 5 : (Each.Homes == FGloamBiomeMask::Full() ? 2 : 3));
 		Sum += Weights[i];
 	}
 	if (Sum <= 0) { return EGloamGroup::Count; }
@@ -980,7 +981,7 @@ void UGloamPacks::StepFire(FPack& Pack, float DeltaTime)
 	}
 	if (Pack.FireMark.IsOn())
 	{
-		if (!Pack.FireMark.Step(DeltaTime)) { return; }
+		if (!Pack.FireMark.Step(DeltaTime, this)) { return; }
 		TActorIterator<AGloamSetPieces> Pieces(GetWorld());
 		if (Pieces) { Pieces->Smash(Pack.FireAt, Pack.FireAt, 30.f, Runner); }
 		Pack.FireLeft = 0.f;

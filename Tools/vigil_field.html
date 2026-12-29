@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gloamdelve • Field guide</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1317;--card:#142027;--soft:#1b2b32;--ink:#f1ede2;--muted:#b9c6c9;--teal:#9de0dc;--line:#37444a;--gold:#f1c67a;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 30% 20%,#18303866,transparent 44%),var(--bg);min-height:100vh}
+header,.page{max-width:1590px;margin:auto;padding:0 3.5vw}
+header{display:flex;gap:28px;align-items:center;justify-content:space-between;border-bottom:1px solid #93754a66;min-height:84px;flex-wrap:wrap}
+.word{font:600 1.05rem Georgia,serif;letter-spacing:.19em;color:var(--gold);display:flex;align-items:center;gap:.9em}
+.word svg{color:#e7c383;width:35px;height:44px}
+nav, .actions{display:flex;gap:5px;flex-wrap:wrap}
+button,select,input{background:#112027;color:inherit;font:inherit;border:1px solid var(--line);border-radius:5px;padding:8px 14px;cursor:pointer;min-width:0}
+button:hover,select:hover{background:#23383e;border-color:#82c6c1}
+input{cursor:text}
+input::placeholder{color:#a3b3b7}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.on{background:#243738;border-color:var(--gold);color:var(--gold)}
+nav button{background:none;border-color:transparent;font-size:.96rem}
+nav button.on{color:var(--gold);background:none;border:1px solid transparent;border-bottom-color:var(--gold);border-radius:0}
+a{color:var(--teal)}h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(2rem,4.2vw,4.6rem);letter-spacing:-.035em}
+h2{font-size:1.85rem;margin:0 0 14px}
+h3{font-size:1.2rem;line-height:1.3;margin-bottom:.35rem;font-weight:600}
+p{color:var(--muted);max-width:76ch;margin:.4em 0}
+small{color:var(--muted);font-size:.88rem}
+.tag{font-size:.74rem;letter-spacing:.155em;font-weight:700;color:var(--gold);text-transform:uppercase;margin:0 0 12px}
+.page{padding-top:28px;padding-bottom:64px}
+.wrap{display:grid;grid-template-columns:243px minmax(0,1fr);gap:32px}
+.side{position:sticky;top:20px;align-self:start;height:calc(100vh - 55px);display:flex;flex-direction:column;gap:12px}
+#list{display:grid;gap:5px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#5c7479 transparent;padding:4px 10px 5px 4px;scroll-padding:4px}
+#list button{display:flex;align-items:center;text-align:left;gap:8px;width:100%;padding:9px 8px;line-height:1.2;min-height:47px}
+#list span{font:13px ui-monospace,monospace;color:#99afb3;margin:0 3px}
+#list .on span{color:var(--gold)}
+.heading{display:grid;grid-template-columns:minmax(0,1fr) 34%;position:relative;background:linear-gradient(115deg,#17262c,#1a323a 75%,#11232b);border:1px solid #405054;border-top:2px solid #af9159;min-height:282px;isolation:isolate;overflow:hidden}
+.intro{align-self:center;padding:clamp(17px,2.6vw,42px);padding-right:2px}
+.heading p{font-size:1.06rem;margin:18px 0;color:#e1e7e4}
+.render{position:relative;display:flex;align-items:center;justify-content:center;min-height:265px}
+.render:before,.render:after{content:"";height:77%;aspect-ratio:1;border:1px solid #d5b16b66;border-radius:50%;position:absolute;z-index:-1;background:radial-gradient(#a0976844,transparent 70%)}
+.render:after{height:87%;border-style:dotted;background:none;border-color:#d5b16b88}
+.render img{position:absolute;object-fit:contain;width:100%;height:96%;filter:drop-shadow(0 9px 10px #060e1388)}
+.render button{opacity:.92;font-size:.87rem;position:absolute;right:10px;bottom:10px}
+.pair{display:flex;flex-wrap:wrap;gap:12px 30px}.pair b{display:block;color:var(--gold);font-size:1rem}
+.pair small{display:block;font-size:.82rem}
+.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:25px 0 16px}
+.control{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 15px}
+.control button{display:grid;text-align:left;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;padding:12px 9px;position:relative}
+.control img{width:44px;object-fit:contain}
+.control b{display:block;overflow-wrap:anywhere;line-height:1.22;font-weight:600;margin-top:.3rem}
+.key{display:inline-block;letter-spacing:.06em;color:var(--teal);font:bold .75rem ui-monospace,monospace}
+.focused{background:var(--card);border:1px solid var(--line);padding:clamp(14px,2vw,30px);border-left:3px solid var(--gold)}
+.grids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.grids section,.trio section,.entry{background:#18272e;padding:17px 19px;border:1px solid #36494e}
+.grids b,.trio b{color:var(--gold)}
+.talent-art{float:right;margin:0 0 5px 12px;width:70px;height:70px;object-fit:contain}
+.branch{display:flow-root}.row .talent-art{width:55px;height:55px}
+.crest-notes{padding:6px 0 0}.crest-notes summary{cursor:pointer;color:var(--teal);font-weight:600}
+.crest-notes div{margin-top:12px}
+#pairing{display:flex;gap:20px;align-items:center}.pair-seal{width:125px;height:125px;object-fit:contain}
+#pairing p{margin-bottom:.85em}
+#pairing h2{overflow-wrap:anywhere}
+#secondHero{max-width:100%}
+#bindings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#bindings label{font-weight:600;display:flex;gap:12px;align-items:center;color:var(--gold);font-size:1.1em}
+#bindings img{width:50px;height:50px;object-fit:contain}
+#bindings select{width:100%;margin:10px 0 5px;padding-left:9px}
+#bindings p{margin-bottom:.7em;overflow-wrap:anywhere}
+#bindings .hint{color:var(--teal);font-size:.9rem}
+#bindings .key{font-size:1.05rem;color:var(--ink)}
+#planHelp{min-height:1.6em}
+@media(max-width:1120px){#bindings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){#bindings{grid-template-columns:minmax(0,1fr)}#pairing{display:block}.pair-seal{float:right;width:85px;height:85px;margin:0 0 5px 10px}.talent-art{width:60px;height:60px}}
+
+.grids p,.trio p{margin-bottom:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.row{padding:12px 0 14px;border-top:1px solid var(--line);line-height:1.4}
+.row small{display:block;margin-top:3px}
+.stat{font-size:1.02rem;color:var(--teal)}
+.actions{gap:10px;align-items:center}
+[data-hero], [data-skill]{scroll-margin:10px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0;align-items:center}.bar input{flex:1;min-width:160px}
+.entry{padding:14px 17px;display:flex;align-items:center;gap:12px;min-height:73px}
+.entry .art{width:56px;height:56px;object-fit:contain}
+.entry b{display:block;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.entry small{display:block}
+.entry>div{min-width:0;flex:1}.entry .art{flex-shrink:0}
+.entry details{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.entry summary{cursor:pointer;color:var(--gold);padding:6px 0 4px}
+.entry summary:hover,.entry summary:focus-visible{color:#fee7ae}
+.entry details p{margin:0 0 .5em}.entry details strong{color:#efcb89}
+.entry .numbers{color:#b7dfcd;margin-top:7px;font-size:13px;line-height:1.5}
+.more{display:block;margin:20px auto}
+.empty{padding:15px;color:var(--muted);grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding-top:18px;margin-top:25px;color:#b7c5c9}
+#backdrop{font-size:1.05rem;color:var(--teal)}
+@media(max-width:1170px){.wrap{grid-template-columns:210px minmax(0,1fr);gap:20px}.control{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{grid-template-columns:minmax(0,1fr) 36%}.split{margin-top:16px}.page{padding-top:18px}}
+@media(max-width:930px){
+header{padding-top:15px;padding-bottom:11px;gap:7px}nav{gap:1px}nav button{padding:7px 9px}
+.wrap{display:block}.side{position:static;height:auto;display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px;gap:6px}
+.side select,.side input{width:100%}#list{display:flex;grid-column:1/-1;overflow-x:auto;padding:6px}
+#list button{min-width:max-content;min-height:42px;padding:6px 10px}#backdrop{display:none}.side small{grid-column:1/-1}.trio{gap:8px}
+.page{padding-top:14px}.entry{min-height:63px}}
+@media(max-width:620px){
+header,.page{padding-left:14px;padding-right:14px}h2{font-size:1.55rem}
+nav button{font-size:.88rem}button,select,input{padding:8px 9px}.heading{display:flex;flex-direction:column-reverse}
+.render{min-height:219px;margin-top:11px}.intro{text-align:center;padding:14px}.intro p{font-size:.95rem;margin:10px auto}
+.pair{justify-content:center}.pair small,.key{font-size:.75rem}.trio,.grids{grid-template-columns:minmax(0,1fr)}
+.control button{grid-template-columns:33px minmax(0,1fr);padding:10px 6px;gap:7px;font-size:.9rem}
+.control img{width:33px}.split small{display:none}
+.actions{gap:4px}.actions button{font-size:.9rem}
+}
+#padToggle{color:var(--teal);background:transparent;border:1px solid #72d1c46b;font-size:.92rem;padding:.48em .82em}
+#padToggle[aria-pressed="true"]{background:#143534}
+#padPanel{padding-top:10px;padding-bottom:10px;color:var(--muted);font-size:.94rem;line-height:1.75}
+#padPanel strong{color:var(--teal);margin-right:1.2em}
+#padPanel b{color:var(--ink)}
+.padFocus{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:1180px){header{gap:12px;padding-top:15px;padding-bottom:13px}header nav{order:3;flex:1 0 100%;justify-content:start}}
+@media(max-width:530px){header .word{font-size:.82rem;letter-spacing:.12em}#padToggle{font-size:.8rem;padding:.4em .5em}}
+__KIT_STYLE__
+__REACT_STYLE__
+__VIEW_STYLE__
+.trio .entry:has(.solution){align-items:flex-start;border-top:2px solid #6d7454;background:linear-gradient(135deg,#1c3035,#142229)}
+.entry .solution{margin-top:8px;border-top:1px solid #354f54}
+.entry .solution summary{min-height:38px;padding-top:10px;font-size:.94rem}
+.entry .solution p{font-size:.94rem;line-height:1.5;color:#cbdbd5;margin-top:1em}
+.strike{display:flex;align-items:center;gap:.65rem;margin:.65rem 0;line-height:1.4}
+.strike>div{flex:1;min-width:0}
+.strike img{width:clamp(32px,3vw,48px);height:auto;flex-shrink:0}
+.strike .lens,.strike .fitted{width:36px}
+.strike .chord{color:#b6efdd;font-weight:bold;font-size:.85rem;letter-spacing:.02em}
+.strike small{font-size:.84rem;margin-top:.2em}
+.entry .key+.reactName{font-size:1.13rem;margin:.5em 0 .25em}
+#reactClass{max-width:100%}
+@media(max-width:520px){#reactClass{width:100%}.strike img{width:38px}}
+</style>
+<header>
+<div class="word"><svg viewBox="0 0 40 50" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 2 37 24 20 48 3 24Z"/><circle cx="20" cy="24" r="11"/><path d="M20 8v32M4 24h32M20 14l4 10-4 9-4-9Z" fill="currentColor"/></svg>GLOAMDELVE</div>
+<nav aria-label="Field guide" id="nav"></nav>
+<button aria-controls="padPanel" aria-pressed="false" id="padToggle">Xbox controls</button>
+</header>
+<div class="page" id="padPanel" hidden>
+<strong role="status" id="padStatus">Waiting for a controller</strong>
+<b>LB / RB</b> Class or filter &nbsp; <b>LT / RT</b> Skill or item &nbsp; <b>Y</b> Next section &nbsp; <b>View</b> Previous section &nbsp; <b>RS</b> Scroll<br>
+<b>D-pad</b> Browse &nbsp; <b>A</b> Inspect &nbsp; <b>X</b> Pose, class filter or new build &nbsp; <b>R3</b> Plan gear or skills &nbsp; <b>L3</b> Weapon, hide or lens filter &nbsp; <b>B</b> Back &nbsp; <b>Menu</b> Turn off Xbox controls
+</div>
+<main class="page" id="app"></main>
+<script id="tables" type="application/json">__CATALOGUE__</script>
+<script>
+"use strict";
+const db=JSON.parse(document.querySelector('#tables').textContent), el=id=>document.getElementById(id)
+const book=['Classes','Equipment','Reactions','Enemies','Regions']
+const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const e=escapeHtml
+function heroName(h){return h.name.replace(/^The /,'')}
+const gear=new Map(db.gear.map(row=>[row.id,row]))
+const kinds=[...new Set(db.skills.map(x=>x.element))].sort()
+const ofHero=(table,h)=>db[table].filter(x=>x.hero===h.id)
+const count=(n,word)=>Number(n).toLocaleString('en-US')+' '+word
+const savedPlan=location.hash.slice(1).split('/')
+let current=db.heroes.find(x=>x.id===savedPlan[0])||db.heroes[0]
+let selected=0,sub='Skills',pose=false,tab='',query='',element='',slot='',who='',kind='',matchType='',pageno=1
+function art(name,cls='',alt=''){return '<img class="'+cls+'" src="../Art/Export/T_'+name+'.png" alt="'+e(alt)+'" decoding="async">'}
+function opts(arr,prompt,value){return '<option value="">'+e(prompt)+'</option>'+arr.map(([a,b])=>'<option value="'+e(a)+'"'+(a===value?' selected':'')+'>'+e(b)+'</option>').join('')}
+function btn(attr,v,label,active=false){return '<button '+attr+'="'+e(v)+'" class="'+(active?'on':'')+'" aria-pressed="'+active+'">'+label+'</button>'}
+function stat(title,value){return '<div><small>'+e(title)+'</small><b>'+e(value)+'</b></div>'}
+function heroList(){
+ const filtered=db.heroes.filter(h=>{
+   const skills=ofHero('skills',h)
+   if(element&&!skills.some(s=>s.opening===element||s.ranked===element))return false
+   return [h.name,h.gauge,h.weapon,h.role,h.branch1,h.branch2,h.branch3,...skills.flatMap(x=>[x.name,x.opening,x.ranked,x.path1,x.path2])].join(' ').toLowerCase().includes(query.toLowerCase())
+ })
+ el('total').textContent=filtered.length+' of 60 classes'
+ el('list').innerHTML=filtered.map(h=>btn('data-hero',h.id,'<span>'+String(db.heroes.indexOf(h)+1).padStart(2,'0')+'</span>'+e(heroName(h)),h===current)).join('')||'<div class="empty">No matches. Clear the search or select all elements.</div>'
+}
+function choose(id){
+ current=db.heroes.find(h=>h.id===id)||db.heroes[0]
+ selected=0
+ history.replaceState(null,'','#'+current.id)
+ for(const item of document.querySelectorAll('[data-hero]')){
+   const on=item.dataset.hero===current.id
+   item.classList.toggle('on',on);item.setAttribute('aria-pressed',on)
+ }
+ profile()
+}
+function classes(){
+ el('app').innerHTML='<div class="wrap"><aside class="side"><strong id="backdrop">Choose a class</strong><input type="search" id="query" placeholder="Class, skill or path" aria-label="Find a class by name, skill or path"><select id="kind" aria-label="Filter classes by element">'+opts(kinds.map(s=>[s,s]),'All elements',element)+'</select><small id="total"></small><div id="list"></div></aside><article id="profile"></article></div>'
+ el('query').value=query
+ el('query').oninput=evt=>{query=evt.target.value.trim();heroList()}
+ el('kind').onchange=evt=>{element=evt.target.value;heroList()}
+ heroList();profile()
+ const here=el('list').querySelector('.on')
+ if(here){el('list').scrollTop=here.offsetTop-el('list').offsetTop;el('list').scrollLeft=here.offsetLeft-el('list').offsetLeft}
+}
+function profile(){
+ const h=current, id=h.id
+ const n=String(db.heroes.indexOf(h)+1).padStart(2,'0')
+ el('profile').innerHTML='<div class="heading"><div class="intro"><div class="tag">Class '+n+' &nbsp; / &nbsp; 60</div><h1>'+e(heroName(h))+'</h1><p>'+e(h.role)+'</p><div class="pair">'+stat("Resource",h.gauge)+stat("Starting weapon",gear.get(h.weapon).name)+'</div></div><div class="render" id="figure"></div></div>'+
+ '<div class="split"><div class="actions">'+['Skills','Masteries','Crossroads','Second calling'].map(k=>btn('data-sub',k,k,k===sub)).join('')+'</div><small>Xbox controls</small></div><div id="study"></div>'+
+ '<footer>On the roster, press <b>Y</b> to inspect a hero. Press <b>R3</b> to see the live model, then turn and zoom with the right stick. Use <b>LT / RT</b> to try another skill. Press <b>L3</b> or <b>P</b> to compare paths and mastery keystones. At level 30, a second calling opens three skills from another class.</footer>'
+ figure()
+ study()
+}
+function figure(){
+ el('figure').innerHTML=art((pose?'Action_':'Figure_')+current.id,'',current.name)+btn('data-pose','switch',pose?'Standing pose':'Attack pose')
+}
+function study(){
+ const h=current,id=h.id
+ if(sub!=='Second calling')history.replaceState(null,'','#'+id)
+ if(sub==='Second calling'){calling()}else if(sub==='Masteries'){
+   const nodes=ofHero('masteries',h)
+   el('study').innerHTML='<p>Every branch has five ranked talents, a keystone and an open-ended talent. Values below apply per rank.</p><div class="trio">'+
+   [0,1,2].map(i=>'<section><h2>'+e(h['branch'+(i+1)])+'</h2>'+
+    nodes.filter(n=>+n.branch===i).sort((a,b)=>a.tier-b.tier).map(n=>'<div class="row branch">'+(n.keystone!=='None'?art('Keystone_'+n.keystone,'talent-art'):'')+'<b>'+e(n.name)+'</b><small>'+(n.keystone!=='None'?'Keystone':+n.limit?n.limit+' ranks':'Unlimited ranks')+'</small><div class="stat">'+e(n.stat)+'</div>'+(!n.stat?'<p>'+e(n.effect)+'</p>':'')+'</div>').join('')+'</section>').join('')+'</div>'
+ }else if(sub==='Crossroads'){
+   const choices=ofHero('crossroads',h)
+   el('study').innerHTML='<h2>Crossroads</h2><div class="trio">'+choices.map(c=>'<section><h3>'+e(c.name)+'</h3><p>'+e(c.effect)+'</p></section>').join('')+'</div>'
+ }else{
+   const skills=ofHero('skills',h)
+   el('study').innerHTML='<div class="control">'+skills.map((s,i)=>btn('data-skill',i,art('Spell_'+s.id)+'<span><span class="key">'+e(+s.level===1?s.button:'Level '+s.level)+'</span><b>'+e(s.name)+'</b></span>',selected===i)).join('')+'</div><section class="focused" id="skill" aria-live="polite"></section>'
+   skill()
+ }
+}
+function num(v){return (+v).toFixed(2).replace(/\.?0+$/,'')||'0'}
+function skill(){
+ const h=current,s=ofHero('skills',h)[selected],charge=+s.cost
+ const changes=s.opening!==s.ranked?'<p class="hint">Starts with '+e(s.opening)+'. '+(s.third?'Every third strike deals '+e(s.ranked)+'. ':'')+'From rank 5, every hit deals '+e(s.ranked)+'.</p>':''
+ const time=(+s.cooldown>0)?stat('Cooldown',num(s.cooldown)+' s'):''
+ const reach=(+s.reach>0)?stat('Reach',num(s.reach/100)+' m'):''
+ const spend=stat(h.gauge,charge<0?'+'+num(-charge):charge?'−'+num(charge):'Free')
+ el('skill').innerHTML='<div class="tag">'+e(s.opening)+' &nbsp; / &nbsp; '+e(+s.level===1?s.button:'Learn at level '+s.level)+'</div><h2>'+e(s.name)+'</h2><p>'+e(s.effect)+'</p>'+changes+
+    '<div class="split"><div class="pair">'+spend+time+reach+'</div><small>Rank 1 before equipment</small></div>'+
+    '<div class="grids">'+['5','10'].map(k=>'<div><b>Rank '+k+'</b><p>'+e(s['rank'+k])+'</p></div>').join('')+'</div>'+
+    '<div class="grids">'+[1,2].map(k=>'<section class="branch">'+art('Icon_Path_'+s['icon'+k],'talent-art')+'<div class="tag">Path '+k+'</div><h3>'+e(s['path'+k])+'</h3><p>'+e(s['effect'+k])+'</p></section>').join('')+'</div><p><small>Choose a path at skill rank 6. Revisit your choice at the Mooring or a bench.</small></p><details class="crest-notes"><summary>Rank 20 crests and higher ranks</summary><div><p>Press R3 in Skills at 20 learned ranks on a skill from your first class. Bonus ranks from gear do not count.</p><p><b>Surge</b> raises damage by 16% or shortens recovery by 14% for utility skills.</p><p><b>Reach</b> adds 18% range and radius and cuts cooldowns by 6%.</p><p><b>Flow</b> cuts costs by 20% or boosts gains by 20%, with 8% shorter cooldowns.</p><p>The rank limit rises by two every ten hero levels from 60 through 150, reaching 40. Borrowed skills stop at 15.</p></div></details>'
+}
+// Direction matters. The Harrier lending to a Wizard has a different rule from the reverse.
+const plans=new Map()
+const dualKeys=['X','Y','RB']
+const combos=new Map(db.pairs.map(row=>[row.first+'/'+row.second,row]))
+const spellMap=new Map(db.heroes.map(h=>[h.id,ofHero('skills',h)]))
+const allowed=(first,second,picks)=>{
+ const skills=spellMap.get(second)
+ return !!skills && combos.has(first+'/'+second) && picks.length===3 &&
+   new Set(picks).size===3 && picks.every(i=>Number.isInteger(i)&&i>0&&i<8) &&
+   picks.filter(i=>+skills[i].level>=11).length<=1
+}
+const fromHash=savedPlan.slice(2).map(x=>/^[1-7]$/.test(x)?Number(x):0)
+if(savedPlan[0]===current.id && allowed(current.id,savedPlan[1],fromHash)){
+ plans.set(current.id,{second:savedPlan[1],picks:fromHash})
+ sub='Second calling'
+}
+function defaultPlan(){
+ if(!plans.has(current.id)){
+   const side=db.heroes.find(x=>x!==current)
+   plans.set(current.id,{second:side.id,picks:[1,2,3]})
+ }
+ return plans.get(current.id)
+}
+function assign(plan,index,pick){
+ const values=plan.picks.slice()
+ const swap=values.indexOf(pick)
+ if(swap>=0)values[swap]=values[index]
+ values[index]=pick
+ if(!allowed(current.id,plan.second,values))return false
+ plan.picks=values
+ return true
+}
+function drawAssignments(){
+ const plan=defaultPlan(), second=plan.second, picks=plan.picks
+ const link=combos.get(current.id+'/'+second)
+ const skills=spellMap.get(second)
+ const main=spellMap.get(current.id)[0]
+ const percent=n=>Math.round(+n*100)+'%'
+ history.replaceState(null,'','#'+[current.id,second,...picks].join('/'))
+ el('pairing').innerHTML=art(link.icon.slice(2),'pair-seal')+'<div><div class="tag">'+
+   e(heroName(current))+' &nbsp;+&nbsp; '+e(heroName(db.heroes.find(h=>h.id===second)))+
+   '</div><h2>'+e(link.title)+'</h2><p>'+e(link.knot)+'</p><div class="pair">'+
+   stat("Cost",percent(link.spend))+stat("Damage",percent(link.hit))+stat("Gauge gain",percent(link.gain))+'</div>'+
+   '<small>Compared with the original skill.'+(picks.some(i=>skills[i].id==='LensWard')?' Lens Ward retains its full shield.':'')+'</small></div>'
+ el('bindings').innerHTML=picks.map((slot,i)=>{
+   const row=skills[slot]
+   const options=skills.slice(1).map((s,j)=>{
+     const great=+s.level>=11
+     const otherGreat=great&&picks.some((v,q)=>q!==i&&v!==j+1&&+skills[v].level>=11)
+     return '<option value="'+(j+1)+'"'+(slot===j+1?' selected':'')+(otherGreat?' disabled':'')+'>'+
+       e(s.name)+(great?' • Great':'')+'</option>'
+   }).join('')
+   const reaction=main.hits==="1"&&row.hits==="1"&&db.reactions.find(r=>(r.first===main.opening&&r.second===row.opening)||(r.first===row.opening&&r.second===main.opening))
+   const hint=reaction?'<div class="hint"><b>'+e(main.opening)+' + '+e(row.opening)+'</b><br>'+e(reaction.hint)+'</div>':''
+   return '<section><label for="choice'+i+'">'+art('Spell_'+row.id)+'<span class="key">'+dualKeys[i]+'</span>'+e(row.opening)+
+     '</label><select id="choice'+i+'" aria-label="Borrowed skill for '+dualKeys[i]+'">'+options+'</select><p>'+e(row.effect)+'</p>'+hint+'</section>'
+ }).join('')
+ picks.forEach((_,i)=>{
+   el('choice'+i).onchange=ev=>{
+     const swap=plan.picks.indexOf(+ev.target.value)
+     if(!assign(plan,i,+ev.target.value)){
+       ev.target.value=plan.picks[i]
+       el('planHelp').textContent='Choose just one great skill.'
+       return
+     }
+     drawAssignments()
+     el('choice'+i).focus({preventScroll:true})
+     el('planHelp').textContent=swap<0?dualKeys[i]+' now uses '+skills[plan.picks[i]].name+'.':dualKeys[i]+' and '+dualKeys[swap]+' exchanged skills.'
+   }
+ })
+}
+function calling(){
+ const p=defaultPlan(), choices=db.heroes.filter(h=>h!==current)
+ el('study').innerHTML='<div class="split"><h2>Second calling</h2><div class="actions"><select id="secondHero" aria-label="Class to borrow from">'+
+  choices.map(h=>'<option value="'+e(h.id)+'"'+(p.second===h.id?' selected':'')+'>'+e(heroName(h))+'</option>').join('')+
+  '</select><button id="reroll">Roll a build</button><button id="savePlan">Save note</button></div></div>'+
+  '<section id="pairing" class="focused" aria-live="polite"></section>'+
+  '<p>At level 30, choose three skills at the Mooring. Only one can be a great skill. Tap <b>L3</b> in combat to swap X, Y and RB. Open Reactions and press R3 to try this bar. Hints below use the first hit at rank 1.</p>'+
+  '<div class="trio" id="bindings"></div><small id="planHelp" aria-live="polite">Choosing a skill already on another button swaps them. Planning here leaves your game saves untouched.</small>'
+ el('secondHero').onchange=evt=>{
+   p.second=evt.target.value
+   el('planHelp').textContent='Your button order carries over to the new class.'
+   drawAssignments()
+ }
+ el('reroll').onclick=()=>{
+   const roll=arr=>arr[Math.floor(Math.random()*arr.length)]
+   p.second=roll(choices.filter(h=>h.id!==p.second)).id
+   const available=[1,2,3,4,5,6,7]
+   p.picks=[]
+   while(p.picks.length<3){
+     const options=available.filter(k=>!p.picks.includes(k)&&(k<=5||!p.picks.some(x=>x>5)))
+     p.picks.push(roll(options))
+   }
+   el('secondHero').value=p.second
+   el('planHelp').textContent='A new class and three different skills. Change any button below.'
+   drawAssignments()
+ }
+ el('savePlan').onclick=()=>{
+   const pair=combos.get(current.id+'/'+p.second)
+   const format=(s,i)=>dualKeys[i]+'   '+s.name+' ('+s.opening+(s.opening===s.ranked?'':' → '+s.ranked+' at rank 5')+')  '+s.effect
+   const text=['GLOAMDELVE     '+pair.title, '', 'First class     '+heroName(current),
+     'Second calling     '+heroName(choices.find(x=>x.id===p.second)),pair.knot,'',
+     'At level 30, choose these skills at the Mooring. Press L3 to switch.','',
+     ...p.picks.map((id,i)=>format(spellMap.get(p.second)[id],i)),'',
+     'RT stays on '+spellMap.get(current.id)[0].name+'. LB and LT keep their current skills.',''].join('\r\n')
+   const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=UTF-8'}))
+   const save=document.createElement('a')
+   save.download='Gloamdelve-'+current.id+'-'+p.second+'.txt'
+   save.href=url
+   save.click()
+   setTimeout(()=>URL.revokeObjectURL(url),2000)
+   el('planHelp').textContent='The note lists the skills and buttons. You can also bookmark this page.'
+ }
+ drawAssignments()
+}
+
+const slotNames={Weapon:"Weapon",Offhand:"Off hand",Helmet:"Head",Chest:"Body",Gloves:"Hands",Boots:"Feet",Amulet:"Neck",RingLeft:"Ring"}
+__REACT__
+__VIEWS__
+// Find a legal two-hit opening on this bar, changing the fewest lenses.
+// A shield with a nonzero coefficient is not necessarily a damaging skill.
+function opening(kit,pair){
+ let best
+ for(const one of kit)for(const two of kit){
+   if(one===two||one.hits!=='1'||two.hits!=='1')continue
+   for(const [a,b] of [[pair.first,pair.second],[pair.second,pair.first]]){
+     const needed=Number(one.opening!==a)+Number(two.opening!==b)
+     // Prefer starting with the free attack, then an early face button.
+     const cost=needed*100+kit.indexOf(one)*10+kit.indexOf(two)
+     if(!best||cost<best.cost)best={cost,needed,strikes:[{skill:one,element:a},{skill:two,element:b}]}
+   }
+ }
+ return best
+}
+function solution(plan,pair){
+ const route=plan.strikes.map(({skill:s,element:t})=>{
+   const changed=s.opening!==t
+   const help=changed?(s.lens?'Replace '+s.lens+' with '+t:'Fit the '+t+' lens'):(s.lens?'Keep '+t+' lens':'Already '+t)
+   return '<div class="strike" data-source="'+e(s.id)+'" data-element="'+e(t)+'">'+art('Spell_'+s.id)+
+     '<div><span class="chord">'+e(s.button)+'</span> '+e(s.name)+'<small>'+e(help)+'</small></div>'+
+     ((changed||s.lens)?art('Lens_'+t,changed?'lens':'fitted',t+' lens'):'')+'</div>'
+ }).join('')
+ const n=plan.needed
+ const line=n===0?(plan.strikes.some(a=>a.skill.lens)?'Ready':'No lenses'):n===1?'One lens':'Two lenses'
+ return '<details class="solution"><summary>'+plan.strikes.map(a=>e(a.skill.button)).join(' → ')+' &nbsp; · &nbsp; '+line+'</summary>'+
+   route+(n?'<p>Pell can grind these lenses for '+(n*40)+' filings, or '+(n*20)+' with the elemental discount.</p>':'')+'<p>'+e(pair.effect)+(+pair.duration?' <strong>'+Number(pair.duration)+' s</strong>':'')+'</p></details>'
+}
+
+function catalogue(){
+ const [title,help]={
+  Equipment:['Equipment','Choose a class to see what it can wear. Filter weapons by basic attack type. In the game, press R3 in the satchel to try on a piece. Press Y on an equipped slot to favor those drops.'],
+  Reactions:['Elemental reactions','Hit one enemy with both elements within 3.25 seconds. Pell makes lenses at the Mooring. X changes class. R3 plans a bar. L3 filters by lens changes. A shows the combo.'],
+  Enemies:['Enemies','Inspect 97 creatures and 96 bosses in combat. A opens a picture, LB and RB browse, and B returns. These practice shots show the attack. Check the bestiary for where to meet each foe.'],
+  Regions:['Regions','Each region lasts five floors. Your route changes the order. A opens a recorded visit. Use LB and RB to travel, A to enlarge and B to return. The next cycle begins on floor 361.']
+ }[tab]
+ let selects=''
+ if(tab==='Equipment')selects='<select id="slot" aria-label="Equipment slot">'+opts(Object.entries(slotNames),'All slots',slot)+'</select><select id="wearer" aria-label="Class">'+opts(db.heroes.map(h=>[h.id,heroName(h)]),'All classes',who)+'</select>'
+ if(tab==='Enemies')selects='<select id="filter" aria-label="Enemy type">'+opts([['1','Bosses'],['0','Ordinary enemies']],'All enemies',kind)+'</select>'
+ if(tab==='Reactions')selects='<select id="filter" aria-label="Reaction element">'+opts(kinds.map(x=>[x,x]),'All elements',kind)+'</select>'
+ if(tab==='Reactions'){
+   selects+='<select id="reactClass" aria-label="Starting class">'+db.heroes.map(h=>'<option value="'+e(h.id)+'"'+(h===current?' selected':'')+'>'+e(heroName(h))+'</option>').join('')+'</select>'
+   selects+=ReactionBar.fields()
+ }
+ if(tab==='Equipment'||tab==='Enemies'){
+  const weapons=tab==='Equipment'
+  const values=weapons?['Weight','Point','Edge']:['Hard','Wrapped','Soft']
+  const label=weapons?'Attack type':'Enemy hide'
+  selects+='<select id="matchType" aria-label="'+label+'">'+opts(values.map(x=>[x,x]),weapons?'All attack types':'All hides',matchType)+'</select>'
+ }
+ if(tab==='Equipment')selects+='<button id="dress">Plan gear &nbsp; R3</button>'
+ el('app').innerHTML='<div class="tag">Field guide</div><h1>'+title+'</h1><p>'+help+'</p><div class="bar"><input id="find" type="search" placeholder="Search '+tab.toLowerCase()+'" aria-label="Search '+tab.toLowerCase()+'">'+selects+'<b id="matches" aria-live="polite"></b></div>'+(tab==='Reactions'?ReactionBar.options():'')+'<div id="results" class="trio"></div><div id="more"></div>'
+ el('find').oninput=()=>{row=-1;pageno=1;results()}
+ if(el('dress'))el('dress').onclick=()=>Outfits.open(who)
+ if(el('reactClass'))el('reactClass').onchange=()=>{row=-1;results()}
+ if(el('reactClass'))ReactionBar.wire()
+ if(el('matchType'))el('matchType').onchange=v=>{
+   matchType=v.target.value
+   if(matchType&&el('slot')){slot=el('slot').value='Weapon'}
+   pageno=1;results()
+ }
+ if(el('slot'))el('slot').onchange=v=>{
+   slot=v.target.value
+   if(slot!=='Weapon')matchType=el('matchType').value=''
+   pageno=1;results()
+ }
+ if(el('wearer'))el('wearer').onchange=v=>{who=v.target.value;pageno=1;results()}
+ if(el('filter'))el('filter').onchange=v=>{row=-1;kind=v.target.value;pageno=1;results()}
+ results()
+}
+function results(){
+ const search=el('find').value.trim().toLowerCase()
+ const kit=tab==='Reactions'?ReactionBar.kit():null
+ const routes=new Map()
+ if(kit){
+   ReactionBar.preview(kit)
+   for(const pair of db.reactions)routes.set(pair,opening(kit,pair))
+ }
+ const group={Equipment:'gear',Reactions:'reactions',Enemies:'foes',Regions:'regions'}[tab]
+ let entries=db[group].filter(row=>{
+   if(tab==='Equipment'&&((slot&&row.slot!==slot)||(who&&!row.wearers.split('|').includes(who))))return false
+   if(matchType&&matchType!==(tab==='Equipment'?row.attack:row.hide))return false
+   if(tab==='Enemies'&&kind&&row.boss!==kind)return false
+   if(tab==='Reactions'&&kind&&row.first!==kind&&row.second!==kind)return false
+   if(kit&&el('costFilter').value!==''&&routes.get(row)?.needed!==+el('costFilter').value)return false
+   return [row.name,slotNames[row.slot],row.stats,row.trait,row.ability,row.set,row.hide,row.attack,row.match,row.first,row.second,row.hint,row.effect,row.part,row.signature,row.strong,row.style,row.state,row.event].join(" ").toLowerCase().includes(search)
+ })
+ const photos=tab==='Enemies'||tab==='Regions'
+ if(photos)GuideViews.set(entries)
+ const show=Math.min(pageno*(photos?12:48),entries.length)
+ el('matches').textContent=count(entries.length,entries.length===1?'match':'matches')
+ el('results').innerHTML=entries.slice(0,show).map((row,i)=>{
+    if(photos)return GuideViews.card(row,i)
+    let icon='',detail='',moreInfo='',title=e(row.name)
+    if(tab==='Equipment'){
+      detail=slotNames[row.slot]+'  ·  '+count(row.wearers.split('|').length,row.wearers.includes('|')?'classes':'class')
+      icon=art('Item_'+row.id,'art')
+      const ids=row.wearers.split('|'), all=ids.length===db.heroes.length
+      const users=all?'All classes':db.heroes.filter(h=>ids.includes(h.id)).map(heroName).join(', ')
+      let notes=''
+      if(row.match){
+        detail += '\u00a0 / \u00a0 ' + row.attack
+        notes+='<p><strong>Basic attack</strong><br>'+e(row.match).replace(/ {3,}/g,' &nbsp; / &nbsp; ')+'</p>'
+      }
+      if(row.set)notes+='<p><strong>'+e(row.set)+'</strong></p>'
+      if(row.trait)notes+='<p>'+e(row.trait)+'</p>'
+      if(row.ability)notes+='<p><strong>'+(row.set?'Four pieces':'Hold attack')+'</strong> &nbsp;'+e(row.ability)+'</p>'
+      moreInfo='<div class="numbers">'+e(row.stats)+'</div><details><summary>Base item details</summary>'+notes+'<p>'+e(users)+'</p><small>Before item levels, rarity and rolls</small><div><button data-try="'+e(row.id)+'">Try in gear plan</button></div></details>'
+    }else if(tab==='Reactions'){
+      detail=row.hint.replace(row.name,'').trim()
+      title='<span class="key">'+e(row.first+' + '+row.second)+'</span><span class="reactName" style="display:block">'+title+'</span>'
+      const plan=routes.get(row)
+      moreInfo=plan?solution(plan,row):'<small>Choose two damaging skills to see button combinations.</small>'
+    }
+    return '<article class="entry">'+icon+'<div><b>'+title+'</b><small>'+e(detail)+'</small>'+moreInfo+'</div></article>'
+ }).join('')||'<div class="empty">No matches. Try a shorter name or clear a filter.</div>'
+ el('more').innerHTML=show<entries.length?'<button class="more" data-more="yes">Show more &nbsp; · &nbsp; '+show+' of '+entries.length+'</button>':''
+}
+function switchTab(t){
+ tab=t;kind='';slot='';who='';matchType='';pageno=1
+ el('nav').innerHTML=book.map(b=>btn('data-tab',b,b,b===tab)).join('')
+ if(t==='Classes')classes()
+ else catalogue()
+}
+document.addEventListener('click',evt=>{
+ const node=evt.target.closest('button')
+ if(!node)return
+ const d=node.dataset
+ if(d.view!==undefined){GuideViews.open(d.view);return}
+ if(d.try){Outfits.open(who,d.try);return}
+ if(d.tab){row=binding=-1;switchTab(d.tab);return}
+ if(d.hero){choose(d.hero);return}
+ if(d.pose){pose=!pose;figure();el('figure').querySelector("button").focus({preventScroll:true});return}
+ if(d.sub){
+   sub=d.sub
+   for(const b of document.querySelectorAll('[data-sub]')){
+     b.classList.toggle('on',b===node);b.setAttribute('aria-pressed',b===node)
+   }
+   study();return
+ }
+ if(d.skill!==undefined){
+   selected=+d.skill
+   for(const b of document.querySelectorAll('[data-skill]')){
+      b.classList.toggle('on',b===node);b.setAttribute('aria-pressed',b===node)
+   }
+   skill()
+ }
+ if(d.more){pageno++;results()}
+})
+switchTab('Classes')
+</script>
+<script>__OUTFIT__</script>
+<script>__CONTROLLER__</script>
+<script>
+let row=-1, binding=-1
+const loop=(x,n)=>(x+n)%n
+const all=s=>Array.from(document.querySelectorAll(s))
+function markPad(node){
+  all('.padFocus').forEach(x=>x.classList.remove('padFocus'))
+  if(!node)return
+  node.classList.add('padFocus')
+  node.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function bumpPicker(field,dir){
+  if(!field)return
+  const choices=Array.from(field.options).filter(o=>!o.disabled)
+  if(!choices.length)return
+  const i=choices.findIndex(o=>o.value===field.value)
+  field.value=choices[loop(i+dir,choices.length)].value
+  const id=field.id
+  field.dispatchEvent(new Event('change',{bubbles:true}))
+  markPad(el(id))
+}
+function turnSheet(dir){
+  row=binding=-1
+  switchTab(book[loop(book.indexOf(tab)+dir,book.length)])
+  window.scrollTo(0,0)
+}
+function nextHero(dir){
+  const list=all('[data-hero]')
+  if(!list.length)return
+  const i=list.findIndex(b=>b.dataset.hero===current.id)
+  const btn=list[loop(i+dir,list.length)]
+  const prior=selected
+  choose(btn.dataset.hero)
+  if(sub==='Skills'&&prior)document.querySelector('[data-skill="'+prior+'"]')?.click()
+  btn.scrollIntoView({block:'nearest',inline:'nearest'})
+  markPad(el('profile')?.querySelector('h1'))
+}
+function nextEntry(dir){
+  let cards=all('.entry')
+  if(row+dir>=cards.length&&el('more')?.querySelector('button')){
+    el('more').querySelector('button').click()
+    cards=all('.entry')
+  }
+  if(!cards.length)return
+  row=(row<0||row>=cards.length)?0:loop(row+dir,cards.length)
+  markPad(cards[row])
+}
+function browsePad(key,val){
+  if(key==='Menu'){stopController();return}
+  if(Outfits.active()){Outfits.pad(key,val);return}
+  if(ReactionBar.isOpen()){ReactionBar.pad(key,val);return}
+  if(GuideViews.visible()){GuideViews.pad(key,val);return}
+  if(tab==='Reactions'&&key==='RS'){el('editBar').click();return}
+  if(tab==='Reactions'&&key==='LS'){bumpPicker(el('costFilter'),1);return}
+  if(key==='RS'&&tab==='Equipment'){el('dress').click();return}
+  if(key==='scroll'){window.scrollBy(0,val);return}
+  if(key==='Y'||key==='View'){turnSheet(key==='Y'?1:-1);return}
+  const dir=['LB','LT'].includes(key)?-1:['RB','RT'].includes(key)?1:val
+  if(tab!=='Classes'){
+    if(key==='B'){turnSheet(-book.indexOf(tab));return}
+    if(['LB','RB'].includes(key)){
+      row=-1
+      const picker=el('slot')||el('filter')
+      if(picker)bumpPicker(picker,dir)
+      else nextEntry(dir)
+    }
+    else if(key==='LS'&&el('matchType')){row=-1;bumpPicker(el('matchType'),1)}
+    else if(key==='X'&&(el('wearer')||el('reactClass'))){row=-1;bumpPicker(el('wearer')||el('reactClass'),1)}
+    else if(key==='A'){
+      if(row<0)nextEntry(1)
+      if((tab==='Enemies'||tab==='Regions')&&all('.entry')[row]){GuideViews.open(row);return}
+      const note=all('.entry')[row]?.querySelector('details')
+      if(note){note.open=!note.open;markPad(all('.entry')[row])}
+    }
+    else if(['move','vertical','LT','RT'].includes(key))nextEntry(dir)
+    return
+  }
+  if(['LB','RB'].includes(key)){nextHero(dir);return}
+  if(key==='B'){
+    if(sub!=='Skills'){document.querySelector('[data-sub="Skills"]').click();binding=-1}
+    else if(el('skill')?.querySelector('details[open]'))el('skill').querySelector('details[open]').open=false
+    else window.scrollTo(0,0)
+    return
+  }
+  if(key==='move'){
+    const buttons=all('[data-sub]')
+    buttons[loop(buttons.findIndex(b=>b.dataset.sub===sub)+dir,buttons.length)].click()
+    binding=-1
+    markPad(el('study')?.firstElementChild)
+    return
+  }
+  if(sub==='Second calling'){
+    if(key==='X'){el('reroll').click();binding=-1;markPad(el('pairing'))}
+    else if(key==='A'||key==='vertical'){
+      binding=loop(binding+1+(key==='A'?1:dir),4)-1
+      markPad(binding<0?el('secondHero'):el('choice'+binding))
+    }
+    else if(['LT','RT'].includes(key))bumpPicker(binding<0?el('secondHero'):el('choice'+binding),dir)
+    return
+  }
+  if(key==='X'){document.querySelector('[data-pose]')?.click();markPad(el('figure'));return}
+  if(key==='vertical'){nextHero(dir);return}
+  if(['LT','RT'].includes(key)){
+    if(sub!=='Skills')document.querySelector('[data-sub="Skills"]').click()
+    document.querySelector('[data-skill="'+loop(selected+dir,8)+'"]')?.click()
+    markPad(el('skill')?.querySelector('h2'))
+  }
+  if(key==='A'){
+    const note=el('skill')?.querySelector('details')
+    if(note){note.open=!note.open;markPad(note)}
+    else {document.querySelector('[data-pose]')?.click();markPad(el('figure'))}
+  }
+}
+const stopController=GloamGamepad({button:el('padToggle'),panel:el('padPanel'),status:el('padStatus'),vertical:true,
+ action:browsePad,stop:()=>{row=binding=-1;markPad(null)}})
+</script>
+</html>

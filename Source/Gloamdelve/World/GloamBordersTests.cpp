@@ -129,7 +129,7 @@ bool FGloamBordersFoesTest::RunTest(const FString& Parameters)
 		for (const EGloamFoeKind Kind : Plan.Foes)
 		{
 			const FGloamFoeInfo& Row = GloamRules::Foe(Kind);
-			TestTrue(TEXT("one that lives in the old region and may be met this far down"), !Row.bBoss && Row.MinFloor <= One.Info.Floor && (Row.BiomeMask & (1u << Old)) != 0);
+			TestTrue(TEXT("one that lives in the old region and may be met this far down"), !Row.bBoss && Row.MinFloor <= One.Info.Floor && (Row.BiomeMask & FGloamBiomeMask::Bit(Old)) != 0);
 		}
 		TArray<FGloamFoeSpawn> Waiting;
 		for (int32 Room = 0; Room < One.Layout.Rooms.Num(); ++Room)

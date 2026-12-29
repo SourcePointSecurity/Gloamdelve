@@ -145,7 +145,7 @@ bool FGloamCraftStepsTest::RunTest(const FString&)
 	}
 	const FGloamHeroSave Hero = Rich();
 	const FGloamItem Weapon = Grown(Hero, Found(9, ERarity::Gilded, 20, EGloamSlot::Weapon), 5);
-	TestTrue(TEXT("A Gilded weapon borrows a power"), Weapon.LentPower != EGloamPower::None && GloamCraft::PowerBits(Weapon) == 1ull << static_cast<uint32>(Weapon.LentPower));
+	TestTrue(TEXT("A Gilded weapon borrows a power"), Weapon.LentPower != EGloamPower::None && GloamCraft::PowerBits(Weapon).Has(Weapon.LentPower));
 	return true;
 }
 

@@ -1,0 +1,20 @@
+Sunweaver|Wizard|DawnSpindle|Radiant caster|white gold, orange sun wheel
+Anchorite|Bellwarden|PilgrimMaul|Stone sentinel|basalt and jade, cairn
+Falconer|Harrier|TalonBow|Winged hunter|chestnut and cream, gold beak
+Rimeblade|Wickblade|RimeTwins|Freezing duelist|frost blue, white fangs
+Glasswright|Clockwright|PrismKey|Prism engineer|pearl rose and turquoise, triangular prism
+Mistseer|Wizard|MistBough|Reef witch|sage, dark cyan, veiled eye
+Wreckdiver|Bellwarden|KeelCrusher|Salvage brawler|verdigris copper and rust, diving helm
+Dunestalker|Harrier|DuneCrescent|Sandstorm archer|amber sandstone and turquoise, scorpion
+Mothdancer|Wickblade|SilkShears|Veiled assassin|violet and ivory, moth wings
+Sparkmason|Clockwright|TeslaWinder|Electric conductor|cobalt and copper, coil
+Starcaller|Wizard|CometRod|Gravity mage|midnight blue and silver, comet
+Saltknight|Bellwarden|BrineGavel|Salt paladin|bone white, ultramarine and gold, shell
+Marshwarden|Harrier|MireReed|Swamp trapper|olive and saffron, frog
+Emberfox|Wickblade|FireFangs|Flame skirmisher|vermilion and black, fox mask
+Brewkeeper|Clockwright|AlembicKey|Alchemist|viridian and plum, round flask
+Hymnist|Wizard|ChorusStaff|Resonance caster|burgundy and gold, tuning fork
+Ironclad|Bellwarden|RivetPounder|Iron juggernaut|charcoal and orange, riveted tower
+Moonhunter|Harrier|EclipseBow|Lunar marksman|silver and indigo, crescent
+Revenant|Wickblade|WraithBlades|Spirit leech|black bone and eerie green, half mask
+Runesmith|Clockwright|SigilKey|Runic builder|bronze and lapis, glowing glyph

@@ -202,6 +202,35 @@ bool FGloamSoundAirTest::RunTest(const FString& Parameters)
 	}
 	TestTrue(TEXT("Five loops at most, none too loud"), bFew);
 	TestTrue(TEXT("The deep under water, and only there"), bDeep);
+	for (int32 Place = 0; Place < GloamCount<EGloamBiome>(); ++Place)
+	{
+		TestTrue(FString::Printf(TEXT("Region %d leaves the deep for submerged listeners"), Place),
+			OfRegion(static_cast<EGloamBiome>(Place)) != EGloamHum::Deep);
+	}
+	// Compare the actual mixed pairs, independent of which voice is louder.
+	// In calm weather each region should be identifiable from its ambience.
+	static_assert(Num <= 32);
+	TSet<uint32> Heard;
+	for (int32 Place = 0; Place < GloamCount<EGloamBiome>(); ++Place)
+	{
+		FAsk Ask;
+		Ask.Place = Place;
+		Ask.Seed = -1097;
+		FMix Air;
+		Mix(Ask, Air);
+		uint32 Voices = 0;
+		for (int32 I = 0; I < Num; ++I)
+		{
+			if (Air.Level[I] > 0.f) { Voices |= 1u << I; }
+		}
+		TestTrue(TEXT("No weather under the roof"), (Voices & 63u) == 0u);
+		TestTrue(TEXT("Each quiet room has a distinct combination"), HowMany(Air) == 2 && !Heard.Contains(Voices));
+		Heard.Add(Voices);
+		Ask.bBoss = true;
+		Mix(Ask, Air);
+		TestEqual(TEXT("The quieter loop yields when the keeper wakes"), HowMany(Air), 1);
+	}
+	TestEqual(TEXT("A pair for every region"), Heard.Num(), GloamCount<EGloamBiome>());
 	TestTrue(TEXT("The music keeps within its limits"), bMusic);
 	TestTrue(TEXT("Nothing muffles a boss"), bClear);
 

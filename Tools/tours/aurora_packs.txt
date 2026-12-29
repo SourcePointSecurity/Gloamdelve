@@ -1,0 +1,253 @@
+# Actual AI selection, warnings, strikes and recovery on a temporary -GloamAuto=4 -GloamSeed=1234 hero.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.KillAll
+wait 0.7
+Gloam.KillAll
+wait 0.45
+Gloam.PackTrace 1
+# BonePilot, PennySlug, EchoSailor
+Gloam.Swarm BonePilot 1 180 142 0
+Gloam.Swarm PennySlug 1 360 360 120
+Gloam.Swarm EchoSailor 1 540 142 240
+wait 0.35
+Gloam.FoeCheck BonePilot
+Gloam.FoeCheck PennySlug
+Gloam.FoeCheck EchoSailor
+wait 0.72
+shot pack_01_BonePilot
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# GlazeTick, DrowseBat, CompassSquire
+Gloam.Swarm GlazeTick 1 720 142 0
+Gloam.Swarm DrowseBat 1 900 360 120
+Gloam.Swarm CompassSquire 1 180 142 240
+wait 0.35
+Gloam.FoeCheck GlazeTick
+Gloam.FoeCheck DrowseBat
+Gloam.FoeCheck CompassSquire
+wait 0.72
+shot pack_02_GlazeTick
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# HushMoth, WaxDrifter, ChainHauler
+Gloam.Swarm HushMoth 1 360 142 0
+Gloam.Swarm WaxDrifter 1 540 360 120
+Gloam.Swarm ChainHauler 1 720 142 240
+wait 0.35
+Gloam.FoeCheck HushMoth
+Gloam.FoeCheck WaxDrifter
+Gloam.FoeCheck ChainHauler
+wait 0.72
+shot pack_03_HushMoth
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# BatteryFry, LilyHopper, SunScarab
+Gloam.Swarm BatteryFry 1 900 142 0
+Gloam.Swarm LilyHopper 1 180 360 120
+Gloam.Swarm SunScarab 1 360 142 240
+wait 0.35
+Gloam.FoeCheck BatteryFry
+Gloam.FoeCheck LilyHopper
+Gloam.FoeCheck SunScarab
+wait 0.72
+shot pack_04_BatteryFry
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# SoapJelly, CliffGull, VentImp
+Gloam.Swarm SoapJelly 1 540 142 0
+Gloam.Swarm CliffGull 1 720 360 120
+Gloam.Swarm VentImp 1 900 142 240
+wait 0.35
+Gloam.FoeCheck SoapJelly
+Gloam.FoeCheck CliffGull
+Gloam.FoeCheck VentImp
+wait 0.72
+shot pack_05_SoapJelly
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# SpindleCrab, GarnetBorer, PaperSwift
+Gloam.Swarm SpindleCrab 1 180 142 0
+Gloam.Swarm GarnetBorer 1 360 360 120
+Gloam.Swarm PaperSwift 1 540 142 240
+wait 0.35
+Gloam.FoeCheck SpindleCrab
+Gloam.FoeCheck GarnetBorer
+Gloam.FoeCheck PaperSwift
+wait 0.72
+shot pack_06_SpindleCrab
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# ChainPot, CoralAnvil, NetRunner
+Gloam.Swarm ChainPot 1 720 142 0
+Gloam.Swarm CoralAnvil 1 900 360 120
+Gloam.Swarm NetRunner 1 180 142 240
+wait 0.35
+Gloam.FoeCheck ChainPot
+Gloam.FoeCheck CoralAnvil
+Gloam.FoeCheck NetRunner
+wait 0.72
+shot pack_07_ChainPot
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# SailKite, BarbCreeper, ResinWasp
+Gloam.Swarm SailKite 1 360 142 0
+Gloam.Swarm BarbCreeper 1 540 360 120
+Gloam.Swarm ResinWasp 1 720 142 240
+wait 0.35
+Gloam.FoeCheck SailKite
+Gloam.FoeCheck BarbCreeper
+Gloam.FoeCheck ResinWasp
+wait 0.72
+shot pack_08_SailKite
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# ChalkCrawler, ShadowFry, RaftLouse
+Gloam.Swarm ChalkCrawler 1 900 142 0
+Gloam.Swarm ShadowFry 1 180 360 120
+Gloam.Swarm RaftLouse 1 360 142 240
+wait 0.35
+Gloam.FoeCheck ChalkCrawler
+Gloam.FoeCheck ShadowFry
+Gloam.FoeCheck RaftLouse
+wait 0.72
+shot pack_09_ChalkCrawler
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# DyeLeech, SedgeMantis, IceOtter
+Gloam.Swarm DyeLeech 1 540 142 0
+Gloam.Swarm SedgeMantis 1 720 360 120
+Gloam.Swarm IceOtter 1 900 142 240
+wait 0.35
+Gloam.FoeCheck DyeLeech
+Gloam.FoeCheck SedgeMantis
+Gloam.FoeCheck IceOtter
+wait 0.72
+shot pack_10_DyeLeech
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# TrumpetSnail, RazorFin, OysterKnight
+Gloam.Swarm TrumpetSnail 1 180 142 0
+Gloam.Swarm RazorFin 1 360 360 120
+Gloam.Swarm OysterKnight 1 540 142 240
+wait 0.35
+Gloam.FoeCheck TrumpetSnail
+Gloam.FoeCheck RazorFin
+Gloam.FoeCheck OysterKnight
+wait 0.72
+shot pack_11_TrumpetSnail
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# RodKnight, MeteorWisp, AnchorKeeper
+Gloam.Swarm RodKnight 1 720 142 0
+Gloam.Swarm MeteorWisp 1 900 360 120
+Gloam.Swarm AnchorKeeper 1 180 142 240
+wait 0.35
+Gloam.FoeCheck RodKnight
+Gloam.FoeCheck MeteorWisp
+Gloam.FoeCheck AnchorKeeper
+wait 0.72
+shot pack_12_RodKnight
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# AshProwler, RotBud, GraveDiver
+Gloam.Swarm AshProwler 1 360 142 0
+Gloam.Swarm RotBud 1 540 360 120
+Gloam.Swarm GraveDiver 1 720 142 240
+wait 0.35
+Gloam.FoeCheck AshProwler
+Gloam.FoeCheck RotBud
+Gloam.FoeCheck GraveDiver
+wait 0.72
+shot pack_13_AshProwler
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# PrismJailer, CordWasp, FrostPage
+Gloam.Swarm PrismJailer 1 900 142 0
+Gloam.Swarm CordWasp 1 180 360 120
+Gloam.Swarm FrostPage 1 360 142 240
+wait 0.35
+Gloam.FoeCheck PrismJailer
+Gloam.FoeCheck CordWasp
+Gloam.FoeCheck FrostPage
+wait 0.72
+shot pack_14_PrismJailer
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# BluePilot, RibbonAdder, SpearFry
+Gloam.Swarm BluePilot 1 540 142 0
+Gloam.Swarm RibbonAdder 1 720 360 120
+Gloam.Swarm SpearFry 1 900 142 240
+wait 0.35
+Gloam.FoeCheck BluePilot
+Gloam.FoeCheck RibbonAdder
+Gloam.FoeCheck SpearFry
+wait 0.72
+shot pack_15_BluePilot
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+# OrbitWisp, StoneDueller, AnchorSeraph
+Gloam.Swarm OrbitWisp 1 180 142 0
+Gloam.Swarm StoneDueller 1 360 360 120
+Gloam.Swarm AnchorSeraph 1 540 142 240
+wait 0.35
+Gloam.FoeCheck OrbitWisp
+Gloam.FoeCheck StoneDueller
+Gloam.FoeCheck AnchorSeraph
+wait 0.72
+shot pack_16_OrbitWisp
+wait 3.35
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+Gloam.PackTrace 0
+report
+calm

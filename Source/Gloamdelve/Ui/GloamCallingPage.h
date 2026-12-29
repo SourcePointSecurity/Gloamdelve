@@ -16,6 +16,8 @@ public:
 	virtual void Accept(int32 Id, bool bByPad) override;
 	virtual bool Steer(int32 Id, EGloamKey Direction) override;
 	virtual void Press(EGloamKey Key) override;
+	virtual bool RawKey(const FKey& Key) override;
+	virtual void Scroll(float Amount) override;
 	virtual void Back() override;
 
 	// Boxes of the texts that must never be cut; the tests measure every pair against them.
@@ -24,7 +26,15 @@ public:
 	static constexpr float BlurbHigh = 92.f;
 
 private:
-	enum : int32 { ClassBase = 10, SkillBase = 20, PlaceBase = 40, ConfirmId = 50 };
+#if WITH_DEV_AUTOMATION_TESTS
+	friend class FGloamCallingSelectorTest;
+#endif
+	void BuildRoster(EGloamHeroClass Own, const UGloamHero* Who);
+
+	// Page turns keep the absolute class ID. The skill and placement IDs must stay disjoint.
+	enum : int32 { ClassBase = 100, SkillBase = 20, PlaceBase = 40, ConfirmId = 50 };
+	static_assert(SkillBase + GloamConst::ClassSpellCount <= PlaceBase && ConfirmId < ClassBase);
+	void ShowClass(int32 Next, bool bKeepSkill);
 	static constexpr int32 Three = 3;
 
 	struct FHand { EGloamSpell On[Three] = {}; };                                  // X, Y and RB
@@ -44,6 +54,7 @@ private:
 
 	TArray<EGloamHeroClass> Classes;
 	TArray<FHand> Hands;                       // one for each class, so that looking at another one loses nothing
+	double NextStickTurn = 0.0;
 	int32 Shown = 0;                           // of Classes
 	int32 Looked = 0;                          // the skill whose numbers are shown
 };

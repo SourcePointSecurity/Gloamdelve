@@ -18,9 +18,11 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	EGloamMind GetMind() const { return Mind; }
+	int32 CurrentMoveId() const { return Move.Id; }    // committed at BeginMove, before windup modifiers
 	bool IsAttacking() const { return Mind == EGloamMind::Windup || Mind == EGloamMind::Strike; }
 	void Stun(float Seconds);               // cuts the current attack
 	void EndStrike() { if (Mind == EGloamMind::Strike) { StateSeconds = StateTime; } }     // the blow is over early
+	void TimeOwnWarnings(TArray<int32>& Handles);          // actor times the marks, brain still owns cancellation
 	void CutMove();                         // back to walking, without a stun
 	void Halt();                            // the foe fell
 	void SetAsleep(bool bOn);               // asleep it looks up a few times a second and does nothing else
@@ -63,6 +65,7 @@ private:
 	float SteerPace = 1.f;
 	float StateTime = 0.f;
 	float StateSeconds = 0.f;
+	int32 WindupMarks = 0;                 // subsequent marks start at the first strike, not the first windup
 	float ThinkLeft = 0.f;
 	float RestLeft = 0.f;                   // until the next attack may start
 	float FlowLeft = 0.f;                   // while above zero, follow the floor grid instead of the navmesh

@@ -1,4 +1,5 @@
 #include "Rules/GloamFieldBook.h"
+#include "Rules/GloamReach.h"
 
 #include "GloamRules.h"
 #include "Rules/GloamHarbour.h"
@@ -137,6 +138,42 @@ namespace GloamFieldBookLocal
 		Row(TEXT("CleanHands"), EWho::Clockwright, 1, EReward::Frame, 9, LOCTEXT("CleanHands", "Clean Hands"), LOCTEXT("CleanHandsHow", "Win a fight against six or more without firing a rivet yourself."));
 		Row(TEXT("MachineKill"), EWho::Clockwright, 1, EReward::Dye, 10, LOCTEXT("MachineKill", "It Did That by Itself"), LOCTEXT("MachineKillHow", "Let a machine strike the last blow against a boss."));
 		Row(TEXT("FiveTurns"), EWho::Clockwright, 5, EReward::Lamp, 9, LOCTEXT("FiveTurns", "Five Turns"), LOCTEXT("FiveTurnsHow", "Wind one and the same machine five times before it runs down."));
+
+		Row(TEXT("NeedleShoal"), EWho::Tidecaller, 20, EReward::Dye, 11, LOCTEXT("NeedleShoal", "Ice Fishing"), LOCTEXT("NeedleShoalHow", "Fell 20 foes with Salt Needle."));
+		Row(TEXT("TidePrison"), EWho::Tidecaller, 4, EReward::Dye, 12, LOCTEXT("TidePrison", "Deep Freeze"), LOCTEXT("TidePrisonHow", "Catch four foes in a single Rime Lattice."));
+		Row(TEXT("TideRoar"), EWho::Tidecaller, 25, EReward::Lamp, 10, LOCTEXT("TideRoar", "Singing Shore"), LOCTEXT("TideRoarHow", "Call up 25 free waves by casting Tide skills."));
+		Row(TEXT("TideCrown"), EWho::Tidecaller, 8, EReward::Frame, 10, LOCTEXT("TideCrown", "In the Eye"), LOCTEXT("TideCrownHow", "Land eight columns of Drowning Sky on bosses."));
+		Row(TEXT("CoalSweep"), EWho::Ashsmith, 15, EReward::Dye, 13, LOCTEXT("CoalSweep", "Rake the Coals"), LOCTEXT("CoalSweepHow", "Fell 15 foes with Cinder Fan."));
+		Row(TEXT("AnvilCrowd"), EWho::Ashsmith, 4, EReward::Dye, 14, LOCTEXT("AnvilCrowd", "Sparks Fly"), LOCTEXT("AnvilCrowdHow", "Crush four foes with one falling anvil."));
+		Row(TEXT("SteamRoom"), EWho::Ashsmith, 4, EReward::Lamp, 11, LOCTEXT("SteamRoom", "Full Steam"), LOCTEXT("SteamRoomHow", "Quench four scorched foes at once."));
+		Row(TEXT("ForgeCrown"), EWho::Ashsmith, 5, EReward::Frame, 11, LOCTEXT("ForgeCrown", "Trial by Fire"), LOCTEXT("ForgeCrownHow", "Hit bosses five times with White Heat."));
+		Row(TEXT("BriarRain"), EWho::Thornkeeper, 20, EReward::Dye, 15, LOCTEXT("BriarRain", "Sharp Harvest"), LOCTEXT("BriarRainHow", "Fell 20 foes with Briar Arrow."));
+		Row(TEXT("RootLine"), EWho::Thornkeeper, 3, EReward::Dye, 16, LOCTEXT("RootLine", "Tangled Roots"), LOCTEXT("RootLineHow", "Catch three foes in one Root Knot."));
+		Row(TEXT("SeedGather"), EWho::Thornkeeper, 5, EReward::Lamp, 12, LOCTEXT("SeedGather", "The Orchard"), LOCTEXT("SeedGatherHow", "Burst five planted seeds at once."));
+		Row(TEXT("BriarCrown"), EWho::Thornkeeper, 5, EReward::Frame, 12, LOCTEXT("BriarCrown", "Under the Boughs"), LOCTEXT("BriarCrownHow", "Hit bosses five times with Canopy Fall."));
+		Row(TEXT("ArcHunt"), EWho::Stormrunner, 20, EReward::Dye, 17, LOCTEXT("ArcHunt", "Spark Catcher"), LOCTEXT("ArcHuntHow", "Fell 20 foes with Arc Knife."));
+		Row(TEXT("FlashThrough"), EWho::Stormrunner, 3, EReward::Dye, 18, LOCTEXT("FlashThrough", "Flash Through"), LOCTEXT("FlashThroughHow", "Hit three foes in a single Flash Line."));
+		Row(TEXT("ForkedRoad"), EWho::Stormrunner, 6, EReward::Lamp, 13, LOCTEXT("ForkedRoad", "Unbroken Chain"), LOCTEXT("ForkedRoadHow", "Jump between six foes with one Forked Sky."));
+		Row(TEXT("SkyCrown"), EWho::Stormrunner, 18, EReward::Frame, 13, LOCTEXT("SkyCrown", "The Last Bolt"), LOCTEXT("SkyCrownHow", "Strike bosses 18 times with Sky Break."));
+		Row(TEXT("SoulHunter"), EWho::Gravebinder, 20, EReward::Dye, 19, LOCTEXT("SoulHunter", "The Gathering"), LOCTEXT("SoulHunterHow", "Fell 20 foes with Soul Thread."));
+		Row(TEXT("ChimeCall"), EWho::Gravebinder, 5, EReward::Dye, 20, LOCTEXT("ChimeCall", "A Full Choir"), LOCTEXT("ChimeCallHow", "Strike five foes with one Bone Chime."));
+		Row(TEXT("SoulOffering"), EWho::Gravebinder, 5, EReward::Lamp, 14, LOCTEXT("SoulOffering", "An Offering"), LOCTEXT("SoulOfferingHow", "Spend five souls on a single rite."));
+		Row(TEXT("SoulCrown"), EWho::Gravebinder, 1, EReward::Frame, 14, LOCTEXT("SoulCrown", "A Royal Funeral"), LOCTEXT("SoulCrownHow", "Fell a boss with Last Rites or Funeral Pyre."));
+		for (const GloamReach::FCrew& Crew : GloamReach::Crews())
+		{
+			const int32 I = GloamReach::Index(Crew.Hero);
+			const auto* Cards = &GloamReach::Techniques()[I * GloamReach::Width];
+			const auto Goal = [&Crew](const TCHAR* Suffix) { return GloamReach::Goal(Crew.Hero,Suffix).ToString(); };
+			const auto Title = [&Crew](int32 Part, const TCHAR* Suffix) { return FText::FromString(FString(Crew.Motifs[Part]) + Suffix); };
+			Row(*Goal(TEXT("First")),Crew.Hero,40,EReward::Dye,21+I*2,Title(0,TEXT(" Initiate")),
+				FText::FromString(FString::Printf(TEXT("Fell 40 enemies with %s."),Cards[0].Name)));
+			Row(*Goal(TEXT("Surge")),Crew.Hero,35,EReward::Lamp,15+I,Title(1,TEXT(" Surge")),
+				FText::FromString(FString::Printf(TEXT("Trigger the %s's special ability 35 times."),Crew.Name)));
+			Row(*Goal(TEXT("Guard")),Crew.Hero,10,EReward::Dye,22+I*2,Title(2,TEXT(" Guardian")),
+				FText::FromString(FString::Printf(TEXT("Deflect or soften 10 attacks with %s."),Cards[4].Name)));
+			Row(*Goal(TEXT("Crown")),Crew.Hero,5,EReward::Frame,15+I,Title(3,TEXT(" Crown")),
+				FText::FromString(FString::Printf(TEXT("Strike a boss five times with %s or %s."),Cards[6].Name,Cards[7].Name)));
+		}
 		return Rows;
 	}
 
@@ -149,7 +186,9 @@ namespace GloamFieldBookLocal
 
 	const TArray<FLook>& Looks(EReward Kind)
 	{
-		static const TArray<FLook> Dyes = {
+		static const TArray<FLook> Dyes = []()
+		{
+		TArray<FLook> R = {
 			{ LOCTEXT("Dye1", "Unmarked White"), FLinearColor(0.86f, 0.86f, 0.80f) },
 			{ LOCTEXT("Dye2", "Thunder Violet"), FLinearColor(0.36f, 0.20f, 0.72f) },
 			{ LOCTEXT("Dye3", "Two-handed Teal"), FLinearColor(0.08f, 0.52f, 0.48f) },
@@ -159,8 +198,27 @@ namespace GloamFieldBookLocal
 			{ LOCTEXT("Dye7", "Hound Russet"), FLinearColor(0.50f, 0.15f, 0.06f) },
 			{ LOCTEXT("Dye8", "Candle Gold"), FLinearColor(0.88f, 0.66f, 0.16f) },
 			{ LOCTEXT("Dye9", "Nobody's Black"), FLinearColor(0.05f, 0.05f, 0.08f) },
-			{ LOCTEXT("Dye10", "Oil Blue"), FLinearColor(0.06f, 0.20f, 0.56f) } };
-		static const TArray<FLook> Lamps = {
+			{ LOCTEXT("Dye10", "Oil Blue"), FLinearColor(0.06f, 0.20f, 0.56f) },
+			{ LOCTEXT("Dye11", "Sea Glass"), FLinearColor(0.12f, 0.87f, 0.78f) },
+			{ LOCTEXT("Dye12", "Frosted Silver"), FLinearColor(0.55f, 0.86f, 1.f) },
+			{ LOCTEXT("Dye13", "Banked Fire"), FLinearColor(0.95f, 0.22f, 0.045f) },
+			{ LOCTEXT("Dye14", "Red Iron"), FLinearColor(0.41f, 0.092f, 0.052f) },
+			{ LOCTEXT("Dye15", "Meadow Gold"), FLinearColor(0.78f, 0.82f, 0.11f) },
+			{ LOCTEXT("Dye16", "Briar Green"), FLinearColor(0.056f, 0.36f, 0.063f) },
+			{ LOCTEXT("Dye17", "Cobalt"), FLinearColor(0.065f, 0.23f, 0.83f) },
+			{ LOCTEXT("Dye18", "Dawn Mist"), FLinearColor(0.43f, 0.6f, 0.95f) },
+			{ LOCTEXT("Dye19", "Iris"), FLinearColor(0.7f, 0.32f, 0.83f) },
+			{ LOCTEXT("Dye20", "Mortuary Black"), FLinearColor(0.17f, 0.088f, 0.22f) } };
+			for (const auto& C : GloamReach::Crews())
+			{
+				R.Add({FText::FromString(FString(C.Motifs[0]) + TEXT(" Enamel")), C.Tint * .71f + FLinearColor(.02f,.02f,.01f,.29f)});
+				R.Add({FText::FromString(FString(C.Motifs[2]) + TEXT(" Smoke")), FLinearColor(C.Tint.R * .24f, C.Tint.G * .19f, C.Tint.B * .29f)});
+			}
+			return R;
+		}();
+		static const TArray<FLook> Lamps = []()
+		{
+		TArray<FLook> R = {
 			{ LOCTEXT("Lamp1", "Lamp for Two"), FLinearColor(1.00f, 0.66f, 0.34f) },
 			{ LOCTEXT("Lamp2", "Bubble Lamp"), FLinearColor(0.20f, 0.72f, 0.95f) },
 			{ LOCTEXT("Lamp3", "Three-wick Lamp"), FLinearColor(1.00f, 0.42f, 0.12f) },
@@ -169,8 +227,21 @@ namespace GloamFieldBookLocal
 			{ LOCTEXT("Lamp6", "Glass Float"), FLinearColor(0.24f, 0.85f, 0.42f) },
 			{ LOCTEXT("Lamp7", "The Last Light"), FLinearColor(0.70f, 0.34f, 1.00f) },
 			{ LOCTEXT("Lamp8", "Workshop Lamp"), FLinearColor(1.00f, 0.80f, 0.42f) },
-			{ LOCTEXT("Lamp9", "Wind-up Lamp"), FLinearColor(0.85f, 0.95f, 0.30f) } };
-		static const TArray<FLook> Frames = {
+			{ LOCTEXT("Lamp9", "Wind-up Lamp"), FLinearColor(0.85f, 0.95f, 0.30f) },
+			{ LOCTEXT("Lamp10", "Harbour Beacon"), FLinearColor(0.07f, 0.75f, 0.91f) },
+			{ LOCTEXT("Lamp11", "Hearth Lamp"), FLinearColor(1.f, 0.4f, 0.04f) },
+			{ LOCTEXT("Lamp12", "Glow Worm"), FLinearColor(0.48f, 0.99f, 0.1f) },
+			{ LOCTEXT("Lamp13", "Blue Arc"), FLinearColor(0.19f, 0.58f, 1.f) },
+			{ LOCTEXT("Lamp14", "Ghost Lamp"), FLinearColor(0.87f, 0.63f, 1.f) } };
+			for (const auto& C : GloamReach::Crews())
+			{
+				R.Add({FText::FromString(FString(C.Motifs[1]) + TEXT(" Lamp")), C.Tint});
+			}
+			return R;
+		}();
+		static const TArray<FLook> Frames = []()
+		{
+		TArray<FLook> R = {
 			{ LOCTEXT("Frame1", "Bent Crown"), FLinearColor(0.80f, 0.52f, 0.16f) },
 			{ LOCTEXT("Frame2", "Four Roads"), FLinearColor(0.40f, 0.62f, 0.46f) },
 			{ LOCTEXT("Frame3", "Fifty Fathoms"), FLinearColor(0.16f, 0.40f, 0.72f) },
@@ -179,7 +250,18 @@ namespace GloamFieldBookLocal
 			{ LOCTEXT("Frame6", "Dented Brass"), FLinearColor(0.62f, 0.40f, 0.12f) },
 			{ LOCTEXT("Frame7", "Far Horizon"), FLinearColor(0.44f, 0.68f, 0.86f) },
 			{ LOCTEXT("Frame8", "Eight Wicks"), FLinearColor(0.96f, 0.56f, 0.24f) },
-			{ LOCTEXT("Frame9", "White Gloves"), FLinearColor(0.84f, 0.84f, 0.84f) } };
+			{ LOCTEXT("Frame9", "White Gloves"), FLinearColor(0.84f, 0.84f, 0.84f) },
+			{ LOCTEXT("Frame10", "Whitecaps"), FLinearColor(0.24f, 0.93f, 0.97f) },
+			{ LOCTEXT("Frame11", "Hot Rivets"), FLinearColor(0.96f, 0.57f, 0.14f) },
+			{ LOCTEXT("Frame12", "Rose Thorns"), FLinearColor(0.67f, 0.91f, 0.35f) },
+			{ LOCTEXT("Frame13", "Split Sky"), FLinearColor(0.38f, 0.64f, 1.f) },
+			{ LOCTEXT("Frame14", "Crown of Ash"), FLinearColor(0.91f, 0.44f, 0.97f) } };
+			for (const auto& C : GloamReach::Crews())
+			{
+				R.Add({FText::FromString(FString(C.Motifs[3]) + TEXT(" Crest")), FLinearColor::LerpUsingHSV(C.Tint,FLinearColor(1.f,.78f,.31f),.21f)});
+			}
+			return R;
+		}();
 		return Kind == EReward::Dye ? Dyes : Kind == EReward::Lamp ? Lamps : Frames;
 	}
 
@@ -447,12 +529,12 @@ bool GloamFieldBook::SpreadOld(FGloamHeroSave& Hero, FGloamHarbourSave& Harbour)
 		Page.Step = StepFor(*Entry, Page);
 	};
 
-	uint32 Seen = 0;
+	FGloamBiomeMask Seen = 0;
 	int32 Floors[static_cast<int32>(EGloamBiome::Count)] = {};
 	for (int32 Floor = 1; Floor <= Deepest; ++Floor)
 	{
 		const int32 Region = FMath::Clamp(static_cast<int32>(GloamRules::BiomeFor(Floor, Hero.HeroSeed)), 0, GloamCount<EGloamBiome>() - 1);
-		Seen |= 1u << Region;
+		Seen |= FGloamBiomeMask::Bit(Region);
 		++Floors[Region];
 	}
 	for (int32 Index = 0; Index < GloamCount<EGloamBiome>(); ++Index) { Lift(IdOf(static_cast<EGloamBiome>(Index)), Floors[Index]); }

@@ -1,0 +1,44 @@
+# Cold spawn and guard transition. Isolated temporary -GloamAuto=4 -GloamSeed=1234 hero.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.KillAll
+wait 0.7
+Gloam.KillAll
+wait 0.45
+Gloam.PackTrace 1
+Gloam.Trial.Guard 1
+Gloam.Swarm BombRunner 1 180 123 0
+arming 5
+Gloam.FoeCheck BombRunner
+wait 0.5
+shot fuse_01_cold
+wait 1.2
+Gloam.KillAll
+wait 0.42
+Gloam.Swarm BombRunner 1 180 123 120
+arming 5
+Gloam.FoeCheck BombRunner
+wait 0.16
+Gloam.Trial.Answer
+wait 0.28
+shot fuse_02_slow
+wait 0.48
+shot fuse_03_resume
+wait 1.2
+Gloam.KillAll
+wait 0.42
+Gloam.Swarm BombRunner 1 180 123 240
+arming 5
+Gloam.FoeCheck BombRunner
+wait 0.68
+Gloam.Trial.Answer
+wait 0.15
+shot fuse_04_late
+wait 1.5
+Gloam.KillAll
+wait 0.42
+Gloam.PackTrace 0
+report
+calm

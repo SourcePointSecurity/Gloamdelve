@@ -3,6 +3,7 @@
 #pragma once
 
 #include "GloamTypes.h"
+#include "Rules/GloamElements.h"
 #include "Foes/GloamSides.h"
 #include "GameFramework/Character.h"
 #include "GloamCreature.generated.h"
@@ -32,6 +33,9 @@ public:
 	float GetMaxHealth() const { return MaxHealth; }
 	float HealthFraction() const { return MaxHealth > 0.f ? Health / MaxHealth : 0.f; }
 	bool IsChilled() const { return ChillLeft > 0.f; }
+	void ChillFor(float Seconds) { ChillLeft = FMath::Max(ChillLeft,Seconds); }
+	bool IsExposed() const { return ExposedLeft > 0.f; }
+	void ExposeFor(float Seconds) { ExposedLeft = FMath::Max(ExposedLeft,Seconds); }
 	bool IsScorched() const { return ScorchLeft > 0.f; }
 	bool IsJolted() const { return JoltLeft > 0.f; }
 	bool IsRootedNow() const { return RootLeft > 0.f; }
@@ -60,6 +64,7 @@ public:
 protected:
 	// Change or cancel a hit before it lands (armour, ward, dodge, plating). Return the final amount.
 	virtual float FilterHit(FGloamHit& Hit, AActor* Causer) { return Hit.Amount; }
+	float LeaveOneHealth(float Amount);                       // protect this blow inside FilterHit
 	virtual void Fall(AActor* Causer);                         // sets bFallen, stops collision, broadcasts OnFallen
 	virtual void HurtShown(const FGloamHit& Hit, float Amount);    // the look of a blow that landed: flash, flinch, spray
 
@@ -68,8 +73,15 @@ protected:
 	float Health = 1.f;
 	float MaxHealth = 1.f;
 	bool bFallen = false;
+	bool bLeaveOneHealth = false;                            // scoped to the hit being filtered
 	FGloamHarm HarmTaken;                                      // new with every body; on a floor that is kept it goes along
 	float ChillLeft = 0.f;
+	float ExposedLeft = 0.f;
+	GloamElements::FPrimer Primer;
+	GloamElements::FDose Poison;
+	TWeakObjectPtr<AActor> PoisonCauser;
+	void ClearReactions();
+	void ApplyReaction(const GloamElements::FCombo& Pair, const FGloamHit& Hit, float Raw, AActor* Causer);
 	float ScorchLeft = 0.f;
 	float ScorchPerSecond = 0.f;
 	float JoltLeft = 0.f;

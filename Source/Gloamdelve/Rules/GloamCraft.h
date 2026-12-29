@@ -34,7 +34,7 @@ namespace GloamCraft
 	float BaseScale(const FGloamItem& Item);        // factor on the weapon damage, armour and health it has by itself: 1 to 1.04
 	FGloamAffix Shown(const FGloamItem& Item, const FGloamAffix& Line);       // one of its lines as it counts, rounded as it is read
 	TArray<FGloamAffix> Lines(const FGloamItem& Item);                        // all of them
-	uint64 PowerBits(const FGloamItem& Item);       // for the PowerMask of the sheet: its own power and the lent one
+	FGloamPowerMask PowerBits(const FGloamItem& Item);       // for the PowerMask of the sheet: its own power and the lent one
 	float PowerShare(const FGloamItem& Item, EGloamPower Power);              // 0 when it has not got it, 0.6 lent, 1, or 1.15
 	float PowerShare(const FGloamHeroSave& Hero, EGloamPower Power);          // the best of all that is worn
 	FText PowerTitle(const FGloamItem& Item, EGloamPower Power);   // its name, and how strong it is when that is not as usual

@@ -29,7 +29,7 @@ public:
 
 	EGloamKept Keep(const FString& Name, const TArray<uint8>& Bytes, const FDateTime& Utc) const;
 	bool KeepLive(const FString& Name, const FDateTime& Utc) const;      // a copy of the live file, or of its _bak. True when there is a copy of it now
-	bool Restore(const FString& Name, int32 Number, const FDateTime& Utc) const;  // the present state is kept as a copy first, or nothing is changed
+	bool Restore(const FString& Name, int32 Number, const FDateTime& Utc, const TArray<uint8>& Playable = {}) const;  // the present state is kept as a copy first, or nothing is changed
 
 	TArray<FGloamBackupEntry> Entries(const FString& Name) const;        // newest first; not read, so some may be damaged
 	TArray<FString> Names() const;                                       // everything that has a folder

@@ -56,6 +56,13 @@ def prepare(work):
     hums = re.sub(r"\tEGloamHum Find\(.*|\tEGloamPhrase FindPhrase\(.*", "", hums)
     write("Rules/GloamHums.h", hums)
     write("Rules/GloamVoices.h", read("Rules/GloamVoices.h"))
+    write("Rules/GloamScore.h", read("Rules/GloamScore.h"))
+    # The instrument selector for short phrases follows each port's underlying stone kit.
+    # Extract just the two biome IDs, so this sample tool does not need layout and colour APIs.
+    ports = re.findall(r'{ B::(\w+), TEXT\("[^"]+"\), B::(\w+),', read("Rules/GloamAtlas.cpp"))
+    cases = "".join("case B::%s: return B::%s;\n" % pair for pair in ports)
+    write("Rules/GloamAtlas.h", '#pragma once\n#include "GloamTypes.h"\nnamespace GloamAtlas { using B = EGloamBiome; inline constexpr int32 OldRegions = GloamIndex(B::AshQuay); '
+          'inline B Stone(B Place) { switch(Place) { %s default: return Place; } } }\n' % cases)
     write("GloamVoices.h", '#pragma once\n#include "Rules/GloamVoices.h"\n')
     write("Misc/AutomationTest.h", "#define WITH_DEV_AUTOMATION_TESTS 0\n")
     # The bank: only what makes samples.
@@ -66,7 +73,7 @@ def prepare(work):
           "float EvenLevel(const TArray<int16>& Samples, int32 Rate);\n" % head)
     write("bank.cpp", '#include "GloamSoundBank.cut.h"\n%s\n%s\n' % (code[code.index("int32 GloamSynth::Variants"):code.index("TArray<int16> GloamSynth::BakeLoop")], even))
     units = ["bank.cpp"]
-    for name in ["GloamVoices.cpp"] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(SOURCE, "Rules", "GloamCues*.cpp"))):
+    for name in ["GloamVoices.cpp", "GloamScore.cpp"] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(SOURCE, "Rules", "GloamCues*.cpp"))):
         write(name, read("Rules/" + name))
         units.append(name)
     # The tunes of a floor hang on tables of GloamHums.cpp, which needs the dice of the game. They are left out here: the test Gloamdelve.Sound.Tunes has them.

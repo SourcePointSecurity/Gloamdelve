@@ -1,4 +1,5 @@
 #include "GloamSidePlans.h"
+#include "Rules/GloamAtlas.h"
 
 namespace GloamSidePlansLocal
 {
@@ -7,7 +8,7 @@ namespace GloamSidePlansLocal
 	constexpr int32 MostTries = 60;
 
 	FRandomStream Dice(int32 Seed, uint32 Salt) { return FRandomStream(static_cast<int32>(HashCombine(static_cast<uint32>(Seed), Salt))); }
-	constexpr uint32 In(EGloamBiome Biome) { return 1u << static_cast<uint32>(Biome); }
+	constexpr FGloamBiomeMask In(EGloamBiome Biome) { return FGloamBiomeMask::Bit(Biome); }
 
 	// One plan while it is drawn, on a sheet that is cut to size and turned at the end.
 	struct FDraft
@@ -1006,7 +1007,7 @@ EGloamSideKind GloamSidePlans::Pick(int32 Seed, int32 Floor, EGloamBiome Biome, 
 			// On the second pass only the last one of all is barred: a hero on floor 4 has few to choose from.
 			const bool bLast = Pass == 0 ? Last.Contains(FName(One.Id)) : Last.Num() > 0 && Last.Last() == FName(One.Id);
 			if (Floor < One.MinFloor || bLast || (One.Kind == EGloamSideKind::OldFloor && !bHasPast)) { return 0.f; }
-			return One.Weight * ((One.Home & In(Biome)) != 0 ? 3.f : 1.f);
+			return One.Weight * ((One.Home & GloamAtlas::Mask(Biome)) != 0 ? 3.f : 1.f);
 		};
 		for (const FGloamSideRow& One : Rows()) { Sum += WeightOf(One); }
 		if (Sum <= 0.f) { continue; }

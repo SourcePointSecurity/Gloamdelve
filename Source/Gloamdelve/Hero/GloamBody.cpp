@@ -1,8 +1,13 @@
 #include "GloamBody.h"
+#include "Hero/GloamGrip.h"
+#include "Ui/GloamHeroStage.h"
+#include "Rules/GloamVigil.h"
 
 #include "Gloamdelve.h"
 #include "GloamAssets.h"
 #include "GloamWizard.h"
+#include "GloamRules.h"
+#include "Rules/GloamReach.h"
 #include "Hero/GloamBodyAnim.h"
 #include "Rules/GloamHdProps.h"
 #include "Components/CapsuleComponent.h"
@@ -15,12 +20,33 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/PackageName.h"
 #include "TimerManager.h"
 
+FTransform GloamGrip::OnPalm(FName MeshName, const FVector& DefaultShift)
+{
+	const FString Name = GloamHdProps::HeldKind(GloamHdProps::Plain(MeshName)).ToString();
+	if (Name.StartsWith(TEXT("SM_Held")))
+	{
+		const FName Id(*Name.Mid(7));
+		const FName Family = GloamVigil::Fitting(Id);
+		// Local smiths build the bow around a centered riser with its string
+		// on +X. Cant the returning string past the bracer. The shorter knife
+		// handles span -15..10 cm, with 6 cm of grip below the palm center.
+		// Match Tools/blender/aurora_grips.py (Blender reverses local Y).
+		if (Family != Id && Family == TEXT("ReelBow")) { return FTransform(FRotator(0., -168., 0.), FVector::ZeroVector); }
+		if (Family != Id && Family == TEXT("WickKnives")) { return FTransform(FQuat::Identity, FVector(0., 0., 9.)); }
+	}
+	return FTransform(FQuat::Identity, DefaultShift);
+}
+
 namespace GloamBodyLocal
 {
+	enum class EBeltStyle : uint8 { Flat, Pendant, Round };
 	enum class EWhere : uint8 { RightHand, LeftHand, LeftPalm, Shoulder, Forearm, Back, Hip, Breast, Side, Rear, Pack, Arms };
 
 	// Where each held thing goes and how the hands treat it. Shift is where the middle of the mesh lies as seen from the grip:
@@ -32,6 +58,7 @@ namespace GloamBodyLocal
 		EGloamHands Hands;     // Count: does not change them
 		FVector Shift;
 		FVector Tip;           // in the mesh's own space
+		EBeltStyle Stow = EBeltStyle::Flat;  // for the spare hand when both palms are needed
 	};
 	const FHeldRow HeldRows[] =
 	{
@@ -48,8 +75,14 @@ namespace GloamBodyLocal
 		{ TEXT("SM_UsherMaul"),        EWhere::RightHand, EGloamHands::Maul,  FVector(0, 0, 18),   FVector(0, 0, 55) },
 		{ TEXT("SM_CantorReed"),       EWhere::RightHand, EGloamHands::Staff, FVector(0, 0, 14),   FVector(0, 0, 70) },
 		{ TEXT("SM_ChimeBell"),        EWhere::RightHand, EGloamHands::Staff, FVector(0, 0, -5),   FVector(0, 0, -34) },
+		{ TEXT("SM_HeldFogChime"),    EWhere::LeftPalm, EGloamHands::Count, FVector::ZeroVector, FVector(0, 0, -30), EBeltStyle::Pendant },
+		{ TEXT("SM_HeldBeaconVane"),  EWhere::LeftPalm, EGloamHands::Count, FVector::ZeroVector, FVector(0, -19, 19), EBeltStyle::Pendant },
+		{ TEXT("SM_HeldEmberCage"),   EWhere::LeftPalm, EGloamHands::Count, FVector::ZeroVector, FVector(0, 0, -34), EBeltStyle::Pendant },
+		{ TEXT("SM_HeldMoonTarge"),   EWhere::Forearm,  EGloamHands::Count, FVector(10, 0, 0),   FVector(10, -4, 0) },
+		{ TEXT("SM_HeldReefHarp"),    EWhere::LeftPalm, EGloamHands::Count, FVector::ZeroVector, FVector(0, 0, 28), EBeltStyle::Pendant },
+		{ TEXT("SM_HeldHailglass"),   EWhere::LeftPalm, EGloamHands::Count, FVector::ZeroVector, FVector(0, 0, 34), EBeltStyle::Pendant },
 		{ TEXT("SM_HeldLens"),         EWhere::LeftPalm,  EGloamHands::Count, FVector(0, 0, 17),   FVector(0, 0, 6) },
-		{ TEXT("SM_HeldTideGlobe"),    EWhere::LeftPalm,  EGloamHands::Count, FVector(2, 14, 2),   FVector(0, 0, 0) },
+		{ TEXT("SM_HeldTideGlobe"),    EWhere::LeftPalm,  EGloamHands::Count, FVector(2, 14, 2),   FVector(0, 0, 0), EBeltStyle::Round },
 		{ TEXT("SM_HeldLogbook"),      EWhere::LeftPalm,  EGloamHands::Count, FVector(0, 4, 9),    FVector(5, 0, 0) },
 		{ TEXT("SM_HeldTowerPlate"),   EWhere::Shoulder,  EGloamHands::Count, FVector(15, 0, -4),  FVector(9, 0, 0) },
 		{ TEXT("SM_HeldBrassBuckler"), EWhere::Forearm,   EGloamHands::Count, FVector(10, 0, 0),   FVector(7, 0, 0) },
@@ -65,6 +98,12 @@ namespace GloamBodyLocal
 		{ TEXT("SM_HeldRivetGun"),     EWhere::RightHand, EGloamHands::Gun,   FVector(12.5, 0, 8), FVector(27, 0, 6) },
 		{ TEXT("SM_HeldToolRoll"),     EWhere::Rear,      EGloamHands::Count, FVector(0, 0, 0),    FVector(0, 0, 0) },
 		{ TEXT("SM_HeldGearCase"),     EWhere::Pack,      EGloamHands::Count, FVector(0, 0, 0),    FVector(0, 0, 0) },
+		// The companions have their own grips. Their fallback props have
+		// different origins. See GRIPS in art4b_companions_animals.py.
+		{ TEXT("SM_WennaDoor"),        EWhere::LeftHand,  EGloamHands::Count,  FVector(9.4, 0, 0),  FVector(8, 0, 0) },
+		{ TEXT("SM_WennaKnocker"),     EWhere::RightHand, EGloamHands::Shield, FVector(0, 0, 13),   FVector(0, 0, 44) },
+		{ TEXT("SM_IsoltHarpoon"),     EWhere::RightHand, EGloamHands::Spear,  FVector::ZeroVector, FVector(0, 0, 123) },
+		{ TEXT("SM_CorvinPole"),       EWhere::RightHand, EGloamHands::Staff,  FVector::ZeroVector, FVector(22.5, 0, 64) },
 		{ TEXT("SM_BailiffDoor"),      EWhere::LeftHand,  EGloamHands::Count, FVector(9.5, 0, 0),  FVector(8, 0, 0) },
 		{ TEXT("SM_BailiffClub"),      EWhere::RightHand, EGloamHands::Shield, FVector(0, 0, 23),  FVector(0, 0, 36) },
 		{ TEXT("SM_TallyLedger"),      EWhere::LeftHand,  EGloamHands::Count, FVector(8.6, 0, 0),  FVector(6.6, 0, 0) },
@@ -200,8 +239,8 @@ namespace GloamBodyLocal
 		{ TEXT("SM_HeldDrumRiveter"), EWhere::RightHand, EGloamHands::Gun, FVector(0, 0, 0), FVector(54, 0, 10) },
 		{ TEXT("SM_HeldPendulumMace"), EWhere::RightHand, EGloamHands::Tool, FVector(0, 0, 0), FVector(0, 0, 76.5) },
 		{ TEXT("SM_HeldAugerDrill"), EWhere::RightHand, EGloamHands::Gun, FVector(0, 0, 0), FVector(82, 0, 9) },
-		{ TEXT("SM_HeldPocketOrrery"), EWhere::LeftPalm, EGloamHands::Count, FVector(2, 4, 4), FVector(0, 0, 8) },
-		{ TEXT("SM_HeldBottledStorm"), EWhere::LeftPalm, EGloamHands::Count, FVector(2, 4, 3), FVector(0, 0, 18) },
+		{ TEXT("SM_HeldPocketOrrery"), EWhere::LeftPalm, EGloamHands::Count, FVector(2, 4, 4), FVector(0, 0, 8), EBeltStyle::Round },
+		{ TEXT("SM_HeldBottledStorm"), EWhere::LeftPalm, EGloamHands::Count, FVector(2, 4, 3), FVector(0, 0, 18), EBeltStyle::Round },
 		{ TEXT("SM_HeldTideMirror"), EWhere::LeftPalm, EGloamHands::Count, FVector(0, 0, 2), FVector(4, 0, 8) },
 		{ TEXT("SM_HeldAstrolabe"), EWhere::LeftPalm, EGloamHands::Count, FVector(2, 4, 4), FVector(6, 0, -2) },
 		{ TEXT("SM_HeldPortholeShield"), EWhere::Forearm, EGloamHands::Count, FVector(8, 0, 0), FVector(8, 0, 0) },
@@ -240,9 +279,43 @@ namespace GloamBodyLocal
 
 	const FHeldRow* FindHeld(FName Mesh)
 	{
-		const FString Text = GloamHdProps::HeldKind(GloamHdProps::Plain(Mesh)).ToString();
+		FString Text = GloamHdProps::HeldKind(GloamHdProps::Plain(Mesh)).ToString();
+		// Companion gear has both original and HD meshes but no grade suffix.
+		if (!Text.StartsWith(TEXT("SM_Held"))) { Text.RemoveFromEnd(TEXT("_HD"), ESearchCase::CaseSensitive); }
+		if (Text == TEXT("SM_HeldFerryLedger")) { Text = TEXT("SM_HeldLogbook"); }
+		else if (Text == TEXT("SM_HeldGullGlove")) { Text = TEXT("SM_HeldHuntersHorn"); }
 		for (const FHeldRow& Row : HeldRows) { if (Text == Row.Mesh) { return &Row; } }
+		if (Text.StartsWith(TEXT("SM_Held")))
+		{
+			const FString Mount = TEXT("SM_Held") + GloamVigil::Fitting(FName(*Text.Mid(7))).ToString();
+			for (const FHeldRow& Row : HeldRows) { if (Mount == Row.Mesh) { return &Row; } }
+		}
 		return nullptr;
+	}
+
+	// One equipment slot is the primary weapon, even when a bow is
+	// carried on the left. The other slot must leave the palm free for
+	// its grip, a two-handed tool's support hand or a matched pair of knives.
+	bool BeltInstead(const FHeldRow* Accessory, const FHeldRow* Weapon)
+	{
+		if (!Accessory || Accessory->Where != EWhere::LeftPalm || !Weapon) { return false; }
+		switch (Weapon->Hands)
+		{
+		case EGloamHands::Bow:
+		case EGloamHands::Maul:
+		case EGloamHands::Gun:
+		case EGloamHands::Spear:
+		case EGloamHands::Barrel:
+		case EGloamHands::Knives: return true;
+		default: return false;
+		}
+	}
+
+	bool NeedsRehang(FName Accessory, FName Before, FName After)
+	{
+		if (Accessory.IsNone() || Before == After) { return false; }
+		const FHeldRow* Off = FindHeld(Accessory);
+		return Off && Off->Where == EWhere::LeftPalm && BeltInstead(Off, FindHeld(Before)) != BeltInstead(Off, FindHeld(After));
 	}
 
 	EGloamHands HandsOf(EGloamStance Stance)
@@ -274,6 +347,46 @@ namespace GloamBodyLocal
 	}
 
 	FQuat Upright(const FVector& Ahead, const FVector& Up) { return FRotationMatrix::MakeFromZX(Up, Ahead).ToQuat(); }
+
+	// Offhands stow opposite the class lantern. The hero's coat determines
+	// the seat, independent of the active weapon. Measurements in cm.
+	FTransform BeltPose(EGloamStance Stance, const FHeldRow& Item)
+	{
+		struct FFit
+		{
+			double Sign, Hook, Round;
+			double Flat, Rear, Pitch, Facing;
+		};
+		const auto FitFor = [](EGloamStance Pose) -> FFit
+		{
+			switch (Pose)
+			{
+			case EGloamStance::TwoHanded: return {  1., 24., 32., 26., -14.,  .28, -.33 };
+			case EGloamStance::Bow:       return { -1., 21., 35., 25., -14.,  .28, -.33 };
+			case EGloamStance::Knives:    return { -1., 20., 31., 23., -14.,  .28, -.33 };
+			case EGloamStance::OneHanded: return {  1., 24., 34., 29., -11.5, .28, -.12 };
+			default:                      return { -1., 22., 32., 25., -14.,  .43, -.60 };
+			}
+		};
+		const FFit Fit = FitFor(Stance);
+		const double Out = Fit.Sign;
+		const FVector Ahead(Out, -.33, 0.);
+		if (Item.Stow == EBeltStyle::Pendant)
+		{
+			// Pivot at the sculpted handle, hanging the long end away
+			// from the thigh regardless of how the piece is held in combat.
+			const FVector Up(-.55 * Out, .26, 1.);
+			return FTransform(Upright(Ahead, Item.Tip.Z > 0. ? -Up : Up), FVector(Out * Fit.Hook, -8.5, 97.));
+		}
+		if (Item.Stow == EBeltStyle::Round)
+		{
+			// Globes and bottles have their origins at the centre. Leave
+			// room for the glass and keep the cork upright.
+			return FTransform(Upright(Ahead, FVector::UpVector), FVector(Out * Fit.Round, -8.5, 85.));
+		}
+		return FTransform(Upright(FVector(Out, Fit.Facing, 0.), FVector(-Out * Fit.Pitch, .08, 1.)),
+			FVector(Out * Fit.Flat, Fit.Rear, 85.));
+	}
 
 	// The middle of the closed fist, seen from the hand's bone. The same sums as in Tools/blender/kit_people.py.
 	FTransform Grip(const USkeletalMesh* Mesh, bool bRight, FVector* OutOfPalm = nullptr)
@@ -316,7 +429,13 @@ void UGloamBody::Needs(FName MeshName, EGloamStance Stance, TArray<FString>& Pac
 {
 	if (MeshName.IsNone()) { return; }
 	Packages.AddUnique(TEXT("/Game/Bodies/") + MeshName.ToString());
-	UGloamBodyAnim::Needs(GloamBodyLocal::HandsOf(Stance), Packages);
+	UGloamBodyAnim::Needs(GloamBodyLocal::HandsOf(Stance), MeshName, Packages);
+	if (Stance == EGloamStance::Bow)
+	{
+		Packages.AddUnique(TEXT("/Game/Meshes/SM_FxBeam"));
+		Packages.AddUnique(TEXT("/Game/Fx/M_FxBeam"));
+		Packages.AddUnique(TEXT("/Game/Meshes/SM_HeldArrow"));
+	}
 }
 
 bool UGloamBody::Dress(FName MeshName, EGloamStance Stance, float Height)
@@ -339,6 +458,7 @@ bool UGloamBody::Dress(FName MeshName, EGloamStance Stance, float Height)
 		return false;
 	}
 
+	RestString();
 	StanceNow = Stance;
 	Shown = MeshName;
 	EmptyOverrideMaterials();
@@ -346,7 +466,7 @@ bool UGloamBody::Dress(FName MeshName, EGloamStance Stance, float Height)
 	SetSkeletalMeshAsset(Shape);
 	SetAnimInstanceClass(UGloamBodyAnim::StaticClass());
 	UGloamBodyAnim* Mind = Cast<UGloamBodyAnim>(GetAnimInstance());
-	if (!Mind || !Mind->SetHands(HandsOf(Stance)))
+	if (!Mind || !Mind->SetHands(HandsOf(Stance), Shown))
 	{
 		UE_LOG(LogGloam, Log, TEXT("Body %s has no clips to walk with"), *MeshName.ToString());
 		SetSkeletalMeshAsset(nullptr);
@@ -403,10 +523,23 @@ bool UGloamBody::Dress(FName MeshName, EGloamStance Stance, float Height)
 
 void UGloamBody::Hold(bool bRight, FName MeshName, EGloamRarity Rarity)
 {
+	const bool bMoveLeft = bDressed && bRight && GloamBodyLocal::NeedsRehang(Held[0], Held[1], MeshName);
 	Metal[bRight ? 1 : 0] = Rarity;
 	Held[bRight ? 1 : 0] = MeshName;
 	bAsked[bRight ? 1 : 0] = true;
 	if (bDressed) { Hang(bRight, MeshName); }
+	if (bMoveLeft) { Hang(false, Held[0]); }
+#if !UE_BUILD_SHIPPING
+	if (bDressed && FParse::Param(FCommandLine::Get(), TEXT("GloamTraceFitting")) && GetOwner()
+		&& GetOwner()->IsA<AGloamHeroStage>() && Mount[0] && Thing[0] && Thing[1])
+	{
+		UE_LOG(LogGloam, Display,
+			TEXT("STUDIO GEAR hero %s main %s accessory %s socket %s worn %d twin %d visible %d"),
+			*Shown.ToString(), *GetNameSafe(Thing[1]->GetStaticMesh()), *GetNameSafe(Thing[0]->GetStaticMesh()),
+			*Mount[0]->GetAttachSocketName().ToString(), bWorn[0] ? 1 : 0, Twin && Twin->IsVisible() ? 1 : 0,
+			Thing[0]->IsVisible() ? 1 : 0);
+	}
+#endif
 }
 
 void UGloamBody::Carry()
@@ -451,16 +584,20 @@ void UGloamBody::ShowTwin()
 	{
 		if (UGloamAssets* Assets = UGloamAssets::Get(this)) { Assets->Dress(Second, Held[1]); }
 		GloamHdProps::Gild(Second, Metal[1]);
-		Second->AddRelativeLocation(Row->Shift);      // on top of what the mesh itself needs
+		Second->SetRelativeTransform(Second->GetRelativeTransform() * GloamGrip::OnPalm(Held[1], Row->Shift));
 	}
 	Second->SetVisibility(bTwin && GoneAge < 0.f);
 }
 
-// The arrow lies between the hand on the string and the hand on the bow until it is loosed; then the real one flies.
-void UGloamBody::StepArrow()
+#include "Hero/GloamBowDraw.inl"
+
+// The arrow rides the string between the two hands until release.
+void UGloamBody::StepArrow(float DeltaTime)
 {
 	const UGloamBodyAnim* Mind = Cast<UGloamBodyAnim>(GetAnimInstance());
-	const bool bWanted = Mind && Mind->IsDrawing() && GoneAge < 0.f && Palm[0] && Palm[1];
+	const float Draw = Mind && GoneAge < 0.f && Palm[0] && Palm[1] ? Mind->DrawFraction() : -1.f;
+	StepString(Draw, DeltaTime);
+	const bool bWanted = Draw > .001f;
 	if (!bWanted)
 	{
 		if (Arrow && Arrow->IsVisible()) { Arrow->SetVisibility(false); }
@@ -473,9 +610,10 @@ void UGloamBody::StepArrow()
 		if (UGloamAssets* Assets = UGloamAssets::Get(this)) { Assets->Dress(Shaft, TEXT("SM_HeldArrow")); }
 		if (!Shaft->GetStaticMesh()) { return; }
 	}
-	const FVector String = Palm[1]->GetComponentLocation();
+	const FVector String = BowSide == INDEX_NONE ? Palm[1]->GetComponentLocation() : ArrowNock;
 	const FVector Way = (Palm[0]->GetComponentLocation() - String).GetSafeNormal(UE_SMALL_NUMBER, GetRightVector());
-	Shaft->SetWorldLocationAndRotation(String + Way * 34.0 * GetComponentScale().Z, Way.Rotation());
+	// SM_HeldArrow spans -39..39 cm. The groove is inset half a centimetre.
+	Shaft->SetWorldLocationAndRotation(String + Way * 38.5 * GetComponentScale().Z, Way.Rotation());
 	Shaft->SetVisibility(true);
 }
 
@@ -486,6 +624,7 @@ void UGloamBody::Hang(bool bRight, FName MeshName)
 	const USkeletalMesh* Shape = GetSkeletalMeshAsset();
 	UGloamBodyAnim* Mind = Cast<UGloamBodyAnim>(GetAnimInstance());
 	if (!Shape || !Mind || !Mount[Side] || !Thing[Side] || !Tip[Side]) { return; }
+	if (Side == BowSide) { RestString(); }
 	const FHeldRow* Row = FindHeld(MeshName);
 
 	if (bRight)
@@ -493,9 +632,11 @@ void UGloamBody::Hang(bool bRight, FName MeshName)
 		EGloamHands Hands = Row && Row->Hands != EGloamHands::Count ? Row->Hands : HandsOf(StanceNow);
 		// Bare hands do not hold a staff that is not there. The Bellwarden and the Harrier keep their guard.
 		if (MeshName.IsNone() && (Hands == EGloamHands::Staff || Hands == EGloamHands::Barrel)) { Hands = EGloamHands::Free; }
-		Mind->SetHands(Hands);
+		Mind->SetHands(Hands, Shown);
 	}
-	bWorn[Side] = Row && (Row->Where == EWhere::Breast || Row->Where == EWhere::Side || Row->Where == EWhere::Rear || Row->Where == EWhere::Pack);
+	const bool bAtBelt = !bRight && Row && Row->Where == EWhere::LeftPalm && BeltInstead(Row, FindHeld(Held[1]));
+	const EWhere Where = bAtBelt ? EWhere::Side : (Row ? Row->Where : (bRight ? EWhere::RightHand : EWhere::LeftPalm));
+	bWorn[Side] = Where == EWhere::Breast || Where == EWhere::Side || Where == EWhere::Rear || Where == EWhere::Pack;
 	ShowTwin();
 	if (MeshName.IsNone())
 	{
@@ -504,8 +645,7 @@ void UGloamBody::Hang(bool bRight, FName MeshName)
 		return;
 	}
 
-	const EWhere Where = Row ? Row->Where : (bRight ? EWhere::RightHand : EWhere::LeftPalm);
-	FVector Shift = Row ? Row->Shift : FVector::ZeroVector;
+	FVector Shift = Row && !bAtBelt ? Row->Shift : FVector::ZeroVector;
 	const TCHAR* Bone = TEXT("hand_r");
 	FTransform Seat;                         // in the space of that bone
 	// Places on the trunk, in the figure's own space. Every figure rests in the same pose; the same numbers stand in people3_view.py.
@@ -560,7 +700,11 @@ void UGloamBody::Hang(bool bRight, FName MeshName)
 		break;
 	case EWhere::Side:
 		Bone = TEXT("pelvis");
-		Seat = On(Bone, FVector(-1.0, 0.3, 0.0), FVector(0.0, 0.0, 1.0), SideAt);
+		if (bAtBelt)
+		{
+			Seat = BeltPose(StanceNow, *Row).GetRelativeTransform(RestOf(Shape, Bone));
+		}
+		else { Seat = On(Bone, FVector(-1.0, 0.3, 0.0), FVector(0.0, 0.0, 1.0), SideAt); }
 		break;
 	case EWhere::Rear:
 		Bone = TEXT("pelvis");
@@ -583,7 +727,8 @@ void UGloamBody::Hang(bool bRight, FName MeshName)
 		}
 	}
 	Mount[Side]->AttachToComponent(this, FAttachmentTransformRules::KeepRelativeTransform, FName(Bone));
-	Mount[Side]->SetRelativeTransform(FTransform(FQuat::Identity, Shift) * Seat);
+	const FTransform InGrip = GloamGrip::OnPalm(MeshName, Shift);
+	Mount[Side]->SetRelativeTransform(InGrip * Seat);
 	if (Where == EWhere::Hip)                // the horn lies along the hip instead of standing out from it
 	{
 		Mount[Side]->SetRelativeTransform(FTransform(FRotator(0.0, 90.0, 0.0)) * FTransform(FQuat::Identity, Shift) * Seat);
@@ -592,12 +737,24 @@ void UGloamBody::Hang(bool bRight, FName MeshName)
 	GloamHdProps::Gild(Thing[Side], Metal[Side]);
 	Thing[Side]->SetVisibility(GoneAge < 0.f);
 	FVector End = Row ? Row->Tip : FVector::ZeroVector;
-	if (!Row && Thing[Side]->GetStaticMesh())
+	if (Row && Row->Hands == EGloamHands::Bow && !InGrip.GetRotation().IsIdentity())
+	{
+		End = FVector(-13., 0., 0.);
+	}
+	if ((!Row || (Row->Hands == EGloamHands::Knives && !InGrip.GetTranslation().Equals(Shift))) && Thing[Side]->GetStaticMesh())
 	{
 		const FBox Box = Thing[Side]->GetStaticMesh()->GetBoundingBox();
 		End = FVector(0.0, 0.0, Box.Max.Z);
 	}
 	Tip[Side]->SetRelativeLocation(End);
+#if !UE_BUILD_SHIPPING
+	if (FParse::Param(FCommandLine::Get(), TEXT("GloamTraceFitting")) && Row && Thing[Side]->GetStaticMesh()
+		&& (Shown == TEXT("SK_Wenna") || Shown == TEXT("SK_Isolt") || Shown == TEXT("SK_Corvin")))
+	{
+		UE_LOG(LogGloam, Display, TEXT("STUDIO FRIEND hero %s gear %s socket %s"),
+			*Shown.ToString(), Row->Mesh, *Mount[Side]->GetAttachSocketName().ToString());
+	}
+#endif
 }
 
 USceneComponent* UGloamBody::HandPoint(bool bRight) const
@@ -748,6 +905,10 @@ void UGloamBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 		if (UGloamBodyAnim* Mind = Cast<UGloamBodyAnim>(GetAnimInstance()))
 		{
 			const AActor* Figure = GetOwner();
+			// AGloamHeroStage limits its own clock to a tenth of a second.
+			// Keep the photographed pose and skill light on that same clock.
+			// A slow first frame must not skip straight past a bow's release.
+			if (Figure && Figure->IsA<AGloamHeroStage>()) { DeltaTime = GloamShowcase::FrameSeconds(DeltaTime); }
 			if (const AActor* Whom = Watched.Get())
 			{
 				// People are looked in the eye, things in the middle.
@@ -757,7 +918,7 @@ void UGloamBody::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 			else { Mind->LookAway(); }
 			Mind->Step(DeltaTime, Figure ? Figure->GetVelocity() : FVector::ZeroVector, AimNow, PaceNow);
 			if (ActNow != EGloamAct::None) { ActNow = Mind->Doing(); }
-			StepArrow();
+			StepArrow(DeltaTime);
 
 			// Seen while the last pose was built. Listeners may do as they like here, no pose is being worked on yet.
 			const TArray<UGloamBodyAnim::FStepDown> Steps = MoveTemp(Mind->StepsDown);
@@ -791,6 +952,57 @@ namespace GloamBodyLocal
 		const AGloamWizard* Hero = HeroOf(World);
 		if (!Hero || !Hero->GetBody() || Args.IsEmpty()) { UE_LOG(LogGloam, Display, TEXT("Gloam.Hold <SM_HeldName|None> [left]")); return; }
 		Hero->GetBody()->Hold(Args.Num() < 2, FName(*Args[0]));
+	}
+
+	// Inspect gear through the real close-up camera. This is intentionally
+	// restricted to the disposable preview actor and never alters a save.
+	void StageHoldCommand(const TArray<FString>& Args, UWorld* World)
+	{
+		AActor* Stage = UGameplayStatics::GetActorOfClass(World, AGloamHeroStage::StaticClass());
+		UGloamBody* Model = Stage ? Stage->FindComponentByClass<UGloamBody>() : nullptr;
+		if (!Model || Args.Num() != 2 || (Args[0] != TEXT("main") && Args[0] != TEXT("off")))
+		{
+			UE_LOG(LogGloam, Warning, TEXT("Gloam.StageHold requires a live studio and main|off <item|SM_HeldName|None>"));
+			return;
+		}
+		FName Requested(*Args[1]);
+		if (!Requested.IsNone() && !Args[1].StartsWith(TEXT("SM_")))
+		{
+			const FGloamItemBase* Base = GloamRules::FindBase(Requested);
+			if (!Base)
+			{
+				UE_LOG(LogGloam, Warning, TEXT("StageHold cannot find item %s"), *Requested.ToString());
+				return;
+			}
+			FGloamItem Sample;
+			Sample.Base = Requested;
+			Sample.ItemLevel = 1;
+			Sample.Rarity = EGloamRarity::Plain;
+			Requested = GloamHdProps::Held(*Base, Sample);
+		}
+		Model->Hold(Args[0] == TEXT("main"), Requested);
+	}
+
+	// Sample the actual animated palms after an equipment switch. The
+	// maul's shaft follows local +Z through the primary grip. A previous
+	// weapon's fidget would leave the support hand far off that shaft.
+	void StageGripCommand(const TArray<FString>& Args, UWorld* World)
+	{
+		AActor* Stage = UGameplayStatics::GetActorOfClass(World, AGloamHeroStage::StaticClass());
+		UGloamBody* Model = Stage ? Stage->FindComponentByClass<UGloamBody>() : nullptr;
+		const USkeletalMesh* Shape = Model ? Model->GetSkeletalMeshAsset() : nullptr;
+		const UGloamBodyAnim* Mind = Model ? Cast<UGloamBodyAnim>(Model->GetAnimInstance()) : nullptr;
+		if (!Shape || !Mind || Mind->GetHands() != EGloamHands::Maul)
+		{
+			UE_LOG(LogGloam, Warning, TEXT("Gloam.StageGrip requires a live studio and a maul"));
+			return;
+		}
+		const FTransform Lead = Grip(Shape, true) * Model->GetSocketTransform(TEXT("hand_r"), RTS_Component);
+		const FTransform Support = Grip(Shape, false) * Model->GetSocketTransform(TEXT("hand_l"), RTS_Component);
+		const FVector Between = Lead.InverseTransformPosition(Support.GetTranslation());
+		const bool bIdle = Mind->GetDrive().Layers.ContainsByPredicate([](const FGloamBodyLayer& Layer) { return Layer.bIdle; });
+		UE_LOG(LogGloam, Display, TEXT("STUDIO SUPPORT hero %s distance %.3f spacing %.3f fidget %d"),
+			*Shape->GetName(), Between.Size2D(), FMath::Abs(Between.Z), bIdle ? 1 : 0);
 	}
 
 	// Hit stop, to look at a pose or to see that nothing jumps afterwards.
@@ -926,6 +1138,10 @@ namespace GloamBodyLocal
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&BodyCommand));
 	FAutoConsoleCommandWithWorldAndArgs HoldConsole(TEXT("Gloam.Hold"), TEXT("Puts something in the hero's hand: Gloam.Hold <SM_Name|None> [left]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&HoldCommand));
+	FAutoConsoleCommandWithWorldAndArgs StageHoldConsole(TEXT("Gloam.StageHold"), TEXT("Inspect an item on the preview actor, main|off <item|SM_HeldName|None>."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&StageHoldCommand));
+	FAutoConsoleCommandWithWorldAndArgs StageGripConsole(TEXT("Gloam.StageGrip"), TEXT("Measure the support hand on the preview maul."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&StageGripCommand));
 	FAutoConsoleCommandWithWorldAndArgs FreezeConsole(TEXT("Gloam.Freeze"), TEXT("Holds the hero's pose as a heavy blow does: Gloam.Freeze [seconds]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FreezeCommand));
 	FAutoConsoleCommandWithWorldAndArgs FiguresConsole(TEXT("Gloam.Figures"), TEXT("Lines up people ahead of the hero, acting: Gloam.Figures [new|old|folk|all|part of a name]. 0 sends them away."),
@@ -936,6 +1152,134 @@ namespace GloamBodyLocal
 // ---------------------------------------------------------------- Tests
 
 #if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamFriendGripTest, "Gloamdelve.Bodies.CompanionGrips",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamFriendGripTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamBodyLocal;
+	const auto Check = [this](const TCHAR* Name, EWhere Where, EGloamHands Hands, const FVector& Shift, const FVector& Tip)
+	{
+		const FHeldRow* Row = FindHeld(FName(Name));
+		if (!TestNotNull(Name, Row)) { return; }
+		TestTrue(FString(Name) + TEXT(" uses the intended grip"), Row->Where == Where && Row->Hands == Hands);
+		TestTrue(FString(Name) + TEXT(" holds the sculpted handle"), Row->Shift.Equals(Shift, .001));
+		TestTrue(FString(Name) + TEXT(" has the sculpted tip"), Row->Tip.Equals(Tip, .001));
+		const FString Detailed = FString(Name) + TEXT("_HD");
+		TestTrue(Detailed + TEXT(" has a matching mount"), FindHeld(FName(*Detailed)) == Row);
+		TestTrue(FString(Name) + TEXT(" available"), FPackageName::DoesPackageExist(FString(TEXT("/Game/Meshes/")) + Name));
+		TestTrue(Detailed + TEXT(" available"), FPackageName::DoesPackageExist(FString(TEXT("/Game/Meshes/")) + Detailed));
+	};
+	Check(TEXT("SM_WennaDoor"), EWhere::LeftHand, EGloamHands::Count, FVector(9.4, 0., 0.), FVector(8., 0., 0.));
+	Check(TEXT("SM_WennaKnocker"), EWhere::RightHand, EGloamHands::Shield, FVector(0., 0., 13.), FVector(0., 0., 44.));
+	Check(TEXT("SM_IsoltHarpoon"), EWhere::RightHand, EGloamHands::Spear, FVector::ZeroVector, FVector(0., 0., 123.));
+	Check(TEXT("SM_CorvinPole"), EWhere::RightHand, EGloamHands::Staff, FVector::ZeroVector, FVector(22.5, 0., 64.));
+	TestTrue(TEXT("Isolt can throw the spear"), FPackageName::DoesPackageExist(TEXT("/Game/Bodies/Clips/A_Spear_Throw")));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamOffhandMountTest, "Gloamdelve.Bodies.OffhandMounts",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamOffhandMountTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamBodyLocal;
+	const FName Staff(TEXT("SM_HeldLampstaff_Plain")), Key(TEXT("SM_HeldWindingKey"));
+	const FName Paired[] = { TEXT("SM_HeldReelBow_Fine_HD"), TEXT("SM_HeldBriarBow"), TEXT("SM_HeldClapperMaul"),
+		TEXT("SM_HeldWickKnives"), TEXT("SM_HeldWickKnives_Plain"), TEXT("SM_HeldHarpoonGun"),
+		TEXT("SM_HeldBoatPike"), TEXT("SM_RunnerBarrel") };
+	for (FName Id : { FName(TEXT("SM_HeldFogChime")), FName(TEXT("SM_HeldBeaconVane")), FName(TEXT("SM_HeldEmberCage")),
+		FName(TEXT("SM_HeldReefHarp")), FName(TEXT("SM_HeldHailglass")), FName(TEXT("SM_HeldFerryLedger")) })
+	{
+		const FHeldRow* Relic = FindHeld(Id);
+		TestTrue(Id.ToString() + TEXT(" uses a free palm"), Relic && Relic->Where == EWhere::LeftPalm);
+		TestFalse(TEXT("Staff to key keeps a free hand"), NeedsRehang(Id, Staff, Key));
+		for (FName Weapon : Paired)
+		{
+			TestTrue(Weapon.ToString() + TEXT(" leaves the left grip clear"), BeltInstead(Relic, FindHeld(Weapon)));
+			TestTrue(TEXT("Weapon change stows the item"), NeedsRehang(Id, Staff, Weapon));
+			TestTrue(TEXT("Removing a weapon releases the palm"), NeedsRehang(Id, Weapon, NAME_None));
+			TestTrue(TEXT("Weapon change restores the item"), NeedsRehang(Id, Weapon, Key));
+			TestFalse(TEXT("Consecutive two-hand weapons retain the belt mount"), NeedsRehang(Id, Weapon, Paired[0]));
+		}
+	}
+	for (const TCHAR* Id : { TEXT("FogChime"), TEXT("EmberCage"), TEXT("MoonTarge"), TEXT("BeaconVane"), TEXT("Hailglass"), TEXT("ReefHarp") })
+	{
+		const FGloamItemBase* Base = GloamRules::FindBase(FName(Id));
+		if (!TestNotNull(Id, Base)) { continue; }
+		for (EGloamRarity Rarity : { EGloamRarity::Plain, EGloamRarity::Gilded, EGloamRarity::Abyssal })
+		{
+			FGloamItem Sample;
+			Sample.Base = FName(Id);
+			Sample.Rarity = Rarity;
+			Sample.ItemLevel = 1;
+			const FName ShownMesh = GloamHdProps::Held(*Base, Sample);
+			TestEqual(FString(Id) + TEXT(" equips its own sculpt"), GloamHdProps::Plain(ShownMesh), FName(*(FString(TEXT("SM_Held")) + Id)));
+		}
+	}
+	for (const EGloamStance Pose : { EGloamStance::Staff, EGloamStance::TwoHanded, EGloamStance::Bow, EGloamStance::Knives, EGloamStance::OneHanded })
+	{
+		const bool bRight = Pose == EGloamStance::OneHanded || Pose == EGloamStance::TwoHanded;
+		for (const FHeldRow& Item : HeldRows)
+		{
+			if (Item.Where != EWhere::LeftPalm) { continue; }
+			const FTransform Seat = BeltPose(Pose, Item);
+			const FVector At = Seat.GetLocation();
+			TestTrue(FString(Item.Mesh) + TEXT(" behind the lantern"), (bRight ? At.X : -At.X) >= 20. && At.Y < -6.);
+			if (Item.Stow == EBeltStyle::Pendant)
+			{
+				TestTrue(FString(Item.Mesh) + TEXT(" hangs below its hook"), Seat.TransformPosition(Item.Tip).Z < At.Z - 8.);
+			}
+			else
+			{
+				TestTrue(FString(Item.Mesh) + TEXT(" stays upright"), Seat.TransformVector(FVector::UpVector).Z > .89);
+			}
+		}
+	}
+	const FName Shield(TEXT("SM_HeldMoonTarge"));
+	const FHeldRow* Plate = FindHeld(Shield);
+	TestTrue(TEXT("Moon Targe has forearm straps"), Plate && Plate->Where == EWhere::Forearm);
+	TestFalse(TEXT("Shield remains strapped on"), NeedsRehang(Shield, Staff, Paired[2]));
+	TestFalse(TEXT("A quiver never occupies the grip"), NeedsRehang(TEXT("SM_HeldBarbQuiver"), Staff, Paired[0]));
+	TestFalse(TEXT("An empty accessory slot is left alone"), NeedsRehang(NAME_None, Staff, Paired[2]));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamBowstringTest, "Gloamdelve.Bodies.Bowstrings",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamBowstringTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamBowLocal;
+	for (const TCHAR* Package : {TEXT("/Game/Meshes/SM_FxBeam"), TEXT("/Game/Fx/M_FxBeam"), TEXT("/Game/Materials/MI_Linen")})
+	{
+		TestTrue(Package, FPackageName::DoesPackageExist(Package));
+	}
+	TSet<FName> Models;
+	for (const FTie& Tie : Symmetric) { Models.Add(FName(Tie.Name)); }
+	TestEqual(TEXT("Unique expansion bow anchors"), Models.Num(), 94);
+	Models.Add(TEXT("SM_HeldReelBow"));
+	Models.Add(TEXT("SM_HeldRibBow_Fine_HD"));
+	Models.Add(TEXT("SM_HeldHarpBow_Plain"));
+	for (FName Id : Models)
+	{
+		FProfile Shape;
+		TestTrue(Id.ToString(), Profile(Id, Shape));
+		TestTrue(TEXT("Anchors bracket the arrow"), Shape.High.Z > 50. && Shape.Low.Z < -45.);
+		const FVector At(Shape.Nock.X < 0. ? -38. : 38., -16., 1.25);
+		const FTransform Turn = Roll(Shape.Pivot, Shape.Nock, At, 1.);
+		TestTrue(TEXT("Riser stays in the palm"), Turn.TransformPosition(Shape.Pivot).Equals(Shape.Pivot, .001));
+		TestTrue(TEXT("Bow rolls into line with the arrow"), FMath::Abs(Turn.InverseTransformPosition(At).Y) < .001);
+		for (const FVector& End : {Shape.Low, Shape.High})
+		{
+			const FVector Point = Turn.TransformPosition(End);
+			const FTransform Line = Strand(Point, At, 1.);
+			TestTrue(TEXT("String tied to limb"), Line.TransformPosition(FVector(-50., 0., 0.)).Equals(Point, .001));
+			TestTrue(TEXT("String tied to nock"), Line.TransformPosition(FVector(50., 0., 0.)).Equals(At, .001));
+		}
+	}
+	FProfile Other;
+	TestFalse(TEXT("Quivers have no drawn string"), Profile(TEXT("SM_HeldBarbQuiver"), Other));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamBodyPeopleTest, "Gloamdelve.Bodies.People",
 	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
@@ -954,6 +1298,65 @@ bool FGloamBodyPeopleTest::RunTest(const FString& Parameters)
 		TestTrue(FString::Printf(TEXT("%s knows how to hold %s"), Row.Body, Row.Right), FindHeld(FName(Row.Right)) != nullptr);
 		if (Row.Left) { TestTrue(FString::Printf(TEXT("%s knows how to hold %s"), Row.Body, Row.Left), FindHeld(FName(Row.Left)) != nullptr); }
 	}
+	TestTrue(TEXT("Ferry ledger shares the logbook seat"), FindHeld(TEXT("SM_HeldFerryLedger")) == FindHeld(TEXT("SM_HeldLogbook")));
+	TestTrue(TEXT("Gull glove shares the horn seat"), FindHeld(TEXT("SM_HeldGullGlove")) == FindHeld(TEXT("SM_HeldHuntersHorn")));
+	const auto CheckHandle = [this](FName Id)
+	{
+		const FName Family = GloamVigil::Fitting(Id);
+		if (Family != TEXT("ReelBow") && Family != TEXT("WickKnives")) { return; }
+		const bool bBow = Family == TEXT("ReelBow");
+		const FVector Shift = bBow ? FVector(-9., 0., 0.) : FVector(0., 0., 20.);
+		for (const TCHAR* Grade : {TEXT(""), TEXT("_Plain"), TEXT("_Fine_HD"), TEXT("_Wondrous")})
+		{
+			const FString Name = TEXT("SM_Held") + Id.ToString() + Grade;
+			const FTransform Grip = GloamGrip::OnPalm(FName(*Name), Shift);
+			const FHeldRow* Row = FindHeld(FName(*Name));
+			TestTrue(Name + TEXT(" is in the correct hand"), Row && Row->Where == (bBow ? EWhere::LeftHand : EWhere::RightHand));
+			if (Family == Id)
+			{
+				TestTrue(Name + TEXT(" keeps its original grip"), Grip.Equals(FTransform(FQuat::Identity, Shift)));
+			}
+			else if (bBow)
+			{
+				TestTrue(Name + TEXT(" seats the riser on the palm"), Grip.GetTranslation().IsNearlyZero());
+				TestTrue(Name + TEXT(" turns the bowstring toward the archer"), Grip.TransformVector(FVector::ForwardVector).X < -.95);
+			}
+			else
+			{
+				TestTrue(Name + TEXT(" centers the hand on the knife hilt"), Grip.GetTranslation().Equals(FVector(0., 0., 9.)));
+			}
+		}
+	};
+	for (const TCHAR* Id : {TEXT("RoseRecurve"), TEXT("YewLongbow"), TEXT("FoxgloveBow"), TEXT("SurgeFangs"), TEXT("FlashBlades"), TEXT("SkyShears")})
+	{
+		CheckHandle(FName(Id));
+	}
+	// Validate the actual class route, including fallback mounts for all the local smiths' arms.
+	TSet<FName> Playable;
+	for (int32 i = 0; i < GloamCount<EGloamHeroClass>(); ++i)
+	{
+		const EGloamHeroClass Which = static_cast<EGloamHeroClass>(i);
+		FName Figure;
+		EGloamStance Stance;
+		AGloamWizard::FigureOf(Which, Figure, Stance);
+		Playable.Add(Figure);
+		TestTrue(FString::Printf(TEXT("Playable body %s"), *Figure.ToString()),
+			FPackageName::DoesPackageExist(TEXT("/Game/Bodies/") + Figure.ToString()));
+		const auto CheckGrip = [this, Figure, Stance, &CheckHandle](FName Base)
+		{
+			CheckHandle(Base);
+			const FString Name = TEXT("SM_Held") + Base.ToString();
+			const FHeldRow* Row = FindHeld(FName(*Name));
+			TestTrue(FString::Printf(TEXT("%s can wield %s in its stance"), *Figure.ToString(), *Name), Row && Row->Hands == HandsOf(Stance));
+		};
+		CheckGrip(GloamRules::Class(Which).StartWeapon);
+		if (GloamReach::Is(Which))
+		{
+			const GloamReach::FCrew& Crew = GloamReach::Crew(Which);
+			for (int32 j = 1; j < 9; ++j) { CheckGrip(FName(Crew.Gear[j])); }
+		}
+	}
+	TestEqual(TEXT("One distinct playable body per class"), Playable.Num(), GloamCount<EGloamHeroClass>());
 	// Every stance the game can ask for ends in hands of its own or in bare ones.
 	for (int32 i = 0; i < static_cast<int32>(EGloamStance::Count); ++i)
 	{

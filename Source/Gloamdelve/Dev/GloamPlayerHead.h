@@ -35,6 +35,14 @@ namespace GloamPlayerHead
 	struct FSkill { EUse Use = EUse::None; bool bReady = false; float Reach = 600.f; bool bHeld = false; };    // bHeld: it lasts while the button is down
 
 	inline constexpr int32 Skills = GloamConst::SpellButtons;
+	// A ranged hero can keep backing behind a corner immediately after
+	// rounding it. After several misses, give this one foe a closer pass.
+	inline constexpr float ChangeLineAfter = 3.5f;
+	inline uint32 ChangeLineFor(uint32 Target, float Keeps, float NoHarm)
+	{
+		return Keeps > 200.f && NoHarm >= ChangeLineAfter ? Target : 0u;
+	}
+
 	struct FView
 	{
 		FVector2D Me = FVector2D::ZeroVector;
@@ -50,6 +58,7 @@ namespace GloamPlayerHead
 		TFunction<bool(const FVector2D&)> Free;         // may one stand there; empty: everywhere
 		// The way round the walls to the one it fights, from the last frame. Zero: straight on.
 		FVector2D Round = FVector2D::ZeroVector;
+		uint32 ChangeLine = 0;                         // only for the foe that has been out of reach
 	};
 	struct FHands
 	{

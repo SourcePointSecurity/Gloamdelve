@@ -335,11 +335,16 @@ UTexture2D* UGloamAssets::Icon(FName IconName)
 	{
 		return nullptr;
 	}
-	if (const TObjectPtr<UTexture2D>* Known = Icons.Find(IconName))
+	if (const TWeakObjectPtr<UTexture2D>* Known = Icons.Find(IconName))
 	{
-		return Known->Get();
+		// A missing package was explicitly null. A stale reference means the
+		// old image has since been collected and can be loaded again.
+		if (Known->IsExplicitlyNull()) { return nullptr; }
+		if (UTexture2D* Live = Known->Get()) { return Live; }
 	}
-	return Icons.Add(IconName, GloamAssetsLocal::LoadOwn<UTexture2D>(TEXT("Icons"), IconName.ToString()));
+	UTexture2D* Picture = GloamAssetsLocal::LoadOwn<UTexture2D>(TEXT("Icons"), IconName.ToString());
+	Icons.Add(IconName, TWeakObjectPtr<UTexture2D>(Picture));
+	return Picture;
 }
 
 void UGloamAssets::SetGone(UPrimitiveComponent* Part, float Gone)

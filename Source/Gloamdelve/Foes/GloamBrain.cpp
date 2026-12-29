@@ -1,4 +1,7 @@
 #include "GloamBrain.h"
+#include "GloamWarningClock.h"
+#include "GloamFx.h"
+#include "GloamPackTrial.h"
 
 #include "Gloamdelve.h"
 #include "GloamBody.h"
@@ -12,6 +15,7 @@
 #include "World/GloamWatches.h"
 #include "World/GloamWaters.h"
 #include "GloamPuppet.h"
+#include "GloamFoeMotion.h"
 #include "GloamWizard.h"
 #include "Foes/GloamPack.h"
 #include "Foes/GloamFoeTools.h"
@@ -24,6 +28,24 @@
 #include "HAL/IConsoleManager.h"
 #include "Navigation/CrowdFollowingComponent.h"
 #include "Navigation/PathFollowingComponent.h"
+
+namespace GloamPackTrial
+{
+#if !UE_BUILD_SHIPPING
+	TAutoConsoleVariable<bool> LogMoves(TEXT("Gloam.PackTrace"), false,
+		TEXT("Report real warning, strike and recovery transitions for the regular enemy trial."));
+
+	void Report(const AGloamFoe& Foe, const FGloamFoeMove& Move, const TCHAR* Event, int32 Marks)
+	{
+		if (!LogMoves.GetValueOnGameThread() || Foe.IsBoss() || !Foe.GetSpawn().bNoRewards) { return; }
+		const UWorld* World = Foe.GetWorld();
+		const auto Kind = StaticEnum<EGloamFoeKind>()->GetNameStringByValue(GloamIndex(Foe.GetKind()));
+		UE_LOG(LogGloam, Display, TEXT("PACK MOVE %s %u %d %d %s %.4f %.4f %.4f %.4f %.4f %d"),
+			*Kind, static_cast<uint32>(Foe.GetUniqueID()), Foe.GetSpawn().Floor, Move.Id, Event, World ? World->GetTimeSeconds() : 0.,
+			Move.Windup, Move.Strike, Move.Recover, Move.Cooldown, Marks);
+	}
+#endif
+}
 
 namespace GloamBrainLocal
 {
@@ -177,6 +199,13 @@ void AGloamBrain::Tick(float DeltaTime)
 		break;
 
 	case EGloamMind::Windup:
+		if (Foe->Warnings.Num())
+		{
+			if (UGloamFx* Fx = UGloamFx::Get(Foe))
+			{
+				for (const int32 Mark : Foe->Warnings) { Fx->SyncWindup(Mark, FMath::Min(StateTime, StateSeconds)); }
+			}
+		}
 		if (Move.bTrack && StateTime < StateSeconds - GloamBrainLocal::AimLock)
 		{
 			if (const AActor* Target = Foe->TargetActor()) { Foe->AimPoint = Foe->FeetOf(Target); }
@@ -184,17 +213,32 @@ void AGloamBrain::Tick(float DeltaTime)
 		if (Move.TurnRate > 0.f) { TurnTowards(*Foe, Foe->AimPoint, Move.TurnRate, DeltaTime); }
 		if (StateTime >= StateSeconds)
 		{
-			Foe->Warnings.Reset();                  // they have run out by themselves
+			GloamPackTrial::Report(*Foe, Move, TEXT("strike"), Foe->Warnings.Num());
+			WindupMarks = Foe->Warnings.Num();      // later drops still follow the attack clock
 			Enter(EGloamMind::Strike, Move.Strike);
 			Foe->StrikeBegan(Move);
 		}
 		break;
 
 	case EGloamMind::Strike:
+		if (WindupMarks != INDEX_NONE && Foe->Warnings.Num())
+		{
+			if (UGloamFx* Fx = UGloamFx::Get(Foe))
+			{
+				// A pull is announced at windup. A second voice or the
+				// burning wheel first appears when the strike begins.
+				for (int32 I = 0; I < Foe->Warnings.Num(); ++I)
+				{
+					Fx->SyncWindup(Foe->Warnings[I], GloamWarningClock::StrikeAge(I, WindupMarks, Move.Windup, StateTime));
+				}
+			}
+		}
 		Foe->StrikeTick(Move, StateTime, DeltaTime);
 		if (Mind == EGloamMind::Strike && Foe->IsUp() && StateTime >= StateSeconds)
 		{
+			Foe->CancelWarnings();               // a shortened charge leaves no unused indicators
 			Enter(EGloamMind::Recover, Move.Recover);
+			GloamPackTrial::Report(*Foe, Move, TEXT("recover"), 0);
 			Foe->MoveEnded(Move, false);
 		}
 		break;
@@ -318,6 +362,20 @@ void AGloamBrain::Decide(AGloamFoe& Foe)
 		bFlanking = false;
 		WalkTo(Foe, Target, Distance, bClear);
 	}
+	else if (RestLeft > 0.24f && Foe.GetKind() < EGloamFoeKind::KilnCaptain && !Foe.IsBoss()
+		&& Foe.NearLimit > 0.f && !Order.bHoldFire && Foe.GetDuty() != EGloamDuty::War && !GloamWaters::IsHelpless(Foe))
+	{
+		// Only within the original range band, and only if neither the pack
+		// nor a custom prowl has spoken. Give ranged locals a short recovery
+		// step. A stationary volley no longer leads straight into the next.
+		const auto& Key = GloamFoeMotion::Keys[GloamIndex(Foe.GetKind())];
+		const auto Step = GloamFoeMotion::Circle(Key, true, false);
+		Next = FGloamProwl();
+		Next.Way = GloamFoeTools::RoundAt(Foe, There, Distance, FMath::Lerp(Foe.NearLimit, Foe.FarLimit, Step.Range), RoundWay);
+		Next.Pace = Step.Pace * 0.73f;
+		Next.bFaceTravel = false;
+		Stroll(Foe, Next);
+	}
 	else if (Foe.GetDuty() == EGloamDuty::War && Foe.NearLimit > 0.f)
 	{
 		// In a war nobody stands about, also those who strike from afar: they pace between two blows.
@@ -350,6 +408,16 @@ void AGloamBrain::BeginMove(AGloamFoe& Foe, const FGloamFoeMove& Next)
 	Enter(EGloamMind::Windup, Move.Windup);
 	Foe.Say(EGloamVoice::Attack);
 	Foe.WindupBegan(Move);
+	GloamPackTrial::Report(Foe, Move, TEXT("warn"), Foe.Warnings.Num());
+}
+
+void AGloamBrain::TimeOwnWarnings(TArray<int32>& Handles)
+{
+	Handles.Reset();
+	AGloamFoe* Foe = Body.Get();
+	if (!Foe || Mind != EGloamMind::Strike) { return; }
+	WindupMarks = INDEX_NONE;
+	Handles = Foe->Warnings;
 }
 
 void AGloamBrain::CutMove()
@@ -362,6 +430,7 @@ void AGloamBrain::CutMove()
 	if (bWasAttacking)
 	{
 		Foe->CancelWarnings();
+		GloamPackTrial::Report(*Foe, Move, TEXT("cut"), 0);
 		Foe->MoveEnded(Move, true);
 		Foe->StopActing();
 	}
@@ -380,7 +449,11 @@ void AGloamBrain::Halt()
 {
 	if (IsAttacking())
 	{
-		if (AGloamFoe* Foe = Body.Get()) { Foe->MoveEnded(Move, true); }
+		if (AGloamFoe* Foe = Body.Get())
+		{
+			GloamPackTrial::Report(*Foe, Move, TEXT("cut"), 0);
+			Foe->MoveEnded(Move, true);
+		}
 	}
 	Enter(EGloamMind::Dormant, 0.f);
 	Walk = EWalk::Still;

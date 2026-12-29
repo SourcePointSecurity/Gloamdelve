@@ -10,6 +10,7 @@
 #include "Misc/AutomationTest.h"
 #include "Rendering/DrawElements.h"
 #include "Ui/GloamHeroParts.h"
+#include "Ui/GloamMenus.h"
 #include "Ui/GloamUiHero.h"
 #include "Ui/GloamWidgets.h"
 
@@ -53,6 +54,21 @@ bool FGloamUiNavigationTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("up"), From(4, EGloamKey::Up), 2);
 	TestEqual(TEXT("round the end"), From(3, EGloamKey::Right), 1);
 	TestTrue(TEXT("L opens the lenses"), GloamNav::KeyFor(EKeys::L, false) == EGloamKey::Lenses);
+	constexpr int32 Count = GloamCount<EGloamHeroClass>();
+	TSet<int32> Visited;
+	int32 Card = 0;
+	for (int32 i = 0; i < Count; ++i)
+	{
+		Visited.Add(Card);
+		const int32 Across = GloamMenus::RosterStep(Card, EGloamKey::Right);
+		TestEqual(TEXT("Left reverses right"), GloamMenus::RosterStep(Across, EGloamKey::Left), Card);
+		const int32 Down = GloamMenus::RosterStep(Card, EGloamKey::Down);
+		if (Down == INDEX_NONE) { TestTrue(TEXT("Only last row exits down"), Card + GloamMenus::RosterColumns >= Count); }
+		else { TestEqual(TEXT("Vertical movement stays in column"), GloamMenus::RosterStep(Down, EGloamKey::Up), Card); }
+		Card = Across;
+	}
+	TestEqual(TEXT("Every hero is reachable by controller"), Visited.Num(), Count);
+	TestEqual(TEXT("End of roster wraps back"), Card, 0);
 	return true;
 }
 

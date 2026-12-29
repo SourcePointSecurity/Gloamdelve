@@ -78,11 +78,21 @@ int32 UGloamHarbourPage::FirstChoice() const
 	case EGloamPlace::Garden: return Stage >= 1 ? PotBase : 0;
 	case EGloamPlace::Dock:   return Stage >= 2 ? DiveId : 0;
 	case EGloamPlace::Kennel: return Who->Data().Companions.Num() > 0 ? FriendsId : 0;
-	default:                  return Stage >= 2 ? CaseBase : BookId;
+	default:                  return Stage >= 2 ? CaseBase + Shelf * ShelfSize : static_cast<int32>(BookId);
 	}
 }
 
 // ---------------------------------------------------------------- Presses
+
+void UGloamHarbourPage::ShowCase(int32 Index)
+{
+	if (!Tokens.IsValidIndex(Index) || !Host) { return; }
+	const int32 Next = Index / ShelfSize;
+	if (Next == Shelf) { SetFocus(CaseBase + Index); return; }
+	Shelf = Next;
+	Host->Turned(CaseBase + Index);
+	Cue(EGloamCue::UiMove);
+}
 
 void UGloamHarbourPage::Focused(int32 Id, bool bByPad)
 {
@@ -106,6 +116,14 @@ void UGloamHarbourPage::Press(EGloamKey Key)
 	else if (Key == EGloamKey::Mark) { Give(false); }
 	else if (Key == EGloamKey::Prev || Key == EGloamKey::Next)
 	{
+		const int32 Case = FocusNow() - CaseBase;
+		if (Shown == EGloamPlace::Museum && Tokens.IsValidIndex(Case))
+		{
+			const int32 Pages = FMath::DivideAndRoundUp(Tokens.Num(), static_cast<int32>(ShelfSize));
+			const int32 Next = (Shelf + (Key == EGloamKey::Next ? 1 : Pages - 1)) % Pages;
+			ShowCase(FMath::Min(Tokens.Num() - 1, Next * ShelfSize + Case % ShelfSize));
+			return;
+		}
 		const int32 Count = GloamCount<EGloamPlace>();
 		SetFocus(CardBase + GloamHarbourPageLocal::Turned(GloamIndex(Shown), Key == EGloamKey::Next ? 1 : -1, Count));
 	}
@@ -113,6 +131,19 @@ void UGloamHarbourPage::Press(EGloamKey Key)
 
 bool UGloamHarbourPage::Steer(int32 Id, EGloamKey Direction)
 {
+	const int32 Case = Id - CaseBase;
+	if (Tokens.IsValidIndex(Case))
+	{
+		// Every case has a distinct focus id, including the ones on the second shelf.
+		if (Direction == EGloamKey::Up && Case >= CasesAcross) { ShowCase(Case - CasesAcross); return true; }
+		if (Direction == EGloamKey::Down && Tokens.IsValidIndex(Case + CasesAcross)) { ShowCase(Case + CasesAcross); return true; }
+		if (Direction == EGloamKey::Left) { SetFocus(Case % CasesAcross ? Id - 1 : CardBase + GloamIndex(Shown)); return true; }
+		if (Direction == EGloamKey::Right)
+		{
+			if ((Case + 1) % CasesAcross && Tokens.IsValidIndex(Case + 1)) { SetFocus(Id + 1); }
+			return true;
+		}
+	}
 	const bool bLeft = Direction == EGloamKey::Left;
 	const bool bRight = Direction == EGloamKey::Right;
 	if (!bLeft && !bRight) { return false; }
@@ -125,8 +156,7 @@ bool UGloamHarbourPage::Steer(int32 Id, EGloamKey Direction)
 	if (Id >= PotBase && Id < PotBase + GloamHarbour::Pots) { TurnPot(Id - PotBase, By); return true; }
 	if (Id == DiveId) { TurnDive(By); return true; }
 	if (Id == HangId && Storied.Num() > 1) { TurnHang(By); return true; }
-	const bool bInRow = (Id > CaseBase && Id < CaseBase + Tokens.Num()) || Id == TakeId;
-	if (bLeft && !bInRow) { SetFocus(CardBase + GloamIndex(Shown)); return true; }
+	if (bLeft && Id != TakeId && Id != CrownId) { SetFocus(CardBase + GloamIndex(Shown)); return true; }
 	return false;
 }
 
@@ -144,14 +174,34 @@ void UGloamHarbourPage::Accept(int32 Id, bool bByPad)
 	}
 	if (Id >= PotBase && Id < PotBase + GloamHarbour::Pots) { TurnPot(Id - PotBase, 1); return; }
 	if (Id == DiveId) { TurnDive(1); return; }
+	if (Id == ShelfId && Shown == EGloamPlace::Museum)
+	{
+		const int32 Pages = FMath::DivideAndRoundUp(Tokens.Num(), static_cast<int32>(ShelfSize));
+		ShowCase(((Shelf + 1) % Pages) * ShelfSize);
+		return;
+	}
 	if (Tokens.IsValidIndex(Id - CaseBase))
 	{
 		const EGloamPart Token = Tokens[Id - CaseBase];
 		if (Harbour->Data().Tokens.Contains(Token)) { Deny(TEXT("It already lies there.")); return; }
 		if (!Harbour->ShowToken(Who, Token)) { Deny(TEXT("You do not carry this one. Its boss does.")); return; }
 		Cue(EGloamCue::LensSet);
-		Say(FString::Printf(TEXT("%s lies behind glass. +1%% health for every hero"), *GloamParts::Name(Token).ToString()), GloamParts::Colour(Token));
+		if (GloamHarbour::HasGateCrown(Harbour->Data()))
+		{
+			Say(TEXT("All 96 collected. Every hero can wear the Crown of the Last Light."), GloamParts::Colour(Token));
+			Cue(EGloamCue::PickupStoried);
+		}
+		else
+		{
+			Say(FString::Printf(TEXT("%s on display. %d of %d tokens, health capped at +10%%"),
+				*GloamParts::Name(Token).ToString(), Harbour->Data().Tokens.Num(), Tokens.Num()), GloamParts::Colour(Token));
+		}
 		Refresh();
+		return;
+	}
+	if (Id == CrownId)
+	{
+		if (Harbour->Change(GloamHarbour::ToggleGateCrown)) { Cue(EGloamCue::LensSet); }
 		return;
 	}
 	if (Id == HangId)
@@ -466,21 +516,43 @@ void UGloamHarbourPage::DrawChoices(FGloamGui& G, const UGloamHero& Who, float X
 		float Top = Y;
 		if (Stage >= 2)
 		{
-			const float Wide = Tokens.Num() > 0 ? FMath::Min(150.f, Room / Tokens.Num()) : 150.f;
-			for (int32 Index = 0; Index < Tokens.Num(); ++Index)
+			const float Wide = Room / static_cast<float>(CasesAcross);
+			// Stage two shows the upgrade costs above the collection. The completed
+			// building has room for full captions as well as the hanging item.
+			const float Pitch = Stage >= 3 ? 68.f : 46.f;
+			const float Icon = Stage >= 3 ? 39.f : 37.f;
+			const auto State = [&](EGloamPart Token)
+			{
+				return Built.Tokens.Contains(Token) ? TEXT("shown") : GloamParts::Have(Who.Data(), Token) > 0 ? TEXT("show it") : TEXT("missing");
+			};
+			const FString Heading = FString::Printf(TEXT("Museum collection    %d of %d tokens on display"), Built.Tokens.Num(), Tokens.Num());
+			const int32 First = Shelf * ShelfSize;
+			const int32 End = FMath::Min(First + ShelfSize, Tokens.Num());
+			const int32 Pages = FMath::DivideAndRoundUp(Tokens.Num(), static_cast<int32>(ShelfSize));
+			const FSlateRect Pager = Box(X + Room - 196.f, Top, 190.f, 27.f);
+			G.Hot(ShelfId, Pager, 0.f, true);
+			G.Plate(Pager, G.Hovered == ShelfId ? Lit : Raised, BrassDim, 5.f);
+			G.Fit(Pager, FString::Printf(TEXT("Shelf %d of %d   >"), Shelf + 1, Pages), 17.f, Ink, EGloamAlign::Centre);
+			G.Fit(Box(X, Top, Room - 210.f, 28.f), Heading, 19.f, Amber);
+			Top += 31.f;
+			for (int32 Index = First; Index < End; ++Index)
 			{
 				const EGloamPart Token = Tokens[Index];
-				const FSlateRect R = Box(X + Index * Wide, Top, Wide - 12.f, 92.f);
+				const FSlateRect R = Box(X + (Index % CasesAcross) * Wide, Top + ((Index - First) / CasesAcross) * Pitch, Wide - 7.f, Pitch - 5.f);
 				G.Hot(CaseBase + Index, R);
 				const bool bLit = G.Is(CaseBase + Index);
 				const bool bLies = Built.Tokens.Contains(Token);
 				const bool bHave = GloamParts::Have(Who.Data(), Token) > 0;
 				G.Plate(R, bLit ? Lit : bLies ? Raised : Night, bLies ? Brass : bHave ? Amber : BrassDim, 10.f, CutTL | CutBR);
-				DrawPart(G, Token, Box(MidOf(R).X - 27.f, R.Top + 6.f, 54.f, 54.f), bLies ? 1.f : bHave ? 0.6f : 0.15f);
-				G.Fit(FSlateRect(R.Left + 4.f, R.Bottom - 30.f, R.Right - 4.f, R.Bottom - 4.f), bLies ? TEXT("shown") : bHave ? TEXT("show it") : TEXT("missing"), 15.f, bLies ? Teal : bHave ? Amber : InkDim, EGloamAlign::Centre);
-				if (bLit) { G.FocusFrame(R, 12.f); }
+				DrawPart(G, Token, Box(MidOf(R).X - Icon * 0.5f, R.Top + 2.f, Icon, Icon), bLies ? 1.f : bHave ? 0.8f : 0.20f);
+				if (Stage >= 3)
+				{
+					G.Fit(FSlateRect(R.Left + 3.f, R.Bottom - 22.f, R.Right - 3.f, R.Bottom - 2.f), State(Token), 15.f, bLies ? Teal : bHave ? Amber : InkDim, EGloamAlign::Centre);
+				}
+				else if (bLies || bHave) { G.Disc(FVector2f(R.Right - 10.f, R.Top + 11.f), 3.5f, bLies ? Teal : Amber); }
+				if (bLit) { G.FocusFrame(R, 9.f); }
 			}
-			Top += 102.f;
+			Top += Pitch * FMath::DivideAndRoundUp(End - First, static_cast<int32>(CasesAcross));
 		}
 		if (Stage >= 3)
 		{
@@ -494,7 +566,15 @@ void UGloamHarbourPage::DrawChoices(FGloamGui& G, const UGloamHero& Who, float X
 				: FString::Printf(TEXT("works from level %d on"), GloamHarbour::HangLevel));
 			Top += 86.f;
 		}
-		G.Button(BookId, Box(X, Top, Room, 70.f), TEXT("The field book"), true, TEXT("pages about foes, regions, places and animals"));
+		const bool bCrown = GloamHarbour::HasGateCrown(Built);
+		const float BookRoom = bCrown ? (Room - 14.f) * 0.5f : Room;
+		G.Button(BookId, Box(X, Top, BookRoom, 70.f), TEXT("The field book"), true, TEXT("pages about foes, regions, places and animals"));
+		if (bCrown)
+		{
+			G.Button(CrownId, Box(X + BookRoom + 14.f, Top, BookRoom, 70.f),
+				Built.bHideGateCrown ? TEXT("Wear the Crown of the Last Light") : TEXT("Hide the Crown of the Last Light"),
+				true, TEXT("changes the appearance of every hero"));
+		}
 		break;
 	}
 	}
@@ -512,17 +592,42 @@ void UGloamHarbourPage::DrawPlace(FGloamGui& G) const
 	const float Room = R.Right - R.Left - 68.f;
 	const int32 Stage = Harbour->Stage(Shown);
 
-	// The three stages: what stands is bright, the next one is amber, the last ones wait.
-	for (int32 Rung = 1; Rung <= GloamHarbour::TopStage; ++Rung)
+	// Browsing a shelf replaces the three construction notes with a close
+	// look at the selected object. Moving back to the building restores them.
+	// Keep the bill, focus rectangles and shelf grid in the same positions.
+	const int32 Selected = G.Focus - CaseBase;
+	if (Shown == EGloamPlace::Museum && Stage >= 2 && Tokens.IsValidIndex(Selected))
 	{
-		const float Y = R.Top + 20.f + (Rung - 1) * 82.f;
-		const bool bStands = Rung <= Stage;
-		const bool bNext = Rung == Stage + 1;
-		if (bNext) { G.Plate(FSlateRect(X - 14.f, Y - 4.f, X + Room + 14.f, Y + 76.f), Raised, BrassDim, 10.f, CutTL | CutBR); }
-		G.Arc(FVector2f(X + 18.f, Y + 36.f), 15.f, 0.f, 360.f, bStands ? Brass : BrassDim, 2.f);
-		if (bStands) { G.Disc(FVector2f(X + 18.f, Y + 36.f), 12.f, Amber); }
-		G.Fit(FSlateRect(X + 50.f, Y, X + Room, Y + 34.f), GloamHarbour::StageName(Shown, Rung).ToString(), 22.f, bNext ? Amber : bStands ? Ink : InkDim, EGloamAlign::Left, EGloamFace::Bold);
-		G.ParaIn(FSlateRect(X + 50.f, Y + 34.f, X + Room, Y + 74.f), GloamHarbour::Gives(Shown, Rung).ToString(), 18.f, bStands || bNext ? FMath::Lerp(InkDim, Ink, 0.7f) : InkDim);
+		const EGloamPart Token = Tokens[Selected];
+		const bool bOnShow = Harbour->Data().Tokens.Contains(Token);
+		const int32 Held = GloamParts::Have(Who->Data(), Token);
+		const float Y = R.Top + 24.f;
+		const FSlateRect Case = Box(X, Y, 226.f, 226.f);
+		G.Plate(Case, Night, bOnShow ? Teal : Held > 0 ? Brass : BrassDim, 17.f, CutTL | CutBR);
+		DrawPart(G, Token, Box(X + 8.f, Y + 8.f, 210.f, 210.f), bOnShow || Held > 0 ? 1.f : 0.55f);
+		const float TextX = X + 260.f;
+		const float Line = Room - 260.f;
+		G.Fit(Box(TextX, Y + 3.f, Line, 29.f), FString::Printf(TEXT("CASE %02d OF %02d"), Selected + 1, Tokens.Num()), 18.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
+		G.Fit(Box(TextX, Y + 39.f, Line, 52.f), GloamParts::Name(Token).ToString(), 35.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+		G.Fit(Box(TextX, Y + 95.f, Line, 36.f), GloamParts::Where(Token).ToString(), 22.f, Ink);
+		const FString State = bOnShow ? FString(TEXT("On display")) : Held > 0 ? FString::Printf(TEXT("Ready to display   /   %d in the satchel"), Held) : FString(TEXT("Still to find"));
+		G.Fit(Box(TextX, Y + 141.f, Line, 32.f), State, 20.f, bOnShow ? Teal : Held > 0 ? Amber : InkDim, EGloamAlign::Left, EGloamFace::Bold);
+		G.Fit(Box(TextX, Y + 184.f, Line, 34.f), GloamHarbour::Gives(Shown, 2).ToString(), 17.f, InkDim);
+	}
+	else
+	{
+		// The three stages: what stands is bright, the next one is amber, the last ones wait.
+		for (int32 Rung = 1; Rung <= GloamHarbour::TopStage; ++Rung)
+		{
+			const float Y = R.Top + 20.f + (Rung - 1) * 82.f;
+			const bool bStands = Rung <= Stage;
+			const bool bNext = Rung == Stage + 1;
+			if (bNext) { G.Plate(FSlateRect(X - 14.f, Y - 4.f, X + Room + 14.f, Y + 76.f), Raised, BrassDim, 10.f, CutTL | CutBR); }
+			G.Arc(FVector2f(X + 18.f, Y + 36.f), 15.f, 0.f, 360.f, bStands ? Brass : BrassDim, 2.f);
+			if (bStands) { G.Disc(FVector2f(X + 18.f, Y + 36.f), 12.f, Amber); }
+			G.Fit(FSlateRect(X + 50.f, Y, X + Room, Y + 34.f), GloamHarbour::StageName(Shown, Rung).ToString(), 22.f, bNext ? Amber : bStands ? Ink : InkDim, EGloamAlign::Left, EGloamFace::Bold);
+			G.ParaIn(FSlateRect(X + 50.f, Y + 34.f, X + Room, Y + 74.f), GloamHarbour::Gives(Shown, Rung).ToString(), 18.f, bStands || bNext ? FMath::Lerp(InkDim, Ink, 0.7f) : InkDim);
+		}
 	}
 
 	const float Middle = R.Top + 280.f;
@@ -559,8 +664,9 @@ void UGloamHarbourPage::Draw(FGloamGui& G)
 		Row.Add({ EGloamKey::Act, TEXT("Hold: give what is missing"), HoldFor(EGloamKey::Act) });
 		if (Would.Filings > 0 && Would.Parts.Num() > 0) { Row.Add({ EGloamKey::Mark, TEXT("Hold: only the parts"), HoldFor(EGloamKey::Mark) }); }
 	}
-	Row.Add({ EGloamKey::Prev, TEXT("Place above") });
-	Row.Add({ EGloamKey::Next, TEXT("Place below") });
+	const bool bShelf = Shown == EGloamPlace::Museum && Tokens.IsValidIndex(G.Focus - CaseBase);
+	Row.Add({ EGloamKey::Prev, bShelf ? TEXT("Previous shelf") : TEXT("Place above") });
+	Row.Add({ EGloamKey::Next, bShelf ? TEXT("Next shelf") : TEXT("Place below") });
 	Row.Add({ EGloamKey::Back, bCard ? TEXT("Back") : TEXT("To the places") });
 	G.Prompts(Row);
 }

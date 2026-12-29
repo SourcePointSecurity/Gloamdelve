@@ -1066,7 +1066,7 @@ TArray<FText> UGloamHomeBelow::Truths(const FGloamHeroSave& Hero, int32 Floor, i
 	else
 	{
 		const EGloamFoeKind Leader = GloamForecast::LeaderOf(Seed, Floor, Ask.Biome);
-		if (Leader < EGloamFoeKind::Count) { Out.Add(FText::Format(LOCTEXT("TruthLeader", "More {0} than anything else."), GloamRules::Foe(Leader).Name)); }
+		if (Leader < EGloamFoeKind::Count) { Out.Add(FText::Format(LOCTEXT("TruthLeader", "Watch for {0}."), GloamRules::Foe(Leader).Name)); }
 		// The event may still ask for a place that is not there. That is rare, and then nothing at all happens: hence the wording.
 		Out.Add(Event == EGloamEvent::None ? LOCTEXT("TruthNoEvent", "Nothing out of the ordinary. That is what she said.") : FText::Format(LOCTEXT("TruthEvent", "If there is room for it: {0}."), GloamRules::EventName(Event)));
 	}

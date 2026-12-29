@@ -10,7 +10,7 @@
 #include "Hero/GloamBodyAnim.h"
 #include "Rules/GloamQuality.h"
 #include "World/GloamFloorBuilder.h"
-#include "World/GloamGroundSkin.h"
+#include "World/GloamArchitecture.h"
 #include "World/GloamPickup.h"
 #include "Animation/AnimSequence.h"
 #include "CollisionQueryParams.h"
@@ -280,12 +280,10 @@ void UGloamDebris::FloorCame(AGloamGameMode& Mode)
 	if (!Ready()) { return; }
 
 	// The shapes of this region and those that turn up everywhere. Other regions' are let go.
-	const bool bHalls = Biome == EGloamBiome::DrownedHalls;
-	const FString Region = GloamGroundSkins::SetOf(Biome);
 	TArray<FName> Wanted = { TEXT("SM_SpecimenCrate"), TEXT("SM_Halls_Urn"), TEXT("SM_OilBarrel"), TEXT("SM_RollBarrel"), TEXT("SM_BookTower"), TEXT("SM_IceBlock"),
 		TEXT("SM_Chandelier") };
-	Wanted.Add(bHalls ? FName(TEXT("SM_WallSlate")) : FName(*FString::Printf(TEXT("SM_%s_Wall"), *Region)));
-	if (!bHalls) { Wanted.Add(FName(*FString::Printf(TEXT("SM_%s_Breakable"), *Region))); }
+	Wanted.AddUnique(GloamArchitecture::PartFor(Biome, TEXT("Wall")));
+	Wanted.AddUnique(GloamArchitecture::PartFor(Biome, TEXT("Breakable")));
 	if (Biome == EGloamBiome::FrostedPumps) { Wanted.Add(TEXT("SM_HazardIcicle")); }
 	if (Info.Event == EGloamEvent::Smuggler) { Wanted.Add(TEXT("SM_SmugglerCart")); }
 	if (Info.Event == EGloamEvent::BeastNest) { Wanted.Add(TEXT("SM_BeastNest")); }

@@ -46,7 +46,7 @@ namespace GloamQualityLocal
 	constexpr double SmoothMs = 1000.0 / 60.0;
 	constexpr double RoomToRise = 1.1;               // a level has to fit with a tenth to spare before it is taken
 	constexpr double RoomToStay = 0.8;               // and is left when a fifth is missing, so that it does not go back and forth
-	constexpr double RoomByHand = 0.5;               // a level chosen by hand may be tight, but with half of it missing the game stands still
+	constexpr double RoomByHand = RoomToStay;        // never enter a preset that the memory guard would have to leave immediately
 	constexpr double StuckMs = 200.0;                // fewer than five pictures a second
 	constexpr int32 StuckWindows = 2;                // for so many windows in a row: down at once, fight or not
 	constexpr double HighCosts = 1.25;               // guesses of how much longer a frame takes one level up
@@ -59,6 +59,11 @@ namespace GloamQualityLocal
 	constexpr double SettleSeconds = 3.0;            // the start of a floor is not judged
 	constexpr double BarSeconds = 1800.0;            // a level that was too slow is left alone for half an hour
 	constexpr double ProbeSeconds = 2.0;
+
+	// A cold driver may spend several seconds compiling the ray-tracing
+	// pipeline on the first Ultra frame. Require repeated samples to infer
+	// sustained overload. Timings reported to diagnostics still use real time.
+	static double DecisionStep(double Seconds) { return FMath::Min(Seconds, WindowSeconds / 4.0); }
 	constexpr double MB = 1024.0 * 1024.0;
 
 	// One level, as the ini file has it.
@@ -78,6 +83,7 @@ namespace GloamQualityLocal
 	{
 		double RoomMB = 0.0;                         // graphics memory the game could have, with what it holds
 		bool bCard = false;                          // the card's own free memory is part of it
+		bool bPressure = false;                      // same emergency thresholds as the gameplay guard
 		double GpuMs = 0.0;                          // 0 when not measured at the present level
 		double PlayedSeconds = 0.0;
 	};
@@ -91,7 +97,7 @@ namespace GloamQualityLocal
 
 	static bool FitsUp(int32 To, const FReading& R, double NeedsMB)
 	{
-		return R.RoomMB >= NeedsMB * RoomToRise && (To < GloamQuality::Ultra || R.bCard);
+		return !R.bPressure && R.RoomMB >= NeedsMB * RoomToRise && (To < GloamQuality::Ultra || R.bCard);
 	}
 
 	static bool SmoothUp(int32 To, const FReading& R)
@@ -103,7 +109,7 @@ namespace GloamQualityLocal
 	// The level to go to, at most one step from Now. Needs and Barred have one entry for each level.
 	static int32 Decide(int32 Now, const FReading& R, const double* Needs, const bool* Barred)
 	{
-		if (Now > GloamQuality::Small && R.RoomMB < Needs[Now] * RoomToStay) { return Now - 1; }
+		if (Now > GloamQuality::Small && (R.bPressure || R.RoomMB < Needs[Now] * RoomToStay)) { return Now - 1; }
 		if (Now + 1 < GloamQuality::Levels && !Barred[Now + 1] && FitsUp(Now + 1, R, Needs[Now + 1]) && SmoothUp(Now + 1, R)) { return Now + 1; }
 		return Now;
 	}
@@ -113,7 +119,7 @@ namespace GloamQualityLocal
 	{
 		for (int32 To = Wanted; To > GloamQuality::Small; --To)
 		{
-			if (!Barred[To] && (!R.bCard || R.RoomMB >= Needs[To] * RoomByHand)) { return To; }
+			if (!R.bPressure && !Barred[To] && (!R.bCard || R.RoomMB >= Needs[To] * RoomByHand)) { return To; }
 		}
 		return GloamQuality::Small;
 	}
@@ -136,7 +142,10 @@ namespace GloamQualityLocal
 	static double PercentFor(double Shown, double PixelShare)
 	{
 		if (Shown <= 0.0) { return 100.0; }
-		return FMath::Clamp(100.0 * FMath::Sqrt(PixelsByEngine(Shown) * PixelShare / Shown), 25.0, 100.0);
+		// Draw the entire 1080p viewport before TSR. Preserve the native aspect
+		// at larger sizes and never send more pixels than the display can show.
+		const double Budget=FMath::Max(PixelsOfHeight(1080.0),PixelsByEngine(Shown)*PixelShare);
+		return FMath::Clamp(100.0 * FMath::Sqrt(Budget/Shown), 25.0, 100.0);
 	}
 
 	// ------------------------------------------------------------ The card's own free memory
@@ -290,6 +299,7 @@ namespace GloamQualityLocal
 		FReading R;
 		const double Free = CardFreeMB();
 		R.bCard = Free >= 0.0;
+		R.bPressure = (R.bCard && Free < 400.0) || DemotedMB > 100.0;
 		R.RoomMB = RoomFrom(BudgetMB, OwnMB, Free);
 		R.GpuMs = LevelFrames > 60 ? LevelGpu / LevelFrames : 0.0;
 		R.PlayedSeconds = LevelSeconds;
@@ -333,20 +343,69 @@ namespace GloamQualityLocal
 		return true;
 	}
 
+	// Check before the first level and before the texture pools fill. A nearly
+	// full discrete card can spend more time paging than drawing even on Small.
+	// Keep the decision stable as our own allocations consume the free space.
+	static bool bConstrainedStart = false;
+	static bool NeedsFallback(double FreeMB)
+	{
+		return FreeMB >= 0. && FreeMB < 2450.;
+	}
+
+	static bool Integrated7D67()
+	{
+		return GRHIVendorId == 0x8086 && GRHIDeviceId == 0x7D67;
+	}
+
 	// Sets the values of a level, and puts back those it does not name.
 	static void Apply(int32 To)
 	{
 		TMap<FString, FString> Wanted;
-		if (To > GloamQuality::Small)
+		// Small uses the same anti-aliasing and minimum input detail as High.
 		{
 			const FTable& Table = Tables[To];
 			for (const TPair<FString, FString>& Line : Table.Lines) { Wanted.Add(Line.Key, Line.Value); }
+			// During the first room the new wall and prop silhouettes can ask
+			// for 1,050 pages before the cache settles. Leave room for a reveal
+			// without trading away native resolution or nearby shadow detail.
+			if (To == GloamQuality::Small && !Integrated7D67() && !bConstrainedStart)
+			{
+				Wanted.Add(TEXT("r.Shadow.Virtual.MaxPhysicalPages"), TEXT("1536"));
+			}
+			// The 7D67 only draws fallback meshes. Conventional shadows cover
+			// those meshes without overflowing the virtual shadow cache. Trade
+			// Lumen and lit fog for local occlusion and screen-space reflections.
+			// No changes to textures, geometry, pixel count or antialiasing.
+			if (To == GloamQuality::Small && (Integrated7D67() || bConstrainedStart))
+			{
+				Wanted.Add(TEXT("r.Lumen.Reflections.Allow"), TEXT("0"));
+				Wanted.Add(TEXT("r.Lumen.DiffuseIndirect.Allow"), TEXT("0"));
+				Wanted.Add(TEXT("r.SSR.Quality"), TEXT("2"));
+				Wanted.Add(TEXT("r.AmbientOcclusionLevels"), TEXT("1"));
+				Wanted.Add(TEXT("r.AmbientOcclusionMaxQuality"), TEXT("50"));
+				Wanted.Add(TEXT("r.VolumetricFog"), TEXT("0"));
+				Wanted.Add(TEXT("r.TranslucencyLightingVolume.Dim"), TEXT("24"));
+				Wanted.Add(TEXT("r.Shadow.Virtual.Enable"), TEXT("0"));
+				Wanted.Add(TEXT("r.ShadowQuality"), TEXT("2"));
+				Wanted.Add(TEXT("r.Shadow.MaxResolution"), TEXT("512"));
+				Wanted.Add(TEXT("r.Shadow.MaxCSMResolution"), TEXT("1024"));
+				Wanted.Add(TEXT("r.Shadow.CSM.MaxCascades"), TEXT("1"));
+				Wanted.Add(TEXT("r.Shadow.RadiusThreshold"), TEXT("0.08"));
+				Wanted.Add(TEXT("r.ContactShadows"), TEXT("0"));
+				Wanted.Add(TEXT("r.BloomQuality"), TEXT("2"));
+				if (bConstrainedStart)
+				{
+					Wanted.Add(TEXT("r.Streaming.PoolSize"), TEXT("384"));
+					Wanted.Add(TEXT("r.Lumen.HardwareRayTracing"), TEXT("0"));
+				}
+			}
 			if (Window.X > 0)
 			{
 				// Set as a plain percentage: r.ScreenPercentage.Auto.PixelCountMultiplier is only read when a percentage is set by hand,
 				// where nothing uses it (LegacyScreenPercentageDriver.cpp:222-226).
 				const double Shown = static_cast<double>(Window.X) * Window.Y;
-				double Percent = PercentFor(Shown, Table.PixelShare);
+				const double MinHeight=FMath::Min(100.,108000./Window.Y);
+				double Percent=FMath::Max(MinHeight,PercentFor(Shown,Table.PixelShare));
 				if (const FString* Old = Before.Find(TEXT("r.ScreenPercentage"))) { Percent = FMath::Max(Percent, FCString::Atod(**Old)); }
 				else if (const IConsoleVariable* Now = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) { Percent = FMath::Max<double>(Percent, Now->GetFloat()); }
 				Wanted.Add(TEXT("r.ScreenPercentage"), FString::Printf(TEXT("%.1f"), Percent));      // never coarser than small
@@ -387,6 +446,12 @@ namespace GloamQualityLocal
 		if (To > GloamQuality::Small && !Tables[To].bFound) { To = GloamQuality::Small; }
 		if (To == LiveLevel) { return; }
 		const FReading R = Reading();
+		// A floor boundary should not immediately reallocate pools just evicted.
+		if (To < LiveLevel && LiveWish == GloamQuality::Automatic && IsOn()
+			&& (R.bPressure || R.RoomMB < NeedOf(LiveLevel) * RoomToStay))
+		{
+			BarredUntil[LiveLevel] = FMath::Max(BarredUntil[LiveLevel], FPlatformTime::Seconds() + 60.0);
+		}
 		LiveLevel = To;
 		Apply(To);
 		UE_LOG(LogGloam, Display, TEXT("Picture quality: %s, %s. Within reach %.0f MB, wanted %.0f MB, card time before %.1f ms."),
@@ -426,7 +491,8 @@ namespace GloamQualityLocal
 			Needs[Which] = NeedOf(Which);
 			Barred[Which] = !bUp || !Tables[Which].bFound || Now < BarredUntil[Which];
 		}
-		Change(Decide(LiveLevel, Reading(), Needs, Barred), Why);
+		// Do not interpret a large shared-memory budget as discrete GPU capacity.
+		Change(Integrated7D67() ? GloamQuality::Small : Decide(LiveLevel, Reading(), Needs, Barred), Why);
 	}
 
 	static void StepDownForSpeed()
@@ -457,7 +523,7 @@ namespace GloamQualityLocal
 			if (Size.X > 0 && Size.Y > 0 && Size != Window)
 			{
 				Window = Size;
-				if (LiveLevel > GloamQuality::Small) { Apply(LiveLevel); }
+				Apply(LiveLevel);
 				Forget();
 			}
 		}
@@ -502,7 +568,8 @@ namespace GloamQualityLocal
 		}
 		if (World->IsPaused() || Screen != EGloamScreen::None) { CalmFor = 0.0; return true; }
 
-		ReadyFor += Step;
+		const double Observed = DecisionStep(Step);
+		ReadyFor += Observed;
 		if (ReadyFor < SettleSeconds) { return true; }
 
 		const double GpuMs = FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles());
@@ -516,7 +583,7 @@ namespace GloamQualityLocal
 		LevelSeconds += Step;
 		LevelGpu += GpuMs;
 		++LevelFrames;
-		PartSeconds += Step;
+		PartSeconds += Observed;
 		PartGpu += GpuMs;
 		++PartFrames;
 		if (PartSeconds >= WindowSeconds)
@@ -530,10 +597,10 @@ namespace GloamQualityLocal
 		}
 
 		if (LiveWish != GloamQuality::Automatic || LiveLevel == GloamQuality::Small || !IsOn()) { return true; }
-		const double Free = CardFreeMB();
-		const bool bShort = Reading().RoomMB < NeedOf(LiveLevel) * RoomToStay || (Free >= 0.0 && Free < 400.0) || DemotedMB > 100.0;
-		ShortFor = bShort ? ShortFor + Step : 0.0;
-		CalmFor = Delve->GetDanger() <= 0.f && !Delve->GetBoss() ? CalmFor + Step : 0.0;
+		const FReading Sample = Reading();
+		const bool bShort = Sample.bPressure || Sample.RoomMB < NeedOf(LiveLevel) * RoomToStay;
+		ShortFor = bShort ? ShortFor + Observed : 0.0;
+		CalmFor = Delve->GetDanger() <= 0.f && !Delve->GetBoss() ? CalmFor + Observed : 0.0;
 		if (CalmFor < CalmSeconds) { return true; }
 		if (bAskDown) { StepDownForSpeed(); }
 		else if (ShortFor >= ShortSeconds) { Change(LiveLevel - 1, TEXT("graphics memory ran short")); }
@@ -558,6 +625,29 @@ namespace GloamQualityLocal
 		if (bStarted || GIsEditor || IsRunningCommandlet() || !FApp::CanEverRender()) { return; }
 		ReadTables();
 		FindCard();
+		bConstrainedStart = NeedsFallback(CardFreeMB());
+#if !UE_BUILD_SHIPPING
+		bConstrainedStart |= FParse::Param(FCommandLine::Get(), TEXT("GloamTestConstrained"));
+#endif
+		// Hardware ray tracing can be absent on a supported DirectX 12 device.
+		// Decline this path before renderer setup and use the standard lights.
+		if (Integrated7D67() || bConstrainedStart || !GRHISupportsRayTracing || FParse::Param(FCommandLine::Get(), TEXT("noraytracing")))
+		{
+			Put(TEXT("r.MegaLights.Allowed"), TEXT("0"));
+		}
+		// The integrated Core Ultra 7D67 advertises 64-bit atomics but its
+		// driver can reject Nanite.VisBuffer64. Use the meshes' fallback LODs
+		// on this adapter. Keep native UI resolution and temporal AA unchanged.
+		if (Integrated7D67() || bConstrainedStart)
+		{
+			if (IConsoleVariable* Nanite = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Nanite")))
+			{
+				Nanite->Set(0, ECVF_SetByCode);
+				UE_LOG(LogGloam, Display, TEXT("Picture quality: %s uses fallback geometry."),
+					bConstrainedStart ? TEXT("low available VRAM") : TEXT("integrated 7D67"));
+			}
+		}
+
 		if (GConfig) { GConfig->GetInt(TEXT("GloamQuality"), TEXT("Wish"), LiveWish, GGameUserSettingsIni); }
 		LiveWish = FMath::Clamp(LiveWish, GloamQuality::Automatic, GloamQuality::Levels - 1);
 
@@ -585,6 +675,14 @@ namespace GloamQualityLocal
 		if (Words.Num() > 0 && Words[0].Equals(TEXT("report"), ESearchCase::IgnoreCase))
 		{
 			UE_LOG(LogGloam, Display, TEXT("%s"), *GloamQuality::MeasureLine());
+			const auto ReadInt = [](const TCHAR* Key)
+			{
+				const IConsoleVariable* Value = IConsoleManager::Get().FindConsoleVariable(Key);
+				return Value ? Value->GetInt() : -1;
+			};
+			UE_LOG(LogGloam, Display, TEXT("SAMPLING AA %d, anisotropy %d, TSR history %d, mip bias %d"),
+				ReadInt(TEXT("r.AntiAliasingMethod")), ReadInt(TEXT("r.MaxAnisotropy")),
+				ReadInt(TEXT("r.TSR.History.ScreenPercentage")), ReadInt(TEXT("r.Streaming.MipBias")));
 			return;
 		}
 		if (Words.Num() > 0 && !Read(Words[0], Wanted))
@@ -663,7 +761,16 @@ FString GloamQuality::AdviceLine()
 	if (!Tables[High].bFound || !Tables[Ultra].bFound) { return TEXT("The file with the richer levels is missing, so only small is there."); }
 
 	const FReading R = Reading();
+	if (Integrated7D67() && LiveWish == Automatic)
+	{
+		return TEXT("Automatic uses Small on this integrated graphics card. Try windowed play if movement looks uneven.");
+	}
+	if (bConstrainedStart)
+	{
+		return TEXT("Graphics memory was nearly full at launch. Close other graphics programs and restart the game for full lighting.");
+	}
 	const TCHAR* const Close = TEXT("Closing other programs that use the graphics card allows a higher level.");
+	if (R.bPressure) { return TEXT("Graphics memory is nearly full. Close other graphics applications or choose Small."); }
 	if (LiveLevel > Small && R.RoomMB < NeedOf(LiveLevel))
 	{
 		return FString::Printf(TEXT("%s wants about %s and the game can have %s. If the picture stutters, close other programs that use the graphics card or choose a lower level."),
@@ -687,7 +794,7 @@ FString GloamQuality::AdviceLine()
 	if (LiveWish != Automatic) { return FString::Printf(TEXT("There is memory for %s too."), *FString(Name(Next)).ToLower()); }
 	if (FPlatformTime::Seconds() < BarredUntil[Next])
 	{
-		return FString::Printf(TEXT("%s was too slow a while ago, so automatic leaves it alone for half an hour."), Name(Next));
+		return FString::Printf(TEXT("%s was reduced recently. Automatic will try it again later."), Name(Next));
 	}
 	if (R.GpuMs > 0.0 && !SmoothUp(Next, R) && R.PlayedSeconds >= 20.0)
 	{
@@ -723,6 +830,16 @@ bool FGloamQualityStepsTest::RunTest(const FString& Parameters)
 	const double Needs[] = { 3300.0, 5200.0, 7800.0 };
 	const bool Free[] = { false, false, false };
 	const bool NoUltra[] = { false, false, true };
+	TestTrue(TEXT("A crowded card starts with lighter pools"), NeedsFallback(1050.0));
+	TestFalse(TEXT("Unknown headroom leaves settings alone"), NeedsFallback(-1.0));
+	TestFalse(TEXT("Free card keeps full lighting"), NeedsFallback(8000.0));
+
+	TestTrue(TEXT("A pipeline compile split across two ticks cannot end warm-up"),
+		DecisionStep(7.96) + DecisionStep(5.1) < SettleSeconds);
+	TestTrue(TEXT("Two very long frames cannot fill a performance window"),
+		DecisionStep(10.) * 2. < WindowSeconds);
+	TestEqual(TEXT("Real two FPS overload still sustained"), DecisionStep(0.5) * 10., WindowSeconds);
+	TestEqual(TEXT("Slow hardware is still judged"), DecisionStep(1.) * 1000., 1000.);
 
 	FReading R;
 	R.bCard = true;
@@ -731,6 +848,11 @@ bool FGloamQualityStepsTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("a full card leaves ultra by one step"), Decide(2, R, Needs, Free), 1);
 	R.RoomMB = 20000.0;
 	TestEqual(TEXT("an empty card goes to high first"), Decide(0, R, Needs, Free), 1);
+	R.bPressure = true;
+	TestEqual(TEXT("no promotion while paging at the hatch"), Decide(0, R, Needs, Free), 0);
+	TestEqual(TEXT("lower at a covered boundary when paging"), Decide(1, R, Needs, Free), 0);
+	TestEqual(TEXT("a new manual preset waits for headroom"), HandLevel(2, R, Needs, Free), 0);
+	R.bPressure = false;
 	TestEqual(TEXT("ultra waits for a measured frame time"), Decide(1, R, Needs, Free), 1);
 	R.GpuMs = 9.0;
 	R.PlayedSeconds = 60.0;
@@ -747,10 +869,14 @@ bool FGloamQualityStepsTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("between leaving and taking a level nothing moves, from below"), Decide(0, R, Needs, Free), 0);
 	TestEqual(TEXT("and from above"), Decide(1, R, Needs, Free), 1);
 
+	R.RoomMB = 2729.0;
+	TestEqual(TEXT("a busy adapter does not start High with half its budget"), HandLevel(1, R, Needs, Free), 0);
 	R.RoomMB = 3460.0;
-	TestEqual(TEXT("ultra by hand is not begun with less than half the memory"), HandLevel(2, R, Needs, Free), 1);
+	TestEqual(TEXT("a requested Ultra cannot jump over both limits"), HandLevel(2, R, Needs, Free), 0);
 	R.RoomMB = 4300.0;
-	TestEqual(TEXT("ultra by hand may be tight"), HandLevel(2, R, Needs, Free), 2);
+	TestEqual(TEXT("the highest affordable preset is selected"), HandLevel(2, R, Needs, Free), 1);
+	R.RoomMB = 6500.0;
+	TestEqual(TEXT("the hand can still choose Ultra at the safety threshold"), HandLevel(2, R, Needs, Free), 2);
 	TestEqual(TEXT("not when the picture stood still with it"), HandLevel(2, R, Needs, NoUltra), 1);
 	R.RoomMB = 900.0;
 	TestEqual(TEXT("small always runs"), HandLevel(2, R, Needs, Free), 0);
@@ -769,6 +895,8 @@ bool FGloamQualityPixelsTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamQualityLocal;
 	TestEqual(TEXT("720 lines are rendered in full"), PercentFor(PixelsOfHeight(720.0), 1.0), 100.0, 0.01);
+	TestEqual(TEXT("1080 lines are rendered in full"), PercentFor(PixelsOfHeight(1080.0), 1.0), 100.0, .01);
+	TestTrue(TEXT("At least 1080 pixels feed the temporal resolve at 1440p"),PercentFor(PixelsOfHeight(1440.0),1.0)>=75.);
 	TestEqual(TEXT("2160 lines from half the width"), PercentFor(PixelsOfHeight(2160.0), 1.0), 50.0, 0.01);
 	TestEqual(TEXT("twice the pixels there"), PercentFor(PixelsOfHeight(2160.0), 2.0), 70.71, 0.01);
 	TestEqual(TEXT("never more than the window"), PercentFor(PixelsOfHeight(900.0), 2.0), 100.0, 0.01);

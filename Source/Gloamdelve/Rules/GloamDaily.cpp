@@ -16,13 +16,12 @@ namespace GloamDailyLocal
 {
 	using namespace GloamDaily;
 
-	constexpr int32 Regions = 7;                            // the ones whose foes are strong enough for these floors and not too strong
+	constexpr int32 Regions = GloamCount<EGloamBiome>();      // a chance to scout the deep lands at level ten
 	constexpr float FloorPar = 270.f;                       // seconds; measured walks of a floor lie between four and six minutes
 	constexpr float BossPar = 180.f;
 	constexpr int32 MostSeconds = 36000;
 	constexpr int32 LentVisits = 1000;                      // part of the seed of a floor, so it must not be the hero's own number
 	constexpr int32 AttributePoints = 3 * (LentLevel - 1);
-	constexpr int32 AttributeStart = 5;
 
 	int32 Mix(int32 A, uint32 B) { return static_cast<int32>(HashCombine(GetTypeHash(A), B)); }
 
@@ -84,7 +83,7 @@ namespace GloamDailyLocal
 		int64 Sum = 0;
 		for (int32 Index = 0; Index < Kinds; ++Index)
 		{
-			Spent[Index] = FMath::Clamp(Own.Attributes.FindRef(static_cast<EGloamAttribute>(Index)) - AttributeStart, 0, 1000000);
+			Spent[Index] = FMath::Clamp(Own.Attributes.FindRef(static_cast<EGloamAttribute>(Index)) - GloamAttributeBase(static_cast<EGloamAttribute>(Index)), 0, 1000000);
 			Sum += Spent[Index];
 		}
 		TMap<EGloamAttribute, int32> Made;
@@ -92,7 +91,7 @@ namespace GloamDailyLocal
 		for (int32 Index = 0; Index < Kinds; ++Index)
 		{
 			const int32 Share = Sum > 0 ? static_cast<int32>(static_cast<int64>(Spent[Index]) * AttributePoints / Sum) : AttributePoints / Kinds;
-			Made.Add(static_cast<EGloamAttribute>(Index), AttributeStart + Share);
+			Made.Add(static_cast<EGloamAttribute>(Index), GloamAttributeBase(static_cast<EGloamAttribute>(Index)) + Share);
 			Left -= Share;
 		}
 		for (int32 Index = 0; Left > 0; Index = (Index + 1) % Kinds, --Left) { ++Made[static_cast<EGloamAttribute>(Index)]; }
@@ -227,6 +226,7 @@ FGloamHeroSave GloamDaily::Lend(const FGloamHeroSave& Own, const FPlan& Plan)
 	Lent.PointsGivenTo = LentLevel;
 	Lent.HeroSeed = Plan.Seed;
 	Lent.Below.LandsFrom = 1;                               // the same regions for everybody, however old the own hero is
+	Lent.Below.AtlasFrom = GloamChart::RegionsFrom;
 	Lent.FloorVisits = LentVisits;
 	Lent.CurrentFloor = Plan.FirstFloor;
 	Lent.DeepestFloor = Plan.LastFloor;

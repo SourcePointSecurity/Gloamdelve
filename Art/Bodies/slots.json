@@ -1,10 +1,44 @@
 {
+ "SK_Anchorite": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Teal"
+ ],
+ "SK_Ashsmith": [
+  "Cloth",
+  "Leather",
+  "Steel",
+  "Brass",
+  "Amber"
+ ],
+ "SK_Aurorist": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
  "SK_Bailiff": [
   "Cloth",
   "Leather",
   "Brass",
   "Steel",
   "Amber"
+ ],
+ "SK_Basaltborn": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Bone"
  ],
  "SK_Bellwarden": [
   "Skin",
@@ -21,6 +55,15 @@
   "Brass",
   "Cloth",
   "Leather"
+ ],
+ "SK_Brewkeeper": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone",
+  "Amber"
  ],
  "SK_Cantor": [
   "Skin",
@@ -54,6 +97,43 @@
   "Cloth",
   "Steel"
  ],
+ "SK_Cloudbinder": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Cometseer": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Coralwright": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone",
+  "Amber"
+ ],
+ "SK_Cuttleblade": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Bone",
+  "Teal"
+ ],
  "SK_Diver": [
   "Cloth",
   "Bone",
@@ -62,6 +142,107 @@
   "Brass",
   "Teal"
  ],
+ "SK_Dreamteller": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Dunestalker": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Emberfox": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Bone"
+ ],
+ "SK_Falconer": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Bone"
+ ],
+ "SK_Fenrider": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Bone"
+ ],
+ "SK_Flintlock": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Steel",
+  "Bone"
+ ],
+ "SK_Galeheart": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Glacierborn": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Glasswright": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone"
+ ],
+ "SK_Goldhand": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Bone"
+ ],
+ "SK_Gravebinder": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Bone"
+ ],
+ "SK_Gravetinker": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone"
+ ],
  "SK_Harrier": [
   "Skin",
   "Fur",
@@ -69,6 +250,29 @@
   "Leather",
   "Brass",
   "Amber"
+ ],
+ "SK_Hymnist": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Bone"
+ ],
+ "SK_Ironclad": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber"
+ ],
+ "SK_Kitewarden": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Bone"
  ],
  "SK_Lampwright": [
   "Skin",
@@ -86,6 +290,71 @@
   "Brass",
   "Teal"
  ],
+ "SK_Marshwarden": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Bone"
+ ],
+ "SK_Mirage": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Skin",
+  "Fur",
+  "Bone"
+ ],
+ "SK_Mistseer": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Moonhunter": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Mothdancer": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Bone"
+ ],
+ "SK_Nightjar": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Oathbreaker": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Bone"
+ ],
+ "SK_Orchidist": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Bone"
+ ],
  "SK_Orla": [
   "Skin",
   "Fur",
@@ -93,6 +362,15 @@
   "Leather",
   "Cloth",
   "Bone"
+ ],
+ "SK_Pearlguard": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Bone",
+  "Teal"
  ],
  "SK_Pell": [
   "Skin",
@@ -111,12 +389,159 @@
   "Amber",
   "Fur"
  ],
+ "SK_Revenant": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Bone"
+ ],
+ "SK_Rimeblade": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Runesmith": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone"
+ ],
  "SK_Runner": [
   "Skin",
   "Cloth",
   "Leather",
   "Amber",
   "Brass"
+ ],
+ "SK_Saltknight": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Teal"
+ ],
+ "SK_Sandwright": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone",
+  "Amber"
+ ],
+ "SK_Scorchwing": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Bone"
+ ],
+ "SK_Sparkmason": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone"
+ ],
+ "SK_Spindrifter": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Stagcaller": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Bone"
+ ],
+ "SK_Starcaller": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Starforger": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone"
+ ],
+ "SK_Stormrunner": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Steel"
+ ],
+ "SK_Stormscar": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Skin",
+  "Fur",
+  "Steel",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Sunweaver": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Bone"
+ ],
+ "SK_Swarmkeeper": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone",
+  "Amber"
+ ],
+ "SK_Thornkeeper": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Amber"
+ ],
+ "SK_Thornveil": [
+  "Leather",
+  "Cloth",
+  "Amber",
+  "Brass",
+  "Bone"
+ ],
+ "SK_Tidecaller": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Bone"
  ],
  "SK_Tobit": [
   "Skin",
@@ -125,6 +550,24 @@
   "Leather",
   "Brass",
   "Steel"
+ ],
+ "SK_Tollkeeper": [
+  "Leather",
+  "Cloth",
+  "Brass",
+  "Amber",
+  "Skin",
+  "Fur",
+  "Bone",
+  "Teal"
+ ],
+ "SK_Tuskguard": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Bone"
  ],
  "SK_Usher": [
   "Steel",
@@ -141,6 +584,14 @@
   "Amber",
   "Brass"
  ],
+ "SK_Wirewalker": [
+  "Leather",
+  "Cloth",
+  "Steel",
+  "Brass",
+  "Teal",
+  "Bone"
+ ],
  "SK_Wizard": [
   "Skin",
   "Fur",
@@ -148,5 +599,13 @@
   "Cloth",
   "Brass",
   "Amber"
+ ],
+ "SK_Wreckdiver": [
+  "Cloth",
+  "Leather",
+  "Brass",
+  "Steel",
+  "Amber",
+  "Teal"
  ]
 }

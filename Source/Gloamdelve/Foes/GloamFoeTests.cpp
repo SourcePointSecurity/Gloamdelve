@@ -31,7 +31,8 @@ bool FGloamFoeKindsTest::RunTest(const FString& Parameters)
 		TestFalse(Name + TEXT(" has a class of its own"), bKnown);
 		Bosses += Row.bBoss ? 1 : 0;
 	}
-	TestEqual(TEXT("There are eight bosses"), Bosses, 8);
+	TestEqual(TEXT("Ninety-six bosses"), Bosses, 96);
+	TestEqual(TEXT("Ninety-seven ordinary foes"), Classes.Num() - Bosses, 97);
 	return true;
 }
 

@@ -1,5 +1,7 @@
 #include "GloamHazards.h"
+#include "Rules/GloamAtlas.h"
 
+#include "Rules/GloamConditions.h"
 #include "GloamAssets.h"
 #include "GloamBookWatch.h"
 #include "GloamCreature.h"
@@ -100,24 +102,102 @@ AGloamHazards::AGloamHazards()
 	Flash->SetVisibility(false);
 }
 
+EGloamHazard AGloamHazards::KindFor(EGloamBiome Biome, const FGloamFloorInfo& Info)
+{
+	using H = EGloamHazard;
+	using B = EGloamBiome;
+	// Neither kind blocks a cell. Coils still belong exclusively to the Halls, where navigation reserves space for them.
+	// A returning party sees the same trap plan. The middle floors can switch early or late on the way to the second hazard.
+	const int32 Position = FMath::Max(0, Info.Floor - 1) % GloamConst::BossEvery;
+	const bool bOther = Position >= GloamConst::BossEvery - 2 || (Position > 0 && (HashCombine(static_cast<uint32>(Info.Seed), 0xC3C2AA91u) & 1u) != 0u);
+	if (GloamAtlas::IsDeep(Biome) && Biome == Info.Biome)
+	{
+		// A pressure valve must always have a functioning vent to shut off.
+		const GloamConditions::FRow* Row = GloamConditions::Find(Info.Way.Condition);
+		if (Row && Row->Rule == GloamConditions::ERule::Overpressure) { return H::Vent; }
+	}
+	switch (Biome)
+	{
+	case B::AshQuay:       return bOther ? H::InkHand : H::Vent;
+	case B::PearlCourt:    return bOther ? H::Rift : H::Shards;
+	case B::BlackOrchard:  return bOther ? H::InkHand : H::Snare;
+	case B::WhiteFerry:    return bOther ? H::Shards : H::Ice;
+	case B::BrassAbbey:    return bOther ? H::Vent : H::Rift;
+	case B::MoonMarket:    return bOther ? H::Shards : H::InkHand;
+	case B::CoralGrave:    return bOther ? H::Snare : H::Shards;
+	case B::StormLoom:     return bOther ? H::Ice : H::Vent;
+	case B::PaleLibrary:   return bOther ? H::Ice : H::InkHand;
+	case B::Hive:          return bOther ? H::Vent : H::Snare;
+	case B::StarPrison:    return bOther ? H::Shards : H::Rift;
+	case B::EmberMill:     return bOther ? H::InkHand : H::Vent;
+	case B::LanternFen:    return bOther ? H::InkHand : H::Snare;
+	case B::BoneFlats:     return bOther ? H::Vent : H::Shards;
+	case B::EchoWells:     return bOther ? H::Snare : H::Rift;
+	case B::NeedleSea:     return bOther ? H::Shards : H::Ice;
+	case B::TarWharf:      return bOther ? H::Vent : H::InkHand;
+	case B::TideClock:     return bOther ? H::Ice : H::Rift;
+	case B::LastLight:     return bOther ? H::Rift : H::Shards;
+	case B::SableDelta:    return bOther ? H::Snare : H::InkHand;
+	case B::OpalMine:      return bOther ? H::Vent : H::Shards;
+	case B::CrowsNest:     return bOther ? H::InkHand : H::Rift;
+	case B::VerdantEngine: return bOther ? H::Vent : H::Snare;
+	case B::RimeTemple:    return bOther ? H::InkHand : H::Ice;
+	case B::SunkenThrone:  return bOther ? H::Shards : H::Rift;
+	case B::WhaleRoad:     return bOther ? H::Shards : H::Rift;
+	case B::CopperMarsh:   return bOther ? H::Vent : H::Snare;
+	case B::MirrorDock:    return bOther ? H::Ice : H::Shards;
+	case B::KilnBay:       return bOther ? H::Shards : H::Vent;
+	case B::PoppyBanks:    return bOther ? H::InkHand : H::Snare;
+	case B::CompassCourt:  return bOther ? H::Vent : H::Rift;
+	case B::MothBelfry:    return bOther ? H::Rift : H::Shards;
+	case B::CandleDrift:   return bOther ? H::InkHand : H::Vent;
+	case B::JettyNine:     return bOther ? H::Snare : H::Vent;
+	case B::EelRun:        return bOther ? H::Ice : H::Rift;
+	case B::LilySteps:     return bOther ? H::Ice : H::Snare;
+	case B::Sundial:       return bOther ? H::Vent : H::Shards;
+	case B::MarbleBaths:   return bOther ? H::Vent : H::Ice;
+	case B::GullRookery:   return bOther ? H::Shards : H::Snare;
+	case B::Fumarole:      return bOther ? H::Rift : H::Vent;
+	case B::SpindleWood:   return bOther ? H::Rift : H::Snare;
+	case B::RubyFissure:   return bOther ? H::Vent : H::Shards;
+	case B::PaperFleet:    return bOther ? H::Shards : H::InkHand;
+	case B::Cistern:       return bOther ? H::Snare : H::Ice;
+	case B::CoralKilns:    return bOther ? H::Vent : H::Shards;
+	case B::ReefHunt:      return bOther ? H::InkHand : H::Snare;
+	case B::WindFarm:      return bOther ? H::Snare : H::Rift;
+	case B::UrchinBed:     return bOther ? H::Snare : H::Shards;
+	case B::AmberWake:     return bOther ? H::Vent : H::Snare;
+	case B::ChalkMaze:     return bOther ? H::Shards : H::InkHand;
+	case B::MoonPool:      return bOther ? H::Ice : H::Rift;
+	case B::PumiceReach:   return bOther ? H::Ice : H::Vent;
+	case B::DyeWorks:      return bOther ? H::Snare : H::InkHand;
+	case B::SwordGarden:   return bOther ? H::Snare : H::Shards;
+	case B::Icebreaker:    return bOther ? H::Shards : H::Ice;
+	case B::ConchHall:     return bOther ? H::InkHand : H::Rift;
+	case B::SharkTeeth:    return bOther ? H::Shards : H::Snare;
+	case B::OysterBanks:   return bOther ? H::Ice : H::Snare;
+	case B::ThunderHead:   return bOther ? H::Vent : H::Rift;
+	case B::GlassComet:    return bOther ? H::Rift : H::Shards;
+	case B::WorldAnchor:   return bOther ? H::InkHand : H::Rift;
+	case B::KelpGardens:
+	case B::Rootwell:     return H::Snare;
+	case B::BoilerDeeps:  return H::Vent;
+	case B::GlassReef:
+	case B::Salt:         return H::Shards;
+	case B::StarVault:    return H::Rift;
+	case B::InkArchive:   return H::InkHand;
+	case B::FrostedPumps: return H::Ice;
+	default:              return H::Coil;
+	}
+}
+
 void AGloamHazards::Fill(AGloamGameMode* InMode, FGloamFlowGrid& Flow, const TArray<FVector>& Spots, EGloamBiome Biome)
 {
 	Mode = InMode;
 	if (AGloamRootwell::Take(InMode, Spots, Biome)) { return; }        // root loops and tap roots
 	if (AGloamSaltStair::Take(InMode, Spots, Biome)) { return; }        // booms on masts
 	if (AGloamRegionHazards::Take(InMode, Spots, Biome)) { return; }
-	switch (Biome)
-	{
-	case EGloamBiome::KelpGardens: Kind = EGloamHazard::Snare; break;
-	case EGloamBiome::BoilerDeeps: Kind = EGloamHazard::Vent; break;
-	case EGloamBiome::GlassReef:   Kind = EGloamHazard::Shards; break;
-	case EGloamBiome::StarVault:   Kind = EGloamHazard::Rift; break;
-	case EGloamBiome::InkArchive:  Kind = EGloamHazard::InkHand; break;
-	case EGloamBiome::FrostedPumps: Kind = EGloamHazard::Ice; break;
-	case EGloamBiome::Salt:        Kind = EGloamHazard::Shards; break;      // both until their own hazards take the spots before, see AGloamRegionHazards::Take
-	case EGloamBiome::Rootwell:    Kind = EGloamHazard::Snare; break;
-	default:                       Kind = EGloamHazard::Coil; break;
-	}
+	Kind = KindFor(Biome, InMode->GetFloorInfo());
 	UGloamAssets* Assets = UGloamAssets::Get(this);
 	if (!Assets) { return; }
 	if (Kind == EGloamHazard::Rift) { Assets->Dress(RiftBody, GloamHazardsLocal::MeshOf(Kind)); return; }

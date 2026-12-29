@@ -88,7 +88,7 @@ bool FGloamNewBossesTablesTest::RunTest(const FString& Parameters)
 		for (const int32 Move : Moves) { Names.Add(GloamBossMoods::MoveName(Kind, Move)); }
 		TestEqual(*(Who + TEXT(": every attack has its own name")), Names.Num(), Moves.Num());
 	}
-	TestEqual(TEXT("Bosses"), Bosses, 8);
+	TestEqual(TEXT("Bosses"), Bosses, 96);
 	return true;
 }
 

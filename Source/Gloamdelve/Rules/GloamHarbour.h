@@ -64,6 +64,7 @@ struct FGloamHarbourSave
 	UPROPERTY() TArray<FName> Crossings;       // the pile all heroes of this computer share: met ones go to the end
 	UPROPERTY() TArray<FGloamAshore> Ashore;       // round six: heroes who live on the deck of the others
 	UPROPERTY() TMap<FName, float> Fish;                // on the wall beside the museum: kind and weight, see Rules/GloamFish
+	UPROPERTY() bool bHideGateCrown = false;           // player preference, ownership comes from Tokens
 };
 
 namespace GloamHarbour
@@ -98,6 +99,8 @@ namespace GloamHarbour
 	FCost WouldGive(const FGloamHeroSave& Hero, const FGloamHarbourSave& Harbour, EGloamPlace Place, bool bFilings);
 	bool Give(FGloamHeroSave& Hero, FGloamHarbourSave& Harbour, EGloamPlace Place, bool bFilings);   // all the hero has of what is missing; false when that is nothing
 	void Repair(FGloamHarbourSave& Harbour);
+	bool HasGateCrown(const FGloamHarbourSave& Harbour);
+	bool ToggleGateCrown(FGloamHarbourSave& Harbour);
 	void Repair(FGloamHeroSave& Hero, const FGloamHarbourSave& Harbour);    // a hero never has what hangs under the dome as well
 
 	// What the places give. Other parts ask here, nobody counts stages for himself.
@@ -116,7 +119,7 @@ namespace GloamHarbour
 	// What hangs under the dome, for the sheet and for the share of a power (GloamRules::BuildSheet, GloamCraft::PowerShare).
 	// They know only the hero's save, so UGloamHarbour notes the item here when a hero comes or it changes. Game thread only.
 	void NoteHung(const FGuid& HeroId, const FGloamHarbourSave* Harbour);    // null: forgotten
-	uint64 HungBits(const FGloamHeroSave& Hero);                            // for the PowerMask
+	FGloamPowerMask HungBits(const FGloamHeroSave& Hero);                            // for the PowerMask
 	float HungPowerShare(const FGloamHeroSave& Hero, EGloamPower Power);    // 0.5 or 0
 	TArray<EGloamPart> DiveChoices(const FGloamHeroSave& Hero);             // regions the hero has seen
 	int32 StretchOf(const FGloamHeroSave& Hero);

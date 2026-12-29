@@ -1,12 +1,19 @@
 #include "Ui/GloamChartPage.h"
+#include "Rules/GloamAtlas.h"
+#include "Rules/GloamConditions.h"
+#include "Ui/GloamAtlasGrid.h"
 
+#include "Gloamdelve.h"
 #include "GloamGameInstance.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "GloamGameMode.h"
 #include "GloamHero.h"
 #include "GloamRules.h"
 #include "GloamUi.h"
 #include "Math/RandomStream.h"
 #include "Rules/GloamChart.h"
+#include "Rules/GloamParts.h"
 #include "Rules/GloamErrands.h"
 #include "Ui/GloamHeroParts.h"
 #include "Ui/GloamHeroScreens.h"
@@ -14,6 +21,8 @@
 #include "World/GloamOmens.h"
 #include "World/GloamRoadPick.h"
 #include "World/GloamRoads.h"
+#include "Foes/GloamGatekeepers.h"
+#include "World/GloamWaystations.h"
 
 namespace GloamChartPageLocal
 {
@@ -34,6 +43,33 @@ namespace GloamChartPageLocal
 	constexpr float WayRow = 92.f;
 
 	float SheetMiddle() { return (Sheet.Left + Sheet.Right) * 0.5f; }
+
+	// The same seals and offer dots appear on both a square and its key.
+	void AtlasSeal(FGloamGui& G, const FVector2f& At)
+	{
+		G.Disc(At, 11.f, FLinearColor(0.32f, 0.026f, 0.012f));
+		G.Line(At + FVector2f(-5.f, 0.f), At + FVector2f(-1.f, 4.f), Amber, 2.5f);
+		G.Line(At + FVector2f(-1.f, 4.f), At + FVector2f(6.f, -4.f), Amber, 2.5f);
+	}
+
+	void BrowseHint(FGloamGui& G, float X, float Right, const TCHAR* What)
+	{
+		X += G.Badge(X, 63.f, G.bPad ? TEXT("D-pad") : TEXT("Arrows")) + 12.f;
+		G.Fit(FSlateRect(X, 38.f, Right, 88.f), What, 18.f, Ink);
+	}
+
+	// Only the disposable pad tour needs these. Log the actual focus, including
+	// page crossings, instead of guessing the selection from the keys sent.
+	void TraceAtlas(const TCHAR* What, int32 Index, int32 Road)
+	{
+#if !UE_BUILD_SHIPPING
+		FString Tour;
+		if (FParse::Value(FCommandLine::Get(), TEXT("-GloamTour="), Tour))
+		{
+			UE_LOG(LogGloam, Display, TEXT("Atlas pad %s region %d page %d offer %d"), What, Index + 1, GloamAtlasGrid::Page(Index) + 1, Road + 1);
+		}
+#endif
+	}
 
 	FVector2f Bend(const FVector2f& A, const FVector2f& B, const FVector2f& C, const FVector2f& D, float T)
 	{
@@ -57,6 +93,63 @@ namespace GloamChartPageLocal
 		return Page ? GloamFieldBook::ReadSign(Page->Sign) : TArray<GloamFieldBook::FStroke>();
 	}
 
+	void FieldNotes(FGloamGui& G, const FGloamHeroSave& Life, EGloamBiome Region, EGloamFoeKind Offered)
+	{
+		using Foe = EGloamFoeKind;
+		Foe Host = GloamGatekeepers::HomeOf(Region);
+		if (Region == EGloamBiome::Town) { Host = Foe::MayorOfTin; }
+		else if (Region == EGloamBiome::Maw) { Host = Foe::TheDream; }
+		const Foe Rival = GloamGatekeepers::RivalOf(Region);
+		const Foe First = Offered < Foe::Count ? Offered : Host;
+		const Foe Second = Rival < Foe::Count && Rival != First ? Rival : Host != First ? Host : Foe::Count;
+		const float Left = Card.Left + 36.f;
+		const float Right = Card.Right - 36.f;
+		G.Fit(FSlateRect(Left, 404.f, Right, 443.f), TEXT("Keepers and trophies"), 22.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+		auto Keeper = [&](Foe Kind, const TCHAR* Label, float Top)
+		{
+			if (Kind >= Foe::Count)
+			{
+				if (First < Foe::Count)
+				{
+					G.ParaIn(FSlateRect(Left, Top + 10.f, Right, Top + 78.f), TEXT("Other keepers can claim this gate on a later visit. Check the offered road before you choose."), 19.f, InkDim);
+				}
+				else
+				{
+					G.ParaIn(FSlateRect(Left, Top + 10.f, Right, Top + 78.f), TEXT("There is no fixed keeper here. When a road to this region opens, check the chart for the keeper and trophy."), 19.f, InkDim);
+				}
+				return;
+			}
+			const EGloamPart Token = GloamParts::OfBoss(Kind);
+			const FSlateRect Art(Left, Top, Left + 72.f, Top + 72.f);
+			if (G.HasPicture(GloamParts::Icon(Token))) { G.Picture(GloamParts::Icon(Token), FString(), Art, GloamParts::Colour(Token)); }
+			const TCHAR* Trait = GloamHeroParts::ElementName(GloamGatekeepers::SignatureElement(Kind));
+			const FString Line = FString::Printf(TEXT("%s     /     %s     /     %d held"), Trait, *GloamParts::Name(Token).ToString(), GloamParts::Have(Life, Token));
+			G.Fit(FSlateRect(Left + 90.f, Top, Right - 138.f, Top + 34.f), BossWord(Kind), 22.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+			G.Fit(FSlateRect(Right - 135.f, Top, Right, Top + 34.f), Label, 18.f, Teal, EGloamAlign::Right, EGloamFace::Bold);
+			G.Fit(FSlateRect(Left + 90.f, Top + 37.f, Right, Top + 71.f), Line, 19.f, Ink);
+		};
+		Keeper(First, Offered < Foe::Count ? TEXT("On this road") : TEXT("Resident"), 452.f);
+		if (First < Foe::Count || Second < Foe::Count)
+		{
+			Keeper(Second, Second == Rival ? TEXT("Rival") : TEXT("Resident"), 540.f);
+		}
+		G.Rule(Left, 630.f, Right - Left);
+		G.Fit(FSlateRect(Left, 641.f, Right, 678.f), TEXT("Tools on this stretch"), 22.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+		for (const int32 Step : { 2, 4 })
+		{
+			const GloamWaystations::FTool* Tool = GloamWaystations::Usual(Region, Step);
+			if (!Tool) { continue; }
+			const float Top = Step == 2 ? 687.f : 767.f;
+			const FString Name = FName::NameToDisplayString(UTF8_TO_TCHAR(Tool->Id), false);
+			G.Plate(FSlateRect(Left, Top + 7.f, Left + 118.f, Top + 59.f), Soot, BrassDim, 8.f, CutTL | CutBR);
+			G.Fit(FSlateRect(Left + 5.f, Top + 10.f, Left + 113.f, Top + 56.f), Step == 2 ? TEXT("2nd floor") : TEXT("4th floor"), 18.f, Amber, EGloamAlign::Centre, EGloamFace::Bold);
+			G.Fit(FSlateRect(Left + 137.f, Top, Right, Top + 30.f), Name, 21.f, GloamWaystations::IsRisk(Tool->Kind) ? Amber : Teal, EGloamAlign::Left, EGloamFace::Bold);
+			G.Fit(FSlateRect(Left + 137.f, Top + 33.f, Right, Top + 66.f), Tool->Verb.ToString(), 19.f, Ink);
+		}
+		G.Rule(Left, 852.f, Right - Left);
+		G.ParaIn(FSlateRect(Left, 873.f, Right, 960.f), TEXT("A wall recess may hold a tool from another ship. Orange embers warn that using it will draw enemies."), 19.f, InkDim);
+	}
+
 	// The same colour as ink: darker, and never paler than the paper it stands on.
 	FLinearColor Inked(const FLinearColor& Colour) { return FLinearColor(Colour.R * 0.36f, Colour.G * 0.26f, Colour.B * 0.32f); }
 
@@ -71,6 +164,7 @@ namespace GloamChartPageLocal
 
 void UGloamChartPage::Opened()
 {
+	bAtlas = false;
 	bWay = false;
 	bPrizeLater = false;
 	Build();
@@ -130,8 +224,12 @@ void UGloamChartPage::Build()
 		const TArray<FText> Words = GloamChart::Lines(Life, Road);
 		for (int32 Index = 0; Index < FMath::Min(Words.Num(), static_cast<int32>(UE_ARRAY_COUNT(View.Lines))); ++Index) { View.Lines[Index] = Words[Index].ToString(); }
 		View.AtTheEnd = GloamChart::AtTheEnd(Road).ToString();
-		View.Region = RegionWord(GloamChart::BiomeOf(Life, Last, Road));
+		View.Biome = GloamChart::BiomeOf(Life, Last, Road);
+		View.Region = RegionWord(View.Biome);
+		View.LocalPart = GloamParts::Name(GloamParts::OfRegion(View.Biome)).ToString();
+		View.bSealed = GloamAtlas::Cleared(Life.Below.Seals(), View.Biome);
 		const EGloamFoeKind Waits = GloamOmens::BossOf(Life, Last, Road);
+		View.Keeper = Waits;
 		View.Boss = BossWord(Waits);
 		View.BossSign = SignOf(Waits);
 		View.Icon = GloamChart::Icon(Road);
@@ -274,10 +372,143 @@ void UGloamChartPage::OpenWay()
 
 void UGloamChartPage::Turn() { if (Host) { Host->Turned(FirstFocus()); } }
 
+void UGloamChartPage::OpenAtlas()
+{
+	using namespace GloamChartPageLocal;
+	if (!Hero()) { return; }
+	const FGloamHeroSave& Life = Hero()->Data();
+	const int32 Last = FMath::Clamp(Life.DeepestFloor / GloamChart::Floors, 0, GloamChart::TopStretch);
+	const TArray<EGloamBiome> History = Last > 0 ? GloamChart::BossRegions(Life, Last) : TArray<EGloamBiome>();
+	Atlas.Reset(GloamAtlasGrid::Regions);
+	for (int32 Index = 0; Index < GloamAtlasGrid::Regions; ++Index)
+	{
+		FRegionView& View = Atlas.AddDefaulted_GetRef();
+		View.Biome = static_cast<EGloamBiome>(Index);
+		View.Name = RegionWord(View.Biome);
+		const GloamFieldBook::FEntry* Entry = GloamFieldBook::Find(GloamFieldBook::IdOf(View.Biome));
+		if (Entry) { View.Sign = GloamFieldBook::ReadSign(Entry->Sign); }
+		const int32 At = History.FindLast(View.Biome);
+		if (At >= 0) { View.LastSeen = GloamChart::LastFloorOf(At + 1); }
+		for (int32 Road = 0; Road < Roads.Num(); ++Road)
+		{
+			if (Roads[Road].Biome != View.Biome || (Face == EFace::Look && Roads[Road].Road != Taken)) { continue; }
+			View.Road = Road;
+			if (Road == Selected) { break; }
+		}
+	}
+	const EGloamBiome Here = Roads.IsValidIndex(Selected) ? Roads[Selected].Biome : GloamChart::BiomeAt(Life, Life.CurrentFloor);
+	AtlasIndex = Atlas.IsValidIndex(GloamIndex(Here)) ? GloamIndex(Here) : 0;
+	bAtlas = true;
+	bFieldNotes = false;
+	TraceAtlas(TEXT("open"), AtlasIndex, Atlas[AtlasIndex].Road);
+	Cue(EGloamCue::PageRustle);
+	Turn();
+}
+
+void UGloamChartPage::CloseAtlas()
+{
+	GloamChartPageLocal::TraceAtlas(TEXT("return"), AtlasIndex, Selected);
+	bAtlas = false;
+	Cue(EGloamCue::PageRustle);
+	Turn();
+}
+
+void UGloamChartPage::DrawAtlas(FGloamGui& G, const FGloamHeroSave& Life) const
+{
+	using namespace GloamChartPageLocal;
+	if (!Atlas.IsValidIndex(AtlasIndex)) { return; }
+	const FGloamBiomeMask Seals = Life.Below.Seals();
+	const int32 Done = GloamAtlas::ClearedCount(Seals);
+	const int32 All = Atlas.Num();
+	const int32 PageNo = GloamAtlasGrid::Page(AtlasIndex);
+	const int32 First = PageNo * GloamAtlasGrid::PerPage;
+	G.Heading(48.f, 40.f, FString::Printf(TEXT("Orla's Atlas     %d / %d"), PageNo + 1, GloamAtlasGrid::Pages));
+	const FString Progress = Done == All ? FString(TEXT("All regions sealed")) :
+		FString::Printf(TEXT("%d / %d seals     Supplies at %d"), Done, All, (Done / GloamAtlas::SealsPerChest + 1) * GloamAtlas::SealsPerChest);
+	BrowseHint(G, 552.f, 838.f, TEXT("Browse regions"));
+	G.Disc(FVector2f(874.f, 63.f), 6.f, Teal);
+	G.Fit(FSlateRect(892.f, 38.f, 1078.f, 88.f), TEXT("Road on offer"), 18.f, Ink);
+	AtlasSeal(G, FVector2f(1110.f, 63.f));
+	G.Fit(FSlateRect(1134.f, 38.f, 1320.f, 88.f), TEXT("Seal collected"), 18.f, Ink);
+	G.Fit(FSlateRect(1352.f, 38.f, Card.Right, 88.f), Progress, 23.f, Amber, EGloamAlign::Right, EGloamFace::Bold);
+	DrawSheet(G);
+
+	const float Width = (Sheet.Right - Sheet.Left - 56.f) / GloamAtlasGrid::Across;
+	const float Height = (Sheet.Bottom - Sheet.Top - 56.f) / GloamAtlasGrid::RowsPerPage;
+	for (int32 Index = First; Index < First + GloamAtlasGrid::PerPage; ++Index)
+	{
+		const FRegionView& Region = Atlas[Index];
+		const float X = Sheet.Left + 28.f + (Index % GloamAtlasGrid::Across) * Width;
+		const float Y = Sheet.Top + 28.f + ((Index - First) / GloamAtlasGrid::Across) * Height;
+		const FSlateRect R(X + 4.f, Y + 4.f, X + Width - 4.f, Y + Height - 4.f);
+		const bool bHere = AtlasIndex == Index;
+		const bool bOnChart = Roads.IsValidIndex(Region.Road);
+		const bool bDone = GloamAtlas::Cleared(Seals, Region.Biome);
+		G.Hot(AtlasBase + Index, R);
+		G.Plate(R, bHere ? Soot : WithAlpha(Paper, 0.58f), bHere ? Amber : WithAlpha(SootDim, 0.62f), 10.f, CutTL | CutBR, 1.5f);
+		const FLinearColor Tone = bHere ? Amber : Soot;
+		if (bOnChart) { G.Disc(FVector2f(R.Left + 18.f, R.Top + 18.f), 5.f, bHere ? Teal : FLinearColor(0.01f, 0.115f, 0.095f)); }
+		if (bDone) { AtlasSeal(G, FVector2f(R.Right - 20.f, R.Top + 20.f)); }
+		DrawSign(G, Region.Sign, FVector2f(X + Width * 0.5f, Y + 48.f), 28.f, Tone, 2.5f);
+		G.Fit(FSlateRect(R.Left + 6.f, R.Top + 78.f, R.Right - 6.f, R.Bottom - 8.f), Region.Name, 18.f, Tone, EGloamAlign::Centre, EGloamFace::Bold);
+		if (bHere) { G.FocusFrame(R); }
+	}
+
+	const FRegionView& View = Atlas[AtlasIndex];
+	const EGloamPart Part = GloamParts::OfRegion(View.Biome);
+	const bool bSealed = GloamAtlas::Cleared(Seals, View.Biome);
+	const bool bOnRoad = Roads.IsValidIndex(View.Road);
+	const float Left = Card.Left + 36.f;
+	const float Right = Card.Right - 36.f;
+	G.Plate(Card, GloamStyle::Plate, BrassDim, 22.f, CutTL | CutBR);
+	G.Fit(FSlateRect(Left, 128.f, Right, 176.f), View.Name, 34.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+	G.Fit(FSlateRect(Left, 180.f, Right, 210.f), bSealed ? TEXT("Seal collected") : TEXT("Defeat a boss here to earn the seal"),
+		20.f, bSealed ? Teal : Amber);
+	const FString Route = bOnRoad ? Roads[View.Road].Name + TEXT("   /   ") + Roads[View.Road].Boss + TEXT("   /   ") + BossFloor
+		: View.LastSeen > 0 ? FString::Printf(TEXT("Last reached on floor %d"), View.LastSeen) : FString(TEXT("No landing recorded"));
+	G.Fit(FSlateRect(Left, 215.f, Right, 250.f), Route, 20.f, bOnRoad ? Teal : InkDim);
+	G.Rule(Left, 266.f, Right - Left);
+	const FSlateRect Icon(Left, 285.f, Left + 82.f, 367.f);
+	if (G.HasPicture(GloamParts::Icon(Part))) { G.Picture(GloamParts::Icon(Part), FString(), Icon, GloamParts::Colour(Part)); }
+	else { DrawSign(G, View.Sign, FVector2f(Left + 41.f, 326.f), 31.f, GloamParts::Colour(Part), 3.f); }
+	G.Fit(FSlateRect(Left + 104.f, 284.f, Right, 323.f), GloamParts::Name(Part).ToString(), 25.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+	G.Fit(FSlateRect(Left + 104.f, 326.f, Right, 361.f), FString::Printf(TEXT("Crafting material    %d held"), GloamParts::Have(Life, Part)), 19.f, InkDim);
+	G.Rule(Left, 391.f, Right - Left);
+	if (bFieldNotes)
+	{
+		FieldNotes(G, Life, View.Biome, bOnRoad ? Roads[View.Road].Keeper : EGloamFoeKind::Count);
+	}
+	else
+	{
+		G.Fit(FSlateRect(Left, 404.f, Right, 443.f), TEXT("Possible conditions"), 22.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+		float Y = 462.f;
+		for (const GloamConditions::FRow* State : GloamConditions::In(View.Biome))
+		{
+			G.Fit(FSlateRect(Left, Y, Right, Y + 32.f), State->Name.ToString(), 20.f, Teal, EGloamAlign::Left, EGloamFace::Bold);
+			G.ParaIn(FSlateRect(Left, Y + 36.f, Right, Y + 115.f), State->Line.ToString(), 19.f, Ink);
+			Y += 125.f;
+		}
+		G.Rule(Left, 852.f, Right - Left);
+		G.ParaIn(FSlateRect(Left, 873.f, Right, 960.f), GloamAtlas::IsDeep(View.Biome)
+			? TEXT("Third-floor vigils reward 9 seconds in the light with gear and materials. Stay in gold for 5 seconds for a bonus part.")
+			: TEXT("Every six seals bring supplies from all sealed regions. The last delivery brings three of each material."), 19.f, InkDim);
+	}
+
+	TArray<FGloamPrompt> Keys;
+	if (bOnRoad) { Keys.Add({ EGloamKey::Accept, TEXT("Show road") }); }
+	if (GloamAtlasGrid::NextMissing(AtlasIndex, Seals) != AtlasIndex) { Keys.Add({ EGloamKey::Next, TEXT("Next missing seal") }); }
+	Keys.Add({ EGloamKey::Act, bFieldNotes ? TEXT("Conditions") : TEXT("Field notes") });
+	Keys.Add({ EGloamKey::Mark, TEXT("Turn page") });
+	Keys.Add({ EGloamKey::Prev, TEXT("The chart") });
+	Keys.Add({ EGloamKey::Back, TEXT("Back") });
+	G.Prompts(Keys);
+}
+
 // ---------------------------------------------------------------- Keys
 
 int32 UGloamChartPage::FirstFocus() const
 {
+	if (bAtlas) { return AtlasBase + AtlasIndex; }
 	switch (FaceNow())
 	{
 	case EFace::Prize: return PrizeBase;
@@ -288,6 +519,15 @@ int32 UGloamChartPage::FirstFocus() const
 
 void UGloamChartPage::Focused(int32 Id, bool bByPad)
 {
+	if (bAtlas)
+	{
+		if (Atlas.IsValidIndex(Id - AtlasBase))
+		{
+			AtlasIndex = Id - AtlasBase;
+			GloamChartPageLocal::TraceAtlas(TEXT("focus"), AtlasIndex, Atlas[AtlasIndex].Road);
+		}
+		return;
+	}
 	if (bWay)
 	{
 		if (Id < WayBase || !Walked.IsValidIndex(Id - WayBase)) { return; }
@@ -300,6 +540,17 @@ void UGloamChartPage::Focused(int32 Id, bool bByPad)
 
 void UGloamChartPage::Accept(int32 Id, bool bByPad)
 {
+	if (bAtlas)
+	{
+		// Focusing a road never commits the choice. That still takes a deliberate hold on the chart.
+		if (Atlas.IsValidIndex(Id - AtlasBase) && Roads.IsValidIndex(Atlas[Id - AtlasBase].Road))
+		{
+			Selected = Atlas[Id - AtlasBase].Road;
+			GloamChartPageLocal::TraceAtlas(TEXT("choose"), Id - AtlasBase, Selected);
+			CloseAtlas();
+		}
+		return;
+	}
 	switch (FaceNow())
 	{
 	case EFace::Prize: if (Prizes.IsValidIndex(Id - PrizeBase)) { TakePrize(Id - PrizeBase); } break;
@@ -311,6 +562,13 @@ void UGloamChartPage::Accept(int32 Id, bool bByPad)
 
 bool UGloamChartPage::Steer(int32 Id, EGloamKey Direction)
 {
+	if (bAtlas)
+	{
+		const int32 X = Direction == EGloamKey::Right ? 1 : Direction == EGloamKey::Left ? -1 : 0;
+		const int32 Y = Direction == EGloamKey::Down ? 1 : Direction == EGloamKey::Up ? -1 : 0;
+		SetFocus(AtlasBase + GloamAtlasGrid::Step(AtlasIndex, X, Y));
+		return true;
+	}
 	if (bWay)
 	{
 		if (Direction == EGloamKey::Up && WayChosen > 0) { SetFocus(WayBase + WayChosen - 1); }
@@ -327,6 +585,20 @@ bool UGloamChartPage::Steer(int32 Id, EGloamKey Direction)
 
 void UGloamChartPage::Press(EGloamKey Key)
 {
+	if (bAtlas)
+	{
+		if (Key == EGloamKey::Prev) { CloseAtlas(); }
+		else if (Key == EGloamKey::Act)
+		{
+			bFieldNotes = !bFieldNotes;
+			GloamChartPageLocal::TraceAtlas(bFieldNotes ? TEXT("notes") : TEXT("conditions"), AtlasIndex, Atlas[AtlasIndex].Road);
+			Cue(EGloamCue::PageRustle);
+		}
+		else if (Key == EGloamKey::Mark) { SetFocus(AtlasBase + GloamAtlasGrid::TurnPage(AtlasIndex)); Cue(EGloamCue::PageRustle); }
+		else if (Key == EGloamKey::Next && Hero()) { SetFocus(AtlasBase + GloamAtlasGrid::NextMissing(AtlasIndex, Hero()->Data().Below.Seals())); }
+		return;
+	}
+	if (Key == EGloamKey::Prev && !bWay && Face != EFace::Prize) { OpenAtlas(); return; }
 	if (Key == EGloamKey::Mark)
 	{
 		if (bWay) { bWay = false; Cue(EGloamCue::PageRustle); Turn(); }
@@ -340,6 +612,7 @@ void UGloamChartPage::Press(EGloamKey Key)
 
 void UGloamChartPage::Back()
 {
+	if (bAtlas) { CloseAtlas(); return; }
 	if (bWay) { bWay = false; Turn(); return; }
 	FGloamPage::Back();
 }
@@ -448,14 +721,19 @@ void UGloamChartPage::Draw(FGloamGui& G)
 		G.Prompts({ { EGloamKey::Back, TEXT("Back") } });
 		return;
 	}
+	if (bAtlas) { DrawAtlas(G, Who->Data()); return; }
 	if (Delve && Delve->IsAtMooring()) { KeeperHeading(G, EGloamFolk::Orla, TEXT("The Chart"), true); }
 	else { G.Heading(48.f, 40.f, FaceNow() == EFace::Cross ? TEXT("Where the Roads Cross") : TEXT("The Chart")); }
 
 	switch (FaceNow())
 	{
 	case EFace::Prize: DrawPrizes(G); break;
-	case EFace::Way:   DrawWay(G); break;
+	case EFace::Way:
+		if (Walked.Num() > 1) { BrowseHint(G, 816.f, 1336.f, TEXT("Up or down to review past roads")); }
+		DrawWay(G);
+		break;
 	default:
+		if (Roads.Num() > 1) { BrowseHint(G, 816.f, 1336.f, TEXT("Left or right to compare roads")); }
 		DrawSheet(G);
 		DrawAbove(G);
 		// The chosen one last, so that it lies on top where all of them meet.
@@ -485,6 +763,7 @@ void UGloamChartPage::DrawSheet(FGloamGui& G) const
 	for (int32 Index = 0; Index + 2 < Tears.Num(); Index += 3) { G.Poly(TConstArrayView<FVector2f>(&Tears[Index], 3), Night); }
 	const FSlateRect Border = Grow(Sheet, -20.f);
 	G.Path({ FVector2f(Border.Left, Border.Top), FVector2f(Border.Right, Border.Top), FVector2f(Border.Right, Border.Bottom), FVector2f(Border.Left, Border.Bottom) }, WithAlpha(Soot, 0.35f), 1.5f, true);
+	if (bAtlas) { return; }
 	// A rose, so that nobody holds it upside down. There is only one direction on it.
 	const FVector2f Rose(Sheet.Left + 78.f, Sheet.Bottom - 88.f);
 	G.Arc(Rose, 30.f, 0.f, 360.f, WithAlpha(Soot, 0.55f), 2.f);
@@ -620,6 +899,31 @@ void UGloamChartPage::DrawBoss(FGloamGui& G) const
 	using namespace GloamChartPageLocal;
 	const FVector2f At(SheetMiddle(), BossY);
 	const FLinearColor Red(0.28f, 0.030f, 0.022f);
+	if (const UGloamHero* Owner = Hero())
+	{
+		const FGloamBiomeMask Seals = Owner->Data().Below.Seals();
+		const int32 Total = GloamCount<EGloamBiome>();
+		const EGloamBiome Destination = Roads.IsValidIndex(Selected) ? Roads[Selected].Biome : EGloamBiome::Count;
+		const float Left = Sheet.Left + 139.f;
+		G.Fit(FSlateRect(Left, BossY - 42.f, At.X - 78.f, BossY - 15.f),
+			FString::Printf(TEXT("Atlas seals    %d / %d"), GloamAtlas::ClearedCount(Seals), Total), 20.f, Soot, EGloamAlign::Left, EGloamFace::Bold);
+		for (int32 Index = 0; Index < Total; ++Index)
+		{
+			const EGloamBiome Land = static_cast<EGloamBiome>(Index);
+			const int32 Column = Index % GloamAtlasGrid::PerPage;
+			const float Row = (GloamAtlasGrid::Page(Index) - (GloamAtlasGrid::Pages - 1) * 0.5f) * 13.f;
+			const FVector2f Stamp(Left + 5.f + 8.5f * Column + 5.f * (Column / GloamAtlas::SealsPerChest), BossY + Row);
+			if (GloamAtlas::Cleared(Seals, Land)) { G.Disc(Stamp, 3.7f, Red); }
+			else { G.Arc(Stamp, 2.7f, 0.f, 360.f, SootDim, 1.3f); }
+			if (Land == Destination)
+			{
+				G.Arc(Stamp, 5.5f, 0.f, 360.f, Soot, 2.f);
+			}
+		}
+		const FString Caption = Seals == GloamAtlas::All ? FString(TEXT("All regions sealed")) :
+			FString::Printf(TEXT("Supplies every %d new seals"), GloamAtlas::SealsPerChest);
+		G.Fit(FSlateRect(Left, BossY + 14.f, At.X - 78.f, BossY + 38.f), Caption, 17.f, Soot);
+	}
 	if (HereStep == GloamChart::Floors) { G.Disc(At, 56.f + 4.f * G.Pulse(), WithAlpha(Amber, 0.4f)); }
 	G.Disc(At, 48.f, FLinearColor(0.46f, 0.37f, 0.24f));
 	G.Arc(At, 48.f, 0.f, 360.f, Red, 4.f);
@@ -662,7 +966,8 @@ void UGloamChartPage::DrawCard(FGloamGui& G) const
 		Y += G.Para(X, Y, Room, Words, 21.f, Tone, 3);
 	};
 	Say2(TEXT("Waits at the end"), View.AtTheEnd, Amber);
-	Say2(TEXT("Leads through"), View.Region, Ink);
+	Say2(View.bSealed ? TEXT("Region sealed") : TEXT("Defeat the boss for a new seal"),
+		View.LocalPart.IsEmpty() ? View.Region : View.Region + TEXT("   /   ") + View.LocalPart, Ink);
 	Say2(TEXT("Leads to"), FString::Printf(TEXT("%s, %s"), *View.Boss, *BossFloor), Ink);
 	if (!NextRoads.IsEmpty()) { Say2(TEXT("After that, says Orla"), NextRoads, Teal); }
 	if (!CrossingWords.IsEmpty() && Y < Card.Bottom - 60.f) { G.ParaIn(FSlateRect(X, FMath::Max(Y + 14.f, Card.Bottom - 104.f), Card.Right - 34.f, Card.Bottom - 20.f), CrossingWords, 18.f, Face == EFace::Cross ? Amber : InkDim); }
@@ -785,6 +1090,7 @@ void UGloamChartPage::DrawPrompts(FGloamGui& G) const
 		List.Add({ EGloamKey::Mark, TEXT("The walked way") });
 		break;
 	}
+	if (FaceNow() != EFace::Prize) { List.Add({ EGloamKey::Prev, TEXT("Atlas") }); }
 	List.Add({ EGloamKey::Back, bHatch ? TEXT("Not yet") : TEXT("Back") });
 	G.Prompts(List);
 }

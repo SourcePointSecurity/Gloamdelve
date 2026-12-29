@@ -72,7 +72,7 @@ namespace GloamErrandsTestsLocal
 		case GloamErrands::EWants::SetName:
 			for (const FGloamSetInfo& Set : GloamRules::Sets())
 			{
-				if (Set.ClassMask & (1u << static_cast<uint32>(Data.HeroClass))) { With.Set = Set.Id; break; }
+				if (Set.ClassMask & (1ull << static_cast<uint32>(Data.HeroClass))) { With.Set = Set.Id; break; }
 			}
 			break;
 		default: break;

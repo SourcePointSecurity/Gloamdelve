@@ -8,6 +8,7 @@
 #include "GloamBody.generated.h"
 
 class UMaterialInstanceDynamic;
+class UMaterialInterface;
 class UStaticMeshComponent;
 
 // What the body is asked to do. Each has several clips or variants; one is picked at random.
@@ -70,7 +71,10 @@ private:
 	void Hang(bool bRight, FName MeshName);
 	void Carry();                                               // what this figure holds as long as nobody says otherwise
 	void ShowTwin();                                            // the second of a pair of knives
-	void StepArrow();
+	void StepArrow(float DeltaTime);
+	bool StartString();
+	void StepString(float Amount, float DeltaTime);
+	void RestString();
 	UStaticMeshComponent* Extra(TObjectPtr<UStaticMeshComponent>& Made, USceneComponent* Under);
 	void Kick(const FVector2D& Way);                            // a jolt that the spine swings out of by itself
 	void StepShade(float DeltaTime);
@@ -83,6 +87,19 @@ private:
 	UPROPERTY() TObjectPtr<USceneComponent> Tip[2];
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Twin;          // in the left hand, when what the right holds comes in twos
 	UPROPERTY() TObjectPtr<UStaticMeshComponent> Arrow;         // on the string while a bow is drawn
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> BowLines[2];   // one strand to each nock
+	UPROPERTY() TObjectPtr<UMaterialInterface> BowThread;
+	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> ClearCord;
+	FTransform BowHome = FTransform::Identity;
+	FVector BowPivot = FVector::ZeroVector;
+	FVector BowTips[2] = {FVector::ZeroVector, FVector::ZeroVector};
+	FVector BowNock = FVector::ZeroVector;
+	FVector PulledTo = FVector::ZeroVector;
+	FVector ArrowNock = FVector::ZeroVector;
+	int32 BowSide = INDEX_NONE;
+	int32 BowSlot = INDEX_NONE;
+	float DrawAmount = 0.f;
+	bool bTracedDraw = false;
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> Mids;
 
 	FVector AimNow = FVector::ZeroVector;

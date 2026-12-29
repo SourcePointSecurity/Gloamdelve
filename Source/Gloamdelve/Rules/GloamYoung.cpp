@@ -1,4 +1,5 @@
 #include "Rules/GloamYoung.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Rules/GloamDice.h"
 #include "Rules/GloamTrust.h"
@@ -119,7 +120,7 @@ FGloamYoungOne GloamYoung::Roll(FRandomStream& Rng, EGloamBiome Biome, bool bEgg
 	for (const FKind& Each : Kinds())
 	{
 		// Three of four live here, the fourth has lost its way.
-		const bool bHere = (Each.Homes >> GloamIndex(Biome) & 1u) != 0;
+		const bool bHere = (Each.Homes & GloamAtlas::Mask(Biome)) != 0;
 		for (int32 Times = bHere ? 6 : 1; Times > 0; --Times) { Home.Add(Each.Id); }
 	}
 	Out.Kind = Home[Rng.RandHelper(Home.Num())];

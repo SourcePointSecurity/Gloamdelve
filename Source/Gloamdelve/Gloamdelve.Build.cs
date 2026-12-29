@@ -5,6 +5,10 @@ public class Gloamdelve : ModuleRules
 	public Gloamdelve(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.AddRange(new[] { "MeshDescription", "StaticMeshDescription" });
+		}
 		PublicIncludePaths.Add(ModuleDirectory);
 		PublicDependencyModuleNames.AddRange(new string[] {
 			"Core", "CoreUObject", "ApplicationCore", "Engine", "InputCore", "EnhancedInput",

@@ -7,6 +7,7 @@
 
 #include "CoreMinimal.h"
 #include "GloamTradesSave.h"
+#include "Rules/GloamBiomeMask.h"
 
 struct FGloamLayout;
 
@@ -75,7 +76,7 @@ namespace GloamTrades
 		FText Gives;                                    // the price and the gain, before he touches it
 		FName Mesh;                                     // of today's lists; its own art is asked for in Join/r6-trades.md
 		FVector Scale = FVector(1.f, 1.f, 1.f);
-		uint32 Likes = 0;                               // regions where it comes twice as often, one bit for each EGloamBiome
+		FGloamBiomeMask Likes = 0;                               // regions where it comes twice as often, one bit for each EGloamBiome
 	};
 	const TArray<FKind>& Kinds();                       // thirty
 	const FKind* FindKind(FName Id);

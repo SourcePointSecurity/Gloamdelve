@@ -1,4 +1,5 @@
 #include "GloamUsable.h"
+#include "World/GloamWaystations.h"
 
 #include "GloamAssets.h"
 #include "GloamTell.h"
@@ -24,6 +25,7 @@ namespace GloamUsableLocal
 
 	FShape ShapeOf(EGloamUsable Kind)
 	{
+		if (const auto* Tool = GloamWaystations::Find(Kind)) { return { Tool->Mesh, FVector::ZeroVector, 135.f }; }
 		switch (Kind)
 		{
 		case EGloamUsable::Hatch:         return { TEXT("SM_DescentHatch"), FVector::ZeroVector, 130.f };
@@ -56,6 +58,7 @@ namespace GloamUsableLocal
 
 	FText VerbOf(EGloamUsable Kind)
 	{
+		if (const auto* Tool = GloamWaystations::Find(Kind)) { return Tool->Verb; }
 		switch (Kind)
 		{
 		case EGloamUsable::Hatch:         return LOCTEXT("VerbHatch", "Descend");

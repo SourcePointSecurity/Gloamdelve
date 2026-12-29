@@ -1,0 +1,81 @@
+# Two fixed seeds with room under the event cap on the Windows build. Use a disposable hero.
+# Tools/run_tour.ps1 -Tour atlas_vigils -Limit 220 -Extra "-GloamAuto=8 -GloamSeed=-524638808"
+ready 120
+Gloam.Peace 1
+Gloam.God
+
+# Path 1
+Gloam.Regions.Go CandleDrift 218 13385
+ready 90
+Gloam.Peace 1
+wait 2.2
+Gloam.Regions.Vigil
+wait 1.1
+Gloam.Regions.Report CandleDrift 218
+shot vigil_CandleDrift_unlit
+tap Gamepad_FaceButton_Bottom 0.16
+wait 2.1
+Gloam.Regions.Report CandleDrift 218
+shot vigil_CandleDrift_first_wave
+# Leave the ring with the left stick. The second reading must agree with the first.
+axis Gamepad_LeftY 1
+wait 1.65
+calm
+wait 0.45
+Gloam.Regions.Report CandleDrift 218
+wait 1.1
+Gloam.Regions.Report CandleDrift 218
+shot vigil_CandleDrift_paused
+Gloam.Regions.Vigil
+wait 0.35
+wait 3.15
+Gloam.Regions.Report CandleDrift 218
+shot vigil_CandleDrift_second_wave
+wait 4.35
+Gloam.Regions.Report CandleDrift 218
+shot vigil_CandleDrift_kept
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.85
+Gloam.Regions.Report CandleDrift 218
+report
+
+# Real Xbox left-stick commands track the tide along the horizontal screen axis.
+# No steering teleport after the A press. A shot consumes about 0.4 s of play.
+Gloam.Regions.Go CoralGrave 88 13060
+ready 90
+Gloam.Peace 1
+wait 2.2
+Gloam.Regions.Vigil
+wait 1.2
+Gloam.Regions.Report CoralGrave 88
+shot vigil_CoralGrave_unlit
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.36
+axis Gamepad_LeftX -1
+wait 0.43
+calm
+wait 1.12
+Gloam.Regions.Report CoralGrave 88
+shot vigil_CoralGrave_first_wave
+wait 0.92
+axis Gamepad_LeftX 1
+wait 0.43
+calm
+wait 0.98
+axis Gamepad_LeftX 1
+wait 0.43
+calm
+wait 1.14
+Gloam.Regions.Report CoralGrave 88
+shot vigil_CoralGrave_second_wave
+wait 0.88
+axis Gamepad_LeftX -1
+wait 0.43
+calm
+wait 1.65
+Gloam.Regions.Report CoralGrave 88
+shot vigil_CoralGrave_kept
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.85
+Gloam.Regions.Report CoralGrave 88
+report

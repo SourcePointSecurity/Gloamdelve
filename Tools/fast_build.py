@@ -8,7 +8,7 @@ it finish the rest (linking, and anything it still finds outdated), so the resul
 """
 import argparse, ctypes, json, os, subprocess, sys, time
 
-ENGINE = r"C:\Program Files\Epic Games\UE_5.9\Engine"
+ENGINE = os.path.join(os.path.expanduser("~"), "Epic Games", "UE_5.9", "Engine")
 EACH = 3.0          # GB one compiler may grow to
 BELOW_NORMAL = 0x00004000
 

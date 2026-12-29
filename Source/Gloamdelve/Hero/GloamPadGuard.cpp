@@ -1,4 +1,6 @@
 #include "Hero/GloamPadGuard.h"
+#include "Hero/GloamDeviceWatcher.h"
+#include "Misc/CommandLine.h"
 
 #include "Gloamdelve.h"
 #include "GloamController.h"
@@ -27,7 +29,15 @@ namespace GloamPadGuardLocal
 	TAutoConsoleVariable<int32> GuardSwitch(TEXT("Gloam.Trial.PadGuard"), 1,
 		TEXT("0: the game runs on when the pad drops out or another window comes to the front. Tours and measurements want that"));
 
-	bool IsOn() { return GuardSwitch.GetValueOnGameThread() > 0 && !FApp::IsUnattended() && !GIsAutomationTesting; }
+	bool IsOn()
+	{
+#if !UE_BUILD_SHIPPING
+		static const bool bGuardTour = FParse::Param(FCommandLine::Get(), TEXT("GloamTestPadGuard")) &&
+			FCString::Strifind(FCommandLine::Get(), TEXT("-GloamTour=")) != nullptr;
+		if (bGuardTour) { return true; }
+#endif
+		return GuardSwitch.GetValueOnGameThread() > 0 && !FApp::IsUnattended() && !GIsAutomationTesting;
+	}
 
 	// Seconds that do not count while the computer sleeps. The clock of FPlatformTime goes on.
 	double AwakeSeconds()
@@ -44,6 +54,16 @@ namespace GloamPadGuardLocal
 		UGloamPadGuard* Guard = UGloamPadGuard::Get(World);
 		if (!Guard) { return; }
 		const FString What = Args.Num() > 0 ? Args[0].ToLower() : FString();
+#if !UE_BUILD_SHIPPING
+		if (What == TEXT("report"))
+		{
+			const bool bAttached = FGloamDeviceWatcher::HasConnectedPad();
+			UE_LOG(LogGloam, Display, TEXT("GUARD enabled %d attached %d paused %d speed %.3f reason %s"),
+				IsOn(), bAttached, World->IsPaused(), UGameplayStatics::GetGlobalTimeDilation(World),
+				*UGloamPadGuard::Words(World).ToString());
+			return;
+		}
+#endif
 		Guard->Pretend(What == TEXT("window") ? GloamPadRules::EEvent::WindowLeft : What == TEXT("sleep") ? GloamPadRules::EEvent::Woke : GloamPadRules::EEvent::PadLost);
 	}
 	FAutoConsoleCommandWithWorldAndArgs PretendCommand(TEXT("Gloam.PadGuard.Pretend"), TEXT("pad, window or sleep: as if that had happened"),

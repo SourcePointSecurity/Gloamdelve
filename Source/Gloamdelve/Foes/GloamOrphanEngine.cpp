@@ -1,6 +1,7 @@
 #include "GloamOrphanEngine.h"
 
 #include "GloamBrain.h"
+#include "GloamStrikeTravel.h"
 #include "GloamFoeShot.h"
 #include "GloamFoeTools.h"
 #include "GloamFx.h"
@@ -379,18 +380,26 @@ void AGloamOrphanEngine::StrikeTick(const FGloamFoeMove& Move, float Elapsed, fl
 	using namespace GloamOrphanEngineLocal;
 	if (Move.Id != Shunt) { return; }
 	const float Whole = FMath::Max(Move.Strike, 0.1f);
-	const bool bFree = Glide(this, ShuntWay * (ShuntLength / Whole) * FMath::Min(DeltaTime, 0.05f), false);
+	const float Speed = ShuntLength / Whole;
+	float Budget = GloamStrikeTravel::FrameTime(Elapsed, DeltaTime, Move.Strike);
+	AGloamWizard* Hero = GetHeroUp();
+	bool bFree = true;
+	while (Budget > 0.f && bFree)
+	{
+		bFree = Glide(this, ShuntWay * Speed * GloamStrikeTravel::TakeStep(Budget, Speed), false);
+		if (!bLanded && Hero && GapTo(Hero) < 6.f)
+		{
+			bLanded = true;
+			StrikeOne(Hero, MakeHit(1.2f, EGloamElement::Force, 700.f));
+			const AGloamBrain* Mind = GetBrain();
+			if (!IsUp() || (Mind && Mind->GetMind() != EGloamMind::Strike)) { return; }
+		}
+	}
 	UGloamFx* Fx = UGloamFx::Get(this);
 	if (Fx && FMath::Fmod(Elapsed, 0.08f) < DeltaTime)
 	{
 		Fx->Motes(EGloamMote::Steam, GetActorLocation() - ShuntWay * 150.0, FVector::UpVector - ShuntWay, 7, 260.f, 0.7f, 2.2f);
 		Fx->Motes(EGloamMote::Spark, Feet() + FVector(0.0, 0.0, 10.0), FVector::UpVector - ShuntWay, 7, 380.f, 0.6f);
-	}
-	AGloamWizard* Hero = GetHeroUp();
-	if (!bLanded && Hero && GapTo(Hero) < 6.f)
-	{
-		bLanded = true;
-		StrikeOne(Hero, MakeHit(1.2f, EGloamElement::Force, 700.f));
 	}
 	if (bFree) { return; }
 	if (Fx) { Fx->Cue(EGloamCue::EngineStomp, GetActorLocation(), 0.6f); }

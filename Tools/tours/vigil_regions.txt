@@ -1,0 +1,294 @@
+# Tools/run_tour.ps1 -Tour vigil_regions -Limit 720 -Extra "-GloamAuto=8 -GloamSeed=0"
+# One third-floor arrival from each of the first 36 regions. Inspect the Atlas seed lines for imported meshes and optional encounters.
+ready 120
+Gloam.Peace 1
+Gloam.God
+
+Gloam.Regions.Go DrownedHalls 3
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report DrownedHalls 3
+report
+shot vigil_region_01_DrownedHalls
+
+Gloam.Regions.Go KelpGardens 8
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report KelpGardens 8
+report
+shot vigil_region_02_KelpGardens
+
+Gloam.Regions.Go BoilerDeeps 13
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report BoilerDeeps 13
+report
+shot vigil_region_03_BoilerDeeps
+
+Gloam.Regions.Go GlassReef 18
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report GlassReef 18
+report
+shot vigil_region_04_GlassReef
+
+Gloam.Regions.Go StarVault 23
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report StarVault 23
+report
+shot vigil_region_05_StarVault
+
+Gloam.Regions.Go InkArchive 28
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report InkArchive 28
+report
+shot vigil_region_06_InkArchive
+
+Gloam.Regions.Go FrostedPumps 33
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report FrostedPumps 33
+report
+shot vigil_region_07_FrostedPumps
+
+Gloam.Regions.Go Town 38
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Town 38
+report
+shot vigil_region_08_Town
+
+Gloam.Regions.Go Maw 43
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Maw 43
+report
+shot vigil_region_09_Maw
+
+Gloam.Regions.Go Salt 48
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Salt 48
+report
+shot vigil_region_10_Salt
+
+Gloam.Regions.Go Rootwell 53
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Rootwell 53
+report
+shot vigil_region_11_Rootwell
+
+Gloam.Regions.Go AshQuay 58
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report AshQuay 58
+report
+shot vigil_region_12_AshQuay
+
+Gloam.Regions.Go PearlCourt 63
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report PearlCourt 63
+report
+shot vigil_region_13_PearlCourt
+
+Gloam.Regions.Go BlackOrchard 68
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report BlackOrchard 68
+report
+shot vigil_region_14_BlackOrchard
+
+Gloam.Regions.Go WhiteFerry 73
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report WhiteFerry 73
+report
+shot vigil_region_15_WhiteFerry
+
+Gloam.Regions.Go BrassAbbey 78
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report BrassAbbey 78
+report
+shot vigil_region_16_BrassAbbey
+
+Gloam.Regions.Go MoonMarket 83
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report MoonMarket 83
+report
+shot vigil_region_17_MoonMarket
+
+Gloam.Regions.Go CoralGrave 88
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report CoralGrave 88
+report
+shot vigil_region_18_CoralGrave
+
+Gloam.Regions.Go StormLoom 93
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report StormLoom 93
+report
+shot vigil_region_19_StormLoom
+
+Gloam.Regions.Go PaleLibrary 98
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report PaleLibrary 98
+report
+shot vigil_region_20_PaleLibrary
+
+Gloam.Regions.Go Hive 103
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Hive 103
+report
+shot vigil_region_21_Hive
+
+Gloam.Regions.Go StarPrison 108
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report StarPrison 108
+report
+shot vigil_region_22_StarPrison
+
+Gloam.Regions.Go EmberMill 113
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report EmberMill 113
+report
+shot vigil_region_23_EmberMill
+
+Gloam.Regions.Go LanternFen 118
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report LanternFen 118
+report
+shot vigil_region_24_LanternFen
+
+Gloam.Regions.Go BoneFlats 123
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report BoneFlats 123
+report
+shot vigil_region_25_BoneFlats
+
+Gloam.Regions.Go EchoWells 128
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report EchoWells 128
+report
+shot vigil_region_26_EchoWells
+
+Gloam.Regions.Go NeedleSea 133
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report NeedleSea 133
+report
+shot vigil_region_27_NeedleSea
+
+Gloam.Regions.Go TarWharf 138
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report TarWharf 138
+report
+shot vigil_region_28_TarWharf
+
+Gloam.Regions.Go TideClock 143
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report TideClock 143
+report
+shot vigil_region_29_TideClock
+
+Gloam.Regions.Go LastLight 148
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report LastLight 148
+report
+shot vigil_region_30_LastLight
+
+Gloam.Regions.Go SableDelta 153
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report SableDelta 153
+report
+shot vigil_region_31_SableDelta
+
+Gloam.Regions.Go OpalMine 158
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report OpalMine 158
+report
+shot vigil_region_32_OpalMine
+
+Gloam.Regions.Go CrowsNest 163
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report CrowsNest 163
+report
+shot vigil_region_33_CrowsNest
+
+Gloam.Regions.Go VerdantEngine 168
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report VerdantEngine 168
+report
+shot vigil_region_34_VerdantEngine
+
+Gloam.Regions.Go RimeTemple 173
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report RimeTemple 173
+report
+shot vigil_region_35_RimeTemple
+
+Gloam.Regions.Go SunkenThrone 178
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report SunkenThrone 178
+report
+shot vigil_region_36_SunkenThrone
+Gloam.FxStats

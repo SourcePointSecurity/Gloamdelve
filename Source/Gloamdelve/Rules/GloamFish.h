@@ -12,7 +12,7 @@ namespace GloamFish
 	inline constexpr int32 NumKinds = 30;
 	inline constexpr int32 CatchesEach = 3;             // in a pool
 	inline constexpr int32 OddOneIn = 12;               // casts that bring up something else
-	inline constexpr uint32 Sea = 1u << 30;             // the water outside the harbour, as a region
+	inline constexpr FGloamBiomeMask Sea = FGloamBiomeMask::Bit(127);             // the water outside the harbour, as a region
 	inline constexpr float MostWeight = 60.f;           // kg; nothing here is heavier
 
 	struct FKind
@@ -20,7 +20,7 @@ namespace GloamFish
 		FName Id;                                       // saved: never rename
 		FText Name;
 		FText Words;
-		uint32 Regions = 0;                             // bits of EGloamBiome, and Sea
+		FGloamBiomeMask Regions = 0;                             // bits of EGloamBiome, and Sea
 		uint32 Watches = 0;                             // bits of EGloamWatch
 		uint32 Weathers = 0;                            // bits of EGloamWeather
 		float Often = 1.f;                              // weight among those that may bite
@@ -45,7 +45,7 @@ namespace GloamFish
 		int32 HeroSeed = 0;
 		int32 Floor = 1;
 	};
-	uint32 RegionBit(const FPlace& Place);
+	FGloamBiomeMask RegionBit(const FPlace& Place);
 	int32 SeedOfHarbour(int32 HeroSeed, int32 FloorVisits);
 
 	// The kind that only this pool has, among the five floors of a road. None at the harbour and on a floor with a boss.

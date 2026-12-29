@@ -1,5 +1,6 @@
 // The rules of the hero's pages and plates that need neither a map nor a screen.
 #include "GloamTypes.h"
+#include "Rules/GloamReach.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -192,6 +193,10 @@ bool FGloamUiHeroCardsTest::RunTest(const FString& Parameters)
 		for (const int32 Rank : { 6, 10, 20 })
 		{
 			const TArray<GloamPathCards::FWorth> Lines = GloamPathCards::Worth(Row.Spell, Row.Path, Rank);
+			if (Row.Path>0 && GloamReach::Is(Row.Spell))
+			{
+				TestTrue(Row.Id.ToString()+TEXT(" lists a concrete behavior"),Lines.ContainsByPredicate([](const auto& L) { return !L.Detail.IsEmpty() && L.Words().Len()<=16; }));
+			}
 			TestTrue(Row.Id.ToString() + TEXT(" is compared with the old skill"), Lines.Num() > 0 || Row.Spell == EGloamSpell::LensWard);
 			for (const GloamPathCards::FWorth& One : Lines)
 			{

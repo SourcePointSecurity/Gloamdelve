@@ -44,6 +44,7 @@ private:
 	float Rest[MoveCount] = {};             // each move rests by itself, as the hero's skills do
 	int32 LastMove = INDEX_NONE;
 	FVector Drops[DropCount];               // where the rain falls
+	TArray<int32> RainWarnings;
 	int32 DropsDone = 0;
 	FVector RushWay = FVector::ForwardVector;
 	float RushLength = 0.f;

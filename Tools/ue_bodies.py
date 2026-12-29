@@ -413,7 +413,8 @@ HELD = {
 TRUNK = {"side": ("pelvis", (-1, 0.3, 0), (-22.5, 5, 82)), "pack": ("spine_04", (0, -1, 0), (0, -22, 130)), "arms": ("spine_05", (0, 1, 0), (0, 31, 114))}
 
 # Heroes are seen near and large; everybody else is content with half of it. Graphics memory is short.
-SHARP = ("SK_Wizard", "SK_Bellwarden", "SK_Harrier", "SK_Wickblade", "SK_Clockwright")
+SHARP = ("SK_Wizard", "SK_Bellwarden", "SK_Harrier", "SK_Wickblade", "SK_Clockwright",
+         "SK_Tidecaller", "SK_Ashsmith", "SK_Thornkeeper", "SK_Stormrunner", "SK_Gravebinder")
 
 
 DEEP, WIDE = 310.0, 235.0           # between the rows and the columns of the sheet, cm

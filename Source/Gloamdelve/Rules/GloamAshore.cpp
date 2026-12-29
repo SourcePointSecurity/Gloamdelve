@@ -27,6 +27,11 @@ namespace GloamAshoreLocal
 			{ TEXT("Clockwright"), EHelp::Parts,  LOCTEXT("OfferWright", "Takes old things apart: six materials of your region") },
 			{ TEXT("Scrivener"),   EHelp::Word,   LOCTEXT("OfferScrivener", "Puts in a word for you with whoever is coldest") },
 			{ TEXT("Stillkeeper"), EHelp::Tonics, LOCTEXT("OfferStill", "Two small tonics for the next floor") },
+			{ TEXT("Tidecaller"),  EHelp::Ward,   LOCTEXT("OfferTide", "A bubble ward protects a third of your health on the next floor") },
+			{ TEXT("Ashsmith"),    EHelp::Parts,  LOCTEXT("OfferAsh", "Salvages six materials from this region") },
+			{ TEXT("Thornkeeper"), EHelp::Tonics, LOCTEXT("OfferThorn", "Brews two small tonics for the next floor") },
+			{ TEXT("Stormrunner"), EHelp::Secret, LOCTEXT("OfferStorm", "Marks one hidden room on your map of the next floor") },
+			{ TEXT("Gravebinder"), EHelp::Word,   LOCTEXT("OfferGrave", "Reconciles you with your least friendly companion") },
 		};
 		return All;
 	}

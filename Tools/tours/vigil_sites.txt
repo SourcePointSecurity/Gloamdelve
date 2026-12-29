@@ -1,0 +1,77 @@
+# Probe ordinary procedural floors for optional third-stage event testing.
+ready 120
+Gloam.Peace 1
+Gloam.God
+DisableAllScreenMessages
+Gloam.FloorMenu 218 13199
+Gloam.Regions.Go CandleDrift 218 13199
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CandleDrift 218
+Gloam.FloorMenu 218 13385
+Gloam.Regions.Go CandleDrift 218 13385
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CandleDrift 218
+Gloam.FloorMenu 218 13554
+Gloam.Regions.Go CandleDrift 218 13554
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CandleDrift 218
+Gloam.FloorMenu 218 14145
+Gloam.Regions.Go CandleDrift 218 14145
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CandleDrift 218
+Gloam.FloorMenu 218 14219
+Gloam.Regions.Go CandleDrift 218 14219
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CandleDrift 218
+Gloam.FloorMenu 218 14232
+Gloam.Regions.Go CandleDrift 218 14232
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CandleDrift 218
+Gloam.FloorMenu 88 13060
+Gloam.Regions.Go CoralGrave 88 13060
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CoralGrave 88
+Gloam.FloorMenu 88 13089
+Gloam.Regions.Go CoralGrave 88 13089
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CoralGrave 88
+Gloam.FloorMenu 88 13396
+Gloam.Regions.Go CoralGrave 88 13396
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CoralGrave 88
+Gloam.FloorMenu 88 13538
+Gloam.Regions.Go CoralGrave 88 13538
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CoralGrave 88
+Gloam.FloorMenu 88 13566
+Gloam.Regions.Go CoralGrave 88 13566
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CoralGrave 88
+Gloam.FloorMenu 88 13933
+Gloam.Regions.Go CoralGrave 88 13933
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.Regions.Report CoralGrave 88

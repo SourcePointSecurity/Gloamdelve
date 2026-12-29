@@ -55,6 +55,10 @@ namespace GloamStyle
 	FString Clock(float Seconds);                                   // "3 h 20 min"
 	FString Short(double Value);                                    // GloamRules::ShortNumber as a string
 	FString Percent(float Fraction, int32 Decimals = 0);
+	inline FString SignedPercent(float Fraction, int32 Decimals = 0)
+	{
+		return (Fraction > 0.f ? TEXT("+") : TEXT("")) + Percent(Fraction, Decimals);
+	}
 }
 
 // Menus are fitted into 1920 x 1080 and centred. The HUD fills the view: Wide and High say how much room there is.
@@ -74,6 +78,9 @@ public:
 	void Rect(const FSlateRect& R, const FLinearColor& Colour);
 	void Fade(const FSlateRect& R, const FLinearColor& Top, const FLinearColor& Bottom);
 	void FadeAcross(const FSlateRect& R, const FLinearColor& LeftColour, const FLinearColor& RightColour);
+	// Keep the objective and boss text legible over bright floors without covering the fight.
+	enum class EShade : uint8 { Corner, Title };
+	void TopShade(const FSlateRect& R, const FLinearColor& Shade, EShade Anchor = EShade::Corner);
 	void Cover(const FLinearColor& Top, const FLinearColor& Bottom);  // the whole view, also outside the design area
 	void Poly(TConstArrayView<FVector2f> Convex, const FLinearColor& Colour);
 	void Disc(const FVector2f& Centre, float Radius, const FLinearColor& Colour);

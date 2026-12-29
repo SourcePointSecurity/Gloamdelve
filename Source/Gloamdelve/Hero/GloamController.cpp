@@ -1,4 +1,5 @@
 #include "GloamController.h"
+#include "Hero/GloamFamiliar.h"
 #include "Hero/GloamTradeHands.h"
 
 #include "Hero/GloamDeviceWatcher.h"
@@ -75,6 +76,13 @@ AGloamController* AGloamController::Find(const UObject* WorldContext)
 {
 	const UWorld* World = GEngine ? GEngine->GetWorldFromContextObject(WorldContext, EGetWorldErrorMode::ReturnNull) : nullptr;
 	return World ? Cast<AGloamController>(World->GetFirstPlayerController()) : nullptr;
+}
+
+FKey AGloamController::PadButton(EGloamInput Input)
+{
+	const auto& Table = GloamControllerLocal::Bindings();
+	const int32 Index = GloamIndex(Input);
+	return Table.IsValidIndex(Index) ? Table[Index].Pad : EKeys::Invalid;
 }
 
 FText AGloamController::ButtonLabel(EGloamInput Input, bool bPad)
@@ -477,6 +485,7 @@ void AGloamController::RoutePlay()
 
 	// A hand put out a step too early takes hold as soon as something is in reach.
 	const bool bReaches = KeptUse.Wants(Pressed(EGloamInput::Interact), bSmooth ? GloamFlow4Rules::UseSeconds : 0.f, Passed);
+	bool bUsed = false;
 	if (bShowing || !Wizard->bInputOn) { KeptUse.Forget(); }
 	else if (bReaches)
 	{
@@ -485,11 +494,18 @@ void AGloamController::RoutePlay()
 		{
 			if (Mode->Interact(Wizard))
 			{
+				bUsed = true;
 				KeptUse.Forget();
 				GloamFlow4::Acted(this, EGloamHand::Use);
 				if (Wizard->IsUp() && !Wizard->GetCaster()->CastRecently()) { Wizard->Perform(EGloamAct::Use, 0.55f, 0.4f); }
 			}
 		}
+	}
+	// Talking, opening, fishing, lock work, and the early-press buffer all
+	// take priority. Only a fresh uninterrupted hold can signal a pet.
+	if (auto* Pet = Wizard->FindComponentByClass<UGloamFamiliar>())
+	{
+		Pet->Input(*Wizard,Pressed(EGloamInput::Interact),Held(EGloamInput::Interact),!bShowing && !bUsed && Wizard->bInputOn,Passed);
 	}
 }
 

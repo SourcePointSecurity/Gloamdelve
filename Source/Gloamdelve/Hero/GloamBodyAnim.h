@@ -73,9 +73,9 @@ class UGloamBodyAnim : public UAnimInstance
 
 public:
 	// False when the clips needed to stand and walk are missing.
-	bool SetHands(EGloamHands Now);
+	bool SetHands(EGloamHands Now, FName BodyName);
 	EGloamHands GetHands() const { return Hands; }
-	static void Needs(EGloamHands Which, TArray<FString>& Packages);      // the clips SetHands will load
+	static void Needs(EGloamHands Which, FName BodyName, TArray<FString>& Packages);      // the clips SetHands will load
 
 	// False when no clip fits; the caller then behaves as if the act were done.
 	bool Start(EGloamAct What, float Seconds, float Strike);
@@ -83,7 +83,7 @@ public:
 	bool IsBusy() const;                                        // an act is playing that is not on its way out
 	bool IsWhole() const;                                       // and it uses the legs too
 	EGloamAct Doing() const;                                    // the newest act that is not on its way out
-	bool IsDrawing() const;                                     // a bow is being drawn and has not been loosed
+	float DrawFraction() const;                                  // 0 to 1, or -1 outside the draw
 	void Kick(const FVector2D& Way) { JoltSpeed += Way; }
 	void Freeze(float Seconds) { FrozenLeft = FMath::Max(FrozenLeft, FMath::Min(Seconds, 0.3f)); }
 	void LookAt(const FVector& Where) { LookWhere = Where; bLooking = true; }
@@ -113,6 +113,7 @@ private:
 
 	FGloamBodyDrive Drive;
 	EGloamHands Hands = EGloamHands::Count;
+	FName StyleMesh = NAME_None;
 	FVector Speed = FVector::ZeroVector;
 	FVector2D JoltSpeed = FVector2D::ZeroVector;
 	double FootYaw = 0.0;

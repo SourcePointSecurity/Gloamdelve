@@ -1,4 +1,5 @@
 #include "Rules/GloamBelow.h"
+#include "Rules/GloamAtlas.h"
 #include "Rules/GloamFirsts.h"
 
 #include "Foes/GloamWildRules.h"
@@ -164,7 +165,22 @@ FGloamBelowFacts GloamBelow::Of(const FAsk& Ask)
 
 // ---------------------------------------------------------------- Regions
 
-bool GloamBelow::IsAlwaysOpen(EGloamBiome Biome) { return Biome == EGloamBiome::Salt; }
+bool GloamBelow::IsAlwaysOpen(EGloamBiome Biome)
+{
+	switch (Biome)
+	{
+	case EGloamBiome::Salt:
+	case EGloamBiome::WhiteFerry:
+	case EGloamBiome::StormLoom:
+	case EGloamBiome::BoneFlats:
+	case EGloamBiome::NeedleSea:
+	case EGloamBiome::TideClock:
+	case EGloamBiome::LastLight:
+	case EGloamBiome::SableDelta:
+	case EGloamBiome::CrowsNest: return true;
+	default: return false;
+	}
+}
 
 bool GloamBelow::MayBeOpen(EGloamBiome Biome)
 {
@@ -172,6 +188,10 @@ bool GloamBelow::MayBeOpen(EGloamBiome Biome)
 	{
 	case EGloamBiome::Town:                             // a ceiling of glass is what this one is about
 	case EGloamBiome::Maw:                              // inside the sleeper
+	case EGloamBiome::Hive:
+	case EGloamBiome::BrassAbbey:
+	case EGloamBiome::StarPrison:
+	case EGloamBiome::EchoWells:
 	case EGloamBiome::Rootwell: return false;           // at the bottom of a well
 	default: return Biome < EGloamBiome::Count;
 	}
@@ -180,6 +200,14 @@ bool GloamBelow::MayBeOpen(EGloamBiome Biome)
 float GloamBelow::WeatherShare(EGloamBiome Biome, EGloamWeather Weather)
 {
 	if (!MayBeOpen(Biome) || Weather >= EGloamWeather::Count) { return 0.f; }
+	if (const GloamAtlas::FLand* Land = GloamAtlas::Find(Biome))
+	{
+		if (Land->Weather == Weather) { return 4.8f; }
+		if (Land->Weather == EGloamWeather::Snow && Weather == EGloamWeather::HotSun) { return 0.f; }
+		if (Weather == EGloamWeather::Snow && (Land->Weather == EGloamWeather::HotSun || Land->Stone == EGloamBiome::BoilerDeeps || Biome == EGloamBiome::EmberMill)) { return 0.f; }
+		if (Weather == EGloamWeather::None) { return 0.8f; }
+		return Weather == EGloamWeather::Wind || Weather == EGloamWeather::Fog ? 1.f : 0.45f;
+	}
 	switch (Weather)
 	{
 	case EGloamWeather::None: return Biome == EGloamBiome::Salt ? 0.5f : 1.5f;
@@ -248,6 +276,34 @@ void GloamBelow::Repair(FGloamHeroSave& Hero)
 	const int32 Due = GloamChart::LandsFromFor(Hero);
 	const bool bFits = Save.LandsFrom >= 1 && (Save.LandsFrom - 1) % GloamConst::BossEvery == 0 && Save.LandsFrom <= FMath::Max(Due, Hero.DeepestFloor + 2 * GloamConst::BossEvery);
 	if (!bFits) { Save.LandsFrom = Due; }
+	// Preserve a promised region, including a road chosen at the bell but not yet walked.
+	const int32 Furthest = FMath::Max(Hero.CurrentFloor, Hero.DeepestFloor);
+	const int32 Promised = Hero.Chart.Road == EGloamRoad::None ? 0 : FMath::Clamp(Hero.Chart.Stretch, 0, GloamChart::TopStretch);
+	const int32 First = FMath::Clamp(FMath::Max(GloamChart::StretchOf(Furthest), Promised) + 1,
+		GloamChart::RegionsFrom, GloamChart::TopStretch + 1);
+	if (Save.AtlasFrom < GloamChart::RegionsFrom || Save.AtlasFrom > First)
+	{
+		Save.AtlasFrom = First;
+		Save.AtlasRoute.Reset();
+		if (First > GloamChart::RegionsFrom)
+		{
+			// Snapshot legacy roads before the rolling forty-road log forgets them. The new
+			// chart must keep both a previously promised boss and the approach to that boss.
+			const TArray<EGloamBiome> Old = GloamChart::BossRegions(Hero, First - 1);
+			Save.AtlasRoute.SetNumZeroed(Old.Num());
+			for (int32 At = GloamChart::RegionsFrom - 1; At < Old.Num(); ++At)
+			{
+				Save.AtlasRoute[At] = static_cast<uint8>(GloamIndex(Old[At]) + 1);
+			}
+		}
+	}
+	Save.SetSeals(Save.Seals() & GloamAtlas::All);
+	if (Save.AtlasRoute.Num() > GloamChart::TopStretch) { Save.AtlasRoute.SetNum(GloamChart::TopStretch); }
+	for (int32 Index = 0; Index < Save.AtlasRoute.Num(); ++Index)
+	{
+		uint8& Id = Save.AtlasRoute[Index];
+		if (Index + 1 < GloamChart::RegionsFrom || Id > GloamCount<EGloamBiome>() || (Index + 1 < Save.AtlasFrom && Id > GloamAtlas::OldRegions)) { Id = 0; }
+	}
 
 	Save.WatchClock = Advance(Save.WatchClock, 0.f);
 	if (Save.HarbourWeather >= EGloamWeather::Count) { Save.HarbourWeather = EGloamWeather::None; }

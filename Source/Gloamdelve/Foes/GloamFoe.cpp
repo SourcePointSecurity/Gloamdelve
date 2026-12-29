@@ -6,6 +6,9 @@
 #include "GloamBody.h"
 #include "GloamBosses.h"
 #include "GloamBrain.h"
+#include "GloamGatekeepers.h"
+#include "GloamGateActors.h"
+#include "GloamSeaActors.h"
 #include "GloamChoirmaster.h"
 #include "GloamFolk.h"
 #include "GloamFolk3.h"
@@ -42,6 +45,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/HitResult.h"
+#include "Engine/StaticMesh.h"
 #include "World/GloamFloorExtras.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -70,7 +74,7 @@ namespace GloamFoeLocal
 	constexpr float KeptShare = 0.4f;           // what is left of a blow on a foe that a Wick Priest holds by a wick
 
 	// Every table with one row per kind is in this file. Whoever adds a kind adds it to both.
-	static_assert(GloamCount<EGloamFoeKind>() == 37, "Add the new kind to ClassFor and StuffOf");
+	static_assert(GloamCount<EGloamFoeKind>() == 193, "Add the new kind to ClassFor and StuffOf");
 
 	struct FGrave
 	{
@@ -105,6 +109,7 @@ namespace GloamFoeLocal
 
 	FStuff StuffOf(EGloamFoeKind Kind)
 	{
+		if (const auto* Gate = GloamGatekeepers::Find(Kind)) { return { Gate->Mote, Gate->Trace, Gate->Tint, FLinearColor::White }; }
 		const FLinearColor Pale(0.35f, 0.62f, 0.68f);           // sea blood is blue
 		const FLinearColor Brass(1.f, 0.72f, 0.3f);
 		switch (Kind)
@@ -146,6 +151,74 @@ namespace GloamFoeLocal
 		case EGloamFoeKind::Dreamcalf:    return { EGloamMote::Steam, EGloamMote::Glint, FLinearColor(0.78f, 0.86f, 0.9f), Pale };
 		case EGloamFoeKind::HookMan:      return { EGloamMote::Dust, EGloamMote::Chip, FLinearColor(0.32f, 0.27f, 0.3f), FLinearColor(0.45f, 0.42f, 0.4f) };
 		case EGloamFoeKind::LampThief:    return { EGloamMote::Dust, EGloamMote::Glint, FLinearColor(0.26f, 0.2f, 0.3f), FLinearColor(1.f, 0.75f, 0.35f) };
+		case EGloamFoeKind::AshGunner: return { EGloamMote::Coal, EGloamMote::Smoke, FLinearColor(1.00f, 0.49f, 0.24f), FLinearColor::White };
+		case EGloamFoeKind::ThornDrone: return { EGloamMote::Spore, EGloamMote::Leaf, FLinearColor(0.56f, 0.84f, 0.31f), FLinearColor::White };
+		case EGloamFoeKind::RimeOarsman: return { EGloamMote::Frost, EGloamMote::Splash, FLinearColor(0.59f, 0.82f, 1.00f), FLinearColor::White };
+		case EGloamFoeKind::GiltDecoy: return { EGloamMote::Glint, EGloamMote::Spark, FLinearColor(1.00f, 0.79f, 0.31f), FLinearColor::White };
+		case EGloamFoeKind::WireMite: return { EGloamMote::Spark, EGloamMote::Steam, FLinearColor(0.40f, 0.74f, 1.00f), FLinearColor::White };
+		case EGloamFoeKind::PaperKite: return { EGloamMote::Page, EGloamMote::Feather, FLinearColor(0.87f, 0.76f, 0.44f), FLinearColor::White };
+		case EGloamFoeKind::BoneLancer: return { EGloamMote::Chip, EGloamMote::Dust, FLinearColor(1.00f, 0.84f, 0.63f), FLinearColor::White };
+		case EGloamFoeKind::TarLeech: return { EGloamMote::Smoke, EGloamMote::Ember, FLinearColor(0.85f, 0.43f, 0.23f), FLinearColor::White };
+		case EGloamFoeKind::SiltSkater: return { EGloamMote::Splash, EGloamMote::Smoke, FLinearColor(0.32f, 0.91f, 0.72f), FLinearColor::White };
+		case EGloamFoeKind::OpalCrab: return { EGloamMote::Glint, EGloamMote::Chip, FLinearColor(0.98f, 0.61f, 0.82f), FLinearColor::White };
+		case EGloamFoeKind::RiggingWasp: return { EGloamMote::Feather, EGloamMote::Spark, FLinearColor(0.54f, 0.81f, 1.00f), FLinearColor::White };
+		case EGloamFoeKind::VineSaw: return { EGloamMote::Leaf, EGloamMote::Spark, FLinearColor(0.68f, 0.97f, 0.25f), FLinearColor::White };
+		case EGloamFoeKind::RimeAcolyte: return { EGloamMote::Frost, EGloamMote::Ash, FLinearColor(0.57f, 0.88f, 1.00f), FLinearColor::White };
+		case EGloamFoeKind::PearlGuard: return { EGloamMote::Glint, EGloamMote::Splash, FLinearColor(0.96f, 0.77f, 0.49f), FLinearColor::White };
+		case EGloamFoeKind::DepthCharge: return { EGloamMote::Steam, EGloamMote::Bubble, FLinearColor(0.19f, 0.86f, 1.00f), FLinearColor::White };
+		case EGloamFoeKind::Mossback: return { EGloamMote::Leaf, EGloamMote::Spore, FLinearColor(0.59f, 0.89f, 0.31f), FLinearColor::White };
+		case EGloamFoeKind::CoalWorm: return { EGloamMote::Ember, EGloamMote::Coal, FLinearColor(0.98f, 0.39f, 0.19f), FLinearColor::White };
+		case EGloamFoeKind::StarMoth: return { EGloamMote::Feather, EGloamMote::Star, FLinearColor(0.82f, 0.55f, 1.00f), FLinearColor::White };
+		case EGloamFoeKind::InkSnail: return { EGloamMote::Smoke, EGloamMote::Page, FLinearColor(0.73f, 0.48f, 0.93f), FLinearColor::White };
+		case EGloamFoeKind::ChoirMask: return { EGloamMote::Glint, EGloamMote::Dust, FLinearColor(0.99f, 0.75f, 0.37f), FLinearColor::White };
+		case EGloamFoeKind::BonePilot: return { EGloamMote::Splash, EGloamMote::Steam, FLinearColor(0.29f, 0.85f, 0.87f), FLinearColor::White };
+		case EGloamFoeKind::PennySlug: return { EGloamMote::Spore, EGloamMote::Spark, FLinearColor(0.66f, 0.87f, 0.41f), FLinearColor::White };
+		case EGloamFoeKind::EchoSailor: return { EGloamMote::Glint, EGloamMote::Smoke, FLinearColor(0.66f, 0.58f, 1.00f), FLinearColor::White };
+		case EGloamFoeKind::GlazeTick: return { EGloamMote::Ember, EGloamMote::Chip, FLinearColor(0.97f, 0.44f, 0.22f), FLinearColor::White };
+		case EGloamFoeKind::DrowseBat: return { EGloamMote::Leaf, EGloamMote::Spore, FLinearColor(0.91f, 0.33f, 0.51f), FLinearColor::White };
+		case EGloamFoeKind::CompassSquire: return { EGloamMote::Spark, EGloamMote::Glint, FLinearColor(0.43f, 0.73f, 0.98f), FLinearColor::White };
+		case EGloamFoeKind::HushMoth: return { EGloamMote::Dust, EGloamMote::Feather, FLinearColor(0.96f, 0.76f, 0.60f), FLinearColor::White };
+		case EGloamFoeKind::WaxDrifter: return { EGloamMote::Ember, EGloamMote::Glint, FLinearColor(0.98f, 0.84f, 0.54f), FLinearColor::White };
+		case EGloamFoeKind::ChainHauler: return { EGloamMote::Dust, EGloamMote::Spark, FLinearColor(0.87f, 0.57f, 0.29f), FLinearColor::White };
+		case EGloamFoeKind::BatteryFry: return { EGloamMote::Spark, EGloamMote::Bubble, FLinearColor(0.33f, 0.92f, 0.87f), FLinearColor::White };
+		case EGloamFoeKind::LilyHopper: return { EGloamMote::Bubble, EGloamMote::Leaf, FLinearColor(0.42f, 0.87f, 0.50f), FLinearColor::White };
+		case EGloamFoeKind::SunScarab: return { EGloamMote::Glint, EGloamMote::Dust, FLinearColor(1.00f, 0.82f, 0.40f), FLinearColor::White };
+		case EGloamFoeKind::SoapJelly: return { EGloamMote::Bubble, EGloamMote::Chip, FLinearColor(0.49f, 0.87f, 0.85f), FLinearColor::White };
+		case EGloamFoeKind::CliffGull: return { EGloamMote::Feather, EGloamMote::Chip, FLinearColor(0.76f, 0.87f, 0.98f), FLinearColor::White };
+		case EGloamFoeKind::VentImp: return { EGloamMote::Ember, EGloamMote::Smoke, FLinearColor(0.96f, 0.67f, 0.27f), FLinearColor::White };
+		case EGloamFoeKind::SpindleCrab: return { EGloamMote::Leaf, EGloamMote::Dust, FLinearColor(0.66f, 0.78f, 0.33f), FLinearColor::White };
+		case EGloamFoeKind::GarnetBorer: return { EGloamMote::Chip, EGloamMote::Glint, FLinearColor(0.98f, 0.40f, 0.55f), FLinearColor::White };
+		case EGloamFoeKind::PaperSwift: return { EGloamMote::Page, EGloamMote::Feather, FLinearColor(1.00f, 0.82f, 0.60f), FLinearColor::White };
+		case EGloamFoeKind::ChainPot: return { EGloamMote::Chip, EGloamMote::Splash, FLinearColor(0.82f, 0.60f, 0.42f), FLinearColor::White };
+		case EGloamFoeKind::CoralAnvil: return { EGloamMote::Ember, EGloamMote::Spark, FLinearColor(0.97f, 0.54f, 0.26f), FLinearColor::White };
+		case EGloamFoeKind::NetRunner: return { EGloamMote::Dust, EGloamMote::Splash, FLinearColor(0.78f, 0.65f, 0.46f), FLinearColor::White };
+		case EGloamFoeKind::SailKite: return { EGloamMote::Feather, EGloamMote::Glint, FLinearColor(0.59f, 0.89f, 0.96f), FLinearColor::White };
+		case EGloamFoeKind::BarbCreeper: return { EGloamMote::Spore, EGloamMote::Chip, FLinearColor(0.64f, 0.92f, 0.43f), FLinearColor::White };
+		case EGloamFoeKind::ResinWasp: return { EGloamMote::Glint, EGloamMote::Dust, FLinearColor(1.00f, 0.68f, 0.22f), FLinearColor::White };
+		case EGloamFoeKind::ChalkCrawler: return { EGloamMote::Dust, EGloamMote::Chip, FLinearColor(0.95f, 0.84f, 0.75f), FLinearColor::White };
+		case EGloamFoeKind::ShadowFry: return { EGloamMote::Star, EGloamMote::Smoke, FLinearColor(0.58f, 0.42f, 0.83f), FLinearColor::White };
+		case EGloamFoeKind::RaftLouse: return { EGloamMote::Chip, EGloamMote::Smoke, FLinearColor(0.84f, 0.57f, 0.44f), FLinearColor::White };
+		case EGloamFoeKind::DyeLeech: return { EGloamMote::Smoke, EGloamMote::Spore, FLinearColor(0.51f, 0.44f, 0.92f), FLinearColor::White };
+		case EGloamFoeKind::SedgeMantis: return { EGloamMote::Leaf, EGloamMote::Chip, FLinearColor(0.72f, 0.85f, 0.60f), FLinearColor::White };
+		case EGloamFoeKind::IceOtter: return { EGloamMote::Frost, EGloamMote::Splash, FLinearColor(0.51f, 0.84f, 0.98f), FLinearColor::White };
+		case EGloamFoeKind::TrumpetSnail: return { EGloamMote::Splash, EGloamMote::Bubble, FLinearColor(0.89f, 0.68f, 0.92f), FLinearColor::White };
+		case EGloamFoeKind::RazorFin: return { EGloamMote::Chip, EGloamMote::Blood, FLinearColor(0.88f, 0.72f, 0.67f), FLinearColor::White };
+		case EGloamFoeKind::OysterKnight: return { EGloamMote::Splash, EGloamMote::Glint, FLinearColor(0.71f, 0.94f, 0.87f), FLinearColor::White };
+		case EGloamFoeKind::RodKnight: return { EGloamMote::Spark, EGloamMote::Feather, FLinearColor(0.49f, 0.73f, 0.96f), FLinearColor::White };
+		case EGloamFoeKind::MeteorWisp: return { EGloamMote::Ember, EGloamMote::Star, FLinearColor(0.25f, 0.89f, 0.59f), FLinearColor::White };
+		case EGloamFoeKind::AnchorKeeper: return { EGloamMote::Smoke, EGloamMote::Chip, FLinearColor(0.63f, 0.42f, 0.90f), FLinearColor::White };
+		case EGloamFoeKind::AshProwler: return { EGloamMote::Coal, EGloamMote::Smoke, FLinearColor(0.91f, 0.49f, 0.23f), FLinearColor::White };
+		case EGloamFoeKind::RotBud: return { EGloamMote::Leaf, EGloamMote::Spore, FLinearColor(0.85f, 0.67f, 0.57f), FLinearColor::White };
+		case EGloamFoeKind::GraveDiver: return { EGloamMote::Chip, EGloamMote::Splash, FLinearColor(0.55f, 0.48f, 0.73f), FLinearColor::White };
+		case EGloamFoeKind::PrismJailer: return { EGloamMote::Glint, EGloamMote::Star, FLinearColor(0.98f, 0.84f, 0.55f), FLinearColor::White };
+		case EGloamFoeKind::CordWasp: return { EGloamMote::Feather, EGloamMote::Page, FLinearColor(0.91f, 0.77f, 0.60f), FLinearColor::White };
+		case EGloamFoeKind::FrostPage: return { EGloamMote::Frost, EGloamMote::Glint, FLinearColor(0.65f, 0.84f, 0.96f), FLinearColor::White };
+		case EGloamFoeKind::BluePilot: return { EGloamMote::Bubble, EGloamMote::Frost, FLinearColor(0.51f, 0.83f, 0.93f), FLinearColor::White };
+		case EGloamFoeKind::RibbonAdder: return { EGloamMote::Spark, EGloamMote::Smoke, FLinearColor(0.44f, 0.55f, 0.92f), FLinearColor::White };
+		case EGloamFoeKind::SpearFry: return { EGloamMote::Frost, EGloamMote::Steam, FLinearColor(0.79f, 0.95f, 1.00f), FLinearColor::White };
+		case EGloamFoeKind::OrbitWisp: return { EGloamMote::Glint, EGloamMote::Star, FLinearColor(1.00f, 0.80f, 0.46f), FLinearColor::White };
+		case EGloamFoeKind::StoneDueller: return { EGloamMote::Leaf, EGloamMote::Chip, FLinearColor(0.85f, 0.57f, 0.55f), FLinearColor::White };
+		case EGloamFoeKind::AnchorSeraph: return { EGloamMote::Star, EGloamMote::Glint, FLinearColor(1.00f, 0.89f, 0.60f), FLinearColor::White };
 		default:                          return {};
 		}
 	}
@@ -221,6 +294,162 @@ TSubclassOf<AGloamFoe> AGloamFoe::ClassFor(EGloamFoeKind Kind)
 	case EGloamFoeKind::Dreamcalf:    return AGloamDreamcalf::StaticClass();
 	case EGloamFoeKind::HookMan:      return AGloamHookMan::StaticClass();
 	case EGloamFoeKind::LampThief:    return AGloamLampThief::StaticClass();
+	case EGloamFoeKind::KilnCaptain: return AGloamKilnCaptain::StaticClass();
+	case EGloamFoeKind::OrchardWidow: return AGloamOrchardWidow::StaticClass();
+	case EGloamFoeKind::FerrymanOfRime: return AGloamFerrymanOfRime::StaticClass();
+	case EGloamFoeKind::MoonBroker: return AGloamMoonBroker::StaticClass();
+	case EGloamFoeKind::OssuarySaint: return AGloamOssuarySaint::StaticClass();
+	case EGloamFoeKind::WireMother: return AGloamWireMother::StaticClass();
+	case EGloamFoeKind::PageTurner: return AGloamPageTurner::StaticClass();
+	case EGloamFoeKind::CombRegent: return AGloamCombRegent::StaticClass();
+	case EGloamFoeKind::ChainStar: return AGloamChainStar::StaticClass();
+	case EGloamFoeKind::MireBeacon: return AGloamMireBeacon::StaticClass();
+	case EGloamFoeKind::RibKing: return AGloamRibKing::StaticClass();
+	case EGloamFoeKind::WellSinger: return AGloamWellSinger::StaticClass();
+	case EGloamFoeKind::ShardHeron: return AGloamShardHeron::StaticClass();
+	case EGloamFoeKind::TarAdmiral: return AGloamTarAdmiral::StaticClass();
+	case EGloamFoeKind::EclipseTwin: return AGloamEclipseTwin::StaticClass();
+	case EGloamFoeKind::LastAurora: return AGloamLastAurora::StaticClass();
+	case EGloamFoeKind::AshGunner: return AGloamAshGunner::StaticClass();
+	case EGloamFoeKind::ThornDrone: return AGloamThornDrone::StaticClass();
+	case EGloamFoeKind::RimeOarsman: return AGloamRimeOarsman::StaticClass();
+	case EGloamFoeKind::GiltDecoy: return AGloamGiltDecoy::StaticClass();
+	case EGloamFoeKind::WireMite: return AGloamWireMite::StaticClass();
+	case EGloamFoeKind::PaperKite: return AGloamPaperKite::StaticClass();
+	case EGloamFoeKind::BoneLancer: return AGloamBoneLancer::StaticClass();
+	case EGloamFoeKind::TarLeech: return AGloamTarLeech::StaticClass();
+	case EGloamFoeKind::SableMaw: return AGloamSableMaw::StaticClass();
+	case EGloamFoeKind::FacetWarden: return AGloamFacetWarden::StaticClass();
+	case EGloamFoeKind::GaleRook: return AGloamGaleRook::StaticClass();
+	case EGloamFoeKind::RootGovernor: return AGloamRootGovernor::StaticClass();
+	case EGloamFoeKind::CenserBear: return AGloamCenserBear::StaticClass();
+	case EGloamFoeKind::TideEmpress: return AGloamTideEmpress::StaticClass();
+	case EGloamFoeKind::BellDiver: return AGloamBellDiver::StaticClass();
+	case EGloamFoeKind::TangleHart: return AGloamTangleHart::StaticClass();
+	case EGloamFoeKind::PistonDrake: return AGloamPistonDrake::StaticClass();
+	case EGloamFoeKind::GlassScorpion: return AGloamGlassScorpion::StaticClass();
+	case EGloamFoeKind::MoonHarvester: return AGloamMoonHarvester::StaticClass();
+	case EGloamFoeKind::BlackQuill: return AGloamBlackQuill::StaticClass();
+	case EGloamFoeKind::WhiteCrucible: return AGloamWhiteCrucible::StaticClass();
+	case EGloamFoeKind::SaltMatron: return AGloamSaltMatron::StaticClass();
+	case EGloamFoeKind::OrchidHydra: return AGloamOrchidHydra::StaticClass();
+	case EGloamFoeKind::SapphireJudge: return AGloamSapphireJudge::StaticClass();
+	case EGloamFoeKind::BronzeAbbot: return AGloamBronzeAbbot::StaticClass();
+	case EGloamFoeKind::FlourTitan: return AGloamFlourTitan::StaticClass();
+	case EGloamFoeKind::NightPorter: return AGloamNightPorter::StaticClass();
+	case EGloamFoeKind::SpoolHound: return AGloamSpoolHound::StaticClass();
+	case EGloamFoeKind::RoyalDrone: return AGloamRoyalDrone::StaticClass();
+	case EGloamFoeKind::FenOracle: return AGloamFenOracle::StaticClass();
+	case EGloamFoeKind::IvoryCarver: return AGloamIvoryCarver::StaticClass();
+	case EGloamFoeKind::KeeperOfDawn: return AGloamKeeperOfDawn::StaticClass();
+	case EGloamFoeKind::SiltSkater: return AGloamSiltSkater::StaticClass();
+	case EGloamFoeKind::OpalCrab: return AGloamOpalCrab::StaticClass();
+	case EGloamFoeKind::RiggingWasp: return AGloamRiggingWasp::StaticClass();
+	case EGloamFoeKind::VineSaw: return AGloamVineSaw::StaticClass();
+	case EGloamFoeKind::RimeAcolyte: return AGloamRimeAcolyte::StaticClass();
+	case EGloamFoeKind::PearlGuard: return AGloamPearlGuard::StaticClass();
+	case EGloamFoeKind::DepthCharge: return AGloamDepthCharge::StaticClass();
+	case EGloamFoeKind::Mossback: return AGloamMossback::StaticClass();
+	case EGloamFoeKind::CoalWorm: return AGloamCoalWorm::StaticClass();
+	case EGloamFoeKind::StarMoth: return AGloamStarMoth::StaticClass();
+	case EGloamFoeKind::InkSnail: return AGloamInkSnail::StaticClass();
+	case EGloamFoeKind::ChoirMask: return AGloamChoirMask::StaticClass();
+	case EGloamFoeKind::BaleenMonarch: return AGloamBaleenMonarch::StaticClass();
+	case EGloamFoeKind::VerdigrisLord: return AGloamVerdigrisLord::StaticClass();
+	case EGloamFoeKind::SkiffOfMirrors: return AGloamSkiffOfMirrors::StaticClass();
+	case EGloamFoeKind::PottersBull: return AGloamPottersBull::StaticClass();
+	case EGloamFoeKind::ScarletSleeper: return AGloamScarletSleeper::StaticClass();
+	case EGloamFoeKind::NorthDuelist: return AGloamNorthDuelist::StaticClass();
+	case EGloamFoeKind::DustCantor: return AGloamDustCantor::StaticClass();
+	case EGloamFoeKind::MotherTallow: return AGloamMotherTallow::StaticClass();
+	case EGloamFoeKind::HookMarshal: return AGloamHookMarshal::StaticClass();
+	case EGloamFoeKind::DynamoRay: return AGloamDynamoRay::StaticClass();
+	case EGloamFoeKind::ReedBaron: return AGloamReedBaron::StaticClass();
+	case EGloamFoeKind::NoonJackal: return AGloamNoonJackal::StaticClass();
+	case EGloamFoeKind::FoamSculptor: return AGloamFoamSculptor::StaticClass();
+	case EGloamFoeKind::BasaltAlbatross: return AGloamBasaltAlbatross::StaticClass();
+	case EGloamFoeKind::SulfurWyrm: return AGloamSulfurWyrm::StaticClass();
+	case EGloamFoeKind::ScrewPine: return AGloamScrewPine::StaticClass();
+	case EGloamFoeKind::RubyBehemoth: return AGloamRubyBehemoth::StaticClass();
+	case EGloamFoeKind::FoldedAdmiral: return AGloamFoldedAdmiral::StaticClass();
+	case EGloamFoeKind::JarBearer: return AGloamJarBearer::StaticClass();
+	case EGloamFoeKind::ReefSmith: return AGloamReefSmith::StaticClass();
+	case EGloamFoeKind::IronHarpoon: return AGloamIronHarpoon::StaticClass();
+	case EGloamFoeKind::LaceWeaver: return AGloamLaceWeaver::StaticClass();
+	case EGloamFoeKind::SpineColossus: return AGloamSpineColossus::StaticClass();
+	case EGloamFoeKind::FossilQueen: return AGloamFossilQueen::StaticClass();
+	case EGloamFoeKind::FossilRam: return AGloamFossilRam::StaticClass();
+	case EGloamFoeKind::UmbraOracle: return AGloamUmbraOracle::StaticClass();
+	case EGloamFoeKind::CinderIsle: return AGloamCinderIsle::StaticClass();
+	case EGloamFoeKind::IndigoSpinner: return AGloamIndigoSpinner::StaticClass();
+	case EGloamFoeKind::BladeHeron: return AGloamBladeHeron::StaticClass();
+	case EGloamFoeKind::FloeBreaker: return AGloamFloeBreaker::StaticClass();
+	case EGloamFoeKind::SpiralSinger: return AGloamSpiralSinger::StaticClass();
+	case EGloamFoeKind::SawtoothKing: return AGloamSawtoothKing::StaticClass();
+	case EGloamFoeKind::CageMother: return AGloamCageMother::StaticClass();
+	case EGloamFoeKind::LightningStag: return AGloamLightningStag::StaticClass();
+	case EGloamFoeKind::EmeraldMeteor: return AGloamEmeraldMeteor::StaticClass();
+	case EGloamFoeKind::WorldChain: return AGloamWorldChain::StaticClass();
+	case EGloamFoeKind::SootHound: return AGloamSootHound::StaticClass();
+	case EGloamFoeKind::ThornBride: return AGloamThornBride::StaticClass();
+	case EGloamFoeKind::OssifiedWhaler: return AGloamOssifiedWhaler::StaticClass();
+	case EGloamFoeKind::WardenOfGlass: return AGloamWardenOfGlass::StaticClass();
+	case EGloamFoeKind::Sailmaker: return AGloamSailmaker::StaticClass();
+	case EGloamFoeKind::DrownedHeir: return AGloamDrownedHeir::StaticClass();
+	case EGloamFoeKind::BoneNavigator: return AGloamBoneNavigator::StaticClass();
+	case EGloamFoeKind::WestViper: return AGloamWestViper::StaticClass();
+	case EGloamFoeKind::WhiteNarwhal: return AGloamWhiteNarwhal::StaticClass();
+	case EGloamFoeKind::StarCradle: return AGloamStarCradle::StaticClass();
+	case EGloamFoeKind::PetalRonin: return AGloamPetalRonin::StaticClass();
+	case EGloamFoeKind::SunBelow: return AGloamSunBelow::StaticClass();
+	case EGloamFoeKind::BonePilot: return AGloamBonePilot::StaticClass();
+	case EGloamFoeKind::PennySlug: return AGloamPennySlug::StaticClass();
+	case EGloamFoeKind::EchoSailor: return AGloamEchoSailor::StaticClass();
+	case EGloamFoeKind::GlazeTick: return AGloamGlazeTick::StaticClass();
+	case EGloamFoeKind::DrowseBat: return AGloamDrowseBat::StaticClass();
+	case EGloamFoeKind::CompassSquire: return AGloamCompassSquire::StaticClass();
+	case EGloamFoeKind::HushMoth: return AGloamHushMoth::StaticClass();
+	case EGloamFoeKind::WaxDrifter: return AGloamWaxDrifter::StaticClass();
+	case EGloamFoeKind::ChainHauler: return AGloamChainHauler::StaticClass();
+	case EGloamFoeKind::BatteryFry: return AGloamBatteryFry::StaticClass();
+	case EGloamFoeKind::LilyHopper: return AGloamLilyHopper::StaticClass();
+	case EGloamFoeKind::SunScarab: return AGloamSunScarab::StaticClass();
+	case EGloamFoeKind::SoapJelly: return AGloamSoapJelly::StaticClass();
+	case EGloamFoeKind::CliffGull: return AGloamCliffGull::StaticClass();
+	case EGloamFoeKind::VentImp: return AGloamVentImp::StaticClass();
+	case EGloamFoeKind::SpindleCrab: return AGloamSpindleCrab::StaticClass();
+	case EGloamFoeKind::GarnetBorer: return AGloamGarnetBorer::StaticClass();
+	case EGloamFoeKind::PaperSwift: return AGloamPaperSwift::StaticClass();
+	case EGloamFoeKind::ChainPot: return AGloamChainPot::StaticClass();
+	case EGloamFoeKind::CoralAnvil: return AGloamCoralAnvil::StaticClass();
+	case EGloamFoeKind::NetRunner: return AGloamNetRunner::StaticClass();
+	case EGloamFoeKind::SailKite: return AGloamSailKite::StaticClass();
+	case EGloamFoeKind::BarbCreeper: return AGloamBarbCreeper::StaticClass();
+	case EGloamFoeKind::ResinWasp: return AGloamResinWasp::StaticClass();
+	case EGloamFoeKind::ChalkCrawler: return AGloamChalkCrawler::StaticClass();
+	case EGloamFoeKind::ShadowFry: return AGloamShadowFry::StaticClass();
+	case EGloamFoeKind::RaftLouse: return AGloamRaftLouse::StaticClass();
+	case EGloamFoeKind::DyeLeech: return AGloamDyeLeech::StaticClass();
+	case EGloamFoeKind::SedgeMantis: return AGloamSedgeMantis::StaticClass();
+	case EGloamFoeKind::IceOtter: return AGloamIceOtter::StaticClass();
+	case EGloamFoeKind::TrumpetSnail: return AGloamTrumpetSnail::StaticClass();
+	case EGloamFoeKind::RazorFin: return AGloamRazorFin::StaticClass();
+	case EGloamFoeKind::OysterKnight: return AGloamOysterKnight::StaticClass();
+	case EGloamFoeKind::RodKnight: return AGloamRodKnight::StaticClass();
+	case EGloamFoeKind::MeteorWisp: return AGloamMeteorWisp::StaticClass();
+	case EGloamFoeKind::AnchorKeeper: return AGloamAnchorKeeper::StaticClass();
+	case EGloamFoeKind::AshProwler: return AGloamAshProwler::StaticClass();
+	case EGloamFoeKind::RotBud: return AGloamRotBud::StaticClass();
+	case EGloamFoeKind::GraveDiver: return AGloamGraveDiver::StaticClass();
+	case EGloamFoeKind::PrismJailer: return AGloamPrismJailer::StaticClass();
+	case EGloamFoeKind::CordWasp: return AGloamCordWasp::StaticClass();
+	case EGloamFoeKind::FrostPage: return AGloamFrostPage::StaticClass();
+	case EGloamFoeKind::BluePilot: return AGloamBluePilot::StaticClass();
+	case EGloamFoeKind::RibbonAdder: return AGloamRibbonAdder::StaticClass();
+	case EGloamFoeKind::SpearFry: return AGloamSpearFry::StaticClass();
+	case EGloamFoeKind::OrbitWisp: return AGloamOrbitWisp::StaticClass();
+	case EGloamFoeKind::StoneDueller: return AGloamStoneDueller::StaticClass();
+	case EGloamFoeKind::AnchorSeraph: return AGloamAnchorSeraph::StaticClass();
 	default:                         return AGloamSiltling::StaticClass();
 	}
 }
@@ -642,6 +871,19 @@ void AGloamFoe::FallShown()
 void AGloamFoe::Fall(AActor* Causer)
 {
 	if (bFallen) { return; }
+#if !UE_BUILD_SHIPPING
+	// A natural detonation has no recovery phase. The trial must distinguish a
+	// self-triggered burst from a hero kill, an interruption or the tour cleanup.
+	if (Causer == this && Spawn.bNoRewards && (Spawn.Kind == EGloamFoeKind::Swellcap || Spawn.Kind == EGloamFoeKind::BombRunner))
+	{
+		const auto* Trace = IConsoleManager::Get().FindConsoleVariable(TEXT("Gloam.PackTrace"));
+		if (Trace && Trace->GetInt() != 0)
+		{
+			const FString KindName = StaticEnum<EGloamFoeKind>()->GetNameStringByValue(GloamIndex(Spawn.Kind));
+			UE_LOG(LogGloam, Display, TEXT("PACK BURST %s %u %.4f"), *KindName, static_cast<uint32>(GetUniqueID()), GetWorld()->GetTimeSeconds());
+		}
+	}
+#endif
 	if (bBuried) { Bury(false); }
 	if (bGlass) { ShowGlass(false); }
 	DropToken();
@@ -1077,6 +1319,42 @@ float AGloamFoe::EventHealthShare() const
 	return Mode ? Mode->FoeHealthShare() : 1.f;
 }
 
+namespace GloamFoeLocal
+{
+	// A clipped formation can put several requests at the same point. The navigation
+	// grid knows the walls, but not the live bodies already standing there. Check the
+	// same collision channel a walker will use before Unreal adjusts the spawn.
+	bool FindFooting(AGloamGameMode& Mode, const FVector& From, FGloamFoeSpawn& Order, int32 Rings)
+	{
+		UWorld* World = Mode.GetWorld();
+		if (!World) { return false; }
+		const FGloamFoeInfo& Row = GloamRules::Foe(Order.Kind);
+		const float Scale = !Row.bBoss && !Order.Traits.IsEmpty() ? EliteSize : 1.f;
+		const float Radius = FMath::Max(46.f, Row.CapsuleRadius * Scale + 8.f);
+		const float Tall = FMath::Max(Radius, Row.CapsuleHalfHeight * Scale);
+		const FCollisionShape Shape = FCollisionShape::MakeCapsule(Radius, Tall);
+		const FCollisionQueryParams Params(SCENE_QUERY_STAT(GloamFoeFooting), false);
+		const FVector Aim = Mode.ClampToFloor(From, FVector(Order.Location.X, Order.Location.Y, 0.));
+		for (int32 Ring = 0; Ring <= Rings; ++Ring)
+		{
+			const int32 Places = FMath::Max(1, Ring * 7);
+			for (int32 I = 0; I < Places; ++I)
+			{
+				const FVector Offset = GloamFoeTools::Way(I * 360.f / Places + Ring * 17.f) * (Ring * Radius * 2.1f);
+				const FVector At = Ring == 0 ? Aim : Mode.ClampToFloor(From, Aim + Offset);
+				if (FVector::DistSquared2D(At, From) < FMath::Square(Radius + 60.f) || !Mode.IsWalkable(At)) { continue; }
+				if (World->OverlapBlockingTestByChannel(At + FVector(0., 0., Tall + 2.), FQuat::Identity, ECC_Pawn, Shape, Params)) { continue; }
+				FHitResult Floor;
+				if (!World->LineTraceSingleByChannel(Floor, At + FVector(0., 0., 18.), At - FVector(0., 0., 18.), ECC_Pawn, Params)
+					|| Floor.bStartPenetrating || Floor.ImpactNormal.Z < 0.75f || FMath::Abs(Floor.ImpactPoint.Z) > 6.) { continue; }
+				Order.Location = At;
+				return true;
+			}
+		}
+		return false;
+	}
+}
+
 AGloamFoe* AGloamFoe::Summon(EGloamFoeKind Kind, const FVector& At, float HealthShare)
 {
 	AGloamGameMode* Mode = AGloamGameMode::Get(this);
@@ -1084,7 +1362,8 @@ AGloamFoe* AGloamFoe::Summon(EGloamFoeKind Kind, const FVector& At, float Health
 	FGloamFoeSpawn Extra;
 	Extra.Kind = Kind;
 	Extra.Floor = Spawn.Floor;
-	Extra.Location = Mode->ClampToFloor(Feet(), At);
+	Extra.Location = At;
+	if (!GloamFoeLocal::FindFooting(*Mode, Feet(), Extra, 2)) { return nullptr; }
 	Extra.HealthScale = HealthShare;            // SpawnFoe adds the share of tide, omens and event itself
 	Extra.bAwake = true;
 	Extra.bNoRewards = true;
@@ -1225,17 +1504,29 @@ namespace GloamFoeLocal
 		if (!Mode || !Hero || (Args.Num() > 0 && !ReadEnum(Args[0], Kind))) { return; }
 		const int32 Count = Args.Num() > 1 ? FMath::Clamp(FCString::Atoi(*Args[1]), 1, 60) : 6;
 		const FVector From(Hero->GetActorLocation().X, Hero->GetActorLocation().Y, 0.f);
+		const float Step = GloamRules::Foe(Kind).CapsuleRadius + 24.f;
+		// Optional polar placement for the live pack trial. Keep ordinary swarms on their original spiral.
+		const bool bPlaced = Args.Num() > 3;
+		const float Reach = bPlaced ? FMath::Clamp(FCString::Atof(*Args[3]), 115.f, 1250.f) : 700.f;
+		const float Degrees = Args.Num() > 4 ? FCString::Atof(*Args[4]) : 0.f;
+		int32 Spawned = 0;
 		for (int32 i = 0; i < Count; ++i)
 		{
 			FGloamFoeSpawn Order;
 			Order.Kind = Kind;
 			Order.Floor = Args.Num() > 2 ? FMath::Clamp(FCString::Atoi(*Args[2]), 1, 999) : FMath::Max(Mode->GetFloorInfo().Floor, 1);
 			const FVector Way = Hero->GetAim().RotateAngleAxis(i * 137.5f, FVector::UpVector);
-			Order.Location = Mode->ClampToFloor(From, From + Hero->GetAim() * 700.f + Way * (40.f * FMath::Sqrt(static_cast<float>(i)) + 20.f));
+			Order.Location = From + Hero->GetAim().RotateAngleAxis(Degrees, FVector::UpVector) * Reach;
+			if (!bPlaced || Count > 1) { Order.Location += Way * (Step * FMath::Sqrt(i + 0.5f)); }
 			Order.bAwake = true;
-			Order.bNoRewards = true;
-			Mode->SpawnFoe(Order);
+			// Only a scripted Development tour can request a representative
+			// rewarding target. Ordinary test swarms remain ineligible.
+			FString TourFile;
+			Order.bNoRewards = !(Args.Num() > 5 && Args[5] == TEXT("discovery") &&
+				FParse::Value(FCommandLine::Get(),TEXT("GloamTour="),TourFile) && !TourFile.IsEmpty());
+			if (FindFooting(*Mode, From, Order, 9) && Mode->SpawnFoe(Order)) { ++Spawned; }
 		}
+		UE_LOG(LogGloam, Display, TEXT("Gloam.Swarm: %d/%d placed on clear ground"), Spawned, Count);
 	}
 
 	void MirrorCommand(const TArray<FString>& Args, UWorld* World)
@@ -1304,6 +1595,163 @@ namespace GloamFoeLocal
 		if (Count == 0) { UE_LOG(LogGloam, Display, TEXT("Gloam.Entrance: no boss stands on this floor")); }
 	}
 
+	// Count actual placements, including mirrored pairs. The new creatures have
+	// between three and seven named moving parts, in addition to reused limbs.
+	int32 ExpectedPieces(EGloamFoeKind Kind)
+	{
+		constexpr uint8 SeaPieces[] =
+		{
+			6, 5, 7, 5, 7, 7, 7, 7, // BaleenMonarch to MotherTallow
+			5, 5, 3, 5, 5, 7, 6, 7, // HookMarshal to ScrewPine
+			4, 7, 5, 5, 7, 6, 3, 7, // RubyBehemoth to FossilQueen
+			5, 5, 4, 6, 7, 7, 7, 6, // FossilRam to SawtoothKing
+			5, 5, 5, 7, 4, 7, 7, 5, // CageMother to WardenOfGlass
+			7, 6, 7, 6, 6, 5, 6, 7, // Sailmaker to SunBelow
+			5, 5, 4, 4, 5, 4, 7, 5, // BonePilot to WaxDrifter
+			5, 5, 3, 4, 7, 5, 6, 4, // ChainHauler to SpindleCrab
+			4, 5, 5, 4, 5, 5, 3, 7, // GarnetBorer to ResinWasp
+			4, 5, 4, 4, 6, 3, 5, 6, // ChalkCrawler to RazorFin
+			4, 4, 3, 5, 4, 7, 4, 4, // OysterKnight to PrismJailer
+			7, 6, 5, 4, 5, 3, 4, 7, // CordWasp to AnchorSeraph
+		};
+		constexpr int32 Start = GloamIndex(EGloamFoeKind::BaleenMonarch);
+		static_assert(UE_ARRAY_COUNT(SeaPieces) == GloamIndex(EGloamFoeKind::AnchorSeraph) - Start + 1);
+		const int32 Index = GloamIndex(Kind) - Start;
+		if (Index >= 0 && Index < static_cast<int32>(UE_ARRAY_COUNT(SeaPieces))) { return SeaPieces[Index]; }
+		constexpr uint8 KeepersAndFriends[] =
+		{
+			5, 5, 7, 5, 5, 7, 7, 7, 4, 6, 4, 7,
+			5, 5, 4, 6, 2, 3, 3, 2, 2, 3, 3, 3,
+			6, 5, 5, 5, 5, 7, 5, 5, 5, 5, 6, 5,
+			5, 5, 6, 5, 6, 5, 6, 4, 5, 5, 6, 5,
+			4, 3, 4, 3, 4, 4, 2, 3, 3, 3, 4, 4,
+		};
+		constexpr int32 First = GloamIndex(EGloamFoeKind::KilnCaptain);
+		static_assert(UE_ARRAY_COUNT(KeepersAndFriends) == Start - First);
+		const int32 Earlier = GloamIndex(Kind) - First;
+		return Earlier >= 0 && Earlier < Start - First ? KeepersAndFriends[Earlier] : 1;
+	}
+
+	int32 CountParts(const AGloamFoe& Foe)
+	{
+		int32 Pieces = 0;
+		const bool bOriginal = Foe.GetKind() < EGloamFoeKind::KilnCaptain;
+		if (bOriginal)
+		{
+			// Several of the first region's foes fight on a skeletal body.
+			TInlineComponentArray<UGloamBody*> Bodies(&Foe);
+			for (const UGloamBody* Body : Bodies)
+			{
+				if (Body && Body->GetSkeletalMeshAsset() && Body->IsVisible()) { ++Pieces; }
+			}
+		}
+		TInlineComponentArray<UStaticMeshComponent*> Shapes(&Foe);
+		for (const UStaticMeshComponent* Shape : Shapes)
+		{
+			if (!Shape || !Shape->GetStaticMesh()) { continue; }
+			const FString Name = Shape->GetStaticMesh()->GetName();
+			if (Name.StartsWith(TEXT("SM_GK_")) || (bOriginal && (Foe.IsBuried() || Shape->IsVisible()) && Name.StartsWith(TEXT("SM_")) && !Name.StartsWith(TEXT("SM_Fx"))))
+			{
+				++Pieces;
+			}
+		}
+		return Pieces;
+	}
+
+	void FoeCheck(const TArray<FString>& Args, UWorld* World)
+	{
+		const AGloamGameMode* Mode = AGloamGameMode::Get(World);
+		EGloamFoeKind Kind = EGloamFoeKind::Count;
+		if (!Mode || Args.IsEmpty() || !ReadEnum(Args[0], Kind) || GloamRules::Foe(Kind).bBoss)
+		{
+			UE_LOG(LogGloam, Error, TEXT("Gloam.FoeCheck <kind> requires an ordinary foe"));
+			return;
+		}
+		int32 Alive = 0, Ready = 0;
+		for (const auto& One : Mode->GetFoes())
+		{
+			if (!One.IsValid() || !One->IsUp() || One->GetKind() != Kind) { continue; }
+			++Alive;
+			if (One->IsAwake() && One->GetActorLocation().Z > 0. && CountParts(*One.Get()) >= ExpectedPieces(Kind)) { ++Ready; }
+		}
+		if (Ready > 0)
+		{
+			UE_LOG(LogGloam, Display, TEXT("FOE CHECK OK %s, %d/%d active with required meshes"), *Args[0], Ready, Alive);
+		}
+		else
+		{
+			UE_LOG(LogGloam, Error, TEXT("FOE CHECK FAIL %s, %d/%d active, need %d pieces"), *Args[0], Ready, Alive, ExpectedPieces(Kind));
+		}
+	}
+
+	// Visual regression tours should see the actual actor, not just a successful load.
+	void BossCheck(const TArray<FString>& Args, UWorld* World)
+	{
+		const AGloamGameMode* Mode = AGloamGameMode::Get(World);
+		EGloamFoeKind Wanted = EGloamFoeKind::Count;
+		if (!Mode || Args.Num() < 2 || !ReadEnum(Args[0], Wanted) || !GloamRules::Foe(Wanted).bBoss)
+		{
+			UE_LOG(LogGloam, Error, TEXT("Gloam.BossCheck <kind> <enter|1|2|down> requires a boss floor"));
+			return;
+		}
+		AGloamBoss* Found = nullptr;
+		int32 Alive = 0;
+		for (const TWeakObjectPtr<AGloamFoe>& One : Mode->GetFoes())
+		{
+			if (AGloamBoss* Boss = Cast<AGloamBoss>(One.Get()); Boss && Boss->IsUp())
+			{
+				++Alive;
+				if (Boss->GetKind() == Wanted) { Found = Boss; }
+			}
+		}
+		const bool bDown = Args[1] == TEXT("down");
+		const bool bEnter = Args[1] == TEXT("enter");
+		const int32 Pieces = Found ? CountParts(*Found) : 0;
+		const bool bCorrect = Found && Alive == 1 && Found->IsAwake() && Found->GetActorLocation().Z > 0.
+			&& Pieces >= ExpectedPieces(Wanted)
+			&& (bEnter ? Found->IsEntering() : !Found->IsEntering() && Found->GetStage() == FCString::Atoi(*Args[1]));
+		if (Mode->GetFloorInfo().bBossFloor && (bDown ? Alive == 0 : bCorrect))
+		{
+			UE_LOG(LogGloam, Display, TEXT("BOSS CHECK OK %s %s, %d gatekeeper pieces"), *Args[0], *Args[1], Pieces);
+		}
+		else
+		{
+			UE_LOG(LogGloam, Error, TEXT("BOSS CHECK FAIL %s %s, %d alive, %d pieces, stage %d, entrance %d"), *Args[0], *Args[1],
+				Alive, Pieces, Found ? Found->GetStage() : -1, Found && Found->IsEntering() ? 1 : 0);
+		}
+	}
+
+	void FaceBoss(const TArray<FString>& Args, UWorld* World)
+	{
+		const AGloamGameMode* Mode = AGloamGameMode::Get(World);
+		AGloamWizard* Hero = AGloamWizard::Find(World);
+		if (!Mode || !Hero) { return; }
+		for (const TWeakObjectPtr<AGloamFoe>& One : Mode->GetFoes())
+		{
+			if (!One.IsValid() || !One->IsBoss() || !One->IsUp()) { continue; }
+			const FVector Origin = One->GetActorLocation();
+			const FVector Toward = (Hero->GetActorLocation() - Origin).GetSafeNormal2D(UE_SMALL_NUMBER, FVector::ForwardVector);
+			for (int32 I = 0; I < 12; ++I)
+			{
+				const FVector Way = Toward.RotateAngleAxis(30.f * I, FVector::UpVector);
+				FVector Spot = Mode->ClampToFloor(Origin, Origin + Way * 648.);
+				if (FVector::Dist2D(Spot, Origin) < 482. || !Mode->IsWalkable(Spot)) { continue; }
+				Spot.Z = Hero->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 3.f;
+				if (Hero->TeleportTo(Spot, (-Way).Rotation())) { Hero->GetCharacterMovement()->StopMovementImmediately(); return; }
+			}
+		}
+		UE_LOG(LogGloam, Warning, TEXT("Gloam.FaceBoss could not find a safe place in reach"));
+	}
+
+	FAutoConsoleCommandWithWorldAndArgs PackCheckConsole(TEXT("Gloam.FoeCheck"),
+		TEXT("Verify a live ordinary foe and its moving parts. Gloam.FoeCheck <kind>"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FoeCheck));
+	FAutoConsoleCommandWithWorldAndArgs CheckConsole(TEXT("Gloam.BossCheck"),
+		TEXT("Verify a live boss, entrance, stage or defeat. Gloam.BossCheck <kind> <enter|1|2|down>"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&BossCheck));
+	FAutoConsoleCommandWithWorldAndArgs FaceConsole(TEXT("Gloam.FaceBoss"),
+		TEXT("Step into reach of a boss for a combat tour"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FaceBoss));
 	FAutoConsoleCommandWithWorldAndArgs EntranceConsole(TEXT("Gloam.Entrance"),
 		TEXT("Plays the entrance of the living boss again, or wakes it for its first"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&EntranceCommand));
@@ -1315,7 +1763,7 @@ namespace GloamFoeLocal
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&PoseCommand));
 	FAutoConsoleCommandWithWorldAndArgs AwakeConsole(TEXT("Gloam.Awake"), TEXT("Prints how many foes are awake"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&AwakeCommand));
-	FAutoConsoleCommandWithWorldAndArgs SwarmConsole(TEXT("Gloam.Swarm"), TEXT("Spawns a group ahead of the hero: Gloam.Swarm [kind] [count] [as strong as on this floor]"),
+	FAutoConsoleCommandWithWorldAndArgs SwarmConsole(TEXT("Gloam.Swarm"), TEXT("Spawns a group ahead of the hero: Gloam.Swarm [kind] [count] [floor] [range cm] [yaw degrees]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&SwarmCommand));
 	FAutoConsoleCommandWithWorldAndArgs MirrorConsole(TEXT("Gloam.Mirror"),
 		TEXT("Spawns the hero's reflection ahead of the hero: Gloam.Mirror [Wizard|Bellwarden|Harrier|Wickblade|Clockwright]"),

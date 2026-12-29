@@ -1,0 +1,94 @@
+# Tools/run_tour.ps1 -Tour atlas_music -Limit 360 -Extra "-GloamAuto=8 -GloamSeed=1234 -NonRealtimeAudio"
+# The fixed seed lets us isolate floor changes in the music. Use GloamSeed=0 for random layouts.
+ready 120
+Gloam.Peace 1
+Gloam.God
+
+Gloam.Floor 357
+ready 90
+Gloam.Peace 1
+wait 4.0
+Gloam.Sound.Peak score_357
+wait 2.0
+Gloam.Sound.Peak end
+Gloam.FxStats
+Gloam.Regions.Report
+report
+shot atlas_music_357
+
+Gloam.Floor 358
+ready 90
+Gloam.Peace 1
+wait 4.0
+Gloam.Sound.Peak score_358
+wait 2.0
+Gloam.Sound.Peak end
+Gloam.FxStats
+Gloam.Regions.Report
+report
+shot atlas_music_358
+
+Gloam.Floor 359
+ready 90
+Gloam.Peace 1
+wait 4.0
+Gloam.Sound.Peak score_359
+wait 2.0
+Gloam.Sound.Peak end
+Gloam.FxStats
+Gloam.Regions.Report
+report
+shot atlas_music_359
+
+Gloam.Floor 360
+ready 90
+Gloam.Peace 1
+wait 4.0
+Gloam.Sound.Peak score_360
+wait 2.0
+Gloam.Sound.Peak end
+Gloam.FxStats
+Gloam.Regions.Report
+report
+shot atlas_music_360_gate
+
+# Record live gains on the same score before, during and after a keeper fight.
+Gloam.Peace 0
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Sound.Peak score_keeper
+wait 3.8
+Gloam.Sound.Peak end
+Gloam.FxStats
+shot atlas_music_360_keeper
+Gloam.Sound.Peak score_victory
+Gloam.KillAll
+wait 1.9
+Gloam.Sound.Peak end
+Gloam.FxStats
+shot atlas_music_360_victory
+Gloam.Peace 1
+
+Gloam.Floor 361
+ready 90
+Gloam.Peace 1
+wait 4.0
+Gloam.Sound.Peak score_361
+wait 2.0
+Gloam.Sound.Peak end
+Gloam.FxStats
+Gloam.Regions.Report
+report
+shot atlas_music_361
+
+Gloam.Floor 362
+ready 90
+Gloam.Peace 1
+wait 4.0
+Gloam.Sound.Peak score_362
+wait 2.0
+Gloam.Sound.Peak end
+Gloam.FxStats
+Gloam.Regions.Report
+report
+shot atlas_music_362

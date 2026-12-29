@@ -1263,6 +1263,94 @@ def LensVolt(k):
     flat(k, [(6, 27), (-14, -3), (-2, -3), (-7, -27), (14, 5), (3, 5), (12, 27)], 7, at=(8, 0, 0), c=1.4, mat=VOLT)
 
 
+# Brass casts on dark glass. All relief is made in 3D and stays readable in a 64px tray.
+kc.MATS.update({
+    "CastIce": ((0.18, 0.72, 1.0), .22, .20, .44),
+    "CastLime": ((0.47, 0.88, 0.07), .29, .05, .33),
+    "CastPlum": ((.63, .19, 1.0), .32, .16, .42),
+    "CastGilt": ((1., .65, .04), .24, .27, .55),
+    "CastOchre": ((.79, .29, .063), .43, .15, .17),
+    "CastJade": ((.09, .91, .53), .27, .12, .41),
+})
+
+
+def LensForce(k):
+    glass(k)
+    # Striking mallet, leather handle and a sunken brass pin.
+    turn = RX(-38)
+    k.box((5, 6.8, 39), M=turn @ T(8, 0, -7), c=1.1, mat=PALE)
+    k.box((8, 11, 5), M=turn @ T(8, 0, -23), c=1., mat=BRASS)
+    k.box((10, 34, 15), M=turn @ T(9, 0, 12), c=2, mat=FORCE)
+    for side in [-1, 1]:
+        k.box((12, 6, 19), M=turn @ T(9, 17*side, 12), c=1.5, mat=PALE)
+    k.box((12, 9, 18), M=turn @ T(9, 0, 12), c=1.5, mat=BRASS)
+    k.ball(3.2, turn @ Vector((15, 0, 12)), 9, 6, mat=FORCE)
+
+
+def LensFrost(k):
+    glass(k)
+    for a in range(0, 360, 60):
+        turn = RX(a)
+        k.box((5, 4.6, 25), M=turn @ T(8, 0, 14), c=1, mat="CastIce")
+        for s in (-1, 1):
+            k.box((4, 3.8, 13), M=turn @ T(8, s*4.4, 16) @ RX(-s*46), c=.9, mat=FORCE)
+    k.ball(8, (10, 0, 0), 6, 4, mat="CastIce", ang=10)
+    k.ball(4, (15, 0, 0), 6, 4, mat=FORCE, ang=10)
+
+
+def LensVenom(k):
+    glass(k)
+    # A hollowed green skull with three prominent teeth.
+    k.ball((17, 38, 32), (9, 0, 5), 20, 12, mat="CastLime", ang=40)
+    for s in (-1, 1):
+        k.ball((4, 10, 11), (16, s*7.8, 6.5), 12, 8, mat=NIGHT)
+    flat(k, [(-3.5, -7), (3.5, -7), (0, .5)], 4, at=(15.5, 0, 0), c=.7, mat=IRON)
+    for j in (-1, 0, 1):
+        k.box((12, 5.8, 14), M=T(10, j*7.3, -14 + abs(j)*2), c=1.1, mat="CastLime")
+
+
+def LensShade(k):
+    glass(k)
+    crescent(k, 24, 66, 350, 13.5, "CastPlum", thick=7, at=(8, 2, 1), n=40)
+    for h, v, r in [(10, 10, 12), (3, -5, 5.6), (21, -3, 4.5)]:
+        flat(k, [(0, r), (-.19*r, .24*r), (-.75*r, 0), (-.19*r, -.24*r),
+                 (0, -r), (.19*r, -.24*r), (.75*r, 0), (.19*r, .24*r)],
+             4, at=(10, h, v), c=.38, mat=FORCE)
+
+
+def LensRadiance(k):
+    glass(k)
+    for a in range(0, 360, 30):
+        flat(k, [(-3.9, 13), (3.9, 13), (0, 28 if a % 60 == 0 else 22)], 5,
+             M=RX(a), at=(8, 0, 0), c=.7, mat="CastGilt")
+    k.ball((13, 20, 20), (9, 0, 0), 18, 12, mat="CastGilt")
+    k.ball(8.4, (13, 0, 0), 12, 8, mat=PALE)
+
+
+def LensEarth(k):
+    glass(k)
+    # Two overlapping mountains, with a split face and an inset snowy cap.
+    for x, y, z, r in [(7, 10, -13, 15), (12, -6, -13, 20)]:
+        flat(k, [(-r, 0), (r, 0), (0, 1.55*r)], 5, at=(x, y, z), c=.8, mat="CastOchre")
+        flat(k, [(0, .8), (r-1, .8), (0, 1.55*r-1)], 4, at=(x+1.2, y, z), c=.6, mat=BRASS)
+        flat(k, [(-.44*r, .89*r), (0, 1.01*r), (.44*r, .89*r), (0, 1.55*r)], 4,
+             at=(x+2.4, y, z), c=.5, mat=PALE)
+    k.box((5, 33, 4.6), M=T(9, 0, -19), c=1, mat="CastOchre")
+
+
+def LensWind(k):
+    glass(k)
+    for length, r, z, sign, mat in [(12, 8, 12, 1, "CastJade"), (8, 7, -11, -1, "PicLens")]:
+        # Coiled tips and a long tapered tail in relief.
+        path = [(8, -25, z-sign*r), (9, -13, z-sign*r), (9, 0, z-sign*r)]
+        for j in range(25):
+            t = j / 24
+            a = math.radians(-90 + t*307)
+            rad = r*(1-.44*t)
+            path.append((9, length + math.cos(a)*rad, z + sign*math.sin(a)*rad))
+        k.sweep(path, [1., 3.1, 3.4] + [3.4-1.65*(j/24)**3 for j in range(25)], 9, mat=mat)
+
+
 def LensGather(k):
     glass(k)
     k.ball(12, (9, 0, 0), 14, 9, mat=FORCE)
@@ -2020,7 +2108,7 @@ STAT2 = {n: (f, 16, 8, 0) for n, f in (("Power", StatPower), ("Weapon", StatWeap
          ("Volt", StatVolt), ("Crit", StatCrit), ("Haste", StatHaste), ("Cooldown", StatCooldown), ("Health", StatHealth), ("Armour", StatArmour),
          ("Mana", StatMana), ("Move", StatMove), ("Dodge", StatDodge), ("Luck", StatLuck), ("Ranks", StatRanks))}
 LENS3 = {n: (globals()["Lens" + n], 14, 8, 0) for n in ("Broad", "Long", "Split", "Swift", "Heavy", "Thrifty", "Hungry", "Echo", "Ember", "Brine", "Volt",
-         "Gather", "Shatter", "Guard")}
+         "Gather", "Shatter", "Guard", "Force", "Frost", "Venom", "Shade", "Radiance", "Earth", "Wind")}
 OMEN3 = {n: (globals()["Omen" + n], 10, 6, 0) for n in ("FloodedFloor", "LongNight", "Swarming", "GlassBones", "HungryDark", "IronShoal", "SwiftTide", "QuietBells")}
 TAB3 = {"Satchel": (TabSatchel, 16, 10, 0), "Spells": (TabSpells, 18, 8, 0), "Lenses": (TabLenses, 12, 6, 0), "Attributes": (TabAttributes, 16, 6, 0),
         "Masteries": (TabMasteries, 10, 4, 0), "Bench": (TabBench, 20, 14, 0), "Trader": (TabTrader, 14, 12, 0), "LensGrinder": (TabLensGrinder, 16, 8, 0),

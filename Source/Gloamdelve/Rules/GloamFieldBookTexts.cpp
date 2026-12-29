@@ -195,6 +195,248 @@ namespace GloamFieldBookTextsLocal
 			"Quick, thin, and past you before you look. A little of your filings goes with it, never more than a little.",
 			"Do not chase it. It comes back for more, always in a straight line. Fell it and your filings lie there, all of them.",
 			"I lock the till, the door and the lamp. It is the lamp they take.")
+
+		GLOAM_FOE(KilnCaptain, Bram, "o0,-6,3|0,-3 0,9|-6,-1 6,-1|-7,3 -5,7 0,9 5,7 7,3|-8,6 -7,3 -4,4|4,4 7,3 8,6",
+			"A baker in a diving helmet. He has taken the ovens of Ash Quay to sea. Now the tide smells of burned bread.",
+			"When the anchor falls, leave both the circle and the chain. Cross back over the spent chain between its two flukes. Golden sparks mean a short opening for thirty per cent more harm.",
+			"He paid in hot pennies. I still have one in the sole of my boot.")
+		GLOAM_FOE(OrchardWidow, Orla, "o0,-3,5|o0,4,3|d-1,4,0.7|d1,4,0.7|-4,-4 -8,-7 -9,-4|-4,-1 -8,1 -9,6|4,-4 8,-7 9,-4|4,-1 8,1 9,6",
+			"The black fruit grows legs in the autumn. Under each branch is a cradle and under each cradle a little pile of shoes.",
+			"Her silk runs from two nests to a diamond about your old footprints. Stand just outside a nest as it bursts to keep a drone from hatching, then leave the threads.",
+			"If it has a stem, pick it. If it has a stalk and a hundred eyes, leave it.")
+		GLOAM_FOE(FerrymanOfRime, Pell, "-9,1 9,1 5,6 -6,6 -9,1|d1,-6,2|-2,1 1,-4 4,1|-8,-4 7,9|-8,8 7,-5",
+			"He knows every name on the passenger list. He will let you aboard for yours. Nobody who takes the offer remembers the crossing.",
+			"Leave the keel lane first. When the ice breaks, slip back into that lane before the wake spreads on either side. The wounded boat leaves a wider wake.",
+			"I gave him a false name once. Somewhere out there, a fellow called Jeb is terribly put out.")
+		GLOAM_FOE(MoonBroker, Tobit, "0,-7 0,8|-4,8 4,8|-8,-5 8,-5|o0,-5,2|-9,3 -6,-5 -3,3 -9,3|3,3 6,-5 9,3 3,3",
+			"One scale holds your purse. The other holds the moon. The trick is in the thumb he keeps on the beam.",
+			"Watch which end tips first and step off the beam altogether. The pivot drops last. Break the little gilded copy before it can call encouragement.",
+			"The moon was wonderfully cheap. Delivery cost me a house.")
+		GLOAM_FOE(OssuarySaint, Marrow, "o0,0,8|-5,-3 0,-6 5,-3 5,1 3,3 3,6 -3,6 -3,3 -5,1 -5,-3|d-2,0,1|d2,0,1|0,4 0,6",
+			"Four tombs sing to the Saint at Coral Grave. The answering voice travels up through your feet.",
+			"Two graves burst, then the other two. Stand between them, a little off the long cross. There is a lancer in that first verse. Mind where he points.",
+			"As a lad I kept my ear to a shell for a week. I know the first verse by heart.")
+		GLOAM_FOE(WireMother, Bram, "-8,-5 8,-5 8,5 -8,5 -8,-5|-5,-7 -5,7|-2,-7 -2,7|2,-7 2,7|5,-7 5,7|-9,3 9,-3",
+			"The copper wheels keep winding long after the last of the old mills has stopped. Out comes a length of storm.",
+			"Look for the first spool to light. A wire runs across from it. Move toward a thread that has gone dark. Water under a live thread can carry the spark.",
+			"A pair of those wheels could light the town. The trouble would be persuading her.")
+		GLOAM_FOE(PageTurner, Orla, "-9,-5 -3,-6 0,-3 3,-6 9,-5 9,5 3,4 0,7 -3,4 -9,5 -9,-5|0,-3 0,7|-6,-2 -3,-1|3,-1 6,-2",
+			"When the last reader leaves the library, an old owl comes down from the rafters and sets about correcting the books.",
+			"The two margins fall together. Walk the white strip between them until the next ink spot forms at your feet. Step out of it before you write back.",
+			"I left my diary on a desk. In the morning it had an ending.")
+		GLOAM_FOE(CombRegent, Bram, "0,-9 8,-4 8,4 0,9 -8,4 -8,-4 0,-9|0,-4 4,-2 4,2 0,4 -4,2 -4,-2 0,-4|d0,0,1",
+			"A queen in a crown of wax. Six old cells open round her supper and the young crowd out to feed.",
+			"Only the three large cells can hatch drones. Skirt the edge of one to spoil it. Cut through a spent cell before the centre breaks and rallies the brood.",
+			"Heard the whole swarm fall quiet when she took a breath.")
+		GLOAM_FOE(ChainStar, Pell, "o0,0,7|0,-6 2,-2 6,0 2,2 0,6 -2,2 -6,0 -2,-2 0,-6|-9,-8 9,8|-9,8 9,-8",
+			"A star in irons. The chains hang upwards. As it drags you in, listen for the sound of the links coming tight.",
+			"Walk away from the star through the first spent link. The next ones catch closer in. Keep clear of the final round seal at its feet.",
+			"We did try the key. It turned in every lock but the one that held the star.")
+		GLOAM_FOE(MireBeacon, Marrow, "-8,2 -3,-2 5,-2 9,2 5,7 -4,7 -8,2|-4,-1 -4,-6 0,-9 5,-7 5,-5|d5,-4,2|d-3,1,1|-5,4 6,4",
+			"A warm lamp out in the fen. Under the lamp a mouth. Under the mouth a harbour for leeches.",
+			"Three lights rise. Step between the beams and clear the pools where they sink. Keep moving if the next lights start to follow your feet.",
+			"The last fellow who waved back had to be fished out with a gaff.")
+		GLOAM_FOE(RibKing, Orla, "0,-8 0,8|-2,-6 -7,-4 -6,0|-2,-2 -7,1 -5,5|-2,2 -5,6 -3,8|2,-6 7,-4 6,0|2,-2 7,1 5,5|2,2 5,6 3,8",
+			"The flats were a hunting ground before they were a desert. This is what got away.",
+			"Step aside from the stampede. Wait for the ribs to rise across its path, then close on the gold sparks at the end of the run. The King takes thirty per cent more harm there.",
+			"He knows the old trails. The dunes have moved three times since he wore a skin.")
+		GLOAM_FOE(WellSinger, Pell, "-8,4 -5,1 -5,-4 -2,-7 2,-7 5,-4 5,1 8,4 -8,4|d0,6,2|o0,-8,1|-9,-3 -9,0|9,-3 9,0",
+			"It took seven of us to carry the bell below. The first thing it learned to sing was the sound of our boots on the steps.",
+			"Watch the circles grow out from the Singer. Move inward as one breaks. Later the waves can come back along their old line.",
+			"I can make out my own limp in the chorus.")
+		GLOAM_FOE(ShardHeron, Marrow, "-7,-6 -3,-8 1,-6 10,-4 1,-3 -3,-3 -3,3 -6,7|-3,2 2,5 6,2|d-2,-6,1",
+			"It stalks the Needle Sea on legs as fine as the stems of glasses. For a moment before the dive you can see right through it.",
+			"Leave the landing mark toward the bird. Ice splinters fan out on the far side. The gold glints after it lands last long enough for a heavy blow.",
+			"I found a beak in the hull. Old Skarr is still using it for a needle.")
+		GLOAM_FOE(TarAdmiral, Bram, "-9,-2 9,-2 4,5 -4,5 -9,-2|-6,-2 -6,-6 1,-6 1,-2|4,-2 4,-8 8,-8 8,-2|-8,9 -4,5 0,9 4,5 8,9",
+			"A warship that walked home. There are six sets of muddy tracks up the side of Tar Wharf.",
+			"Leave the row of fresh oil before the first mine catches. The last shot follows you, so save a step. A broadside rolls along the gun line one port at a time.",
+			"Try telling a dockmaster his berth has got up and gone for a stroll.")
+		GLOAM_FOE(EclipseTwin, Tobit, "o-2,0,6|o2,0,6|-2,-9 -2,-7|-2,7 -2,9|-9,0 -7,0|7,0 9,0|d1,0,1.4",
+			"The sun goes by in one direction and the moon by the other. They meet at your shadow.",
+			"Leave both hands on a diagonal when the sky dims. The next hand turns across that gap and a fresh shadow fixes on you. Take another step.",
+			"An extra noon every day, and still nobody has time for lunch.")
+		GLOAM_FOE(LastAurora, Orla, "-9,0 -6,-4 0,-5 5,-1 9,-4 8,0 9,4 5,1 2,4 -4,4 -9,0|d-5,-1,1|-6,-7 0,-9 6,-7",
+			"A whale that carries its own night sky. Each time it dives, a little of the light stays on the water.",
+			"Step back through the first wave. Watch the water under the next as it takes a charge. The last flash marks your new position. Near the end it burns.",
+			"We put out every lamp on the shore. For a little while we had stars under the boat.")
+		GLOAM_FOE(AshGunner, Bram, "o-3,2,5|-5,-3 2,-7 8,-4 3,1|o5,-5,3|d-3,2,1.6|-6,7 -8,9|0,6 3,9",
+			"A small walking stove. It can put three hot coals through a door before you can shut it.",
+			"At a distance, move off the round mortar mark. Up close, look for the gaps between three lines of fire.",
+			"There are holes in every good apron I own.")
+		GLOAM_FOE(ThornDrone, Orla, "o0,2,4|-4,0 -9,-3 -7,-7 0,-2 7,-7 9,-3 4,0|0,6 0,9|d-1,1,0.8|d1,1,0.8",
+			"The little ones have not learned to spin silk. They have already learned to aim.",
+			"Step aside from the short dart. When a drone pulls its wings tight and shows a circle, back away from the spines.",
+			"There is a lovely hum in the orchard. Best heard from the other bank.")
+		GLOAM_FOE(RimeOarsman, Pell, "o-3,-5,3|-6,5 -5,-1 0,-1 2,5 -6,5|6,-9 6,3|4,2 8,2 8,9 4,9 4,2",
+			"Frost along the blade of the oar marks the edge of the ferry lane. The oarsman makes room for a passenger by sweeping the landing clean.",
+			"Leave the straight wake and get behind the raised oar. A blow from the front loses much of its force while the oarsman prepares to swing.",
+			"I have seen him turn a boat in a space no wider than my coat.")
+		GLOAM_FOE(GiltDecoy, Tobit, "o0,-3,6|0,-7 4,-3 0,1 -4,-3 0,-7|-6,0 0,9 6,0|d0,-3,1",
+			"An enormous coin with a very small purse. It calls the other things in the market to share your wealth.",
+			"Break it before the bell rings. The call restores its friends and speeds them up. Two thrown coins leave a narrow gap down the middle.",
+			"You can tell a false coin by the sound. This one shouts.")
+		GLOAM_FOE(WireMite, Bram, "o0,0,5|o0,0,2|-4,-3 -8,-5 -9,-3|-5,0 -9,0|-4,3 -8,5 -9,7|4,-3 8,-5 9,-3|5,0 9,0|4,3 8,5 9,7",
+			"A screw with feet and a taste for thunder. The coil on its back fills with light before it jumps.",
+			"Walk out of the landing ring. When a mite gets close it empties the whole coil around itself.",
+			"I spent a week chasing a loose screw. Then the screw began chasing me.")
+		GLOAM_FOE(PaperKite, Orla, "0,-6 9,-9 6,2 0,5 -6,2 -9,-9 0,-6|0,-6 0,5 3,9|-8,-5 -3,-2|8,-5 3,-2",
+			"A strip of a weather chart has escaped its binding. When it flies past you can still read the word fair.",
+			"The three leaves come back. Move between their lines and stay clear until the return pass. Get too close and it folds up with a snap.",
+			"The library charges a penny a day for a late return. I wonder who owes for this one.")
+		GLOAM_FOE(BoneLancer, Marrow, "o-3,-5,3|-6,3 -5,-1 0,-1 0,3 -6,3|-5,3 -7,9|-2,3 1,9|-3,2 8,-6|3,-5 9,-8 6,-2",
+			"A soldier carved from one long bone. It has polished the point of its lance on the floor of the flats.",
+			"Sidestep the wide joust. During the next two seconds the lancer takes extra harm. At close quarters it thrusts without moving.",
+			"His salute and his first thrust are very nearly the same thing.")
+		GLOAM_FOE(TarLeech, Pell, "-8,1 -5,-4 2,-4 5,0 7,-3 9,-1 6,5 -4,6 -8,1|d-4,0,1|-7,3 -3,3|0,-3 1,5|d8,-5,1.5",
+			"It lives in the cracks between the boards. The bead on its tail burns long after the tide comes in.",
+			"Leave the puddle of pitch behind you. The bite pulls you close and mends the leech if it draws blood.",
+			"When I light a match now I look down first.")
+		GLOAM_FOE(SableMaw, Pell, "-9,0 -7,-4 -1,-3 4,-1 9,-5 8,3 5,5 0,6 -7,3 -9,0|d-5,-1,1|-9,1 -2,1",
+			"Two ink barges vanished in the delta. The watch found a single white tooth wedged in a mooring post.",
+			"A long lunge scatters pairs of ink pools. A second bite closes on the original target. Hit the keeper while it flashes gold for 30% extra damage.",
+			"I asked how wide the jaws were. The boatman pointed at the bridge.")
+		GLOAM_FOE(FacetWarden, Bram, "0,-9 6,-5 9,1 3,8 -3,8 -9,1 -6,-5 0,-9|-6,-5 6,-5 0,8 -6,-5|d0,-1,1",
+			"An auger made to cut opal keeps boring long after the last miner clocked out.",
+			"Four cuts trace a diamond. Crystal strikes the center, then follows each marked footfall. Hit the keeper while it flashes gold for 30% extra damage.",
+			"You hear it through the soles of your boots first.")
+		GLOAM_FOE(GaleRook, Orla, "-9,-5 -4,-4 0,-1 4,-4 9,-5 7,1 4,4 1,3 0,8 -2,3 -6,3 -9,-5|d0,-4,2",
+			"The storm bird ties its nest together with rigging stripped from ships. Its song sounds like rope under strain.",
+			"Ropes pull past in pairs. A lightning bolt crosses the space between them. Hit the keeper while it flashes gold for 30% extra damage.",
+			"Every nest needs a little string. Surely not the whole mainsail.")
+		GLOAM_FOE(RootGovernor, Tobit, "o0,0,6|o0,0,2|-7,-8 0,-6 4,-9|-7,8 0,6 6,9|-8,0 8,0",
+			"The mill learned the sound of a tree falling. Soon it grew its own roots to reach the next one.",
+			"A spinning blade cuts a widening spiral before the trunk slams near its feet. Hit the keeper while it flashes gold for 30% extra damage.",
+			"A saw should know when to stop cutting.")
+		GLOAM_FOE(CenserBear, Marrow, "o-5,-5,3|o5,-5,3|-8,0 -4,-5 4,-5 8,0 5,7 0,9 -5,7 -8,0|d-3,-1,1|d3,-1,1|o0,4,2",
+			"Long winters have frozen the incense in its chains. The bear wakes when the temple doors start to thaw.",
+			"Heavy paw prints alternate left and right. The censer trails a smaller frost patch behind each step. Hit the keeper while it flashes gold for 30% extra damage.",
+			"There was a cub in that coat when I was a girl.")
+		GLOAM_FOE(TideEmpress, Orla, "-8,-6 -4,-2 0,-8 4,-2 8,-6 6,2 -6,2 -8,-6|o0,5,3|d0,-2,1",
+			"Her courtiers promised that the throne would stay dry. She still summons them at every tide.",
+			"Each receding tide leaves a gap. The crest of a golden crown then strikes either side of the throne. Hit the keeper while it flashes gold for 30% extra damage.",
+			"The pearl in her crown is always wet on one side.")
+		GLOAM_FOE(BellDiver, Pell, "o0,-6,2|-7,4 -5,-2 0,-4 5,-2 7,4 9,7 -9,7 -7,4|o0,0,2",
+			"A diving bell went down into the ballroom. It came back walking, with the air line tied in a knot.",
+			"The cracked diving bell lands at your feet. Move through the splash into the center and watch for the last pressure vent. Hit the keeper while it flashes gold for 30% extra damage.",
+			"I held the line until my hands bled.")
+		GLOAM_FOE(TangleHart, Marrow, "-9,-9 -7,-3 -3,0 -3,6 0,9 3,6 3,0 7,-3 9,-9|-8,-5 -4,-6 -3,-9|8,-5 4,-6 3,-9|d0,3,1",
+			"The kelp forest has one moving tree. Small crabs live between the tines of its crown.",
+			"The hart charges between its antlers. Each branch then forks out from the last. Hit the keeper while it flashes gold for 30% extra damage.",
+			"You can tell how old it is by the rings in its shadow.")
+		GLOAM_FOE(PistonDrake, Bram, "-8,-2 -2,-7 5,-3 9,3 3,5 -4,4 -8,-2|-1,-6 -3,-9 2,-7|o-2,-1,2|3,0 8,3",
+			"Sailors fed the engine scraps of iron. It grew a wing for every furnace they opened.",
+			"Flames fan out from a hollow throat. Two hot cinders seal the far exits. Hit the keeper while it flashes gold for 30% extra damage.",
+			"Drakes have a way of making a stoker redundant.")
+		GLOAM_FOE(GlassScorpion, Tobit, "-8,-6 -6,-1 -3,0 0,4 6,2 9,-2 7,-7 4,-7 2,-4|d5,-5,1|o-4,3,2|-8,6 -5,4 -1,8",
+			"The curve of its tail makes a fine lens. The drop at its point will etch stone.",
+			"Two pincers snap inward in pairs. One last venom sting tracks you. Hit the keeper while it flashes gold for 30% extra damage.",
+			"I saw my reflection in all six eyes.")
+		GLOAM_FOE(MoonHarvester, Orla, "7,-8 0,-9 -7,-6 -9,1 -6,7 1,9 8,6 1,5 -4,0 -2,-5 7,-8|d4,0,2",
+			"A mantis keeps the vault trimmed. Every month the moon grows back a little thinner.",
+			"A sickle cuts a crescent around you. Its straight blade closes the back of the circle last. Hit the keeper while it flashes gold for 30% extra damage.",
+			"Keep your fingers out of the starlight when it feeds.")
+		GLOAM_FOE(BlackQuill, Pell, "-8,8 4,-7 9,-9 7,-2 0,4 -6,5 -8,8|-4,3 6,-6|-1,-2 0,1|o-6,8,1",
+			"The ink of a thousand borrowed names runs through the black quill. The last page remains blank.",
+			"The archivist draws horizontal and vertical strokes in staggered pairs. Walk into a square between them. Hit the keeper while it flashes gold for 30% extra damage.",
+			"The one book I never want to sign.")
+		GLOAM_FOE(WhiteCrucible, Bram, "o0,0,6|-6,0 6,0|0,-6 0,6|-8,-8 -5,-8 -4,-4|8,-8 5,-8 4,-4|-4,5 -6,9|4,5 6,9",
+			"The white furnace burns ice. It needs a new valve every time it takes a breath.",
+			"Water leaks from one valve after another. Frost fires out from the leak and away from the furnace. Hit the keeper while it flashes gold for 30% extra damage.",
+			"That hiss means you have about a second.")
+		GLOAM_FOE(SaltMatron, Marrow, "-9,0 -6,-5 5,-5 9,0 5,5 -6,5 -9,0|-8,1 -9,8 -5,6|8,1 9,8 5,6|d-2,-1,1|d2,-1,1",
+			"Salt miners called her the first mother. Each crystal in her shell carries a whole tide.",
+			"Rock spurs grow in parallel. Each fingertip bursts before salt gives way beneath the last mark. Hit the keeper while it flashes gold for 30% extra damage.",
+			"Even the rust on my pick tastes of the sea.")
+		GLOAM_FOE(OrchidHydra, Orla, "o0,-6,3|o-7,-3,2|o7,-3,2|0,-3 0,8|-7,-1 -4,4 0,8 4,4 7,-1|d0,-6,1",
+			"Three flowers share a single root. A nectar moth can enter one mouth and emerge from another.",
+			"Each hydra head plants a flower and spits at it. Poison blossoms linger after the stems land. Hit the keeper while it flashes gold for 30% extra damage.",
+			"Cut a flower for the table and come home to three more.")
+		GLOAM_FOE(SapphireJudge, Tobit, "0,-8 0,8|-8,8 8,8|-7,-5 7,-5|-7,-5 -9,1 -4,1 -7,-5|7,-5 4,1 9,1 7,-5",
+			"When the court drowned the judge found a new jury among the oysters. No verdict has been overturned.",
+			"Twin bands mark the witness stand. Jurors rise around it. A final hammer blow lands in the middle. Hit the keeper while it flashes gold for 30% extra damage.",
+			"I would ask for a second opinion if the bench had a door.")
+		GLOAM_FOE(BronzeAbbot, Bram, "o0,-8,1|-6,3 -4,-4 0,-7 4,-4 6,3 9,6 -9,6 -6,3|d0,8,1|0,-4 0,2",
+			"Bronze bells hang from both wrists. The abbot counts each step until the last pilgrim catches up.",
+			"Two ranks march past, then the bronze bell sounds down the aisle. More ranks and tolls follow each phase. Hit the keeper while it flashes gold for 30% extra damage.",
+			"Twenty years in the foundry and I still know that note.")
+		GLOAM_FOE(FlourTitan, Pell, "o0,1,7|o0,1,2|0,-9 0,-3|-5,-4 5,6|-5,6 5,-4|9,-5 5,-7",
+			"For a hundred seasons the mill ground barley. After the last harvest it began grinding coal.",
+			"Two stones roll inward along opposite edges. A bar of hot metal rakes the channel after them. Hit the keeper while it flashes gold for 30% extra damage.",
+			"If the bread comes out black, do not light a match.")
+		GLOAM_FOE(NightPorter, Tobit, "o-3,-4,5|d-3,-4,1|0,0 8,8|4,4 1,7|7,7 5,9",
+			"The market closes at moonset. Its porter holds the only key to the exit until it opens again.",
+			"A latch swings through a quarter turn. Leave the hinge before the lock drops. Hit the keeper while it flashes gold for 30% extra damage.",
+			"He asked me to check my shadow at the door.")
+		GLOAM_FOE(SpoolHound, Bram, "-7,-7 -2,-4 2,-4 7,-7 6,2 0,8 -6,2 -7,-7|o0,0,4|d0,4,1|-8,3 -4,6",
+			"The loom reels in its hound after each chase. Loose wire winds itself back around the spindle.",
+			"A charging hound pulls wire across its path. Return sparks travel down each strand on a delay. Hit the keeper while it flashes gold for 30% extra damage.",
+			"Let the dog run. Watch the leash.")
+		GLOAM_FOE(RoyalDrone, Pell, "o0,0,5|o-6,-4,3|o6,-4,3|-5,-1 5,-1|-5,2 5,2|-2,5 0,9 2,5",
+			"Even a queen steps aside for this one. It carries a whole summer of honey under its wings.",
+			"The drone flings wax on the ground and lights it. A last drop falls where you stand. Hit the keeper while it flashes gold for 30% extra damage.",
+			"All the smoke in the world cannot keep it out of a sweet shop.")
+		GLOAM_FOE(FenOracle, Marrow, "o-5,-3,3|o5,-3,3|d-5,-3,1|d5,-3,1|-8,1 -5,7 5,7 8,1|-6,2 0,4 6,2",
+			"The oracle carries lamps for the lost. Each one shines on a different possible future.",
+			"Reed walls leave an opening that moves with the wind. The oracle predicts your last step. Hit the keeper while it flashes gold for 30% extra damage.",
+			"I followed a light and met myself walking back.")
+		GLOAM_FOE(IvoryCarver, Orla, "-8,-3 -7,-7 -1,-6 0,-3 1,-6 7,-7 8,-3 5,4 1,3 0,9 -2,8 -2,3 -6,4 -8,-3|d-3,-2,1|d3,-2,1",
+			"A giant carves the likeness of every traveler into the bone flats. Most are no taller than a thumb.",
+			"One heavy stroke lands. Carved splinters fan sideways from the point of impact. Hit the keeper while it flashes gold for 30% extra damage.",
+			"I found my own little face in a pile of shavings.")
+		GLOAM_FOE(KeeperOfDawn, Marrow, "o0,0,5|d0,0,2|-9,0 -6,0|6,0 9,0|0,-9 0,-6|0,6 0,9|-7,-7 -4,-4|7,-7 4,-4|-7,7 -4,4|7,7 4,4",
+			"At the horizon a golden wheel turns once a day. The keeper stands between the spokes and lifts the sun.",
+			"The sun burns low, then sweeps rays over the floor. Step into the dark hub and leave before its second pulse. Hit the keeper while it flashes gold for 30% extra damage.",
+			"It is strange to see the other side of morning.")
+		GLOAM_FOE(SiltSkater, Pell, "o0,0,3|-2,-1 -7,-7|2,-1 7,-7|-2,1 -8,6|2,1 8,6|0,3 0,9",
+			"The skater can cross an ink pool without leaving a mark.",
+			"Dodge its rush sideways. When it kicks away from you, take a gap between its three poisoned darts.",
+			"I once tried to catch one with a tea strainer.")
+		GLOAM_FOE(OpalCrab, Bram, "-6,-4 6,-4 8,3 0,8 -8,3 -6,-4|o0,0,3|-7,-1 -9,-8 -4,-6|7,-1 9,-8 4,-6",
+			"An opal miner knows a live seam by the pincers that come out of it.",
+			"Move behind its shell during the windup. The claws leave it exposed after they close. At range, stay between the two crystal lines.",
+			"They pinch harder than the foreman.")
+		GLOAM_FOE(RiggingWasp, Orla, "-9,-6 0,-3 9,-6 5,2 0,0 -5,2 -9,-6|o0,-5,2|0,0 0,8",
+			"This wasp braids wind into lengths of rope.",
+			"Its narrow cable pulls sideways. The four darts come as it flies off, with gaps between them.",
+			"We gave it a piece of red ribbon. It took the sail.")
+		GLOAM_FOE(VineSaw, Bram, "o0,0,5|o0,0,2|-9,-2 -4,-4 -2,-9|9,2 4,4 2,9|-9,3 -3,9|9,-3 3,-9",
+			"A spinning saw has taken root in an engine log.",
+			"Leave the round mark when its leaves spread. A straight line warns of its rolling attack. Hit it while the blade winds down.",
+			"It prunes the hedge and then it prunes the fence.")
+		GLOAM_FOE(RimeAcolyte, Tobit, "-7,8 -5,-3 0,-9 5,-3 7,8 -7,8|o0,-2,2|-3,3 3,3",
+			"The acolyte breathes out a hymn in little clouds of frost.",
+			"Interrupt the hymn if you can. It heals and quickens nearby foes. The frost seal leaves a smaller patch behind.",
+			"Everyone knows the second verse. Nobody can sing it without shivering.")
+		GLOAM_FOE(PearlGuard, Marrow, "-8,-5 0,-8 8,-5 6,3 0,9 -6,3 -8,-5|o0,-1,3",
+			"A pearl guard moves at every flick of the empress's wrist.",
+			"Dodge the shield and strike from behind. The three short spear lines meet at the guard's hands.",
+			"The pearls belonged to the first sailors to go missing.")
+		GLOAM_FOE(DepthCharge, Pell, "o0,0,6|d0,0,3|-7,-7 -4,-4|7,-7 4,-4|-7,7 -4,4|7,7 4,4",
+			"A round iron mine hops on four brass feet.",
+			"Walk out of the splash. If it swells in place, back away before the pressure plate bursts and then move in to hit it.",
+			"We marked them on the chart. They moved.")
+		GLOAM_FOE(Mossback, Orla, "-8,2 -5,-4 1,-5 7,-2 9,4 -9,4 -8,2|-5,-4 -7,-8 0,-5 4,-9 5,-3|-4,4 -5,8|5,4 6,8",
+			"Soft moss blankets a stubborn animal with a heavy head.",
+			"Step to one side of the headbutt. Two seed beds sprout at range, and both leave venom pools.",
+			"Three ferns and an onion grew out of one I saw.")
+		GLOAM_FOE(CoalWorm, Bram, "-9,2 -6,-2 1,-2 5,-5 9,-2 7,4 -1,6 -9,2|-5,-2 -3,5|0,-2 2,5|d6,-1,1",
+			"A glowing worm feeds on the last coals under the grate.",
+			"The worm spits three cinders at a time. When its back disappears, leave the round mark and watch for hot ground.",
+			"The hole in the coal bin goes all the way to the sea.")
+		GLOAM_FOE(StarMoth, Marrow, "-8,-6 -2,-4 0,2 2,-4 8,-6 8,1 3,7 0,4 -3,7 -8,1 -8,-6|o-5,-1,1|o5,-1,1",
+			"Travelers once mistook these moths for wandering stars.",
+			"Two shards return the way they flew. Sidestep the dive and catch the moth as it lands.",
+			"It flew into my lantern and stayed there all night.")
+		GLOAM_FOE(InkSnail, Pell, "o-2,0,6|o-2,0,3|-8,6 5,6 9,1 6,-4 4,2|-5,0 -2,2 0,0|d7,-6,1",
+			"A snail under a curled page eats words as it travels.",
+			"Keep to the side of the ink spray. If the shell rocks backward, get out of the puddle it leaves behind.",
+			"I put one on the rent book last spring.")
+		GLOAM_FOE(ChoirMask, Tobit, "-7,-6 0,-8 7,-6 5,3 0,8 -5,3 -7,-6|d-3,-2,1|d3,-2,1|-2,3 2,3",
+			"This mask still knows its part in the abbey choir.",
+			"Sidestep the call. It quickens its allies, then two notes fall in line with you. Walk across their path.",
+			"A fine tenor for a thing with no lungs.")
+#include "GloamSeaPages.inl"
 	}
 
 	void Regions(TArray<FEntry>& Rows)
@@ -243,6 +485,250 @@ namespace GloamFieldBookTextsLocal
 			"The Rootwell. Something up there was thirsty, and it has been reaching down ever since. Three floors of roots so far.",
 			"Its doors grow shut and grow open again. Listen for the creak and you know which way it is about to change its mind.",
 			"The pale buds heal a scratch. I have asked them how. They are shy.")
+		GLOAM_REGION(AshQuay, Tobit, "-10,6 10,6|-8,6 -8,-2 -3,-2 -3,6|1,6 1,-7 5,-7 5,6|3,-10 8,-9|d-2,-6,1.5",
+			"Ash Quay. The night boats sold coal by the bucket. Nobody told the boilers that the last boat had sailed.",
+			"Steam vents blow you off your feet. Later, look for bubbles where the ink hands wait. The watch has a set route through the ash.",
+			"Burned a hole straight through a perfectly good boot here. Every step after that squeaked.")
+		GLOAM_REGION(PearlCourt, Pell, "o0,-2,5|-10,-2 -8,6 0,9 8,6 10,-2|-7,1 0,7 7,1|d-2,-4,1",
+			"Pearl Court. Every petitioner had to leave a pearl. Here and there you can still see the floor.",
+			"Keep moving as the rifts open. A death beside a crystal can send shards into the crowd. Stand back before the last blow.",
+			"The oldest pearls hold a little daylight. I have one sewn into my reading cap.")
+		GLOAM_REGION(BlackOrchard, Marrow, "-8,8 8,8|0,8 0,-5|-9,-5 -6,-8 0,-5 5,-9 9,-5|-7,0 -3,3 0,3 6,-2|d-6,-3,1.6|d5,-6,1.5",
+			"Black Orchard. Nets cover the trees from root to crown. Something on the other side wants the fruit very badly.",
+			"A snare catches whoever treads on it. Draw a pack over the leaves, then cut the curtain while they are held.",
+			"Picked one for the walk home. There was another tree in my pocket by supper.")
+		GLOAM_REGION(WhiteFerry, Tobit, "-10,2 10,2 6,7 -6,7 -10,2|0,2 0,-10 7,-6 0,-2|-10,10 -4,9 3,10 10,9",
+			"The White Ferry. When the strait froze over, they put runners on the hull and charged twice the fare.",
+			"Icicles warn you from above. Keep one way clear to the side. When the deck ices over, turn before you reach the rail.",
+			"When I was a lad it cost a penny. That included the hot brick.")
+		GLOAM_REGION(BrassAbbey, Bram, "-9,7 -7,4 -6,-4 -3,-7 3,-7 6,-4 7,4 9,7 -9,7|0,-7 0,-10|d0,9,1.5|-4,4 4,4",
+			"Brass Abbey. It once took six brothers and a pair of oxen to wind the bell. The oxen have long gone home.",
+			"Walk away from a rift as soon as it forms. On a day of stillness leave the brass guards sleeping until the choir is down.",
+			"There's a split in the lip you could fit your arm through. Still rings true.")
+		GLOAM_REGION(MoonMarket, Orla, "-9,9 -9,0 9,0 9,9|-10,0 -7,-5 7,-5 10,0|-5,1 -5,8|4,1 4,8|o0,-8,2",
+			"Moon Market. The price here changes with the moon. The stalls open at dusk, even if the shutter bolts are on your side.",
+			"Hands slap up through the ink. Let the guards come to you through the spill. In the dark a lamp buys a full minute of light.",
+			"There are six stalls on my survey. A seventh paid its fee this afternoon.")
+		GLOAM_REGION(CoralGrave, Pell, "-8,9 8,9|0,9 0,-9|-8,-4 -8,1 0,3 7,0 7,-5|-4,-8 -4,-3 0,-1 4,-4 4,-9",
+			"Coral Grave. They buried their dead beneath white stones. The stones put down roots and turned red.",
+			"Crystal bursts and snares hurt your pursuers too. When the reef sings, a single Volt strike can reach several crystals.",
+			"The branches grow in rings. It takes eight winters to cover a name.")
+		GLOAM_REGION(StormLoom, Bram, "-9,-7 9,-7|-9,7 9,7|-7,-10 -7,10|7,-10 7,10|2,-8 -4,0 1,0 -2,8 5,-2 1,-2 2,-8",
+			"The Storm Loom. Sailcloth came off these spindles with the wind already in it. They kept the lightning for themselves.",
+			"Red pressure valves quiet the vents for ten seconds. When the ice melts, use Volt along the wet ground and stay clear of its path.",
+			"One thread on a weather vane will give you a week's warning.")
+		GLOAM_REGION(PaleLibrary, Orla, "-9,7 -9,-5 -4,-8 -4,7 -9,7|-2,7 -2,-9 3,-9 3,7 -2,7|4,-5 7,-6 10,6 7,7 4,-5|-10,9 10,9",
+			"The Pale Library. The librarians scrubbed every page clean to keep the stories from escaping. A little ink remained between the boards.",
+			"A wobbling shelf gives you time to move. Keep walking past the ink bubbles and watch overhead for falling ice.",
+			"If you warm a page over a lamp you can read the last line.")
+		GLOAM_REGION(Hive, Marrow, "-9,-4 -5,-9 2,-9 6,-4 2,1 -5,1 -9,-4|-5,1 -9,6 -5,10 2,10 6,6 2,1|6,-4 10,-4|6,6 10,6",
+			"The Honeycomb. A cell for each of the old queen's children. Wax still dribbles from the nurseries.",
+			"Walk the dry edges to avoid snares. When the wax runs, it will hold your pursuers and take a flame. Leave before it fills again.",
+			"We sold it in tins. The tins walked off the counter in the night.")
+		GLOAM_REGION(StarPrison, Orla, "o0,0,9|-6,-7 -6,7|6,-7 6,7|-1,-5 1,-1 5,0 1,1 0,5 -2,1 -5,0 -1,-1 -1,-5",
+			"Star Prison. The wardens counted the sky at roll call. When a star went missing they locked the doors from the outside.",
+			"Standing still invites a rift. Follow behind a moving searchlight. Where a star has fallen, wait for the fire to die before taking the treasure.",
+			"It is a dreadful place to take a bearing. Nothing holds still.")
+		GLOAM_REGION(EmberMill, Bram, "o0,0,3|-10,-3 -5,-8 0,-4 0,-3|3,-10 8,-5 4,0 3,0|10,3 5,8 0,4 0,3|-3,10 -8,5 -4,0 -3,0",
+			"Ember Mill. Paper by day and charcoal by night. A careless miller once swapped shifts and left the wheel running.",
+			"Listen for rising steam. Work a valve if the needle is high. Three stout hits will shift a bank of soot from the passage.",
+			"I made the iron teeth. Those little ones in the drain are somebody else's.")
+		GLOAM_REGION(LanternFen, Tobit, "-4,-5 4,-5 5,4 -5,4 -4,-5|-5,-5 0,-10 5,-5|-6,6 6,6|0,6 0,10|-9,9 -8,-2|8,9 10,0|d0,0,1.5",
+			"Lantern Fen. The lights were set to lead the mail boat home. The reeds learned the trick before the second winter.",
+			"A glowing lamp will slow a hound. Watch for leaves closing underfoot, and keep a lane open when the reeds run dry enough to burn.",
+			"You can always tell a real lantern. The handle is warm.")
+		GLOAM_REGION(BoneFlats, Tobit, "-10,-6 -7,-9 -4,-7 6,4 9,4 10,7 7,10 4,8 -6,-3 -9,-3 -10,-6|-3,-3 5,6",
+			"The Bone Flats. Sea giants came here in spring to shed their ribs. Salt has polished the oldest ones to mirrors.",
+			"Lead a pursuer close to the splinters. Breaking something there sets them off. In the ribs a single shout can wake a whole line.",
+			"Built a skiff out of three ribs. It kept trying to swim upriver.")
+		GLOAM_REGION(EchoWells, Pell, "o0,3,6|o0,3,2|-9,2 -9,-6 0,-10 9,-6 9,2|-5,-5 5,-5",
+			"Echo Wells. Each shaft answers to a different name. The deepest waits until you have forgotten the question.",
+			"A rift grows under a patient listener. When the glass is singing, lead a crowd close before sending Volt through the crystals.",
+			"I shouted down a well at twelve. It called me back on my wedding day.")
+		GLOAM_REGION(NeedleSea, Pell, "-10,8 -6,-5 -4,8 1,-10 3,8 8,-6 10,8|-10,10 10,10|-8,4 -4,1|4,4 8,2",
+			"The Needle Sea. In the cold months the waves freeze straight up. Slivers of last winter are still falling from the tips.",
+			"Leave an icicle's shadow when the frost begins to fall. Step away before breaking anything near the splinters on shore.",
+			"One of those points will cut a lens. I have to wait for a cold morning.")
+		GLOAM_REGION(TarWharf, Marrow, "-9,8 9,8|-6,8 -6,-4 6,-4 6,8|-8,-7 8,-7 8,-4 -8,-4 -8,-7|0,-2 3,3 0,6 -3,3 0,-2",
+			"Tar Wharf. Tar came up through the boards faster than the caulkers could barrel it. They charged the ships to tie up anyway.",
+			"The bubbling hands can pin you over a vent or beside a burning pool. Cross the pitch as soon as a fire dies. It wells up again.",
+			"One barrel came back empty with a perfectly good hat inside.")
+		GLOAM_REGION(TideClock, Orla, "o0,0,9|0,-7 0,0 6,2|-9,-1 -6,-1|0,6 0,9|6,-1 9,-1|-7,4 -3,3 1,5 6,4",
+			"The Tide Clock. The long hand counts floods. The short one counts the ships that came back.",
+			"A still brass sentry wakes when struck. During flood hour let a current carry you clear of a rift. Give the sweeping light room to pass.",
+			"The small hand went backwards yesterday. I have sent for another chart.")
+		GLOAM_REGION(LastLight, Bram, "-10,7 10,7|-7,7 -6,2 -3,-1 3,-1 6,2 7,7|0,-4 0,-10|-5,-3 -9,-7|5,-3 9,-7|-9,2 -6,3|6,3 9,2",
+			"Last Light. A pane from the first lighthouse stands on every island. At sunrise the whole chain used to burn gold.",
+			"Foes shy from the lit lamps. When the sun falls, wait outside the ring until the flame dies. It leaves more than hot glass.",
+			"My father worked the lamp here. That first flash in the morning was for us.")
+		GLOAM_REGION(SableDelta, Tobit, "-10,8 -6,1 -1,-1 0,-8|9,8 5,1 1,-1 0,-8|-7,8 -3,4 0,4 3,8|-6,-3 -7,-8|-7,-5 -10,-6|6,-3 7,-8|7,-5 10,-6",
+			"The Sable Delta. There were three mouths to the river when I last took soundings. The skaters cut a fourth through a rice field.",
+			"Lead the skaters into pools of ink. Cross the mud banks with three blows, or ride a current around them.",
+			"Should have known what the survey would cost us. Every line I drew on the chart appeared in the mud.")
+		GLOAM_REGION(OpalMine, Marrow, "-9,-3 -4,-8 5,-8 10,-3 0,9 -9,-3 10,-3|-4,-8 -3,-3 0,9 4,-3 5,-8|-3,-3 0,-8 4,-3",
+			"Opal Mine. The cutters liked to sit at the mouth of the shaft and trade away the colours they could see in a stone.",
+			"When the vein sings, strike a crystal and listen for its neighbours. A rolling beam means the saw is still turning.",
+			"I had a blue as deep as a well. Traded it for half a pie and a long walk home with the baker.")
+		GLOAM_REGION(CrowsNest, Bram, "0,9 0,-10 8,-8 0,-6|-9,-2 9,-2 6,3 -6,3 -9,-2|-6,-2 -4,3|6,-2 4,3|-3,4 -5,10|3,4 5,10|-4,7 4,7",
+			"Crow's Nest. The sound of the watch passing a warning used to come down the line of ships long before a storm.",
+			"A call carries far in a squall. Look for a lamp to light if the watch has gone dark. Give a fallen star time to cool.",
+			"Three bells for a storm. Four for a wreck. One for me to get down from there before my mother saw.")
+		GLOAM_REGION(VerdantEngine, Orla, "-8,7 -8,0 -4,-4 2,-4 6,0 6,6 2,9 -5,9 -8,7|-4,4 -1,1 2,4 -1,7 -4,4|-1,4 -1,-5 3,-10 9,-10 6,-6 -1,-5|-8,-6 -4,-6 -1,-3",
+			"The Verdant Engine. A sapling wedged in a broken axle. A year later the mill began to turn. Nobody has fed the boiler since.",
+			"Cut through green leaves. Give dry ones a wide berth if there is a flame about. Turn a valve to quiet the traps.",
+			"We marked a leaf with chalk. It went round six times and came back a flower.")
+		GLOAM_REGION(RimeTemple, Pell, "-8,9 8,9|-6,6 6,6|-5,6 -5,-1|5,6 5,-1|-9,-2 -3,-5 0,-9 3,-5 9,-2 -9,-2|-2,2 2,2 0,5 -2,2|0,-1 0,2",
+			"Rime Temple. Little gold slips descend from the rafters. The keeper wrote each name twice and burned one copy in a bowl of ice.",
+			"Turn before you reach the end of an icy stair. When the ice thaws, draw a crowd onto the water before casting Volt.",
+			"I have found the other copy of my name. I wish the keeper were here to tell me what that means.")
+		GLOAM_REGION(SunkenThrone, Marrow, "-9,-7 -5,0 0,-8 5,0 9,-7 7,5 -7,5 -9,-7|-8,2 8,2|-10,9 -6,7 -2,9 2,7 6,9 10,7|d0,0,1.1",
+			"The Sunken Throne. The petitioners stood on the shore with their cases sewn into scraps of lace. The sea kept every one.",
+			"Look for open chambers as the tide retreats. Little enemies struggle in the flood. The tall guards will wade right through.",
+			"One bit of lace caught on my sleeve. All it said was please.")
+		GLOAM_REGION(WhaleRoad, Marrow, "-10,1 -7,-4 -1,-5 5,-1 10,-6 8,-1 10,3 5,1 0,6 -7,6 -10,1|d-6,0,1|-1,-5 -3,-10|0,-5 3,-9",
+			"The Whale Road. For nine days every year the people here took in their lines and let the biggest travelers through.",
+			"A flooded road favours tall enemies. Wading just far enough to draw the small ones into the water buys you room to turn.",
+			"A whale could tell which of us had brought the good apples.")
+		GLOAM_REGION(CopperMarsh, Bram, "-8,9 -5,2 -7,-6|0,9 2,3 0,-8|8,9 6,0 8,-5|o-7,-6,3|o0,-7,3|o8,-5,2|-10,8 10,8",
+			"The Copper Marsh. A fourth of each copper penny went back into the wet ground. Two summers later a reed sprang up.",
+			"Be careful with a stray spark when oil wells up between the stalks. Let a pursuing pack pick its way across the spill first.",
+			"I put down a silver piece once. A snail made off with it.")
+		GLOAM_REGION(MirrorDock, Orla, "-9,-8 -9,6 9,6 9,-8 -9,-8|0,-7 0,6|-6,3 -3,-4|6,3 3,-4|-5,10 5,10",
+			"Mirror Dock. Ships tied to this wharf in pairs. Only one of each pair came in under its own power.",
+			"If the air turns white, you may spot a pursuer by the glow of a nearby crystal. Move before it reaches your reflection.",
+			"I put two docks on the map and made one of them very faint.")
+		GLOAM_REGION(KilnBay, Bram, "-8,8 -8,0 -4,-5 -4,-9 4,-9 4,-5 8,0 8,8 -8,8|-3,8 -3,2 0,0 3,2 3,8|d0,5,1",
+			"Kiln Bay. A potter could tell a bowl fired before the flood by the bubbles. Each tiny one held a breath of dry air.",
+			"A valve will give you a short reprieve when the vents are under pressure. Use that time to cross a room or get behind a gunner.",
+			"The blue bowls were for weddings. Our crew ate stew out of them.")
+		GLOAM_REGION(PoppyBanks, Marrow, "o-4,-4,4|o4,-4,4|o0,2,4|d0,-2,2|0,5 0,10|-7,6 0,9 7,5",
+			"The Poppy Banks. Every flower follows the nearest pair of closed eyes, even after it has been cut.",
+			"The seed haze blurs the view on both sides. Pull one enemy into the clear before going in after the others.",
+			"My gran used a single petal to put the cat to sleep on wash day.")
+		GLOAM_REGION(CompassCourt, Pell, "o0,0,8|0,-11 3,-1 0,11 -3,1 0,-11|-11,0 -4,0|4,0 11,0|d0,0,1",
+			"The Compass Court. The magistrates would accept a map as evidence. The needle on the stone floor gave its own account.",
+			"When the brass comes to a standstill, leave it that way. Avoid throwing a wide spell until you have a clear route out.",
+			"My needle went round and round. The court found me guilty.")
+		GLOAM_REGION(MothBelfry, Tobit, "-8,6 -5,2 -5,-4 0,-9 5,-4 5,2 8,6 -8,6|o0,8,2|-5,-2 -10,-5 -9,1 -5,2|5,-2 10,-5 9,1 5,2",
+			"The Moth Belfry. Every bell wears a layer of silk as thin as skin. A visitor can feel the hour pass under a fingertip.",
+			"When a single sound rouses the flock, fight at a bend. Their numbers matter less when only the first few can reach you.",
+			"I once heard a bell ring straight through its cocoon.")
+		GLOAM_REGION(CandleDrift, Orla, "-5,-1 -5,6 5,6 5,-1 -5,-1|0,-1 -3,-4 0,-10 3,-4 0,-1|-10,5 -6,9 6,9 10,5",
+			"The Candle Drift. Families launched a little boat of wax for every missing sailor. Each flame lasted the length of a voyage.",
+			"A lamp you relight in darkness burns for a minute. Scout ahead and remember the way back to its pool of light.",
+			"A few of these have been out longer than I have.")
+		GLOAM_REGION(JettyNine, Bram, "-9,9 -4,-8 8,-8 -4,-1 1,9|-6,-4 4,-8|8,-8 8,0 5,2 6,5 9,5|-10,9 4,9",
+			"Jetty Nine. Eight cranes bowed to the storm. The last lifted the sunken courthouse one stone at a time.",
+			"Oil returns after it burns away. Wait for a burst of flame to die before crossing between the loading platforms.",
+			"A dockhand showed me where to tap the arm to make it sing.")
+		GLOAM_REGION(EelRun, Pell, "-9,-8 -1,-8 4,-3 0,0 -6,0 -9,4 -6,8 4,8 9,4|d-6,-6,1|8,-9 5,-4 10,-4 6,1",
+			"The Eel Run. Children used to lay a spoon across two rails and wait for the shoals. The spoon lit up bright blue.",
+			"Volt can race down a line of crystals. Take a step out of the line before you cast, and look where the last spark will land.",
+			"For years my spoon still gave a little kick at suppertime.")
+		GLOAM_REGION(LilySteps, Marrow, "-10,8 -5,8 -5,4 1,4 1,0 8,0|1,0 -5,-3 -8,-9 -1,-7 1,0 4,-8 9,-9 7,-3 1,0|-2,-4 1,-10 4,-4",
+			"The Lily Steps. The gardeners raised one terrace every time the tide reached the nursery. The youngest flowers now grow on the roof.",
+			"Low water uncovers two chambers. Check the lower terraces before taking the stairs to the next floor.",
+			"We used to ferry a frog up every spring. Now they go by themselves.")
+		GLOAM_REGION(Sundial, Orla, "o0,1,8|-6,6 3,-9 3,6 -6,6|3,5 9,8|0,-10 0,-7|-10,0 -7,0|7,0 10,0",
+			"The Drowned Sundial. When the last patch of sky vanished, the clockmakers hired a boy to walk round the dial with a lantern.",
+			"A turning beam can dazzle a hunter too. Lure enemies across its path, then close the distance while their sight is poor.",
+			"He was always early on his way home.")
+		GLOAM_REGION(MarbleBaths, Pell, "-10,0 10,0 7,7 -7,7 -10,0|-6,7 -8,10|6,7 8,10|-6,-3 -4,-6 -6,-9|0,-3 2,-6 0,-9|6,-3 8,-6 6,-9",
+			"The Marble Baths. The attendants left out warm robes and a clean cake of soap, even on the day the doors went under.",
+			"Follow the edges of a flooded bath. The small swimmers have a harder time catching you in the shallows.",
+			"My bath token still says I have eleven minutes left.")
+		GLOAM_REGION(GullRookery, Tobit, "-10,0 -7,-3 -3,-2 0,2 4,-3 8,-4 11,-1|0,2 -1,6 3,7|o-2,7,2|-9,-7 -6,-9 -3,-7",
+			"The Gull Rookery. The oldest gulls know the names of the captains who used to fling them scraps of fish.",
+			"When feathers fill the air, wait for the flock to come within reach. The wind slows them on the way in.",
+			"I heard my father's name called from the top of the cliff.")
+		GLOAM_REGION(Fumarole, Bram, "-10,9 -4,2 -3,-2 3,-2 5,3 10,9 -10,9|-4,-4 -6,-6 -4,-10|0,-5 1,-8 0,-10|5,-4 7,-7 5,-10",
+			"The Fumarole. The steam here heated a city. A bath, a laundry and six bakeries stood on a single pipe.",
+			"When the ground runs a fever, fire hurts everyone. Give the hot spots a wide berth and draw pursuers across them.",
+			"A loaf from the far end always tasted a little of soap.")
+		GLOAM_REGION(SpindleWood, Marrow, "-2,10 1,4 -3,-1 2,-6 0,-10|3,10 -1,4 4,-2 -2,-7 0,-10|-1,4 -8,0 -9,-5|3,3 8,0 9,-5|-9,10 9,10",
+			"The Spindle Wood. A straight branch fetches a fortune in the stalls here. Every one of them has been imported.",
+			"Dry heaps carry fire from one to the next. Light the far end first and keep a way back to bare ground.",
+			"My walking stick had turned into a corkscrew by dawn.")
+		GLOAM_REGION(RubyFissure, Orla, "-8,-4 0,-9 8,-4 5,4 0,10 -5,4 -8,-4|-7,-4 7,-4|1,-9 -2,-2 2,0 -1,4 0,10",
+			"The Ruby Fissure. A seam split a survey post in two. The marks still line up across a gap wide enough for a ship.",
+			"Loose shards can slow the approach to a hidden room. Circle the outside of the seam until you have seen the pattern.",
+			"I can still read the numbers on the other half.")
+		GLOAM_REGION(PaperFleet, Tobit, "-10,2 -3,0 -5,-6 0,-3 5,-8 4,0 10,2 6,7 -6,7 -10,2|-10,2 0,5 10,2|-3,0 4,0",
+			"The Paper Fleet. A letter from a sailor was folded into a boat and set on the water. Some found their way home.",
+			"When shelves char and their books come loose, keep to the middle of the aisle. Look behind the stacks when it is safe.",
+			"A short note sails best, I think.")
+		GLOAM_REGION(Cistern, Bram, "-8,-10 -5,-4|8,-10 5,-4|-8,-4 8,-4 6,5 0,10 -6,5 -8,-4|-6,0 -3,-1 1,1 6,0|d0,5,1.5",
+			"The Hanging Cistern. Every family took a turn hauling the great tank up from the well. One day the chain kept coming back dry.",
+			"If a bell leaks, the flood follows. Cross the low passages while you can still take them at a run.",
+			"I have counted a hundred links and never found the first.")
+		GLOAM_REGION(CoralKilns, Marrow, "-3,9 -3,-9 1,-9 1,9|-3,4 -8,0 -8,-6|-8,-1 -11,-4|1,2 7,-1 7,-7|7,-2 10,-6|o0,8,2",
+			"The Coral Kilns. The glass workers waited for a branch to grow into the shape of a cup before they fired it.",
+			"When the vents start to hurry, find the valve and turn it. The quiet lasts long enough for a short crossing.",
+			"Each cup grows its own little handle.")
+		GLOAM_REGION(ReefHunt, Pell, "-7,9 5,-5 9,-9 8,-2 5,-5 -1,-6 9,-9|-7,9 -8,3 -2,0|1,1 6,6 10,2",
+			"The Reef Hunt. A whaling crew lived here for three winters. On the fourth they cut every rope and walked away.",
+			"The camp wakes quickly if a hunt is on. Ease through narrow passages and face a few at a time.",
+			"I tied that knot. I remember how cold my hands were.")
+		GLOAM_REGION(WindFarm, Orla, "o0,0,2|-1,-2 -4,-9 0,-10 1,-2|2,-1 9,-4 10,0 2,1|1,2 4,9 0,10 -1,2|-2,1 -9,4 -10,0 -2,-1",
+			"The Sea Fans. A sailmaker wove the weather into these vanes. Green thread for the spring gales, white for the snow.",
+			"Give stopped mechanisms space. A stray hit can start a brass machine just as you pass its reach.",
+			"The pattern on the smallest sail is a forecast for tomorrow.")
+		GLOAM_REGION(UrchinBed, Tobit, "o0,0,6|0,-6 0,-10|0,6 0,10|-6,0 -10,0|6,0 10,0|-5,-5 -8,-8|5,-5 8,-8|-4,4 -8,8|4,4 8,8|d0,0,2",
+			"The Urchin Bed. An empty spine makes a whistle too high for a grown person to hear. All the little fish come at once.",
+			"Watch how the crystals light up in the mist. A second glow behind you means someone has taken the other path.",
+			"The littlest one had a whole family of fish under it.")
+		GLOAM_REGION(AmberWake, Marrow, "-1,-10 6,-4 6,4 0,10 -7,5 -8,-3 -1,-10|0,5 0,-4|0,-2 -4,-5 -5,0 0,2 4,0 4,-4 0,-2|d0,-4,1",
+			"The Amber Wake. Look closely at the honey-coloured coffins and you will see the wing cases still trembling.",
+			"When lamps already burn along the path, use the light to get close. The patrols take longer to notice an intruder.",
+			"I would leave the lid on, if I were you.")
+		GLOAM_REGION(ChalkMaze, Orla, "-10,9 -10,-9 9,-9 9,8 -5,8 -5,-4 4,-4 4,3 0,3 0,0",
+			"The Chalk Maze. The surveyors drew the plan of the tunnels straight on the floor. Their boots erased it before supper.",
+			"A blocked passage takes three blows to clear. A mark on your map will help you find the same junction again.",
+			"My white pencil was of little use here.")
+		GLOAM_REGION(MoonPool, Marrow, "o0,0,9|4,-8 -1,-5 -3,0 -1,5 4,8|d5,0,1.3|-10,9 -5,8 0,10 5,8 10,9",
+			"The Moon Pool. The watchers marked each eclipse with a cup of water drawn from the middle of the pool.",
+			"A fallen star holds its prize until it cools. Walk the rim and come back for it once the fire is out.",
+			"No matter how long they waited, there was always a sliver of light in the cup.")
+		GLOAM_REGION(PumiceReach, Bram, "-9,-3 -3,-8 5,-7 9,-2 6,5 -5,6 -9,-3|o-3,-2,2|o4,1,2|d3,-4,1|-10,8 -5,9 0,8 5,9 10,8",
+			"The Pumice Reach. The mines have a name and a home port. A strong enough current takes the whole quarry to sea.",
+			"When the pumps start, check the flow before committing to a passage. A current can help you leave a fight in a hurry.",
+			"This rock has seen more of the world than most sailors.")
+		GLOAM_REGION(DyeWorks, Tobit, "-8,-4 8,-4 6,9 -6,9 -8,-4|-7,0 -3,2 1,0 6,1|0,-3 5,-10|d-3,-8,2",
+			"The Dye Works. Every spring the tide went out blue and brought back an island full of indigo sheep.",
+			"Ink slows both sides. Cast from the dry edge while the dyers struggle across a spill.",
+			"I still have a pair of blue socks that started off brown.")
+		GLOAM_REGION(SwordGarden, Pell, "0,-10 -3,-5 0,5 3,-5 0,-10|-5,5 5,5|0,5 0,10|-4,4 -9,0 -10,-5 -5,-2 -4,4|4,4 9,0 10,-5 5,-2 4,4",
+			"The Sword Garden. An old duellist planted a bent blade under a willow. By autumn she had a crop of swords.",
+			"A cut through a curtain also opens a line of sight for the enemy. Step to one side before the first volley.",
+			"My favourite blade was still green at the tip.")
+		GLOAM_REGION(Icebreaker, Bram, "-9,-5 0,-9 9,-5 5,3 0,8 -5,3 -9,-5|0,-9 0,8|-10,9 -5,6 -1,10 4,6 10,9",
+			"The Icebreaker. A shipwright fitted the bow with teeth cut from an old gate. The hinges groan on cold nights.",
+			"On a frozen deck, give yourself room to slide. The hunters are slower too, even when they swing.",
+			"The finest door in my workshop went into those teeth.")
+		GLOAM_REGION(ConchHall, Marrow, "o-1,0,8|-9,0 -5,-5 0,-5 4,-2 3,3 -1,5 -4,2 -3,-1 0,0|6,-3 10,-6 10,7 5,5",
+			"Conch Hall. An apprentice carved the first shell horn and filled the spiral with her name. Three towns heard it.",
+			"A sound in the hall may carry far enough to wake an entire room. Fight where the walls narrow and the exits are in sight.",
+			"The last syllable came back a week later.")
+		GLOAM_REGION(SharkTeeth, Pell, "-10,-3 -7,4 0,9 7,4 10,-3 5,0 3,-5 0,0 -3,-5 -6,0 -10,-3|-7,-9 -4,-5 0,-10 4,-5 7,-9",
+			"The Shark Teeth. Each generation has added a tooth to the stone jaw above the gate. A few have teeth of their own.",
+			"Small foes slow down in deep water. Larger ones keep pace, so make a dry retreat before they get too close.",
+			"I remember when I could walk through that gap without ducking.")
+		GLOAM_REGION(OysterBanks, Tobit, "-10,0 -7,-6 0,-9 7,-6 10,0 7,6 0,9 -7,6 -10,0|-9,0 -4,2 0,3 4,2 9,0|o0,-1,3",
+			"The Oyster Banks. A picker could tell the age of a pearl by rolling it down the lid of a shell and listening.",
+			"Watch for open cages as the tide retreats. Low water leaves two rooms exposed for anyone quick enough to reach them.",
+			"I picked the crooked pearl. It makes the nicest sound.")
+		GLOAM_REGION(ThunderHead, Bram, "-9,-3 -6,-7 -2,-6 1,-10 6,-8 7,-4 10,-2 8,0 -8,0 -9,-3|0,0 -4,5 0,5 -2,11 6,3 2,3 4,0",
+			"The Thunderhead. Six roofers ran a wire down to the sea. Every window on the island lit at the first strike.",
+			"If the frost melts, Volt runs through the water. Stand on the dry side of the line when you cast.",
+			"The wire sang for a full hour after the storm passed.")
+		GLOAM_REGION(GlassComet, Orla, "o-4,4,5|-9,3 -3,-9|0,7 9,0|-6,-1 4,-8|0,2 9,-7|d-4,4,1.2",
+			"The Glass Comet. For three nights the sky was green enough to read by. The fragments still light the way to the crater.",
+			"Watch for a sweeping beam while crossing open ground. Move behind it and let its glare catch the creatures ahead of you.",
+			"I traced its route on the back of a letter and forgot to post it.")
+		GLOAM_REGION(WorldAnchor, Orla, "o0,-7,3|0,-4 0,10|-6,-2 6,-2|-10,1 -7,6 0,10 7,6 10,1|10,1 5,4|-10,1 -5,4",
+			"The World Anchor. The oldest chart ends at its ring. An older hand has pencilled a tiny arrow pointing through it.",
+			"The anchor marks the far end of the chart. Once every regional seal has been earned, your final delivery includes three of each material.",
+			"I drew the next page on the way back.")
 	}
 
 	void Places(TArray<FEntry>& Rows)

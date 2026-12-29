@@ -1,0 +1,103 @@
+# First two pages are opened from real encounters with the left bumper.
+ready 120
+Gloam.God
+Gloam.Mana
+Gloam.Peace 1
+DisableAllScreenMessages
+wait 1
+calm
+Gloam.KillAll
+wait .28
+Gloam.Goto exit
+wait .77
+tap Gamepad_Special_Right
+wait .46
+shot inspect_01_quiet
+tap Gamepad_LeftShoulder
+wait .5
+report
+shot inspect_02_region
+tap Gamepad_FaceButton_Top
+wait .34
+shot inspect_03_journal
+tap Gamepad_FaceButton_Right
+wait .47
+report
+tap Gamepad_FaceButton_Right
+wait .41
+axis Gamepad_RightY -1
+wait .24
+Gloam.Swarm BrassUsher 1 200 352
+wait .88
+tap Gamepad_RightThumbstick
+wait .45
+calm
+shot inspect_04_lock
+tap Gamepad_Special_Right
+wait .55
+report
+shot inspect_05_pause
+tap Gamepad_LeftShoulder
+wait .45
+report
+shot inspect_06_match
+tap Gamepad_FaceButton_Top
+wait .4
+shot inspect_07_story
+tap Gamepad_FaceButton_Top
+wait .36
+shot inspect_08_revisit
+tap Gamepad_RightShoulder
+wait .38
+shot inspect_09_switch
+tap Gamepad_LeftShoulder
+wait .38
+shot inspect_10_back
+tap Gamepad_FaceButton_Right
+wait .44
+tap Gamepad_FaceButton_Right
+wait .44
+report
+# A fresh unknown and two bosses, one at each end of progression.
+Gloam.FieldBook.Fill 0 Foe_OldMeridian
+Gloam.FieldBook.Open Foe_OldMeridian
+wait .48
+tap Gamepad_FaceButton_Top
+wait .37
+shot inspect_11_unknown
+tap Gamepad_FaceButton_Right
+wait .38
+Gloam.FieldBook.Fill 1 Foe_OldMeridian
+Gloam.FieldBook.Open Foe_OldMeridian
+wait .58
+tap Gamepad_FaceButton_Top
+wait .51
+report
+shot inspect_12_boss
+tap Gamepad_FaceButton_Right
+wait .41
+report
+Gloam.FieldBook.Fill 3 Foe_SunBelow
+Gloam.FieldBook.Open Foe_SunBelow
+wait .52
+tap Gamepad_FaceButton_Top
+wait .38
+shot inspect_13_sun
+report
+tap Gamepad_FaceButton_Right
+wait .6
+Gloam.Screen None
+wait .32
+Gloam.KillAll
+wait .8
+tap Escape
+wait .56
+tap Q
+wait .42
+shot inspect_14_keyboard
+report
+tap Escape
+wait .3
+tap Escape
+wait .4
+report

@@ -1,8 +1,16 @@
 # Gloamdelve
 
-Version 1.0. Start it with `Gloamdelve.exe`.
+Version 2.0. Start the game with `Gloamdelve.exe`. For an illustrated tour of what’s new, open **First descent**.
 
-Plug a controller in first or at any time; the button hints follow whatever you touch last. If the controller drops out in a fight, or another window comes to the front, the game pauses by itself.
+Start with **FIELD_GUIDE.html** to see the characters, skills and equipment. In this manual, press **/** to search for a topic. On a phone, open **Contents** first.
+
+Open **ATLAS.html** beside the game to see the 72 regions, learn what their instruments do, and look up boss trophies. The atlas shows places you may have yet to visit.
+
+Open **BESTIARY.html** to learn what to watch for in a fight, which weapons to bring and what the enemy can drop. It covers all 97 enemy types and 96 bosses. Both guides work offline.
+
+Open **Enemies** in the Field Guide and turn on Xbox controls. **A** opens a picture. Press it again to enlarge the image. For a regular enemy, **Y** switches between the model and a combat scene. Boss pictures show attacks in a practice arena. The location beside the picture shows where the boss can appear on a normal run. **LB / RB** step through your selection. **B** returns to the same entry. In **Regions**, use the same controls to explore 72 recorded visits.
+
+Plug a controller in at any time. The hints follow whichever device you use. If the controller drops out in a fight, or another window comes to the front, the game pauses by itself.
 
 | Controller | Does | Keyboard |
 |---|---|---|
@@ -12,17 +20,32 @@ Plug a controller in first or at any time; the button hints follow whatever you 
 | X, Y, RB, LB, LT | Your five skills | Right click, 1, 2, 3, 4 |
 | B | Slipstep, a quick dodge. It also breaks off a skill | Space |
 | Press the right stick (R3) | Lock on to a foe, press again to let go. Flick the stick to change foes | T |
-| Press the left stick (L3) | Hold for a quick look at the map. With mastery points to spend and no fight going on, it opens Masteries | X |
+| Press the left stick (L3) | Tap to switch skill bars after learning a second calling. Hold for the map. When prompted outside combat, tap to open Masteries | X |
 | A | Use, talk, pick up, open, skip a boss's entrance | E |
+| Hold A during combat | Give your pet a command when the pet icon replaces Use | Hold E |
 | D-pad up | Drink a tonic | Q |
 | D-pad down | Map | Tab |
-| D-pad left | Skills: learn, raise, put on a button | K |
+| D-pad left | Learn, raise or assign a skill | K |
 | D-pad right | Attributes | C |
-| LB / RB in a menu | Next page: Satchel, Skills, Lenses, Attributes, Masteries | Q / E |
-| Back | Satchel: wear, lock, salvage, drop | I |
-| Start | Pause: options, omens, contracts, and the way back to the Mooring | Esc |
+| LB / RB in a menu | Cycle through Satchel, Skills, Lenses, Attributes and Masteries | Q / E |
+| View (Back) | Satchel, equipment and loot | I |
+| Menu (Start) | Pause, see your controls or return to the Mooring | Esc |
+| LB while paused | Inspect a nearby foe or the current region | Q |
+| RB while paused | Open the elemental reaction guide | E |
+| L3 in the satchel | Find gear without sorting or moving it | H |
+| RT on a spare ring | Compare with the other hand if both rings are worn | Page Down |
 
 L opens Lenses and M opens Masteries on the keyboard. In the pause menu X turns to your build and Y opens the travel book. Lock-on, rumble, camera shake, the weight of blows, aim assist, damage numbers, picture quality and full screen can be changed under Options. Alt+Enter changes between full screen and a window at any time.
+
+## Testing a controller
+
+Press **Menu** during play to see your current skill icons, paths, ranks and button assignments. The list updates after changing a skill or switching to a second calling.
+
+In **Options**, press **Y** for Controller check. Press each face button, shoulder, trigger, stick click, D-pad direction, View and Menu. Circle both sticks until the rings read **8/8**. Pull each trigger fully, then release. The marker stays at its farthest point. A tests rumble if enabled. Hold B and release to return.
+
+**Raw** shows stick travel before the dead zone. **Output** shows how much movement or aim the game actually applies. If the stick is at rest and Output stays above zero, increase its dead zone slightly in Options. Controller check itself does not change any settings.
+
+For a lighter graphics load, choose **Options** and move to **Frame rate limit**. Press left or right to choose 30, 45, 60, 90, 120 or 144 fps. **Follow display** uses your monitor’s refresh rate. The setting belongs to this computer and applies to all your heroes.
 
 ## The first half hour
 
@@ -34,7 +57,27 @@ At the Mooring Marrow and Bram have something for you at once. The chart of road
 
 ## Who to play
 
-Choose Heroes on the title screen, then New hero.
+Open **Hero slots** from the title screen. There are 15 numbered slots, five per page. Use LB and RB to turn pages. Press A on an empty slot to create a hero.
+
+Press **L3** or **F2** on the roster to **Find a hero**. Use left and right to filter by element, starting weapon, durability, speed or attack style. Each result explains why it matches. Move up or down to see a hero’s starting equipment and all eight skills. **LB / RB** changes the page. **X** picks a different result.
+
+Press **Y** in the finder to preview a hero. The bumpers now browse only that group. Press **B** to return to the same result. Press **A** in the finder to highlight a match on the roster, or **B** to return to your original choice. You can still change the name before starting.
+
+Press **R3** on the roster or click the name to edit it. Move with the D-pad or left stick and press **A** to type. **Y** changes case for one letter, **RT** adds a space and **X** erases the last letter. Use **LB / RB** to move the cursor or **LT** to delete the next letter. Use up to 16 characters. Press **Menu** or select **Done** to keep the name. **B** cancels. Select **Begin** on the roster to save the hero.
+
+Each of the 60 classes has its own character, starting weapon and eight active skills. Highlight a class and press **Y** to inspect its kit. LB and RB change class, LT and RT change skill. Press **R3** for the live model and use the right stick to turn or zoom. Try X to switch between idle and casting.
+
+Press **L3** or **P** in the preview to compare both paths for a skill. Press again to see the keystone in each of the three mastery branches. The third press returns to the overview. Try switching heroes with RB while comparing paths. The same button stays selected. Press B to return to the roster without creating a save.
+
+**RT** uses your basic attack. The other five starting skills go on X, Y, RB, LB and LT. Open Skills with D-pad left to learn the last two at levels 11 and 14 and assign them to a button. At rank 6, pick one of two specializations. In Masteries, each class has three branches and a choice of keystones.
+
+At 20 learned ranks on one of your own skills, use **R3** or **R** on its skill page to cycle crests. Surge improves damage or recovery, Reach increases range and radius, and Flow reduces gauge costs or increases gauge gains. Every ten hero levels from 60 through 150 adds two more learned ranks to the cap. It reaches 40 at level 150.
+
+At level 30, borrow three non-basic skills through a second calling at the Mooring. Each borrowed skill can reach rank 15. Only one of the three can be a skill learned at level 11 or 14. Tap **L3** or Left Alt to switch X, Y and RB. Holding L3 still shows the map.
+
+To try combinations before spending any filings, open **FIELD_GUIDE.html**. Choose your class and select **Second calling**. You can assign all three buttons, roll a different build or save a note with your choices. This planner leaves your game saves untouched.
+
+These five classes make good starting points. Open **FIELD_GUIDE.html** beside the game for every class, skill path and item.
 
 | Hero | Plays like | Gauge |
 |---|---|---|
@@ -43,6 +86,79 @@ Choose Heroes on the title screen, then New hero.
 | Harrier | Always moving, with a bow, traps and a hound | Focus comes back fast |
 | Wickblade | Two burning knives, in and out | Flow builds when you use different skills one after another, and makes you cut deeper. It drains away when you rest |
 | Clockwright | Builds small machines and stands behind them, up to six at once | Tension falls with each machine you build and comes back |
+
+## Your travelling pet
+
+Open Attributes with D-pad right. Choose Pip for a protective ward or Bracken to root enemies. At levels 5, 15 and 30, Cinder, Rill and Vesper join the list. Their attacks can scorch, chill or jolt a foe. Follow up with another element to trigger a reaction. Your pet follows and acts on its own.
+
+During a fight, look for its picture on **A**. Hold A briefly to command it. A short tap still uses an object and close interactions always take priority. The timer on the picture shows when you can call again. All pets share that timer. Switching pets cannot refresh it.
+
+| Pet | Command | What happens |
+|---|---|---|
+| Pip | Harbor light | Raise a ward before the next hit |
+| Bracken | Briar knot | Root up to four foes |
+| Cinder | Falling cinders | Scorch up to five foes |
+| Rill | Breaking wave | Chill and weaken up to five foes |
+| Vesper | Live wire | Drain life from up to three foes |
+
+Your locked enemy comes first if your pet can reach it. The other targets are the closest visible foes. A command needs a target unless Pip is guarding you. Your pet still helps on its own while the command recharges.
+
+## Elemental reactions
+
+Hit the same foe with two different damaging elements within **3.25 seconds** to trigger a reaction. Give that foe **0.85 seconds** to recover before starting another. There are 10 elements and 45 pairs.
+
+Use **R3** to lock on. After your first hit, watch for a suggested button and a shrinking line under the target. The line shows how long you have to land the next hit. The number is the reaction bonus on that hit. Without a pin, the suggestion favors the largest percentage among damaging skills in reach with enough gauge and no cooldown. You still need to aim and allow for travel time. Other pairings work too.
+
+Press **Menu**, then **RB**. The left column shows the first element. Move left or right to change it, then up or down to choose a follow-up. **A** reverses the order. **X** looks for a pair among your equipped damaging skills. The guide checks the current skill bar and element-changing lenses. **B** returns to Pause without changing your build.
+
+Use **LT** or **G** to pin the selected reaction. The guide opens at your pin next time. Pell marks the two lenses in his shop. A gold frame and diamond on a locked target show when the suggested attack matches your pin. If it cannot be cast, the game suggests the best available follow-up. Press **LT** on the same pair to remove the pin, or on a different pair to move it. Pins stay with the hero and do not change daily dives.
+
+Press **Y** in the reaction guide to find an untried pair. A check means you have landed it on a foe that gives rewards. The order of the elements does not matter. Every fifth new pair earns a lens. If the tray is full, you get the grinding price in filings. Each hero keeps a separate record. The practice raft and summoned targets do not earn these rewards.
+
+Open **FIELD_GUIDE.html** and choose **Reactions** to plan a combo offline. Pick a class and expand a pair for its buttons and the fewest lenses you need to change. With Xbox controls on, **X** cycles classes, **A** opens a pair and **L3** filters by how many lenses to change.
+
+Press **R3** to edit your six-button bar. The D-pad selects a button. **LT / RT** swap its skill, **LB / RB** change its lens and **X** switches between early ranks and rank 5 or higher. To try borrowed skills, first make a plan under **Classes** and **Second calling**. In the bar editor, **Y** switches to that plan. Press **L3** in the editor to save a note with the six buttons and every reaction you can make without changing another lens. **View** resets the plan for this class. Press **A** to return to the list. The planner uses the opening hit on each skill.
+
+## Comparing gear
+
+Open **FIELD_GUIDE.html**, choose **Equipment**, then **Plan gear** to try an outfit offline. With Xbox controls on, press **R3** to open the planner. **LB / RB** change slots, left and right browse items, and **A** adds one to your plan. **X** completes a matching armor set and **Y** rolls a full outfit. **L3** undoes a change. Press **View** to save a text note before you close the page. Planning uses base gear and leaves your game saves alone.
+
+The weapon in your hand affects the damage of your **basic attack**. Lock on with **R3** to see the enemy’s hide, your weapon type and its damage bonus or penalty. Check the item card or fitting room before swapping weapons. A shot already in flight keeps its original weapon. Other skills and damage over time ignore this matchup.
+
+| Enemy hide | +15% damage | Normal | −10% damage |
+|---|---|---|---|
+| Hard | Weight | Point | Edge |
+| Soft | Edge | Weight | Point |
+| Wrapped | Point | Edge | Weight |
+
+Try a Wizard’s Lampstaff against a Brass Usher. The staff deals Weight damage and the Usher has a Hard shell. For the same bonus against a Siltling, pick an Edge weapon.
+
+Look for a **blue star** on an item from floor 3 onward. A star adds up to six points to one attribute. Wear any two pieces with the same sign to light its second bonus. A third piece still gives its points. The pair bonus applies once. Both rings count.
+
+Every five floors favor a different sign. Pause to see the local sign and its bonus. The first piece from a boss always carries a star. The comparison card tells you when a swap makes or breaks a pair.
+
+| Sign | Attribute | Pair bonus |
+|---|---|---|
+| Lantern | Insight | 5% spell power |
+| Whale | Vigor | 8% standing guard |
+| Chalice | Clarity | 9% damage at high gauge |
+| Heron | Reflex | 10% damage after a dodge |
+| Hammer | Might | 7% close damage |
+| Beacon | Spirit | One extra rank on learned skills |
+| Tower | Fortitude | 9% faster dodge recharge |
+| Coin | Fortune | 10% luck |
+| Needle | Cunning | 2.5 percentage points of critical chance |
+| Bell | Discipline | 4% shorter cooldowns |
+| Sail | Agility | 5.5% cast speed |
+| Hound | Bond | 8% damage against ailing foes |
+
+Press **L3** in the satchel for **Find gear**. Up and down change groups. Left and right cycle the highlighted items. For damage and toughness, the largest gain comes first. **Star pairs** finds pieces that match a star you would keep wearing. **A** returns to the selected item in your satchel. **B** goes back to where you started. You can try gear on with **R3** while searching.
+
+When you wear two rings, highlight another ring and press **RT** to compare it with the other hand. Check the name under the grid. The fitting room uses that same hand. When you equip the new ring, choose which of the old rings to take off.
+
+In the satchel, highlight a find and press **R3** to try it on. Toggle between the new piece and the worn one to compare them. Turn the model or watch your hero cast, then press B to leave the preview. Trying something on leaves your gear and inventory unchanged.
+
+Highlight an equipped slot and press **Y** to favour that type of loot. Press Y there again to clear the preference. At Bram's forge, use Y on Make for the material chart. Use the D-pad to browse, Y to turn the page and LB or RB to find the next affordable stack. A chooses the ingredient. B cancels. Hold X back on Make to spend it.
 
 ## The Mooring
 
@@ -59,13 +175,23 @@ The Mooring is the harbor above the delve, and nothing hurts you there. Continue
 
 Your other heroes sit by the fire. From level 30 on you can learn three skills of another class from them.
 
-The harbor grows with you. Bring parts of regions and foes to build a garden, a kennel, a dock and a museum; each has three steps, and all heroes share them. People you help below come here, ask for a bed and do something for you in return. A cabin of your own comes with the first boss you fell. A boat takes you to the practice raft, where you can try any build without winning or losing anything.
+The harbor grows with you. Bring parts from each region and its foes to build a garden, a kennel, a dock and a museum. Each has three stages that all your heroes share. People you help below come here, ask for a bed and do something for you in return. A cabin of your own comes with the first boss you fell. A boat takes you to the practice raft, where you can try any build without winning or losing anything.
+
+**On the practice raft**, use the desk to train on a copy of your hero. Take build A for a spin, then switch to B or C. An empty letter copies the build you’re wearing. Borrow levels in steps of 40, 80, 120 and 150. Skills, points and equipment return to their original state when you leave.
+
+- Choose a floor from 1 to 360. On that row, **LB / RB** moves ten floors and **X** jumps to the next multiple of 60, then back to 1.
+- Attack for at least five seconds. Let three seconds pass without a hit to finish. Repeat with your other build. Keep the floor, crowd size, condition and swinging arm the same for a fair comparison.
+- Highlight any of the last six runs to see the leading skills and their share of total damage. Hold **Y** to clear the board. Your current build stays equipped.
 
 ## Going down
 
+The route spans **72 regions of five floors**. The next circuit starts on floor 361. There are 96 bosses, so one circuit does not show every fight. Use the map to track progress. On the chart, press **LB** for the atlas. Press **Y** to see the second page of regions and **X** to inspect local threats, loot and devices. Press **RB** to find the next region whose boss seal you still need.
+
 - Find the hatch on each floor to go deeper. Every floor is new, harder and, bit by bit, larger.
+- **Twin Stars** rewards an arena victory without drinking a tonic or brew in the fight. Up to two compatible pieces in the boss’s drops receive the local sign. Check the cards before salvaging anything. Trying to drink at full health does not spoil the challenge if no drink is used.
 - Every fifth floor is a boss, and the region changes after it. When a boss has lost a third of its health, and again at two thirds, its hall changes.
 - Crates open with A and break when struck. So do urns, jars and crystals. Cracks with light behind them hide a room: strike the wall.
+- From floor 3, look for the double glint of a **tide-sealed crate** on ordinary floors. Open it with **A** to raise your ward to 15% of maximum health, or smash it to affect up to six nearby non-boss enemies. The prompt tells you if they will be chilled, rooted, weakened or exposed. Either choice leaves the ordinary loot intact. A crate only releases its seal once.
 - Many rooms have something to use: levers, valves, lifts, barrels of oil. Try them when foes stand close by.
 - Things on the floor that hiss, spark or glow hurt you, and they hurt foes too. In the Ink Archive stains reach for you. In the Frosted Pumps get out of the ring before the icicle lands.
 - The line under the floor's name is a side goal with its own reward.
@@ -92,10 +218,13 @@ At Bram's you make a piece of your own: choose the kind, the metal and a core. A
 
 ## Lenses
 
-Lenses change a skill: more shots, a wider ring, fire instead of water. Foes drop them, and Pell grinds them for filings.
+There are 21 kinds of lens. Some add shots or widen a ring. Ten turn a damaging skill into the element of your choice. Foes drop lenses, and Pell at the Mooring grinds them for filings. Hold **A** on a lens to buy it, then press **Y** to start fitting it.
+
+Try Sandstorm on a Wizard. Fit Earth to Lamp Dart and Wind to Glass Lance. Land **RT** and **X** on the same target to weaken it for 3.7 seconds. Each elemental lens also adds 6% damage at quality 1, up to 22% at quality 5.
 
 - Each skill has one place for a lens, and a second one from rank 8.
 - Setting a lens and taking it out again is free. A skill never takes two of the same kind.
+- With two elemental lenses on one skill, the second one sets the element. Both damage bonuses count. To make a reaction, use two different skills.
 - Two loose lenses of the same kind and quality join into one of the next quality. Quality 5 is the best.
 
 ## Item colors
@@ -116,7 +245,7 @@ On floor 1 about seven finds in ten are Plain. On floor 50 it is about one in se
 
 ## Matched items
 
-Items with deep teal names belong to sets of four and turn up from floor 10. Two pieces of a set give a bonus, all four give a power of their own. The card of an item tells you both and how many you wear.
+Matched items have blue names. They belong to sets of four or six pieces and start dropping on floor 10. Check the item card for the two-piece bonus, the requirements for the full set and how many pieces you wear.
 
 ## Tides, omens and contracts
 
@@ -126,14 +255,26 @@ Items with deep teal names belong to sets of four and turn up from floor 10. Two
 
 ## The daily dive and the field book
 
+- Press **Menu** then **LB** to inspect your locked target or the nearest active enemy you have already met. If the area is quiet, you see the current region. On a keyboard press **Esc** then **Q**.
+- A foe's page compares Edge, Point and Weight with its armor. Look for the **Equipped** row. The other rows show weapons you can wear from your satchel. These percentages apply only to basic attacks. Check a weapon's full stats before you swap.
+- A region's page shows secrets, floors cleared and your next Atlas reward. Both kinds of page show the crafting material and how many you hold. Press **Y** to switch between details and the journal. Unseen pages stay hidden.
+- In the Field Book press **LT** or **G** to filter the current tab. Try **Encountered** or **Bosses** for foes, **Missing a seal** for regions and **For your class** for goals. Each tab remembers its filter while the book is open. Empty groups are skipped.
+
 - From level 10 on there is one dive a day that is the same for every hero of your harbor. You dive as a lent copy of yourself, so it can cost you nothing. The first dive of a day brings a box, however it went.
+- Each different reaction in the dive scores 40 points, up to 1,000. The Bad Chemistry twist doubles the bonus damage of reactions. Dive results stay separate from your hero’s discoveries.
 - The field book in the pause menu fills with the foes, regions, places and animals you have met, and with goals. Full pages give dyes for your cloth, frames for your name and trophies for the deck.
 
 ## Your heroes are saved
 
-- Your hero is saved as you go, and so is the floor you are on. Leave when you like: choose Heroes on the title screen, then Go on where you left it. Going to the Mooring from the title screen gives that floor up, and the game says so first.
+Each hero has separate equipment, skills and progress. The shared chest, harbour and Museum belong to your whole roster.
+
+**Moving from 1.0.** Close both games and keep a separate backup of your Saved folder. On its first launch with an older roster, 2.0 tries to copy the original hero, stash, harbor and options files to `%LOCALAPPDATA%\Gloamdelve\Saved\Before_2_0\SaveGames`. Look for **SNAPSHOT.txt** beside that folder to confirm the copy finished. This copy stays separate from rotating saves. Both versions use the same live folder. Keep playing upgraded heroes in 2.0.
+
+To free a slot, highlight its hero, press Right and move up from To the Mooring to **Hold to delete**. Hold A for about one second. Check the name, choose Delete and press A again. The confirmation starts on Keep this hero. Press B to cancel. Lost heroes requires a free slot to restore an older copy.
+
+- Your hero is saved as you go, and so is the floor you are on. Leave when you like: choose Hero slots on the title screen, then Go on where you left it. Going to the Mooring from the title screen gives that floor up, and the game says so first.
 - If the last save is damaged, the one before it is loaded by itself, and the game tells you.
-- Older copies of each hero are kept too, up to twelve: one whenever you choose the hero, after every boss and at every fifth level. To bring one back, choose Heroes on the title screen, stand on the hero and press Y. What you have now is kept as a copy first, so you can change your mind. Tobit's chest stays as it is.
+- Older copies of each hero are kept too, up to twelve: one whenever you choose the hero, after every boss and at every fifth level. To bring one back, choose Hero slots on the title screen, stand on the hero and press Y. What you have now is kept as a copy first, so you can change your mind. Tobit's chest stays as it is.
 - A hero you deleted, or one whose save is broken, is found on the same screen under Lost heroes (X).
 - When a save cannot be written, for instance because the disk is full, the game says so and goes on trying. Make room before you quit.
 - Everything is kept in `%LOCALAPPDATA%\Gloamdelve\Saved`. Type that into the address line of a folder window. Copy the folder to another computer to take your heroes along. Deleting or replacing the game leaves it alone.
@@ -141,7 +282,7 @@ Items with deep teal names belong to sets of four and turn up from floor 10. Two
 
 ## If something is wrong
 
-- **It runs slowly.** Under Options, set Picture quality to Small. The game needs about 2.5 GB of free graphics memory, and also free working memory. Close browsers and other programs that use the graphics card, such as a local AI model.
+- **It runs slowly.** Under Options, set Picture quality to Small. Close browsers and other programs that use the graphics card, such as a local AI model.
 - **It does not come as far as the title screen.** Bring the driver of your graphics card up to date. Then make a shortcut to `Gloamdelve.exe`, and write ` -GloamQuality=small -windowed` behind the target.
 - **Windows says a file named VCRUNTIME or MSVCP is missing.** Run `Engine\Extras\Redist\en-us\vc_redist.x64.exe` in the game's folder once.
 - **It stopped by itself.** Start it again: your hero is as last saved. `LastRun_cut.txt` beside the saves says when it happened and on what computer, for whoever wants to help you.

@@ -9,7 +9,7 @@ public class GloamdelveTarget : TargetRules
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
 		ExtraModuleNames.Add("Gloamdelve");
 		// What the properties of the program show. The title page reads ProjectVersion in DefaultGame.ini: keep both the same.
-		BuildVersion = "1.0";
+		BuildVersion = "2.0";
 		WindowsPlatform.bSetResourceVersions = true;
 	}
 }

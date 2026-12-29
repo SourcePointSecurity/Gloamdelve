@@ -74,6 +74,9 @@ struct FGloamJobRun
 	UPROPERTY() int32 Level = 1;            // the hero's deepest floor when they went
 	UPROPERTY() FName End;                  // Good, More or Trouble: rolled when they went, told when they are back
 	UPROPERTY() bool bTroubleMet = false;   // the hero has settled it, so that the other half can be had
+	// One-based biome IDs chosen from the hero's seals at departure. Zero keeps jobs from older saves on their original rolls.
+	UPROPERTY() uint8 RegionalCargo = 0;
+	UPROPERTY() uint8 BiscuitCargo = 0;
 };
 
 USTRUCT()

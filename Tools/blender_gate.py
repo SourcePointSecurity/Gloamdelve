@@ -33,7 +33,14 @@ def main():
         else: sys.exit(__doc__)
         args = args[2:]
     end, place = time.time() + 3600, None
+    # Optional courtesy hold for the long icon queue. Other art (including
+    # animation repairs) can take both places until the named file goes away.
+    staging = os.path.join(os.path.dirname(__file__), "..", "Saved", "pause_vigil_icons")
+    low = any(os.path.basename(item) == "vigil_symbols_hd.py" for item in args)
     while True:
+        if low and os.path.isfile(staging) and time.time()-os.stat(staging).st_mtime < 1500:
+            time.sleep(3)
+            continue
         place = place or take_place()
         if place and free_gb() >= need: break
         if time.time() > end: print(f"no place or less than {need} GB free for an hour"); return 90

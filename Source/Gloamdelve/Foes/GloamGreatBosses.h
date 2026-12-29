@@ -103,6 +103,7 @@ protected:
 
 private:
 	void PlanCharge();
+	void SyncChargeWarnings();
 	void PearlLanded(const FVector& At);
 	void Hide();
 	void ComeOut(bool bBeaten);
@@ -110,6 +111,7 @@ private:
 
 	TArray<FVector> Track;                  // corners of the charge, the first where it starts
 	int32 TrackAt = 1;
+	TArray<int32> ChargeWarnings;            // one handle per leg, starting with the launch
 	float ChargeRest = 0.f;
 	float Rolled = 0.f;                     // degrees the shell has turned
 	float Tuck = 0.f;                       // 0 out, 1 drawn into the shell

@@ -81,7 +81,7 @@ namespace GloamCompanionRulesLocal
 			R.Health = 0.70f; R.Blow = 0.30f; R.Every = 1.1f; R.Reach = 700.f;
 			R.Element = EGloamElement::Ember;
 			R.Skills[0] = { LOCTEXT("BorrowedLight", "Borrowed Light"), LOCTEXT("BorrowedLightBlurb", "Mends 6% of your health when you are under half."), 18.f };
-			R.Skills[1] = { LOCTEXT("Unlinking", "Unlinking"), LOCTEXT("UnlinkingBlurb", "Ends the wick of a priest, the song of a tender or the call of a cantor."), 15.f };
+			R.Skills[1] = { LOCTEXT("Unlinking", "Unlinking"), LOCTEXT("UnlinkingBlurb", "Breaks priest links and interrupts songs, healing and speed boosts."), 15.f };
 			R.Skills[2] = { LOCTEXT("GoodNight", "Good Night"), LOCTEXT("GoodNightBlurb", "Puts the light out for every foe close by. For 2 seconds they strike at nothing."), 30.f };
 			R.Likes[0] = { EWhat::Shrine, 2.f, LOCTEXT("LikeShrine", "shrines") };
 			R.Likes[1] = { EWhat::ErrandEnded, 4.f, LOCTEXT("LikeErrand", "errands brought to their end") };
@@ -268,7 +268,8 @@ namespace GloamCompanionRulesLocal
 		const FGloamCompanionRow& R = GloamCompanions::Row(Who);
 		const int32 Level = FMath::Max(Hero.Level, 1);
 		const float HeroLife = FMath::Max(GloamRules::Class(Hero.HeroClass).BaseHealth + GloamRules::Class(Hero.HeroClass).HealthPerLevel * Level, 1.f);
-		const EGloamStat Own[] = { EGloamStat::ForcePower, EGloamStat::EmberPower, EGloamStat::BrinePower, EGloamStat::VoltPower };
+		const EGloamStat Own[] = { EGloamStat::ForcePower, EGloamStat::EmberPower, EGloamStat::BrinePower, EGloamStat::VoltPower,
+		EGloamStat::FrostPower, EGloamStat::VenomPower, EGloamStat::ShadePower, EGloamStat::RadiancePower, EGloamStat::EarthPower, EGloamStat::WindPower };
 		for (const FGloamItem* Item : Worn)
 		{
 			const FGloamItemBase* Base = Item && Item->IsValid() ? GloamRules::FindBase(Item->Base) : nullptr;

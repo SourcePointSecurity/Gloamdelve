@@ -279,9 +279,19 @@ if (Live > 0.001)
     float2 Slip = float2(0.043, -0.031) * Now;
     float One = Texture2DSampleLevel(Macro, MacroSampler, P / 430.0 + Slip, 4.5).r;
     float Two = Texture2DSampleLevel(Macro, MacroSampler, P / 510.0 - Slip.yx + 0.31, 4.5).g;
-    float Vein = pow(saturate(1 - abs(One + Two - 1)), 26) + 0.6 * pow(saturate(1 - abs(One - Two)), 34);
-    float Veil = pow(saturate(1 - abs(One + Two - 1)), 5);
-    Light += float3(0.60, 0.62, 1.0) * (Vein * 1.5 + Veil * 0.10 + 0.02) * smoothstep(0.0, 0.5, Live);
+    // Separate the forked discharge from white ice and foam. A slow pulse travels along
+    // the veins. The wide, low-energy halo stays visible between pulses and at the rim.
+    float Thread = saturate(1 - abs(One + Two - 1));
+    float Fork = saturate(1 - abs(One - Two));
+    float Vein = max(pow(Thread, 32), 0.62 * pow(Fork, 40));
+    float Halo = max(pow(Thread, 7), 0.54 * pow(Fork, 10));
+    float Wave = 0.5 + 0.5 * sin(0.037 * P.x - 0.024 * P.y + (One + Two) * 5.0 - Now * 3.3);
+    float Charge = smoothstep(0.0, 0.52, Live);
+    Light = lerp(Light, Light * float3(0.51, 0.28, 0.68), Charge);
+    Light += Charge * (float3(0.16, 0.018, 0.48) * (Halo + 0.08)
+                    + float3(0.35, 0.125, 1.0) * Vein * (0.54 + 0.38 * Wave)
+                    + float3(0.28, 0.50, 0.91) * pow(Vein, 4) * Wave);
+    Body = lerp(Body, float3(0.07, 0.025, 0.17), 0.3 * Charge);
 }
 return Body;
 """
@@ -393,12 +403,15 @@ def build(name, fill, uses=(), **settings):
 def main():
     lit, unlit = (pick(unreal.MaterialShadingModel, k) for k in ("MSM_DefaultLit", "MSM_Unlit"))
     clear, solid = (pick(unreal.BlendMode, k) for k in ("BLEND_Translucent", "BLEND_Opaque"))
-    build("M_GloamWaterStep", fill_step, BlendMode=solid, ShadingModel=unlit, bAllowNegativeEmissiveColor=True)
+    live_only = os.environ.get("GLOAM_LIVE_WATER_ONLY") == "1"
+    if not live_only:
+        build("M_GloamWaterStep", fill_step, BlendMode=solid, ShadingModel=unlit, bAllowNegativeEmissiveColor=True)
     build("M_GloamLiveWater", fill_water, ("MATUSAGE_InstancedStaticMeshes",), BlendMode=clear, ShadingModel=lit, TwoSided=False,
           bTangentSpaceNormal=False, bScreenSpaceReflections=True, bUseTranslucencyVertexFog=False,
           TranslucencyLightingMode=pick(unreal.TranslucencyLightingMode, "TLM_SurfacePerPixelLighting"),
           TranslucencyPass=pick(unreal.MaterialTranslucencyPass, "MTP_BeforeDOF"))      # everything that warns is drawn later, over it
-    build("M_GloamDamp", fill_damp, MaterialDomain=pick(unreal.MaterialDomain, "MD_DeferredDecal"), BlendMode=clear, ShadingModel=lit)
+    if not live_only:
+        build("M_GloamDamp", fill_damp, MaterialDomain=pick(unreal.MaterialDomain, "MD_DeferredDecal"), BlendMode=clear, ShadingModel=lit)
     say("water materials are ready")
 
 

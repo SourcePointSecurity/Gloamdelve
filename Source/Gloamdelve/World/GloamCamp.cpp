@@ -397,7 +397,7 @@ TArray<FText> AGloamCamp::Ahead() const
 		if (Event != EGloamEvent::None) { Words.Add(GloamRules::EventName(Event)); }
 		for (const EGloamOmen Omen : GloamForecast::OmensOf(Seed, Ask)) { Words.Add(GloamRules::OmenName(Omen)); }
 		const EGloamFoeKind Leader = GloamForecast::LeaderOf(Seed, Next, Ask.Biome);
-		if (Leader < EGloamFoeKind::Count) { Words.Add(FText::Format(LOCTEXT("Mostly", "mostly {0}"), GloamRules::Foe(Leader).Name)); }
+		if (Leader < EGloamFoeKind::Count) { Words.Add(FText::Format(LOCTEXT("Tracks", "signs of {0}"), GloamRules::Foe(Leader).Name)); }
 		Out.Add(FText::Format(LOCTEXT("Behind", "{0}: {1}"), Where, Words.Num() > 0 ? FText::Join(LOCTEXT("Comma", ", "), Words) : LOCTEXT("Quiet", "nothing stirs")));
 	};
 	bool bPlates = false;

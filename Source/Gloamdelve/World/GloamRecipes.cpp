@@ -1,4 +1,5 @@
 #include "GloamRecipes.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamFlowGrid.h"
 #include "GloamSetPieces.h"
@@ -13,7 +14,7 @@ namespace GloamRecipesLocal
 {
 	using namespace GloamTag;
 
-	constexpr uint32 AtHalls = 1, AtKelp = 2, AtBoiler = 4, AtReef = 8, AtStar = 16, AtInk = 32, AtFrost = 64, AtTown = 128, AtMaw = 256, Everywhere = 0xFFFFFFFFu;
+	constexpr FGloamBiomeMask AtHalls = 1, AtKelp = 2, AtBoiler = 4, AtReef = 8, AtStar = 16, AtInk = 32, AtFrost = 64, AtTown = 128, AtMaw = 256, Everywhere = FGloamBiomeMask::Full();
 	constexpr EGloamRoomPart Mid = EGloamRoomPart::Middle, Edg = EGloamRoomPart::Edge, Gro = EGloamRoomPart::Ground, Sta = EGloamRoomPart::State, Who = EGloamRoomPart::Meet;
 
 	// Id, place, share, tags, loud, least cells, takes the middle, regions, from floor, least side, machine, way, chasm.
@@ -239,7 +240,7 @@ namespace GloamRecipesLocal
 		{ Edg, Light,          Who, Mark,   TEXT("nobody hides beside candles") },
 	};
 
-	uint32 BitOf(EGloamBiome Biome) { return Biome == EGloamBiome::Count ? Everywhere : 1u << static_cast<uint32>(Biome); }
+	FGloamBiomeMask BitOf(EGloamBiome Biome) { return Biome == EGloamBiome::Count ? Everywhere : GloamAtlas::Mask(Biome); }
 
 	// The middle cell and the eight around it.
 	bool HasRoomAround(const FGloamLayout& Layout, const FIntPoint& C)

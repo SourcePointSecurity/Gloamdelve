@@ -1,0 +1,40 @@
+# Create a test-only character from the end of the middle roster. Use an empty -UserDir.
+wait 8
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_RightShoulder
+wait 0.45
+tap Gamepad_RightShoulder
+wait 0.65
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+wait 0.65
+shot legacy_roster
+tap Gamepad_FaceButton_Bottom
+wait 0.7
+tap Gamepad_FaceButton_Bottom
+ready 160
+wait 3
+Gloam.God
+Gloam.Mana
+Gloam.Level 210
+wait 0.7
+Gloam.Learn 40 2
+Gloam.Sheet
+wait 1.2
+report
+shot legacy_play
+tap Gamepad_Special_Right
+wait 0.7
+tap Gamepad_DPad_Up
+wait 0.45
+shot legacy_exit
+tap Gamepad_FaceButton_Bottom
+wait 1
+tap Gamepad_FaceButton_Bottom
+wait 5
+report
+shot legacy_saved

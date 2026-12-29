@@ -14,6 +14,7 @@
 #include "GloamUi.h"
 #include "GloamWizard.h"
 #include "Foes/GloamBossBody.h"
+#include "Foes/GloamGatekeepers.h"
 #include "Rules/GloamBelow.h"
 #include "Rules/GloamConditions.h"
 #include "Rules/GloamDice.h"
@@ -279,6 +280,188 @@ namespace GloamArenasLocal
 	const FVector Pipes(90.0, 360.0, 340.0);
 	const FVector Gears(60.0, 340.0, 320.0);
 	const FVector Mirror(40.0, 180.0, 280.0);
+
+	// Each side has three four-hundred centimetre bays. Read a group of three bits
+	// as left, middle, right. Groups are north, south, then behind the hatch.
+	// The fighting floor stays clear and every bay is three cells wide and deep.
+	struct FKeeperHall
+	{
+		uint16 Bays[3];
+		const TCHAR* PillarMesh;
+		FVector Size;
+	};
+
+	const FKeeperHall KeeperHalls[] = {
+		{ { 0b010'010'010, 0b000'111'000, 0b010'111'010 }, TEXT("SM_Boiler_Pillar"), Pillar }, // KilnCaptain
+		{ { 0b101'101'101, 0b111'101'010, 0b011'101'111 }, TEXT("SM_GrowthTall"), Growth }, // OrchardWidow
+		{ { 0b000'000'111, 0b101'000'101, 0b011'000'111 }, TEXT("SM_Frost_Light"), FVector(60., 60., 220.) }, // FerrymanOfRime
+		{ { 0b101'010'111, 0b010'010'101, 0b100'111'100 }, TEXT("SM_Town_Light"), FVector(60., 60., 220.) }, // MoonBroker
+		{ { 0b010'111'111, 0b111'010'111, 0b010'010'111 }, TEXT("SM_Reef_Pillar"), Pillar }, // OssuarySaint
+		{ { 0b101'010'101, 0b011'100'011, 0b110'001'110 }, TEXT("SM_Boiler_Light"), FVector(60., 60., 220.) }, // WireMother
+		{ { 0b000'111'111, 0b111'101'111, 0b111'010'010 }, TEXT("SM_Ink_Light"), FVector(60., 60., 220.) }, // PageTurner
+		{ { 0b101'101'111, 0b111'100'101, 0b101'111'101 }, TEXT("SM_VigilLamp"), FVector(90., 90., 200.) }, // CombRegent
+		{ { 0b010'001'010, 0b010'011'010, 0b100'000'101 }, TEXT("SM_Star_Pillar"), Pillar }, // ChainStar
+		{ { 0b011'111'011, 0b100'110'110, 0b110'001'001 }, TEXT("SM_Kelp_Pillar"), Pillar }, // MireBeacon
+		{ { 0b111'101'101, 0b001'010'100, 0b111'111'010 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // RibKing
+		{ { 0b101'010'010, 0b010'101'111, 0b010'101'010 }, TEXT("SM_OrganPipes"), Pipes }, // WellSinger
+		{ { 0b010'001'101, 0b101'100'001, 0b100'001'110 }, TEXT("SM_Frost_Pillar"), Pillar }, // ShardHeron
+		{ { 0b100'111'101, 0b111'111'000, 0b111'000'011 }, TEXT("SM_Boiler_Pillar"), Pillar }, // TarAdmiral
+		{ { 0b010'110'010, 0b001'100'001, 0b011'110'011 }, TEXT("SM_Star_Light"), FVector(60., 60., 220.) }, // EclipseTwin
+		{ { 0b111'111'001, 0b110'111'111, 0b111'110'100 }, TEXT("SM_Reef_Pillar"), Pillar }, // LastAurora
+		{ { 0b111'010'100, 0b110'000'101, 0b101'100'100 }, TEXT("SM_Ink_Light"), FVector(60., 60., 220.) }, // SableMaw
+		{ { 0b111'000'111, 0b011'001'110, 0b000'010'011 }, TEXT("SM_Reef_Pillar"), Pillar }, // FacetWarden
+		{ { 0b111'011'001, 0b110'011'110, 0b001'011'101 }, TEXT("SM_Star_Light"), FVector(60., 60., 220.) }, // GaleRook
+		{ { 0b111'001'111, 0b001'100'101, 0b100'111'011 }, TEXT("SM_GrowthTall"), Growth }, // RootGovernor
+		{ { 0b100'111'110, 0b010'101'101, 0b011'000'001 }, TEXT("SM_Frost_Pillar"), Pillar }, // CenserBear
+		{ { 0b100'010'011, 0b101'111'001, 0b100'011'011 }, TEXT("SM_Reef_Pillar"), Pillar }, // TideEmpress
+		{ { 0b101'110'100, 0b000'111'101, 0b100'101'011 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // BellDiver
+		{ { 0b000'110'111, 0b011'010'111, 0b101'010'001 }, TEXT("SM_GrowthTall"), Growth }, // TangleHart
+		{ { 0b011'011'010, 0b101'000'111, 0b000'110'100 }, TEXT("SM_Boiler_Pillar"), Pillar }, // PistonDrake
+		{ { 0b101'101'001, 0b101'010'011, 0b001'010'101 }, TEXT("SM_Reef_Pillar"), Pillar }, // GlassScorpion
+		{ { 0b100'010'001, 0b100'100'100, 0b001'111'001 }, TEXT("SM_Star_Pillar"), Pillar }, // MoonHarvester
+		{ { 0b110'110'010, 0b101'100'000, 0b011'110'010 }, TEXT("SM_Ink_Light"), FVector(60., 60., 220.) }, // BlackQuill
+		{ { 0b001'101'101, 0b101'000'011, 0b111'010'101 }, TEXT("SM_Frost_Light"), FVector(60., 60., 220.) }, // WhiteCrucible
+		{ { 0b001'000'101, 0b101'001'111, 0b100'110'000 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // SaltMatron
+		{ { 0b110'010'010, 0b010'010'110, 0b101'101'110 }, TEXT("SM_GrowthTall"), Growth }, // OrchidHydra
+		{ { 0b100'010'010, 0b101'100'011, 0b010'111'001 }, TEXT("SM_Reef_Pillar"), Pillar }, // SapphireJudge
+		{ { 0b011'111'000, 0b111'010'001, 0b000'101'010 }, TEXT("SM_OrganPipes"), Pipes }, // BronzeAbbot
+		{ { 0b111'100'001, 0b110'010'111, 0b000'001'110 }, TEXT("SM_Boiler_Light"), FVector(60., 60., 220.) }, // FlourTitan
+		{ { 0b100'001'011, 0b111'001'110, 0b110'110'011 }, TEXT("SM_Town_Light"), FVector(60., 60., 220.) }, // NightPorter
+		{ { 0b010'100'110, 0b011'100'100, 0b101'110'011 }, TEXT("SM_Boiler_Pillar"), Pillar }, // SpoolHound
+		{ { 0b110'011'000, 0b001'010'011, 0b000'011'011 }, TEXT("SM_VigilLamp"), FVector(90., 90., 200.) }, // RoyalDrone
+		{ { 0b100'010'101, 0b011'010'110, 0b011'001'000 }, TEXT("SM_Kelp_Pillar"), Pillar }, // FenOracle
+		{ { 0b010'100'101, 0b011'101'110, 0b111'101'000 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // IvoryCarver
+		{ { 0b111'100'011, 0b001'111'101, 0b011'010'000 }, TEXT("SM_Star_Pillar"), Pillar }, // KeeperOfDawn
+		{ { 0b000'010'101, 0b110'100'010, 0b010'100'011 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // BaleenMonarch
+		{ { 0b001'111'010, 0b110'101'001, 0b100'101'000 }, TEXT("SM_GrowthTall"), Growth }, // VerdigrisLord
+		{ { 0b010'011'101, 0b101'110'000, 0b000'100'110 }, TEXT("SM_Ink_Light"), FVector(60., 60., 220.) }, // SkiffOfMirrors
+		{ { 0b110'001'111, 0b110'101'100, 0b100'011'100 }, TEXT("SM_Boiler_Pillar"), Pillar }, // PottersBull
+		{ { 0b001'000'111, 0b101'011'110, 0b001'011'001 }, TEXT("SM_Kelp_Pillar"), Pillar }, // ScarletSleeper
+		{ { 0b110'011'001, 0b101'100'110, 0b111'001'010 }, TEXT("SM_Star_Pillar"), Pillar }, // NorthDuelist
+		{ { 0b011'111'010, 0b010'011'111, 0b100'101'101 }, TEXT("SM_OrganPipes"), Pipes }, // DustCantor
+		{ { 0b100'100'010, 0b010'110'000, 0b011'100'111 }, TEXT("SM_VigilLamp"), FVector(90., 90., 200.) }, // MotherTallow
+		{ { 0b110'110'101, 0b111'101'110, 0b001'001'101 }, TEXT("SM_Town_Light"), FVector(60., 60., 220.) }, // HookMarshal
+		{ { 0b011'010'011, 0b011'000'011, 0b101'010'000 }, TEXT("SM_Boiler_Light"), FVector(60., 60., 220.) }, // DynamoRay
+		{ { 0b001'000'011, 0b110'000'110, 0b110'101'000 }, TEXT("SM_GrowthTall"), Growth }, // ReedBaron
+		{ { 0b110'101'010, 0b011'000'101, 0b101'000'001 }, TEXT("SM_Star_Light"), FVector(60., 60., 220.) }, // NoonJackal
+		{ { 0b000'011'010, 0b101'011'011, 0b101'111'110 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // FoamSculptor
+		{ { 0b111'110'000, 0b001'010'010, 0b110'010'000 }, TEXT("SM_Town_Light"), FVector(60., 60., 220.) }, // BasaltAlbatross
+		{ { 0b010'110'111, 0b110'100'001, 0b110'000'010 }, TEXT("SM_Boiler_Pillar"), Pillar }, // SulfurWyrm
+		{ { 0b110'010'001, 0b111'000'001, 0b010'111'011 }, TEXT("SM_Kelp_Pillar"), Pillar }, // ScrewPine
+		{ { 0b101'010'110, 0b110'110'001, 0b011'001'100 }, TEXT("SM_Reef_Pillar"), Pillar }, // RubyBehemoth
+		{ { 0b110'100'100, 0b011'001'101, 0b101'111'100 }, TEXT("SM_Ink_Light"), FVector(60., 60., 220.) }, // FoldedAdmiral
+		{ { 0b101'001'000, 0b010'000'111, 0b110'101'011 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // JarBearer
+		{ { 0b101'011'101, 0b001'011'110, 0b111'100'110 }, TEXT("SM_Boiler_Light"), FVector(60., 60., 220.) }, // ReefSmith
+		{ { 0b100'110'010, 0b100'100'111, 0b011'111'110 }, TEXT("SM_Reef_Pillar"), Pillar }, // IronHarpoon
+		{ { 0b101'110'101, 0b111'001'001, 0b110'111'001 }, TEXT("SM_Town_Light"), FVector(60., 60., 220.) }, // LaceWeaver
+		{ { 0b111'010'110, 0b110'100'000, 0b100'111'111 }, TEXT("SM_GrowthTall"), Growth }, // SpineColossus
+		{ { 0b010'011'011, 0b011'010'001, 0b000'010'110 }, TEXT("SM_Star_Light"), FVector(60., 60., 220.) }, // FossilQueen
+		{ { 0b010'001'001, 0b111'011'010, 0b000'110'110 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // FossilRam
+		{ { 0b000'011'001, 0b101'001'101, 0b010'010'011 }, TEXT("SM_Star_Pillar"), Pillar }, // UmbraOracle
+		{ { 0b111'101'100, 0b111'100'010, 0b001'111'111 }, TEXT("SM_Boiler_Pillar"), Pillar }, // CinderIsle
+		{ { 0b110'011'011, 0b100'011'001, 0b100'100'011 }, TEXT("SM_Ink_Light"), FVector(60., 60., 220.) }, // IndigoSpinner
+		{ { 0b100'110'011, 0b100'000'111, 0b011'101'010 }, TEXT("SM_Kelp_Pillar"), Pillar }, // BladeHeron
+		{ { 0b110'011'010, 0b010'101'100, 0b101'111'010 }, TEXT("SM_Frost_Pillar"), Pillar }, // FloeBreaker
+		{ { 0b101'111'000, 0b110'111'010, 0b100'100'110 }, TEXT("SM_OrganPipes"), Pipes }, // SpiralSinger
+		{ { 0b110'000'111, 0b100'100'101, 0b010'001'111 }, TEXT("SM_Reef_Pillar"), Pillar }, // SawtoothKing
+		{ { 0b110'101'111, 0b101'100'010, 0b110'010'100 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // CageMother
+		{ { 0b011'101'011, 0b000'110'001, 0b011'001'001 }, TEXT("SM_Star_Pillar"), Pillar }, // LightningStag
+		{ { 0b111'110'011, 0b100'011'000, 0b110'100'110 }, TEXT("SM_Star_Light"), FVector(60., 60., 220.) }, // EmeraldMeteor
+		{ { 0b000'101'011, 0b101'011'000, 0b010'110'011 }, TEXT("SM_Ink_Light"), FVector(60., 60., 220.) }, // WorldChain
+		{ { 0b011'111'100, 0b001'010'111, 0b000'111'100 }, TEXT("SM_Boiler_Light"), FVector(60., 60., 220.) }, // SootHound
+		{ { 0b001'110'110, 0b100'001'111, 0b010'100'111 }, TEXT("SM_GrowthTall"), Growth }, // ThornBride
+		{ { 0b010'100'001, 0b100'110'111, 0b011'000'010 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // OssifiedWhaler
+		{ { 0b000'100'111, 0b011'010'010, 0b001'011'011 }, TEXT("SM_Star_Pillar"), Pillar }, // WardenOfGlass
+		{ { 0b011'100'000, 0b010'100'010, 0b100'111'001 }, TEXT("SM_Town_Light"), FVector(60., 60., 220.) }, // Sailmaker
+		{ { 0b100'101'001, 0b001'110'001, 0b110'111'110 }, TEXT("SM_Frost_Pillar"), Pillar }, // DrownedHeir
+		{ { 0b001'111'000, 0b010'011'001, 0b011'101'101 }, TEXT("SM_Frost_Light"), FVector(60., 60., 220.) }, // BoneNavigator
+		{ { 0b001'111'110, 0b101'011'001, 0b111'101'001 }, TEXT("SM_Boiler_Light"), FVector(60., 60., 220.) }, // WestViper
+		{ { 0b100'000'110, 0b010'011'000, 0b010'110'110 }, TEXT("SM_Frost_Pillar"), Pillar }, // WhiteNarwhal
+		{ { 0b001'100'010, 0b011'111'101, 0b011'011'011 }, TEXT("SM_Star_Light"), FVector(60., 60., 220.) }, // StarCradle
+		{ { 0b011'001'011, 0b110'101'110, 0b010'010'100 }, TEXT("SM_Halls_Statue"), FVector(120., 120., 300.) }, // PetalRonin
+		{ { 0b101'110'001, 0b001'111'011, 0b110'011'111 }, TEXT("SM_VigilLamp"), FVector(90., 90., 200.) }, // SunBelow
+	};
+	static_assert(UE_ARRAY_COUNT(KeeperHalls) == GloamGatekeepers::Count);
+
+	bool KeeperBay(const FKeeperHall& Room, int32 Hall, int32 X, int32 Y, int32 Reach)
+	{
+		if (FMath::Abs(X) < Reach && FMath::Abs(Y) < Reach) { return true; }
+		const int32 Bits = Room.Bays[FMath::Clamp(Hall, 0, 2)];
+		const int32 Along = X <= -Reach ? Y : X;
+		const int32 Shift = X <= -Reach ? 0 : (Y >= Reach ? 6 : 3);
+		if (X >= Reach || FMath::Abs(Along) >= Reach) { return false; }
+		if (FMath::Abs(Along) <= 1) { return (Bits & (2 << Shift)) != 0; }
+		return FMath::Abs(Along) >= Reach - 3 && (Bits & ((Along < 0 ? 4 : 1) << Shift)) != 0;
+	}
+
+	void DressKeeper(FHall& H, const GloamGatekeepers::FEntry& Gate, int32 Hall)
+	{
+		const FKeeperHall& Room = KeeperHalls[GloamGatekeepers::Index(Gate.Kind)];
+		const float Turn = (GloamGatekeepers::Index(Gate.Kind) % 4 - 1.5f) * 7.f;
+		// A lever in the second hall can drop a chandelier into the fight.
+		if (Hall == 1)
+		{
+			const int32 Group = H.Out.Groups++;
+			if (H.Handle(EGloamWork::Lever, Lever, 42.f + Turn, Group)) { H.Hang({ 54.f + Turn, 234.f + Turn }, 0.54, Group); }
+		}
+		switch (Gate.Element)
+		{
+		case EGloamElement::Ember:
+			H.Works(EGloamWork::OilBarrel, Oil, { 58.f + Turn, 228.f + Turn });
+			H.Works(EGloamWork::RollBarrel, Roll, { 124.f, 311.f });
+			break;
+		case EGloamElement::Brine:
+			H.Works(EGloamWork::IceBlock, Ice, { 55.f, 132.f, 228.f, 305.f });
+			break;
+		case EGloamElement::Volt:
+			H.Works(EGloamWork::VoltCoil, Coil, { 101.f + Turn, 281.f + Turn }, 420.f);
+			H.Works(EGloamWork::TurnLight, FVector(130., 130., 300.), { 53.f }, 940.f);
+			break;
+		case EGloamElement::Venom:
+			H.Works(EGloamWork::InkVat, Oil, { 48.f + Turn, 136.f + Turn, 224.f + Turn, 312.f + Turn });
+			H.Works(EGloamWork::OilBarrel, Oil, { 92.f, 267.f });
+			break;
+		case EGloamElement::Shade:
+			H.Works(EGloamWork::BookTower, Books, { 69.f + Turn, 130.f + Turn, 227.f + Turn, 291.f + Turn });
+			H.Works(EGloamWork::InkVat, Oil, { 172.f, 322.f });
+			break;
+		case EGloamElement::Frost:
+			H.Works(EGloamWork::IceBlock, Ice, { 70.f, 151.f, 219.f, 294.f });
+			H.Works(EGloamWork::RollBarrel, Roll, { 117.f + Turn, 251.f + Turn });
+			break;
+		case EGloamElement::Radiance:
+			H.Works(EGloamWork::TurnLight, FVector(130., 130., 300.), { 70.f + Turn, 250.f + Turn }, 910.f);
+			H.Works(EGloamWork::VoltCoil, Coil, { 123.f, 301.f }, 360.f);
+			H.Glow({ 42.f, 136.f, 230.f, 316.f });
+			break;
+		case EGloamElement::Wind:
+			H.Works(EGloamWork::RollBarrel, Roll, { 50.f + Turn, 94.f + Turn, 142.f + Turn, 225.f + Turn, 268.f + Turn, 315.f + Turn });
+			H.Works(EGloamWork::VoltCoil, Coil, { 171.f }, 405.f);
+			break;
+		case EGloamElement::Earth:
+			H.Works(EGloamWork::BookTower, Books, { 62.f + Turn, 128.f + Turn, 235.f + Turn });
+			H.Works(EGloamWork::RollBarrel, Roll, { 102.f, 278.f, 318.f });
+			break;
+		default:
+			H.Works(EGloamWork::RollBarrel, Roll, { 56.f + Turn, 134.f + Turn, 236.f + Turn, 314.f + Turn });
+			break;
+		}
+		H.Stand(Room.PillarMesh, Room.Size, { 42.f, 72.f, 113.f, 144.f, 217.f, 252.f, 287.f, 318.f }, 0.93f);
+		if (Hall == 0)
+		{
+			H.Spots({ 30.f + Turn, 90.f + Turn, 150.f + Turn, 210.f + Turn, 270.f + Turn, 330.f + Turn }, 0.66, 170.f);
+		}
+		else if (Hall == 1)
+		{
+			H.Spots({ 0.f, 120.f, 240.f }, 0.48, 166.f);
+			H.Spots({ 60.f, 180.f, 300.f }, 0.76, 190.f);
+		}
+		else
+		{
+			H.Spots({ 36.f, 108.f, 180.f, 252.f, 324.f }, 0.72, 180.f);
+			H.SpotsDeep({ 62.f, 90.f, 118.f, 180.f, 242.f, 270.f, 298.f }, 178.f);
+		}
+	}
 
 	void DressMeridian(FHall& H, int32 Hall)
 	{
@@ -741,6 +924,10 @@ bool GloamArenas::Holds(EGloamFoeKind Boss, int32 Hall, const FIntPoint& Off, in
 	const int32 R = Reach;
 	if (X > R || X < -(R + 2) || AY > R + 2) { return false; }
 	if (IsCore(Off, R)) { return true; }
+	if (GloamGatekeepers::IsKeeper(Boss))
+	{
+		return GloamArenasLocal::KeeperBay(GloamArenasLocal::KeeperHalls[GloamGatekeepers::Index(Boss)], Hall, X, Y, R);
+	}
 	const bool bFirst = Hall == 1;
 	auto InDisc = [X, Y](int32 AtX, int32 AtY, double Radius) { return FMath::Square(X - AtX) + FMath::Square(Y - AtY) <= Radius * Radius; };
 	switch (Boss)
@@ -779,6 +966,94 @@ FText GloamArenas::Name(EGloamFoeKind Boss, int32 Hall)
 	const int32 Which = FMath::Clamp(Hall, 0, HallsEach - 1);
 	switch (Boss)
 	{
+	case EGloamFoeKind::KilnCaptain: return Which == 0 ? LOCTEXT("GateKilnCaptain0", "Cinder Basin") : Which == 1 ? LOCTEXT("GateKilnCaptain1", "The Chain Pier") : LOCTEXT("GateKilnCaptain2", "The Long Crucible");
+	case EGloamFoeKind::OrchardWidow: return Which == 0 ? LOCTEXT("GateOrchardWidow0", "The Graft") : Which == 1 ? LOCTEXT("GateOrchardWidow1", "The Eight Arbours") : LOCTEXT("GateOrchardWidow2", "Sickle Grove");
+	case EGloamFoeKind::FerrymanOfRime: return Which == 0 ? LOCTEXT("GateFerrymanOfRime0", "The Last Crossing") : Which == 1 ? LOCTEXT("GateFerrymanOfRime1", "The Ice Lock") : LOCTEXT("GateFerrymanOfRime2", "Driftwood Moorings");
+	case EGloamFoeKind::MoonBroker: return Which == 0 ? LOCTEXT("GateMoonBroker0", "The Auction Block") : Which == 1 ? LOCTEXT("GateMoonBroker1", "The Scale House") : LOCTEXT("GateMoonBroker2", "The Open Purse");
+	case EGloamFoeKind::OssuarySaint: return Which == 0 ? LOCTEXT("GateOssuarySaint0", "The Ossuary") : Which == 1 ? LOCTEXT("GateOssuarySaint1", "The Coral Nave") : LOCTEXT("GateOssuarySaint2", "The Open Tomb");
+	case EGloamFoeKind::WireMother: return Which == 0 ? LOCTEXT("GateWireMother0", "The Loom House") : Which == 1 ? LOCTEXT("GateWireMother1", "The Broken Circuit") : LOCTEXT("GateWireMother2", "The Crooked Shuttle");
+	case EGloamFoeKind::PageTurner: return Which == 0 ? LOCTEXT("GatePageTurner0", "The Index") : Which == 1 ? LOCTEXT("GatePageTurner1", "The Open Book") : LOCTEXT("GatePageTurner2", "The Uncut Folio");
+	case EGloamFoeKind::CombRegent: return Which == 0 ? LOCTEXT("GateCombRegent0", "The Amber Cell") : Which == 1 ? LOCTEXT("GateCombRegent1", "The Swarm Chamber") : LOCTEXT("GateCombRegent2", "The Wax Palace");
+	case EGloamFoeKind::ChainStar: return Which == 0 ? LOCTEXT("GateChainStar0", "The Solitary") : Which == 1 ? LOCTEXT("GateChainStar1", "The Cruciform Gaol") : LOCTEXT("GateChainStar2", "Ward Nine");
+	case EGloamFoeKind::MireBeacon: return Which == 0 ? LOCTEXT("GateMireBeacon0", "Lantern Island") : Which == 1 ? LOCTEXT("GateMireBeacon1", "The Drowned Causeway") : LOCTEXT("GateMireBeacon2", "The Sinking House");
+	case EGloamFoeKind::RibKing: return Which == 0 ? LOCTEXT("GateRibKing0", "The Rib Cage") : Which == 1 ? LOCTEXT("GateRibKing1", "The Bone Road") : LOCTEXT("GateRibKing2", "The Hollow Skull");
+	case EGloamFoeKind::WellSinger: return Which == 0 ? LOCTEXT("GateWellSinger0", "The Sounding Board") : Which == 1 ? LOCTEXT("GateWellSinger1", "The Double Well") : LOCTEXT("GateWellSinger2", "The Lower Choir");
+	case EGloamFoeKind::ShardHeron: return Which == 0 ? LOCTEXT("GateShardHeron0", "The Cold Nest") : Which == 1 ? LOCTEXT("GateShardHeron1", "The Shears") : LOCTEXT("GateShardHeron2", "The Split Floe");
+	case EGloamFoeKind::TarAdmiral: return Which == 0 ? LOCTEXT("GateTarAdmiral0", "The Burning Slip") : Which == 1 ? LOCTEXT("GateTarAdmiral1", "The Oil Pans") : LOCTEXT("GateTarAdmiral2", "The Broken Breakwater");
+	case EGloamFoeKind::EclipseTwin: return Which == 0 ? LOCTEXT("GateEclipseTwin0", "The Solar Court") : Which == 1 ? LOCTEXT("GateEclipseTwin1", "The Long Shadow") : LOCTEXT("GateEclipseTwin2", "The False Midnight");
+	case EGloamFoeKind::LastAurora: return Which == 0 ? LOCTEXT("GateLastAurora0", "The Bright Shore") : Which == 1 ? LOCTEXT("GateLastAurora1", "The Lighthouse Floor") : LOCTEXT("GateLastAurora2", "The Far Horizon");
+	case EGloamFoeKind::SableMaw: return Which == 0 ? LOCTEXT("GateSableMaw0", "Flood Table") : Which == 1 ? LOCTEXT("GateSableMaw1", "Black Run") : LOCTEXT("GateSableMaw2", "The Sluice Mouth");
+	case EGloamFoeKind::FacetWarden: return Which == 0 ? LOCTEXT("GateFacetWarden0", "The Broken Geode") : Which == 1 ? LOCTEXT("GateFacetWarden1", "The Mine Face") : LOCTEXT("GateFacetWarden2", "The Split Vein");
+	case EGloamFoeKind::GaleRook: return Which == 0 ? LOCTEXT("GateGaleRook0", "Ropewalk") : Which == 1 ? LOCTEXT("GateGaleRook1", "High Mast") : LOCTEXT("GateGaleRook2", "The Crows Roost");
+	case EGloamFoeKind::RootGovernor: return Which == 0 ? LOCTEXT("GateRootGovernor0", "The Mill of Roots") : Which == 1 ? LOCTEXT("GateRootGovernor1", "Mossy Clutch") : LOCTEXT("GateRootGovernor2", "The Heartwood Gate");
+	case EGloamFoeKind::CenserBear: return Which == 0 ? LOCTEXT("GateCenserBear0", "The Incense Steps") : Which == 1 ? LOCTEXT("GateCenserBear1", "Winter Altar") : LOCTEXT("GateCenserBear2", "Bluebell Shrine");
+	case EGloamFoeKind::TideEmpress: return Which == 0 ? LOCTEXT("GateTideEmpress0", "The Shell Dais") : Which == 1 ? LOCTEXT("GateTideEmpress1", "Crown Landing") : LOCTEXT("GateTideEmpress2", "The Empty Throne");
+	case EGloamFoeKind::BellDiver: return Which == 0 ? LOCTEXT("GateBellDiver0", "The Drowned Parade") : Which == 1 ? LOCTEXT("GateBellDiver1", "The Sounding Line") : LOCTEXT("GateBellDiver2", "The Pressure Vault");
+	case EGloamFoeKind::TangleHart: return Which == 0 ? LOCTEXT("GateTangleHart0", "Deer Path") : Which == 1 ? LOCTEXT("GateTangleHart1", "The Split Antler") : LOCTEXT("GateTangleHart2", "Thorny Canopy");
+	case EGloamFoeKind::PistonDrake: return Which == 0 ? LOCTEXT("GatePistonDrake0", "The Dragon Pit") : Which == 1 ? LOCTEXT("GatePistonDrake1", "Firing Floor") : LOCTEXT("GatePistonDrake2", "The Open Kiln");
+	case EGloamFoeKind::GlassScorpion: return Which == 0 ? LOCTEXT("GateGlassScorpion0", "The Broken Lens") : Which == 1 ? LOCTEXT("GateGlassScorpion1", "Venom Sink") : LOCTEXT("GateGlassScorpion2", "Glass Galleries");
+	case EGloamFoeKind::MoonHarvester: return Which == 0 ? LOCTEXT("GateMoonHarvester0", "Harvest Moon") : Which == 1 ? LOCTEXT("GateMoonHarvester1", "The Silver Cut") : LOCTEXT("GateMoonHarvester2", "The Lost Crescent");
+	case EGloamFoeKind::BlackQuill: return Which == 0 ? LOCTEXT("GateBlackQuill0", "Scriptorium") : Which == 1 ? LOCTEXT("GateBlackQuill1", "The Broken Spine") : LOCTEXT("GateBlackQuill2", "Hall of Last Words");
+	case EGloamFoeKind::WhiteCrucible: return Which == 0 ? LOCTEXT("GateWhiteCrucible0", "Rime Vents") : Which == 1 ? LOCTEXT("GateWhiteCrucible1", "The Thaw") : LOCTEXT("GateWhiteCrucible2", "The Frozen Ladle");
+	case EGloamFoeKind::SaltMatron: return Which == 0 ? LOCTEXT("GateSaltMatron0", "Salt Fingers") : Which == 1 ? LOCTEXT("GateSaltMatron1", "The Cured Stair") : LOCTEXT("GateSaltMatron2", "The Graven Table");
+	case EGloamFoeKind::OrchidHydra: return Which == 0 ? LOCTEXT("GateOrchidHydra0", "Three Wells") : Which == 1 ? LOCTEXT("GateOrchidHydra1", "The Hanging Garden") : LOCTEXT("GateOrchidHydra2", "Venom Terrace");
+	case EGloamFoeKind::SapphireJudge: return Which == 0 ? LOCTEXT("GateSapphireJudge0", "Lower Court") : Which == 1 ? LOCTEXT("GateSapphireJudge1", "Hall of Appeals") : LOCTEXT("GateSapphireJudge2", "The Silent Jury");
+	case EGloamFoeKind::BronzeAbbot: return Which == 0 ? LOCTEXT("GateBronzeAbbot0", "Outer Cloister") : Which == 1 ? LOCTEXT("GateBronzeAbbot1", "Oratory") : LOCTEXT("GateBronzeAbbot2", "The Last Procession");
+	case EGloamFoeKind::FlourTitan: return Which == 0 ? LOCTEXT("GateFlourTitan0", "Milling Yard") : Which == 1 ? LOCTEXT("GateFlourTitan1", "Grain Loft") : LOCTEXT("GateFlourTitan2", "The Iron Hopper");
+	case EGloamFoeKind::NightPorter: return Which == 0 ? LOCTEXT("GateNightPorter0", "Night Gate") : Which == 1 ? LOCTEXT("GateNightPorter1", "Lost Property") : LOCTEXT("GateNightPorter2", "The Empty Arcade");
+	case EGloamFoeKind::SpoolHound: return Which == 0 ? LOCTEXT("GateSpoolHound0", "The Threading Hall") : Which == 1 ? LOCTEXT("GateSpoolHound1", "Loom Walk") : LOCTEXT("GateSpoolHound2", "Shuttle Gate");
+	case EGloamFoeKind::RoyalDrone: return Which == 0 ? LOCTEXT("GateRoyalDrone0", "The Brood Yard") : Which == 1 ? LOCTEXT("GateRoyalDrone1", "The Wax Pit") : LOCTEXT("GateRoyalDrone2", "The Amber Nursery");
+	case EGloamFoeKind::FenOracle: return Which == 0 ? LOCTEXT("GateFenOracle0", "The Reed Beds") : Which == 1 ? LOCTEXT("GateFenOracle1", "Smoky Landing") : LOCTEXT("GateFenOracle2", "Candle Marsh");
+	case EGloamFoeKind::IvoryCarver: return Which == 0 ? LOCTEXT("GateIvoryCarver0", "The White Workshop") : Which == 1 ? LOCTEXT("GateIvoryCarver1", "Tusk Yard") : LOCTEXT("GateIvoryCarver2", "The Mammoth Grave");
+	case EGloamFoeKind::KeeperOfDawn: return Which == 0 ? LOCTEXT("GateKeeperOfDawn0", "Morning Well") : Which == 1 ? LOCTEXT("GateKeeperOfDawn1", "The Sun Dial") : LOCTEXT("GateKeeperOfDawn2", "Horizon Gate");
+	case EGloamFoeKind::BaleenMonarch: return Which == 0 ? LOCTEXT("GateBaleenMonarch0", "The Palace Afloat") : Which == 1 ? LOCTEXT("GateBaleenMonarch1", "Baleen Passage") : LOCTEXT("GateBaleenMonarch2", "The Old Song");
+	case EGloamFoeKind::VerdigrisLord: return Which == 0 ? LOCTEXT("GateVerdigrisLord0", "Penny Landing") : Which == 1 ? LOCTEXT("GateVerdigrisLord1", "The Green Mint") : LOCTEXT("GateVerdigrisLord2", "Copper Flats");
+	case EGloamFoeKind::SkiffOfMirrors: return Which == 0 ? LOCTEXT("GateSkiffOfMirrors0", "The Quicksilver Bend") : Which == 1 ? LOCTEXT("GateSkiffOfMirrors1", "Reflection Pool") : LOCTEXT("GateSkiffOfMirrors2", "The Other Quay");
+	case EGloamFoeKind::PottersBull: return Which == 0 ? LOCTEXT("GatePottersBull0", "Potters Gate") : Which == 1 ? LOCTEXT("GatePottersBull1", "The Kiln Mouth") : LOCTEXT("GatePottersBull2", "The Clay Ring");
+	case EGloamFoeKind::ScarletSleeper: return Which == 0 ? LOCTEXT("GateScarletSleeper0", "The Scarlet Bed") : Which == 1 ? LOCTEXT("GateScarletSleeper1", "Poppy Dream") : LOCTEXT("GateScarletSleeper2", "The Last Drowse");
+	case EGloamFoeKind::NorthDuelist: return Which == 0 ? LOCTEXT("GateNorthDuelist0", "The Needle Court") : Which == 1 ? LOCTEXT("GateNorthDuelist1", "North Dais") : LOCTEXT("GateNorthDuelist2", "The Compass Rose");
+	case EGloamFoeKind::DustCantor: return Which == 0 ? LOCTEXT("GateDustCantor0", "Moth Chapel") : Which == 1 ? LOCTEXT("GateDustCantor1", "The High Bell") : LOCTEXT("GateDustCantor2", "The Velvet Choir");
+	case EGloamFoeKind::MotherTallow: return Which == 0 ? LOCTEXT("GateMotherTallow0", "The Candle Train") : Which == 1 ? LOCTEXT("GateMotherTallow1", "The Wax Grotto") : LOCTEXT("GateMotherTallow2", "Light Harbour");
+	case EGloamFoeKind::HookMarshal: return Which == 0 ? LOCTEXT("GateHookMarshal0", "The Ninth Winch") : Which == 1 ? LOCTEXT("GateHookMarshal1", "The Cargo Hold") : LOCTEXT("GateHookMarshal2", "Broken Gantry");
+	case EGloamFoeKind::DynamoRay: return Which == 0 ? LOCTEXT("GateDynamoRay0", "The Electric Lock") : Which == 1 ? LOCTEXT("GateDynamoRay1", "Ray Station") : LOCTEXT("GateDynamoRay2", "Copper Raceway");
+	case EGloamFoeKind::ReedBaron: return Which == 0 ? LOCTEXT("GateReedBaron0", "Long Lily Dam") : Which == 1 ? LOCTEXT("GateReedBaron1", "Baron Pool") : LOCTEXT("GateReedBaron2", "The Pad Garden");
+	case EGloamFoeKind::NoonJackal: return Which == 0 ? LOCTEXT("GateNoonJackal0", "Dog Star Rise") : Which == 1 ? LOCTEXT("GateNoonJackal1", "The Noon Gate") : LOCTEXT("GateNoonJackal2", "The Shadow Clock");
+	case EGloamFoeKind::FoamSculptor: return Which == 0 ? LOCTEXT("GateFoamSculptor0", "The Foam Quarry") : Which == 1 ? LOCTEXT("GateFoamSculptor1", "The Sculptors Bath") : LOCTEXT("GateFoamSculptor2", "The Marble Rim");
+	case EGloamFoeKind::BasaltAlbatross: return Which == 0 ? LOCTEXT("GateBasaltAlbatross0", "The Basalt Perch") : Which == 1 ? LOCTEXT("GateBasaltAlbatross1", "The Black Aerie") : LOCTEXT("GateBasaltAlbatross2", "The Long Drop");
+	case EGloamFoeKind::SulfurWyrm: return Which == 0 ? LOCTEXT("GateSulfurWyrm0", "Sulfur Wells") : Which == 1 ? LOCTEXT("GateSulfurWyrm1", "The Yellow Vein") : LOCTEXT("GateSulfurWyrm2", "The Smoking Throat");
+	case EGloamFoeKind::ScrewPine: return Which == 0 ? LOCTEXT("GateScrewPine0", "The Twisted Root") : Which == 1 ? LOCTEXT("GateScrewPine1", "The Pine Seat") : LOCTEXT("GateScrewPine2", "Thorn Terrace");
+	case EGloamFoeKind::RubyBehemoth: return Which == 0 ? LOCTEXT("GateRubyBehemoth0", "Ruby Gorge") : Which == 1 ? LOCTEXT("GateRubyBehemoth1", "The Red Mine") : LOCTEXT("GateRubyBehemoth2", "The Splinter Hall");
+	case EGloamFoeKind::FoldedAdmiral: return Which == 0 ? LOCTEXT("GateFoldedAdmiral0", "The Origami Yard") : Which == 1 ? LOCTEXT("GateFoldedAdmiral1", "Admiralty Fold") : LOCTEXT("GateFoldedAdmiral2", "The Paper Shore");
+	case EGloamFoeKind::JarBearer: return Which == 0 ? LOCTEXT("GateJarBearer0", "The Hanging Spring") : Which == 1 ? LOCTEXT("GateJarBearer1", "The Cistern Floor") : LOCTEXT("GateJarBearer2", "The Broken Well");
+	case EGloamFoeKind::ReefSmith: return Which == 0 ? LOCTEXT("GateReefSmith0", "The Red Forge") : Which == 1 ? LOCTEXT("GateReefSmith1", "Breakers Anvil") : LOCTEXT("GateReefSmith2", "The Glass Foundry");
+	case EGloamFoeKind::IronHarpoon: return Which == 0 ? LOCTEXT("GateIronHarpoon0", "The Harpoon Rack") : Which == 1 ? LOCTEXT("GateIronHarpoon1", "The Hunter Hide") : LOCTEXT("GateIronHarpoon2", "The Blood Channel");
+	case EGloamFoeKind::LaceWeaver: return Which == 0 ? LOCTEXT("GateLaceWeaver0", "The Wind Loom") : Which == 1 ? LOCTEXT("GateLaceWeaver1", "The Great Sail") : LOCTEXT("GateLaceWeaver2", "The Lace Bridge");
+	case EGloamFoeKind::SpineColossus: return Which == 0 ? LOCTEXT("GateSpineColossus0", "The Spiny Bed") : Which == 1 ? LOCTEXT("GateSpineColossus1", "The Black Pin") : LOCTEXT("GateSpineColossus2", "The Thorn Crown");
+	case EGloamFoeKind::FossilQueen: return Which == 0 ? LOCTEXT("GateFossilQueen0", "The Golden Hive") : Which == 1 ? LOCTEXT("GateFossilQueen1", "Amber Chamber") : LOCTEXT("GateFossilQueen2", "The Resin Spring");
+	case EGloamFoeKind::FossilRam: return Which == 0 ? LOCTEXT("GateFossilRam0", "The Chalk Arch") : Which == 1 ? LOCTEXT("GateFossilRam1", "The Horn Maze") : LOCTEXT("GateFossilRam2", "White Canyon");
+	case EGloamFoeKind::UmbraOracle: return Which == 0 ? LOCTEXT("GateUmbraOracle0", "The Lunar Mirror") : Which == 1 ? LOCTEXT("GateUmbraOracle1", "The Black Halo") : LOCTEXT("GateUmbraOracle2", "Night Observatory");
+	case EGloamFoeKind::CinderIsle: return Which == 0 ? LOCTEXT("GateCinderIsle0", "The Floating Crag") : Which == 1 ? LOCTEXT("GateCinderIsle1", "Ash Basin") : LOCTEXT("GateCinderIsle2", "The Stone Raft");
+	case EGloamFoeKind::IndigoSpinner: return Which == 0 ? LOCTEXT("GateIndigoSpinner0", "The Indigo Loom") : Which == 1 ? LOCTEXT("GateIndigoSpinner1", "The Dyewell") : LOCTEXT("GateIndigoSpinner2", "Blue Crescent");
+	case EGloamFoeKind::BladeHeron: return Which == 0 ? LOCTEXT("GateBladeHeron0", "Sedge Palace") : Which == 1 ? LOCTEXT("GateBladeHeron1", "The Reed Duel") : LOCTEXT("GateBladeHeron2", "The Heron Walk");
+	case EGloamFoeKind::FloeBreaker: return Which == 0 ? LOCTEXT("GateFloeBreaker0", "The Frozen Bow") : Which == 1 ? LOCTEXT("GateFloeBreaker1", "The Broken Wake") : LOCTEXT("GateFloeBreaker2", "The Lost Hold");
+	case EGloamFoeKind::SpiralSinger: return Which == 0 ? LOCTEXT("GateSpiralSinger0", "The Resonance Hall") : Which == 1 ? LOCTEXT("GateSpiralSinger1", "The Spiral Stair") : LOCTEXT("GateSpiralSinger2", "The Empty Shell");
+	case EGloamFoeKind::SawtoothKing: return Which == 0 ? LOCTEXT("GateSawtoothKing0", "The Feeding Ground") : Which == 1 ? LOCTEXT("GateSawtoothKing1", "The Tooth Gate") : LOCTEXT("GateSawtoothKing2", "The Red Shoal");
+	case EGloamFoeKind::CageMother: return Which == 0 ? LOCTEXT("GateCageMother0", "Oyster Landing") : Which == 1 ? LOCTEXT("GateCageMother1", "The White Pearl") : LOCTEXT("GateCageMother2", "The Cage Garden");
+	case EGloamFoeKind::LightningStag: return Which == 0 ? LOCTEXT("GateLightningStag0", "The Antler Grove") : Which == 1 ? LOCTEXT("GateLightningStag1", "The Sky Rod") : LOCTEXT("GateLightningStag2", "The Thunder Vault");
+	case EGloamFoeKind::EmeraldMeteor: return Which == 0 ? LOCTEXT("GateEmeraldMeteor0", "The Comet Heart") : Which == 1 ? LOCTEXT("GateEmeraldMeteor1", "The Fallen Star") : LOCTEXT("GateEmeraldMeteor2", "The Green Scar");
+	case EGloamFoeKind::WorldChain: return Which == 0 ? LOCTEXT("GateWorldChain0", "The Last Shackle") : Which == 1 ? LOCTEXT("GateWorldChain1", "The Chain Pit") : LOCTEXT("GateWorldChain2", "The World Well");
+	case EGloamFoeKind::SootHound: return Which == 0 ? LOCTEXT("GateSootHound0", "The Soot Den") : Which == 1 ? LOCTEXT("GateSootHound1", "The Furnace Walk") : LOCTEXT("GateSootHound2", "The Hound Pit");
+	case EGloamFoeKind::ThornBride: return Which == 0 ? LOCTEXT("GateThornBride0", "The Wedding Arch") : Which == 1 ? LOCTEXT("GateThornBride1", "The Fallen Veil") : LOCTEXT("GateThornBride2", "The Thorn Ring");
+	case EGloamFoeKind::OssifiedWhaler: return Which == 0 ? LOCTEXT("GateOssifiedWhaler0", "A Mariners Grave") : Which == 1 ? LOCTEXT("GateOssifiedWhaler1", "The Rib Dock") : LOCTEXT("GateOssifiedWhaler2", "The Final Crossing");
+	case EGloamFoeKind::WardenOfGlass: return Which == 0 ? LOCTEXT("GateWardenOfGlass0", "The Mirrored Cell") : Which == 1 ? LOCTEXT("GateWardenOfGlass1", "The Crystal Lock") : LOCTEXT("GateWardenOfGlass2", "The Prism Court");
+	case EGloamFoeKind::Sailmaker: return Which == 0 ? LOCTEXT("GateSailmaker0", "The Tailors Loft") : Which == 1 ? LOCTEXT("GateSailmaker1", "The Ripped Sail") : LOCTEXT("GateSailmaker2", "The Cord Bridge");
+	case EGloamFoeKind::DrownedHeir: return Which == 0 ? LOCTEXT("GateDrownedHeir0", "The Cold Throne") : Which == 1 ? LOCTEXT("GateDrownedHeir1", "The Sunken Court") : LOCTEXT("GateDrownedHeir2", "The Ice Crown");
+	case EGloamFoeKind::BoneNavigator: return Which == 0 ? LOCTEXT("GateBoneNavigator0", "The Blue Passage") : Which == 1 ? LOCTEXT("GateBoneNavigator1", "The Northern Sky") : LOCTEXT("GateBoneNavigator2", "The Ivory Reach");
+	case EGloamFoeKind::WestViper: return Which == 0 ? LOCTEXT("GateWestViper0", "The Snake Court") : Which == 1 ? LOCTEXT("GateWestViper1", "The Western Gate") : LOCTEXT("GateWestViper2", "The Crooked Dial");
+	case EGloamFoeKind::WhiteNarwhal: return Which == 0 ? LOCTEXT("GateWhiteNarwhal0", "The Ivory Run") : Which == 1 ? LOCTEXT("GateWhiteNarwhal1", "The Frozen Hunt") : LOCTEXT("GateWhiteNarwhal2", "The Spiral Scar");
+	case EGloamFoeKind::StarCradle: return Which == 0 ? LOCTEXT("GateStarCradle0", "The New Star") : Which == 1 ? LOCTEXT("GateStarCradle1", "The Hanging Cradle") : LOCTEXT("GateStarCradle2", "The Silver Nest");
+	case EGloamFoeKind::PetalRonin: return Which == 0 ? LOCTEXT("GatePetalRonin0", "The Stone Duel") : Which == 1 ? LOCTEXT("GatePetalRonin1", "The Last Petal") : LOCTEXT("GatePetalRonin2", "The Sword Altar");
+	case EGloamFoeKind::SunBelow: return Which == 0 ? LOCTEXT("GateSunBelow0", "The Second Sky") : Which == 1 ? LOCTEXT("GateSunBelow1", "The First Dawn") : LOCTEXT("GateSunBelow2", "The Root of Light");
 	case EGloamFoeKind::Underbloom:     return Which == 0 ? LOCTEXT("Bloom0", "The Leaf") : Which == 1 ? LOCTEXT("Bloom1", "The Long Bed") : LOCTEXT("Bloom2", "The Clover Pit");
 	case EGloamFoeKind::Lampwright:     return Which == 0 ? LOCTEXT("Lamp0", "The Eight Walls") : Which == 1 ? LOCTEXT("Lamp1", "The Four Stores") : LOCTEXT("Lamp2", "The Dry Dock");
 	case EGloamFoeKind::MotherNacre:    return Which == 0 ? LOCTEXT("Nacre0", "The Shell") : Which == 1 ? LOCTEXT("Nacre1", "The Fan") : LOCTEXT("Nacre2", "The Twin Pools");
@@ -798,8 +1073,15 @@ bool GloamArenas::Dress(GloamSetPieces::FScene& Scene, EGloamFoeKind Boss, FGloa
 {
 	using namespace GloamArenasLocal;
 	const int32 Hall = HallOf(Scene.Facts);
-	if (Hall == 0 || Scene.Plan.Rooms.Num() == 0 || !Scene.Plan.InGrid(Scene.Plan.GateInside)) { return false; }
+	const auto* Gate = GloamGatekeepers::Find(Boss);
+	if ((!Gate && Hall == 0) || Scene.Plan.Rooms.Num() == 0 || !Scene.Plan.InGrid(Scene.Plan.GateInside)) { return false; }
 	FHall H(Scene, Out);
+	if (Gate)
+	{
+		DressKeeper(H, *Gate, Hall);
+		H.Glow({ 90.f, 270.f });
+		return true;
+	}
 	switch (Boss)
 	{
 	case EGloamFoeKind::Underbloom:     DressUnderbloom(H, Hall); break;

@@ -59,7 +59,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamArenasShapeTest, "Gloamdelve.Arenas.Shape
 bool FGloamArenasShapeTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamArenasTestsLocal;
-	TestEqual(TEXT("eight bosses"), Bosses().Num(), 8);
+	TestEqual(TEXT("ninety-six bosses"), Bosses().Num(), 96);
 	for (const int32 Reach : { 5, 6 })
 	{
 		TArray<TArray<FIntPoint>> Known;
@@ -260,7 +260,7 @@ bool FGloamArenasPickTest::RunTest(const FString& Parameters)
 	for (const int32 One : Count) { TestTrue(TEXT("each hall about a third of the time"), One > 140 && One < 260); }
 	TSet<FString> Names;
 	for (const EGloamFoeKind Boss : Bosses()) { for (int32 Hall = 0; Hall < GloamArenas::HallsEach; ++Hall) { Names.Add(GloamArenas::Name(Boss, Hall).ToString()); } }
-	TestEqual(TEXT("a name for each"), Names.Num(), 24);
+	TestEqual(TEXT("a name for each"), Names.Num(), Bosses().Num() * GloamArenas::HallsEach);
 	if (!bWasOpen) { GloamBelow::Shut(GloamBelow::EPart::Arena); }
 	return true;
 }

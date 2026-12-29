@@ -191,8 +191,9 @@ void UGloamDailyPage::DrawResult(FGloamGui& G, const FSlateRect& R)
 	if (bFresh && Dive)
 	{
 		const UGloamDailyDive::FResult& Last = Dive->Result();
-		const FString Head = Last.Run.bFell ? FString(TEXT("You fell. The copy did, anyway")) : Last.bTimeUp ? FString(TEXT("Time is up")) : Last.Run.bReached ? FString(TEXT("Up again, and in one piece")) : FString(TEXT("Home early"));
-		G.Fit(Box(X, R.Top + 22.f, Room, 40.f), Head, 24.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+		const TCHAR* Ending = Last.Run.bFell ? TEXT("Fell") : Last.bTimeUp ? TEXT("Time up") : Last.Run.bReached ? TEXT("Cleared") : TEXT("Home early");
+		const FString Head = FString::Printf(TEXT("%s  /  %s"), Ending, *GloamDaily::TwistName(Last.Plan.Twist).ToString());
+		G.Fit(Box(X, R.Top + 22.f, Last.bBest ? Room - 165.f : Room, 40.f), Head, 24.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
 		G.Fit(Box(X, R.Top + 22.f, Room, 40.f), Last.bBest ? TEXT("a new best") : TEXT(""), 20.f, Teal, EGloamAlign::Right, EGloamFace::Bold);
 		Rows.Add({ TEXT("Reached the end"), GloamStyle::Short(Last.Points.Reached), Last.Points.Reached > 0 });
 		Rows.Add({ FString::Printf(TEXT("Time %s"), *GloamDailyPageLocal::Minutes(Last.Run.Seconds)), GloamStyle::Short(Last.Points.Time), Last.Points.Time > 0 });
@@ -205,7 +206,7 @@ void UGloamDailyPage::DrawResult(FGloamGui& G, const FSlateRect& R)
 		G.Fit(Box(X, R.Top + 22.f, Room, 40.f), TEXT("What counts"), 24.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
 		Rows.Add({ TEXT("Reaching the end"), TEXT("1,000"), true });
 		Rows.Add({ FString::Printf(TEXT("Time: all of it at %s"), *GloamDailyPageLocal::Minutes(Card.Par * 0.5f)), TEXT("up to 600"), true });
-		Rows.Add({ TEXT("Every kind of reaction, once"), TEXT("40"), true });
+		Rows.Add({ TEXT("First 25 distinct reactions"), TEXT("40 each"), true });
 		Rows.Add({ TEXT("Not falling"), TEXT("100"), true });
 		Rows.Add({ TEXT("Every blow you take"), TEXT("-5"), false });
 	}

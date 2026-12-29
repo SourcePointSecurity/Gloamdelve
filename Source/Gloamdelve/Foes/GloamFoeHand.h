@@ -15,6 +15,7 @@ struct FGloamFoeHand
 {
 	static AGloamBrain* Brain(const AGloamFoe& Foe);
 	static UGloamTraits* Traits(const AGloamFoe& Foe);
+	static const GloamElements::FPrimer& ReactionWindow(const AGloamFoe& Foe) { return Foe.Primer; }
 	static void Stagger(AGloamFoe& Foe, float Seconds, bool bForce = false);
 	static void Hasten(AGloamFoe& Foe, float Share, float Seconds);
 	static void Say(AGloamFoe& Foe, EGloamVoice What);
@@ -66,7 +67,7 @@ struct FGloamOwnMark
 
 	void Circle(const AGloamFoe& Foe, const FVector& Middle, float Radius, float Seconds);
 	void Line(const AGloamFoe& Foe, const FVector& From, const FVector& To, float Width, float Seconds);
-	bool Step(float DeltaTime);                                // true in the moment it is over
+	bool Step(float DeltaTime, const UObject* WorldContext);                                // true in the moment it is over
 	void Cancel(const UObject* WorldContext);
 	bool IsOn() const { return Left > 0.f; }
 

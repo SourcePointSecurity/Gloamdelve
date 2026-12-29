@@ -342,7 +342,7 @@ private:
 	};
 	float Seconds = -1.f;
 	float Quiet = 0.f;
-	float ElementAge[4] = { 100.f, 100.f, 100.f, 100.f };
+	float ElementAge[static_cast<int32>(EGloamElement::Count)] = { 100.f, 100.f, 100.f, 100.f, 100.f, 100.f, 100.f, 100.f, 100.f, 100.f };
 	float FreeRest = 0.f;
 	float DodgeRest = 0.f;
 	float Owed = 0.f;                               // health to win back

@@ -36,6 +36,8 @@ public:
 	void Open(int32 Index);
 	int32 NumLeft() const;                                                      // unbroken, with their loot still inside
 	int32 NearestLeft(const FVector& At) const;
+	int32 TideCrate() const;                                                  // INDEX_NONE if absent or spent
+	FText CrateVerb(int32 Index) const;
 	FVector SpotOf(int32 Index) const { return Things.IsValidIndex(Index) ? Things[Index].At : FVector::ZeroVector; }
 
 	// Bits without a thing: walls that fall in, nests that burst.
@@ -90,6 +92,7 @@ private:
 	void TickLids(float DeltaTime);
 	void TickBits(float DeltaTime);
 	void TickGlow(float DeltaTime);
+	void ReleaseSeal(const FVector& At, bool bOpened);
 	EGloamBit NativeBit() const;
 
 	UPROPERTY() TObjectPtr<USceneComponent> Base;

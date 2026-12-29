@@ -42,6 +42,10 @@ public:
 	int32 WarnCircle(const FVector& At, float Radius, float Seconds);
 	int32 WarnLine(const FVector& From, const FVector& To, float Width, float Seconds);
 	void CancelWarning(int32 Handle);
+	// For marks whose countdown belongs to an actor. Unguided effects
+	// (including dropped barrels) retain the world clock.
+	void SyncWarning(int32 Handle, float Remaining);
+	void SyncWindup(int32 Handle, float Elapsed);
 	// Round six: the warnings that are on the floor now, for whoever has to leave them as the hero does. Half: radius, or half the width.
 	void EachWarning(TFunctionRef<void(const FVector& From, const FVector& To, float Half, bool bLine, float Age, float Left)> See) const;
 
@@ -98,6 +102,7 @@ private:
 		int32 Handle = 0;
 		float Age = 0.f;
 		float Life = 1.f;
+		uint64 WarningFrame = 0;            // only used by the two warning shapes
 		FVector From = FVector::ZeroVector;
 		FVector To = FVector::ZeroVector;   // for a melee sweep: the direction it faces
 		float Radius = 0.f;                 // half the width for lines
@@ -213,6 +218,12 @@ private:
 	bool bWeatherBoss = false;
 	int32 SoundPlace = INDEX_NONE;                                                         // a biome, or the number of biomes for the title
 	int32 PlayingPlace = INDEX_NONE;
+	int32 RequestedPlace = INDEX_NONE;
+	uint64 RequestedMusicKey = 0;
+	uint64 PlayingMusicKey = 0;
+	int32 PlayingFloor = 0;
+	int32 PlayingBeats = 0;
+	float PlayingTempo = 0.f;
 	bool bSoundBoss = false;
 	float DangerWanted = 0.f;
 	float DangerNow = 0.f;

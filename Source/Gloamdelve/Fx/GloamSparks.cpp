@@ -670,6 +670,26 @@ bool UGloamSparks::Hit(const FVector& At, const FVector& Direction, int32 Count,
 		Spray = GloamSparksLocal::SparkSpray(Colour, Many * 1.4f, 900.f);
 		Spray.Life = 0.55f;
 		break;
+	case EGloamElement::Frost: case EGloamElement::Earth:
+		Kind=EGloamSpray::Shards;
+		Spray=GloamSparksLocal::ShardSpray(Colour,Many,Element==EGloamElement::Frost?519.f:344.f);
+		break;
+	case EGloamElement::Venom:
+		Kind=EGloamSpray::Bubbles;
+		Spray=GloamSparksLocal::BubbleSpray(Colour,Many*.94f,231.f);
+		break;
+	case EGloamElement::Shade:
+		Kind=EGloamSpray::Smoke;
+		Spray=GloamSparksLocal::SmokeSpray(Colour,FMath::Min(5.f,Many*.55f),31.f,.1f);
+		break;
+	case EGloamElement::Radiance:
+		Spray=GloamSparksLocal::SparkSpray(Colour,Many*1.24f,535.f);
+		Spray.Glow=4.f;
+		break;
+	case EGloamElement::Wind:
+		Spray=GloamSparksLocal::SparkSpray(Colour,Many*.87f,765.f);
+		Spray.Life=.29f;
+		break;
 	default:
 		Spray = GloamSparksLocal::SparkSpray(Colour, Many * 1.2f, 650.f);
 		Spray.Glow = 3.f;
@@ -717,6 +737,36 @@ bool UGloamSparks::Burst(const FVector& At, float Radius, EGloamElement Element,
 			const FVector Way = FRotator(FMath::FRandRange(-8.0, 25.0), Turn + 360.0 * Leap / Leaps, 0.0).Vector();
 			Throw(EGloamSpray::Bolt, At, GloamSparksLocal::BoltSpray(Colour, Way * Radius * FMath::FRandRange(0.8, 1.15), 14.f), GloamSparksLocal::Slight);
 		}
+		break;
+	}
+	case EGloamElement::Frost:
+	case EGloamElement::Earth:
+		bDrawn=Throw(EGloamSpray::Shards,At,Placed(GloamSparksLocal::ShardSpray(Colour,16.f*Big,Push*.87f)),Rank);
+		if (bDrawn && Big>.51f)
+		{
+			const auto Dust=Element==EGloamElement::Frost?GloamSparksLocal::Vapour:GloamSparksLocal::Dirt;
+			Throw(EGloamSpray::Smoke,At,Placed(GloamSparksLocal::SmokeSpray(Dust,4.f*Big,FMath::Clamp(Radius*.25f,20.f,72.f),.21f)),GloamSparksLocal::Slight);
+		}
+		break;
+	case EGloamElement::Venom:
+		bDrawn=Throw(EGloamSpray::Bubbles,At,Placed(GloamSparksLocal::BubbleSpray(Colour,13.f*Big,Push*.51f)),Rank);
+		if (bDrawn) { Throw(EGloamSpray::Splash,At,Placed(GloamSparksLocal::SplashSpray(Colour,5.f*Big,Push*.92f)),GloamSparksLocal::Slight); }
+		break;
+	case EGloamElement::Shade:
+		bDrawn=Throw(EGloamSpray::Smoke,At,Placed(GloamSparksLocal::SmokeSpray(Colour,5.f*Big,FMath::Clamp(Radius*.35f,35.f,115.f),.05f)),Rank);
+		if (bDrawn) { Throw(EGloamSpray::Embers,At,Placed(GloamSparksLocal::EmberSpray(Colour,6.f*Big,Push*.44f)),GloamSparksLocal::Slight); }
+		break;
+	case EGloamElement::Radiance:
+		bDrawn=Throw(EGloamSpray::Sparks,At,Placed(GloamSparksLocal::SparkSpray(Colour,20.f*Big,Push)),Rank);
+		if (bDrawn) { Throw(EGloamSpray::Embers,At,Placed(GloamSparksLocal::EmberSpray(Colour,7.f*Big,Push*.3f)),GloamSparksLocal::Slight); }
+		break;
+	case EGloamElement::Wind:
+	{
+		FGloamSpray Gust=GloamSparksLocal::SparkSpray(Colour,14.f*Big,Push*1.55f);
+		Gust.Life=.32f;
+		Gust.Radius=Radius*.5f;
+		Gust.Spread=.96f;
+		bDrawn=Throw(EGloamSpray::Sparks,At,Gust,Rank);
 		break;
 	}
 	default:
@@ -812,6 +862,10 @@ bool UGloamSparks::FallOf(const FVector& Middle, float Body, EGloamElement Kille
 			const FVector Way = FRotator(FMath::FRandRange(-20.0, 5.0), 120.0 * Leap + FMath::FRandRange(0.0, 90.0), 0.0).Vector();
 			Later(0.05f * Leap, EGloamSpray::Bolt, Middle, GloamSparksLocal::BoltSpray(Colour, Way * Body * FMath::FRandRange(1.8, 3.0), 13.f), GloamSparksLocal::Slight);
 		}
+		break;
+	case EGloamElement::Frost: case EGloamElement::Venom: case EGloamElement::Shade:
+	case EGloamElement::Earth: case EGloamElement::Radiance: case EGloamElement::Wind:
+		bDrawn=Burst(Middle,FMath::Clamp(Body*3.f,108.f,370.f),Killer,Many);
 		break;
 	default:                                             // broken: splinters and dust
 		bDrawn = Throw(EGloamSpray::Shards, Middle, Placed(GloamSparksLocal::ShardSpray(FLinearColor(0.42f, 0.40f, 0.36f), 14.f * Many, 460.f)), Rank);

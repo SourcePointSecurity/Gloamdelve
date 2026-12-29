@@ -381,10 +381,30 @@ void FGloamFloorHand::WriteFinds(const AGloamGameMode& Mode, FWriter& Out)
 	Out.Flag("KnowsFinder", Holds.bKnowsFinder);
 	Out.Int("MoreItems", Holds.MoreItems);
 	Out.Word("Class", Word(Holds.Class));
-	Out.Int("Powers", static_cast<int64>(Holds.Eyes.Powers));
-	Out.Int("OtherPowers", static_cast<int64>(Holds.Eyes.OtherPowers));
+	// Older floors store the low word only. Absent integer fields decode to zero.
+	static_assert(FGloamPowerMask::WordCount == 8, "Add a field for the next power word");
+	Out.Int("Powers", static_cast<int64>(Holds.Eyes.Powers.Bits[0]));
+	Out.Int("OtherPowers", static_cast<int64>(Holds.Eyes.OtherPowers.Bits[0]));
+	Out.Int("PowersHigh", static_cast<int64>(Holds.Eyes.Powers.Bits[1]));
+	Out.Int("PowersThird", static_cast<int64>(Holds.Eyes.Powers.Bits[2]));
+	Out.Int("PowersFourth", static_cast<int64>(Holds.Eyes.Powers.Bits[3]));
+	Out.Int("PowersFifth", static_cast<int64>(Holds.Eyes.Powers.Bits[4]));
+	Out.Int("PowersSixth", static_cast<int64>(Holds.Eyes.Powers.Bits[5]));
+	Out.Int("PowersSeventh", static_cast<int64>(Holds.Eyes.Powers.Bits[6]));
+	Out.Int("PowersEighth", static_cast<int64>(Holds.Eyes.Powers.Bits[7]));
+	Out.Int("OtherPowersHigh", static_cast<int64>(Holds.Eyes.OtherPowers.Bits[1]));
+	Out.Int("OtherPowersThird", static_cast<int64>(Holds.Eyes.OtherPowers.Bits[2]));
+	Out.Int("OtherPowersFourth", static_cast<int64>(Holds.Eyes.OtherPowers.Bits[3]));
+	Out.Int("OtherPowersFifth", static_cast<int64>(Holds.Eyes.OtherPowers.Bits[4]));
+	Out.Int("OtherPowersSixth", static_cast<int64>(Holds.Eyes.OtherPowers.Bits[5]));
+	Out.Int("OtherPowersSeventh", static_cast<int64>(Holds.Eyes.OtherPowers.Bits[6]));
+	Out.Int("OtherPowersEighth", static_cast<int64>(Holds.Eyes.OtherPowers.Bits[7]));
 	Out.Int("Lines", static_cast<int64>(Holds.Eyes.Lines));
 	Out.Int("OtherLines", static_cast<int64>(Holds.Eyes.OtherLines));
+	Out.Int("LootFocus",GloamIndex(Holds.Eyes.Focus));
+	Out.Int("LootCatchUp",GloamIndex(Holds.Eyes.CatchUp));
+	Out.Int("LootBehind",Holds.Eyes.bFallenBehind?1:0);
+	Out.Int("LootProtection",GloamIndex(Holds.Eyes.Protection));
 	Out.Flag("StoriedHeld", Mode.OneStoried.IsHeld());
 	Out.Int("StoriedLot", Mode.OneStoried.GetLot());
 	Out.List("FindsSet");
@@ -960,10 +980,33 @@ void FGloamFloorHand::SetFinds(AGloamGameMode& Mode, const FReader& In)
 	for (uint32 Index = 0; Index < In.NumRows("FindsKind"); ++Index) { Holds.Finder.Kinds.AddUnique(FName(*Text(In.Row("FindsKind", Index).Word("Is")))); }
 	Holds.MoreItems = FMath::Clamp(Row.Int32("MoreItems"), 0, 12);
 	if (!Value(Row.Word("Class"), Holds.Class)) { Holds.Class = EGloamHeroClass::Count; }
-	Holds.Eyes.Powers = static_cast<uint64>(Row.Int("Powers"));
-	Holds.Eyes.OtherPowers = static_cast<uint64>(Row.Int("OtherPowers"));
+	Holds.Eyes.Powers.Bits[0] = static_cast<uint64>(Row.Int("Powers"));
+	Holds.Eyes.OtherPowers.Bits[0] = static_cast<uint64>(Row.Int("OtherPowers"));
+	Holds.Eyes.Powers.Bits[1] = static_cast<uint64>(Row.Int("PowersHigh"));
+	Holds.Eyes.Powers.Bits[2] = static_cast<uint64>(Row.Int("PowersThird"));
+	Holds.Eyes.Powers.Bits[3] = static_cast<uint64>(Row.Int("PowersFourth"));
+	Holds.Eyes.Powers.Bits[4] = static_cast<uint64>(Row.Int("PowersFifth"));
+	Holds.Eyes.Powers.Bits[5] = static_cast<uint64>(Row.Int("PowersSixth"));
+	Holds.Eyes.Powers.Bits[6] = static_cast<uint64>(Row.Int("PowersSeventh"));
+	Holds.Eyes.Powers.Bits[7] = static_cast<uint64>(Row.Int("PowersEighth"));
+	Holds.Eyes.OtherPowers.Bits[1] = static_cast<uint64>(Row.Int("OtherPowersHigh"));
+	Holds.Eyes.OtherPowers.Bits[2] = static_cast<uint64>(Row.Int("OtherPowersThird"));
+	Holds.Eyes.OtherPowers.Bits[3] = static_cast<uint64>(Row.Int("OtherPowersFourth"));
+	Holds.Eyes.OtherPowers.Bits[4] = static_cast<uint64>(Row.Int("OtherPowersFifth"));
+	Holds.Eyes.OtherPowers.Bits[5] = static_cast<uint64>(Row.Int("OtherPowersSixth"));
+	Holds.Eyes.OtherPowers.Bits[6] = static_cast<uint64>(Row.Int("OtherPowersSeventh"));
+	Holds.Eyes.OtherPowers.Bits[7] = static_cast<uint64>(Row.Int("OtherPowersEighth"));
 	Holds.Eyes.Lines = static_cast<uint64>(Row.Int("Lines"));
 	Holds.Eyes.OtherLines = static_cast<uint64>(Row.Int("OtherLines"));
+	auto ReadSlot=[&Row](const char* Key)
+	{
+		const int64 Index=Row.Int(Key);
+		return Index>0 && Index<GloamCount<EGloamSlot>()?static_cast<EGloamSlot>(Index):EGloamSlot::None;
+	};
+	Holds.Eyes.Focus=ReadSlot("LootFocus");
+	Holds.Eyes.CatchUp=ReadSlot("LootCatchUp");
+	Holds.Eyes.bFallenBehind=Row.Int("LootBehind")==1;
+	Holds.Eyes.Protection=ReadSlot("LootProtection");
 	for (uint32 Index = 0; Index < In.NumRows("FindsSet"); ++Index) { Holds.Eyes.Sets.AddUnique(FName(*Text(In.Row("FindsSet", Index).Word("Is")))); }
 	for (uint32 Index = 0; Index < In.NumRows("FindsHelp"); ++Index)
 	{

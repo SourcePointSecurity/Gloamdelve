@@ -1,0 +1,95 @@
+# One real Xbox use, four hit pulses, check spent state after each.
+ready 120
+Gloam.God
+Gloam.Peace 1
+DisableAllScreenMessages
+Gloam.PlayAs Wizard 9
+wait .5
+calm
+Gloam.Regions.Go KelpGardens 8 1234
+ready 120
+Gloam.Peace 1
+wait .7
+Gloam.Crate tide
+wait .6
+shot tide_0_before
+tap Gamepad_FaceButton_Bottom
+wait .15
+shot tide_0_after
+wait .6
+Gloam.Crate tide
+report
+Gloam.KillAll
+wait .32
+calm
+Gloam.Regions.Go DrownedHalls 3 1425620346
+ready 120
+Gloam.Peace 1
+wait .7
+Gloam.Crate tide
+wait .6
+shot tide_1_before
+Gloam.Swarm Siltling 8 8 165
+wait .27
+Gloam.Crate tide smash
+wait .15
+shot tide_1_after
+wait .6
+Gloam.Crate tide
+report
+Gloam.KillAll
+wait .32
+calm
+Gloam.Regions.Go KelpGardens 8 1235
+ready 120
+Gloam.Peace 1
+wait .7
+Gloam.Crate tide
+wait .6
+shot tide_2_before
+Gloam.Swarm Siltling 8 8 165
+wait .27
+Gloam.Crate tide smash
+wait .15
+shot tide_2_after
+wait .6
+Gloam.Crate tide
+report
+Gloam.KillAll
+wait .32
+calm
+Gloam.Regions.Go BoilerDeeps 13 -1885550852
+ready 120
+Gloam.Peace 1
+wait .7
+Gloam.Crate tide
+wait .6
+shot tide_3_before
+Gloam.Swarm Siltling 8 8 165
+wait .27
+Gloam.Crate tide smash
+wait .15
+shot tide_3_after
+wait .6
+Gloam.Crate tide
+report
+Gloam.KillAll
+wait .32
+calm
+Gloam.Regions.Go GlassReef 18 -1234489043
+ready 120
+Gloam.Peace 1
+wait .7
+Gloam.Crate tide
+wait .6
+shot tide_4_before
+Gloam.Swarm Siltling 8 8 165
+wait .27
+Gloam.Crate tide smash
+wait .15
+shot tide_4_after
+wait .6
+Gloam.Crate tide
+report
+Gloam.KillAll
+wait .32

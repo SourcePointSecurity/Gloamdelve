@@ -1,0 +1,104 @@
+ready 120
+Gloam.God
+Gloam.Mana
+Gloam.Peace 1
+DisableAllScreenMessages
+wait 1
+calm
+Gloam.KillAll
+wait .25
+Gloam.PlayAs Wizard 35
+wait .7
+calm
+Gloam.KillAll
+wait .24
+Gloam.Goto exit
+wait .26
+axis Gamepad_RightY -1
+wait .32
+Gloam.Swarm BrassUsher 1 200 225
+wait .3
+tap Gamepad_RightThumbstick
+wait .35
+tap Gamepad_RightTrigger
+wait .8
+tap Gamepad_FaceButton_Left
+wait .8
+wait 1.5
+calm
+Gloam.KillAll
+wait .24
+Gloam.Goto exit
+wait .26
+axis Gamepad_RightY -1
+wait .32
+# Read the actual lens total. A rolled find may have dropped during setup.
+calm
+tap Gamepad_Special_Right
+wait .45
+tap Gamepad_RightShoulder
+wait .45
+tap Gamepad_FaceButton_Right
+wait .4
+tap Gamepad_FaceButton_Right
+wait .55
+axis Gamepad_RightY -1
+wait .32
+Gloam.Swarm BrassUsher 1 200 225 0 discovery
+wait .4
+tap Gamepad_RightThumbstick
+wait .35
+tap Gamepad_RightTrigger
+wait .8
+tap Gamepad_RightShoulder
+wait .8
+shot pairs_1_fight
+wait 1.5
+tap Gamepad_RightTrigger
+wait .8
+tap Gamepad_FaceButton_Left
+wait .8
+shot pairs_2_fight
+wait 6.6
+tap Gamepad_FaceButton_Left
+wait .8
+tap Gamepad_FaceButton_Top
+wait .8
+shot pairs_3_fight
+wait 6.6
+tap Gamepad_FaceButton_Left
+wait .8
+tap Gamepad_RightShoulder
+wait .8
+shot pairs_4_fight
+wait 6.6
+tap Gamepad_RightTrigger
+wait .8
+tap Gamepad_FaceButton_Top
+wait .8
+shot pairs_5_fight
+wait 6.6
+tap Gamepad_FaceButton_Top
+wait .8
+tap Gamepad_RightTrigger
+wait .8
+shot pairs_6_fight
+wait 6.6
+calm
+wait .4
+tap Gamepad_Special_Right
+wait .45
+tap Gamepad_RightShoulder
+wait .45
+shot pairs_7_book
+tap Gamepad_FaceButton_Top
+wait .4
+shot pairs_8_missing
+tap Gamepad_FaceButton_Left
+wait .45
+shot pairs_9_equipped
+tap Gamepad_FaceButton_Right
+wait .4
+tap Gamepad_FaceButton_Right
+wait .46
+report

@@ -9,10 +9,10 @@ namespace GloamYoungRowsLocal
 	using GloamYoung::FKind;
 	using GloamYoung::FSkill;
 
-	uint32 Bits(std::initializer_list<EGloamBiome> List)
+	FGloamBiomeMask Bits(std::initializer_list<EGloamBiome> List)
 	{
-		uint32 Out = 0;
-		for (const EGloamBiome Each : List) { Out |= 1u << GloamIndex(Each); }
+		FGloamBiomeMask Out;
+		for (const EGloamBiome Each : List) { Out |= FGloamBiomeMask::Bit(Each); }
 		return Out;
 	}
 

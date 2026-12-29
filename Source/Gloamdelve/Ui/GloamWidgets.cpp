@@ -1,4 +1,7 @@
 #include "Ui/GloamWidgets.h"
+#include "Rules/GloamWeaponMatch.h"
+#include "Rules/GloamStarSigns.h"
+#include "Rules/GloamFinds.h"
 #include "Ui/GloamWords.h"
 
 #include "GloamAssets.h"
@@ -22,11 +25,24 @@
 #include "Ui/GloamErrandPage.h"
 #include "Ui/GloamPages4.h"
 #include "World/GloamCommissions.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
 
 namespace GloamWidgetsLocal
 {
 	constexpr float FirstRepeat = 0.36f;
 	constexpr float NextRepeats = 0.10f;
+
+	// The preview may own zoom and rotation while navigation still owns the left stick.
+	// Clear only the axis taken by a page, independent of the order of Slate events.
+	void StoreAxis(FVector2f& Move, float& Scroll, const FKey& Key, float Value, bool bTaken)
+	{
+		const float Routed = bTaken ? 0.f : Value;
+		if (Key == EKeys::Gamepad_LeftX) { Move.X = Routed; }
+		else if (Key == EKeys::Gamepad_LeftY) { Move.Y = Routed; }
+		else if (Key == EKeys::Gamepad_RightY) { Scroll = Routed; }
+	}
 
 	bool IsDirection(EGloamKey Key)
 	{
@@ -65,7 +81,8 @@ namespace GloamWidgetsLocal
 
 	TArray<FChange> Compare(const FGloamSheet& A, const FGloamSheet& B, EGloamHeroClass Who)
 	{
-		static const TCHAR* const Elements[] = { TEXT("Force damage"), TEXT("Ember damage"), TEXT("Brine damage"), TEXT("Volt damage") };
+		static const TCHAR* const Elements[] = { TEXT("Force damage"), TEXT("Ember damage"), TEXT("Brine damage"), TEXT("Volt damage"),
+			TEXT("Frost damage"), TEXT("Venom damage"), TEXT("Shade damage"), TEXT("Radiance damage"), TEXT("Earth damage"), TEXT("Wind damage") };
 		static_assert(UE_ARRAY_COUNT(Elements) == static_cast<int32>(EGloamElement::Count), "One name per element");
 		const FString Gauge = GloamClassText::Gauge(Who);
 		TArray<FChange> List;                                  // damage per second and toughness stand above this list
@@ -154,18 +171,19 @@ FString GloamClassText::Points(int32 Count, const TCHAR* Kind)
 	return FString::Printf(TEXT("%d %s %s"), Count, Kind, Count == 1 ? TEXT("point") : TEXT("points"));
 }
 
-FString GloamClassText::OnlyFor(uint32 ClassMask)
+FString GloamClassText::OnlyFor(uint64 ClassMask)
 {
-	FString List;
-	int32 Num = 0;
+	TArray<FString> Fits, Excluded;
 	for (int32 i = 0; i < GloamCount<EGloamHeroClass>(); ++i)
 	{
-		if ((ClassMask & (1u << i)) == 0) { continue; }
-		if (Num > 0) { List += TEXT(" and the "); }
-		List += Word(static_cast<EGloamHeroClass>(i));
-		++Num;
+		((ClassMask & (1ull << i)) ? Fits : Excluded).Add(Word(static_cast<EGloamHeroClass>(i)));
 	}
-	return Num == 0 || Num == GloamCount<EGloamHeroClass>() ? FString() : TEXT("Only for the ") + List;
+	if (Fits.IsEmpty() || Excluded.IsEmpty()) { return FString(); }
+	if (Fits.Num() == 1) { return TEXT("Only for the ") + Fits[0]; }
+	if (Fits.Num() == 2) { return Fits[0] + TEXT(" or ") + Fits[1] + TEXT(" only"); }
+	if (Fits.Num() > Excluded.Num() && Excluded.Num() <= 3) { return TEXT("All except ") + FString::Join(Excluded, TEXT(", ")); }
+	if (Fits.Num() > 4) { return FString::Printf(TEXT("Fits %d classes"), Fits.Num()); }
+	return TEXT("For ") + FString::Join(Fits, TEXT(", "));
 }
 
 // ---------------------------------------------------------------- Keys and movement between boxes
@@ -388,7 +406,7 @@ void FGloamGui::Picture(FName IconName, const FString& Label, const FSlateRect& 
 		Icon(Brush, R, FLinearColor(1.f, 1.f, 1.f, A));
 		return;
 	}
-	const GloamWords::FQuiet Hush;             // these letters are a drawing: they may be small, and cut
+	const GloamWords::FQuiet Hush;             // fallback icon lettering is decorative
 	const float Edge = (R.Right - R.Left) * 0.08f;
 	const FSlateRect Inner = Grow(R, -Edge);
 	Plate(Inner, FLinearColor(Tint.R * 0.18f, Tint.G * 0.18f, Tint.B * 0.18f, A), WithAlpha(Tint, 0.7f * A), Edge * 1.5f, CutAll, 1.5f);
@@ -396,6 +414,23 @@ void FGloamGui::Picture(FName IconName, const FString& Label, const FSlateRect& 
 	const TArray<FString> Lines = Wrap(Label, 13.f, Room, EGloamFace::Bold);
 	const float LineTall = LineHigh(13.f);
 	const int32 Shown = FMath::Min(FMath::Max(1, FMath::FloorToInt32((Inner.Bottom - Inner.Top) / LineTall)), Lines.Num());
+	if (Lines.Num() > Shown || Lines.ContainsByPredicate([this, Room](const FString& LineText)
+		{ return Measure(LineText, 13.f, EGloamFace::Bold).X > Room; }))
+	{
+		// An unavailable icon still has a recognisable mark. Long names use
+		// their initials, with the full title on the adjacent card.
+		int32 Gap = INDEX_NONE;
+		FString Mark = Label.FindChar(TEXT(' '), Gap) && Gap + 1 < Label.Len()
+			? Label.Left(1) + Label.Mid(Gap + 1, 1) : Label.Left(2);
+		Mark.ToUpperInline();
+		if (Measure(Mark, 12.f, EGloamFace::Bold).X > Room) { Mark = Mark.Left(1); }
+		if (Room >= 12.f && Measure(Mark, GloamWords::LastResort, EGloamFace::Bold).X <= Room)
+		{
+			Fit(Inner, Mark, FMath::Clamp(Room * .36f, 12.f, 23.f), WithAlpha(Ink, A), EGloamAlign::Centre, EGloamFace::Bold);
+		}
+		else { Disc(MidOf(Inner), 2.f, WithAlpha(Ink, A)); }
+		return;
+	}
 	float Y = (R.Top + R.Bottom - Shown * LineTall) * 0.5f;
 	for (int32 i = 0; i < Shown; ++i)
 	{
@@ -468,6 +503,12 @@ void FGloamGui::ItemCell(int32 Id, const FSlateRect& R, const FGloamItem& Item, 
 		{
 			Plate(Grow(R, -5.f), WithAlpha(Tone, 0.f), WithAlpha(Tone, 0.75f), bPiece ? Side * 0.16f : 0.f, bPiece ? static_cast<uint8>(CutTL | CutBR) : 0, 1.5f);
 		}
+		if (GloamFinds::Tempered(Item))
+		{
+			const FVector2f Tip(R.Right-Side*.18f,R.Top+Side*.21f);
+			const FVector2f Crest[]={Tip,Tip+FVector2f(-Side*.09f,-Side*.12f),Tip+FVector2f(Side*.09f,-Side*.12f)};
+			Poly(Crest,Amber);
+		}
 		if (bPiece)
 		{
 			// Two linked rings: it belongs to others.
@@ -521,6 +562,19 @@ void FGloamGui::ItemCell(int32 Id, const FSlateRect& R, const FGloamItem& Item, 
 			}
 		}
 		const FString Level = Item.Step > 0 ? FString::Printf(TEXT("%d +%d"), Item.ItemLevel, Item.Step) : FString::FromInt(Item.ItemLevel);
+		if (GloamStarSigns::Mark(Item) != INDEX_NONE)
+		{
+			// Keep the rarity notch, lock, level, and unseen marker in their own corners.
+			const FVector2f Centre(R.Right - Side * .13f, R.Top + Side * .49f);
+			const float Rho = Side * .109f;
+			Disc(Centre, Rho * 1.26f, WithAlpha(Night, .91f));
+			for (int32 N = 0; N < 4; ++N)
+			{
+				const FVector2f Rays[] = { Around(Centre, Rho, N * 90.f), Around(Centre, Rho*.36f, N * 90.f + 45.f),
+					Centre, Around(Centre, Rho*.36f, N * 90.f - 45.f) };
+				Poly(Rays,FLinearColor(.44f,.82f,1.f));
+			}
+		}
 		const FVector2f Dim = Measure(Level, 13.f, EGloamFace::Bold);
 		Rect(FSlateRect(R.Right - Dim.X - 9.f, R.Bottom - Dim.Y - 3.f, R.Right - 3.f, R.Bottom - 3.f), FLinearColor(0.f, 0.f, 0.f, 0.72f));
 		Text(R.Right - 6.f, R.Bottom - Dim.Y - 3.f, Level, 13.f, Ink, EGloamAlign::Right, EGloamFace::Bold);
@@ -575,12 +629,22 @@ namespace GloamCardLocal
 	float SizeOf(const FRow& Row, float Scale) { return FMath::Max(13.f, FMath::RoundToFloat(Row.Size * Scale)); }
 	constexpr float BulletRoom = 18.f;
 
+	float SetPieceStep(const FGloamGui& G, float Room, const FGloamSetInfo& Row)
+	{
+		const float Available = (Room - 12.f) * 0.5f - 18.f;
+		for (const FName Base : Row.Pieces)
+		{
+			if (G.Measure(GloamWidgetsLocal::SetPieceName(Row.Id, Base), 14.f).X > Available) { return 42.f; }
+		}
+		return 26.f;
+	}
+
 	float SetHigh(const FGloamGui& G, float Room, const FGloamItem& Item)
 	{
 		const FGloamSetInfo* Row = GloamRules::FindSet(Item.Set);
 		if (!Row) { return 0.f; }
 		const auto High = [&G, Room](const FString& Text, int32 Most) { return FMath::Min(Most, G.Wrap(Text, 18.f, Room).Num()) * G.LineHigh(18.f); };
-		float Sum = 36.f + FMath::DivideAndRoundUp(Row->Pieces.Num(), 2) * 26.f;
+		float Sum = 36.f + FMath::DivideAndRoundUp(Row->Pieces.Num(), 2) * SetPieceStep(G, Room, *Row);
 		FString Two;
 		for (const FGloamAffix& One : Row->Two) { Two += (Two.IsEmpty() ? FString() : FString(TEXT(", "))) + G.StatWords(One); }
 		if (!Two.IsEmpty()) { Sum += High(TEXT("Two: ") + Two, 2); }
@@ -635,11 +699,18 @@ void FGloamGui::ItemCard(const FSlateRect& R, const FGloamItem& Item, const UGlo
 	float Y = R.Top + 52.f;
 	const FGloamItemBase* Row = GloamRules::FindBase(Item.Base);
 	Y += Para(X, Y, Room, ItemName(Item), 25.f, Tone, 2, EGloamFace::Bold);
+	if (GloamFinds::Tempered(Item))
+	{
+		const TCHAR* Effect=Row && Row->Slot==EGloamSlot::Weapon ? TEXT("base damage") : TEXT("base defence");
+		Y+=Para(X,Y,Room,FString::Printf(TEXT("Tempered   +%d%% %s"),GloamFinds::TemperPercent,Effect),17.f,Amber,2,EGloamFace::Bold);
+	}
 	if (const FString Kind = Row ? Row->Name.ToString() : Item.Base.ToString(); Kind != ItemName(Item)) { Y += Para(X, Y, Room, Kind, 18.f, InkDim, 2); }
 	const bool bFits = !Row || Reader >= EGloamHeroClass::Count || Row->ForClass(Reader);
 	if (const FString Only = Row ? GloamClassText::OnlyFor(Row->ClassMask) : FString(); !Only.IsEmpty())
 	{
-		Y += Para(X, Y, Room, bFits ? Only : Only + TEXT(". This hero cannot wear it."), 18.f, bFits ? InkDim : Coral, 2);
+		const FString Restriction = !bFits ? TEXT("Cannot equip. ") + Only :
+			Only.StartsWith(TEXT("Fits ")) && Reader < EGloamHeroClass::Count ? Only + TEXT(", including ") + GloamClassText::Word(Reader) : Only;
+		Y += Para(X, Y, Room, Restriction, 18.f, bFits ? InkDim : Coral, 3);
 	}
 	Y += 8.f;
 
@@ -677,7 +748,7 @@ void FGloamGui::ItemCard(const FSlateRect& R, const FGloamItem& Item, const UGlo
 				Poly(Arrow, Mark);
 			}
 			Fit(FSlateRect(X + 26.f, At, X + Room * 0.50f, At + 32.f), Name, 19.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
-			Fit(FSlateRect(X + Room * 0.51f, At, X + Room, At + 32.f), Change == 0.f ? Short(After) : FString::Printf(TEXT("%s, %s%.1f%%"), *Short(After), Change > 0.f ? TEXT("+") : TEXT("-"), FMath::Abs(Change) * 100.f),
+			Fit(FSlateRect(X + Room * 0.51f, At, X + Room, At + 32.f), Change == 0.f ? Short(After) : Short(After) + TEXT(", ") + SignedPercent(Change, 1),
 				19.f, Mark, EGloamAlign::Right, EGloamFace::Bold);
 		};
 		Sum(Y + 36.f, TEXT("Damage"), Worn.DamagePerSecond, Hits);
@@ -688,6 +759,42 @@ void FGloamGui::ItemCard(const FSlateRect& R, const FGloamItem& Item, const UGlo
 
 	// What it does.
 	GloamCardLocal::FCard Card;
+	if (const FGloamKindRow* Weapon = GloamArmoury::Kind(Item.Base))
+	{
+		Card.Words(FString(TEXT("Basic    ")) + GloamWeaponMatch::Guide(Weapon->Hurt), 17.f, Teal);
+	}
+	int32 Points = 0;
+	const int32 Sign = GloamStarSigns::Mark(Item, &Points);
+	if (Sign != INDEX_NONE)
+	{
+		bool bWearing = false;
+		if (Hero)
+		{
+			for (const auto& Piece : Hero->Data().Worn) { if (Piece.Value.Id == Item.Id) { bWearing = true; break; } }
+		}
+		const bool bPair = Hero && (bWearing || bCompares) && GloamStarSigns::PairedAfter(Hero->Data(), Item, Versus);
+		const FString Title = FString::Printf(TEXT("%s star    %s"), GloamStarSigns::Sign(Sign).Name, *StatWords(GloamStarSigns::Base(Sign, Points)));
+		Card.Words(Title, 18.f, FLinearColor(.44f,.82f,1.f), EGloamFace::Bold);
+		const TCHAR* How = bPair ? bCompares ? TEXT("Pair on equip") : TEXT("Pair active") : TEXT("Two alike");
+		Card.Words(FString(How) + TEXT("    ") + StatWords(GloamStarSigns::Pair(Sign)), 17.f, bPair ? Teal : Ink);
+		Card.Gap(4.f);
+	}
+	if (bCompares)
+	{
+		const FGloamItem& Old = Hero->Worn(Versus);
+		const int32 OldSign = GloamStarSigns::Mark(Old);
+		if (OldSign != INDEX_NONE && OldSign != Sign)
+		{
+			int32 Same = 0;
+			for (const auto& Piece : Hero->Data().Worn) { Same += GloamStarSigns::Mark(Piece.Value) == OldSign ? 1 : 0; }
+			if (Same == 2)
+			{
+				Card.Words(FString::Printf(TEXT("Loses %s pair    %s"), GloamStarSigns::Sign(OldSign).Name,
+					*StatWords(GloamStarSigns::Pair(OldSign))), 17.f, Coral);
+				Card.Gap(4.f);
+			}
+		}
+	}
 	for (const FGloamAffix& One : GloamRules::BaseStats(Item)) { Card.Words(StatWords(One), 19.f, Ink, EGloamFace::Bold); }
 	Card.Words(GloamArsenal::TraitText(Item.Base).ToString(), 17.f, Brass);
 	if (GloamFamilies::IsOn()) { Card.Words(GloamFamilies::Blurb(Item.Base).ToString(), 17.f, Brass); }
@@ -786,6 +893,31 @@ void FGloamGui::ItemCard(const FSlateRect& R, const FGloamItem& Item, const UGlo
 	if (Left > 0) { Fit(FSlateRect(X, Y, X + Room, Y + LineHigh(15.f)), Left == 1 ? FString(TEXT("and one more number changes")) : FString::Printf(TEXT("and %d more numbers change"), Left), 15.f, InkDim); }
 }
 
+// On a narrow card the most even word break keeps both lines comfortably legible.
+void FGloamGui::Caption(const FSlateRect& R, const FString& Words, float Size, const FLinearColor& Colour, EGloamAlign Align)
+{
+	const float Width = R.Right - R.Left;
+	if (R.Bottom - R.Top > 35.f && Measure(Words, Size).X > Width)
+	{
+		int32 Split = INDEX_NONE;
+		float Longest = TNumericLimits<float>::Max();
+		for (int32 i = 1; i + 1 < Words.Len(); ++i)
+		{
+			if (Words[i] != TEXT(' ')) { continue; }
+			const float Span = FMath::Max(Measure(Words.Left(i), Size).X, Measure(Words.Mid(i + 1), Size).X);
+			if (Span < Longest) { Longest = Span; Split = i; }
+		}
+		if (Split != INDEX_NONE)
+		{
+			const float Middle = (R.Top + R.Bottom) * .5f;
+			Fit(FSlateRect(R.Left, R.Top, R.Right, Middle), Words.Left(Split), Size, Colour, Align);
+			Fit(FSlateRect(R.Left, Middle, R.Right, R.Bottom), Words.Mid(Split + 1), Size, Colour, Align);
+			return;
+		}
+	}
+	Fit(R, Words, Size, Colour, Align);
+}
+
 float FGloamGui::SetLines(float X, float Y, float Room, const FGloamItem& Item, const UGloamHero* Hero)
 {
 	using namespace GloamStyle;
@@ -800,6 +932,7 @@ float FGloamGui::SetLines(float X, float Y, float Room, const FGloamItem& Item, 
 	Y += 32.f;
 	// The pieces in two columns. What is worn is lit, and so is the one on this card.
 	const float Half = (Room - 12.f) * 0.5f;
+	const float Step = GloamCardLocal::SetPieceStep(*this, Room, *Row);
 	for (int32 i = 0; i < Row->Pieces.Num(); ++i)
 	{
 		bool bWorn = false;
@@ -808,13 +941,13 @@ float FGloamGui::SetLines(float X, float Y, float Room, const FGloamItem& Item, 
 			for (const TPair<EGloamSlot, FGloamItem>& One : Hero->Data().Worn) { bWorn |= One.Value.Base == Row->Pieces[i] && One.Value.Set == Item.Set; }
 		}
 		const float Px = X + (i % 2) * (Half + 12.f);
-		const float Py = Y + (i / 2) * 26.f;
+		const float Py = Y + (i / 2) * Step;
 		const bool bThis = Row->Pieces[i] == Item.Base;
-		if (bWorn) { Disc(FVector2f(Px + 6.f, Py + 13.f), 5.f, Tone); }
-		else { Arc(FVector2f(Px + 6.f, Py + 13.f), 4.5f, 0.f, 360.f, bThis ? Tone : InkDim, 1.5f); }
-		Fit(FSlateRect(Px + 18.f, Py, Px + Half, Py + 26.f), GloamWidgetsLocal::SetPieceName(Row->Id, Row->Pieces[i]), 17.f, bWorn || bThis ? Ink : InkDim);
+		if (bWorn) { Disc(FVector2f(Px + 6.f, Py + 0.5f * Step), 5.f, Tone); }
+		else { Arc(FVector2f(Px + 6.f, Py + 0.5f * Step), 4.5f, 0.f, 360.f, bThis ? Tone : InkDim, 1.5f); }
+		Caption(FSlateRect(Px + 18.f, Py, Px + Half, Py + Step), GloamWidgetsLocal::SetPieceName(Row->Id, Row->Pieces[i]), Step > 30.f ? 15.f : 17.f, bWorn || bThis ? Ink : InkDim, EGloamAlign::Left);
 	}
-	Y += FMath::DivideAndRoundUp(Row->Pieces.Num(), 2) * 26.f + 4.f;
+	Y += FMath::DivideAndRoundUp(Row->Pieces.Num(), 2) * Step + 4.f;
 	FString Two;
 	for (const FGloamAffix& One : Row->Two) { Two += (Two.IsEmpty() ? FString() : FString(TEXT(", "))) + StatWords(One); }
 	if (!Two.IsEmpty()) { Y += Para(X, Y, Room, TEXT("Two: ") + Two, 18.f, Have >= 2 ? Tone : InkDim, 2); }
@@ -949,6 +1082,16 @@ void UGloamHost::Show(EGloamScreen Screen, EGloamScreen Before)
 	Hots.Reset();
 	FocusId = 0;
 	if (Screen == EGloamScreen::None) { return; }
+
+	// Tab positions belong to the hero who left them. In particular, a new
+	// hero should never inherit a refund, drop or salvage selection.
+	const UGloamHero* Current = UGloamGameInstance::HeroOf(this);
+	const FGuid OwnerId = Current ? Current->Data().Id : FGuid();
+	if (RememberedHero != OwnerId)
+	{
+		RememberedHero = OwnerId;
+		Remembered.Reset();
+	}
 
 	const TSharedPtr<FGloamPage> Fresh = MakeGloamPage(Screen);
 	if (!Fresh) { return; }
@@ -1200,8 +1343,9 @@ FReply UGloamHost::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent&
 {
 	const FKey Key = InKeyEvent.GetKey();
 	const TSharedPtr<FGloamPage> Held = Page;
-	// The console, full screen switch and function keys stay with the engine.
-	const bool bSystem = Key == EKeys::Tilde || Key == EKeys::F1 || Key == EKeys::F2 || Key == EKeys::F3 || Key == EKeys::F4 || Key == EKeys::F5
+	// Only the roster binds F1 and F2. Leave the other engine shortcuts alone.
+	const bool bRoster = Held && Held->Screen == EGloamScreen::NewHero;
+	const bool bSystem = Key == EKeys::Tilde || (!bRoster && (Key == EKeys::F1 || Key == EKeys::F2)) || Key == EKeys::F3 || Key == EKeys::F4 || Key == EKeys::F5
 		|| Key == EKeys::F6 || Key == EKeys::F7 || Key == EKeys::F8 || Key == EKeys::F9 || Key == EKeys::F10 || Key == EKeys::F11
 		|| Key == EKeys::F12 || InKeyEvent.IsAltDown();
 	if (!Held || bSystem) { return FReply::Unhandled(); }
@@ -1247,6 +1391,7 @@ FReply UGloamHost::NativeOnKeyUp(const FGeometry& InGeometry, const FKeyEvent& I
 	if (Key == KeyDirKey) { KeyDir = EGloamKey::None; }
 	if (Armed.Remove(Key) == 0) { return FReply::Handled(); }     // it went down before this page opened
 
+	if (!Held->Question && Held->RawRelease(Key)) { return FReply::Handled(); }
 	const EGloamKey Meaning = GloamNav::KeyFor(Key, Held->Typing() && !Held->Question);
 	if (Meaning == EGloamKey::Accept)
 	{
@@ -1281,9 +1426,8 @@ FReply UGloamHost::NativeOnAnalogValueChanged(const FGeometry& InGeometry, const
 {
 	const FKey Key = InAnalogEvent.GetKey();
 	const float Value = InAnalogEvent.GetAnalogValue();
-	if (Key == EKeys::Gamepad_LeftX) { LeftStick.X = Value; }
-	else if (Key == EKeys::Gamepad_LeftY) { LeftStick.Y = Value; }
-	else if (Key == EKeys::Gamepad_RightY) { RightY = Value; }
+	const bool bTaken = Page && !Page->Question && Page->RawAnalog(Key, Value);
+	GloamWidgetsLocal::StoreAxis(LeftStick, RightY, Key, Value, bTaken);
 	return FReply::Handled();
 }
 
@@ -1460,3 +1604,28 @@ int32 UGloamHost::NativePaint(const FPaintArgs& Args, const FGeometry& AllottedG
 	if (const FGloamHot* Here = FindHot(FocusId)) { FocusBox = Here->Box; }
 	return G.Finish();
 }
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamPreviewSticksTest, "Gloamdelve.Ui.PreviewSticks",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamPreviewSticksTest::RunTest(const FString& Parameters)
+{
+	using GloamWidgetsLocal::StoreAxis;
+	FVector2f Move = FVector2f::ZeroVector;
+	float Scroll = 0.f;
+	StoreAxis(Move, Scroll, EKeys::Gamepad_RightY, 1.f, false);
+	TestEqual(TEXT("ordinary page can scroll"), Scroll, 1.f);
+	StoreAxis(Move, Scroll, EKeys::Gamepad_LeftX, 1.f, false);
+	StoreAxis(Move, Scroll, EKeys::Gamepad_LeftY, -0.25f, false);
+	StoreAxis(Move, Scroll, EKeys::Gamepad_RightX, -1.f, true);
+	StoreAxis(Move, Scroll, EKeys::Gamepad_RightY, 0.75f, true);
+	TestTrue(TEXT("rotate and zoom keep skill navigation"), Move.X == 1.f && Move.Y == -0.25f);
+	TestEqual(TEXT("zoom cancels old scroll without moving the skill twice"), Scroll, 0.f);
+	StoreAxis(Move, Scroll, EKeys::Gamepad_RightY, 0.f, true);
+	TestEqual(TEXT("releasing zoom keeps left stick held"), Move.X, 1.f);
+	StoreAxis(Move, Scroll, EKeys::Gamepad_LeftX, 1.f, true);
+	StoreAxis(Move, Scroll, EKeys::Gamepad_LeftY, -1.f, true);
+	TestTrue(TEXT("pad check can consume both movement axes"), Move == FVector2f::ZeroVector);
+	return true;
+}
+#endif

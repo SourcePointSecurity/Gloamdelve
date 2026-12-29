@@ -1,5 +1,7 @@
 // Rules of the great armoury: lookups, the sum behind each blow, weight, finds. What grows with a hero stands in GloamArmouryGrowth.cpp.
 #include "Rules/GloamArmoury.h"
+#include "Rules/GloamReach.h"
+#include "Rules/GloamAtlas.h"
 
 namespace GloamArmouryLocal
 {
@@ -14,8 +16,11 @@ namespace GloamArmouryLocal
 	{
 		static const FMeasure Rows[] = {
 			{ TEXT("Lampstaff"), 0.42f }, { TEXT("ClapperMaul"), 0.55f }, { TEXT("ReelBow"), 0.34f }, { TEXT("WickKnives"), 0.26f }, { TEXT("WindingKey"), 0.36f },
-			{ TEXT("LongNib"), 0.40f }, { TEXT("CopperDipper"), 0.45f } };             // Scrivener and Stillkeeper of round ten
-		return Rows[FMath::Clamp(GloamIndex(Who), 0, 6)];
+			{ TEXT("SaltCrook"), .39f }, { TEXT("AnvilHammer"), .53f }, { TEXT("BriarBow"), .35f }, { TEXT("ArcKnives"), .27f }, { TEXT("MourningStaff"), .41f },
+#include "Rules/GloamReachMeasures.inl"
+		};
+		static_assert(UE_ARRAY_COUNT(Rows) == GloamCount<EGloamHeroClass>());
+		return Rows[FMath::Clamp(GloamIndex(Who), 0, GloamCount<EGloamHeroClass>() - 1)];
 	}
 
 	// Two rows fell more than a tenth short of the others in the fights on paper (Ahead/Paper/weapons). The rows themselves are written by
@@ -30,14 +35,13 @@ namespace GloamArmouryLocal
 	// An average blow of the row of today, in listed hits: the same numbers as GloamRulesInner::BasicBlow.
 	float AverageOf(EGloamHeroClass Who)
 	{
-		constexpr int32 Scrivener = 5;              // by number, since the enum may not know the class yet
-		return Who == EGloamHeroClass::Bellwarden ? 3.6f / 3.f : Who == EGloamHeroClass::Wickblade ? (3.f + 1.6f / 0.7f) / 4.f : GloamIndex(Who) == Scrivener ? 3.65f / 3.f : 1.f;
+		return Who == EGloamHeroClass::Bellwarden ? 3.6f / 3.f : Who == EGloamHeroClass::Wickblade ? (3.f + 1.6f / 0.7f) / 4.f : 1.f;
 	}
 
 	bool IsFarClass(EGloamHeroClass Who)
 	{
-		constexpr int32 Stillkeeper = 6;
-		return Who == EGloamHeroClass::Wizard || Who == EGloamHeroClass::Harrier || Who == EGloamHeroClass::Clockwright || GloamIndex(Who) == Stillkeeper;
+		Who = GloamReach::Parent(Who);
+		return Who == EGloamHeroClass::Wizard || Who == EGloamHeroClass::Harrier || Who == EGloamHeroClass::Clockwright || Who == EGloamHeroClass::Tidecaller || Who == EGloamHeroClass::Thornkeeper || Who == EGloamHeroClass::Gravebinder;
 	}
 
 	float FarthestOf(const TArray<FGloamMove>& Row)
@@ -183,7 +187,7 @@ const FGloamGradeRow& GloamArmoury::Grade(EGloamRarity Rarity)
 	return Row ? *Row : Empty;
 }
 
-uint32 GloamArmoury::ClassesOf(const FGloamKindRow& Kind)
+uint64 GloamArmoury::ClassesOf(const FGloamKindRow& Kind)
 {
 	const FGloamFamilyRow* Row = Family(Kind.Family);
 	if (Kind.From == 4 || Kind.From == 10)          // those stay with the one class that their own round gave them
@@ -199,7 +203,7 @@ uint32 GloamArmoury::ClassesOf(const FGloamKindRow& Kind)
 // Runs while GloamRules::ItemBases() is being made: nothing here may ask for that table.
 void GloamArmoury::AddBases(TArray<FGloamItemBase>& Rows)
 {
-	const auto Add = [&Rows](FName Id, EGloamSlot Slot, const FText& Name, const TArray<FGloamAffix>& Stats, FName Mesh, uint32 ClassMask)
+	const auto Add = [&Rows](FName Id, EGloamSlot Slot, const FText& Name, const TArray<FGloamAffix>& Stats, FName Mesh, uint64 ClassMask)
 	{
 		FGloamItemBase& Row = Rows.AddDefaulted_GetRef();
 		Row.Id = Id;
@@ -209,7 +213,7 @@ void GloamArmoury::AddBases(TArray<FGloamItemBase>& Rows)
 		Row.HeldMesh = Mesh;
 		Row.ClassMask = ClassMask;
 	};
-	const auto Widen = [&Rows](FName Id, uint32 ClassMask)
+	const auto Widen = [&Rows](FName Id, uint64 ClassMask)
 	{
 		if (FGloamItemBase* Row = Rows.FindByPredicate([Id](const FGloamItemBase& Each) { return Each.Id == Id; }))
 		{
@@ -230,11 +234,11 @@ void GloamArmoury::AddBases(TArray<FGloamItemBase>& Rows)
 	}
 	for (const FGloamClothRow& Each : Clothes())
 	{
-		if (Each.From == 11) { Add(Each.Base, Each.Slot, Each.Name, Each.Stats, NAME_None, ~0u); }
+		if (Each.From == 11) { Add(Each.Base, Each.Slot, Each.Name, Each.Stats, NAME_None, ~0ull); }
 	}
 	for (const FGloamJewelRow& Each : Jewels())
 	{
-		Add(Each.Base, Each.Slot, Each.Name, Each.Stats, NAME_None, ~0u);
+		Add(Each.Base, Each.Slot, Each.Name, Each.Stats, NAME_None, ~0ull);
 	}
 }
 
@@ -383,8 +387,21 @@ float GloamArmoury::GaugeShare(const FGloamRowNow& Now, int32 Blow, EGloamHeroCl
 
 EGloamHide GloamArmoury::HideOf(EGloamFoeKind Foe)
 {
-	const FGloamFoeHide* Row = Hides().FindByPredicate([Foe](const FGloamFoeHide& Each) { return Each.Foe == Foe; });
-	return Row ? Row->Hide : EGloamHide::None;
+	// Used on every basic attack and by the lock indicator. Rows are
+	// immutable, so we can index them once instead of scanning 193 entries.
+	static const TArray<EGloamHide> HidesByKind = []()
+	{
+		TArray<EGloamHide> Map;
+		Map.Init(EGloamHide::None, GloamCount<EGloamFoeKind>());
+		for (const FGloamFoeHide& Each : Hides())
+		{
+			const int32 I = GloamIndex(Each.Foe);
+			if (Map.IsValidIndex(I) && Map[I] == EGloamHide::None) { Map[I] = Each.Hide; }
+		}
+		return Map;
+	}();
+	const int32 I = GloamIndex(Foe);
+	return HidesByKind.IsValidIndex(I) ? HidesByKind[I] : EGloamHide::None;
 }
 
 float GloamArmoury::HurtFactor(EGloamHurt Hurt, EGloamHide Hide)
@@ -458,7 +475,7 @@ EGloamSlot GloamArmoury::RollSlot(FRandomStream& Rng)
 
 FGloamFindPick GloamArmoury::PickBase(FRandomStream& Rng, EGloamRarity Rarity, EGloamSlot Slot, EGloamHeroClass ForClass, const FGloamFindPlace& Place)
 {
-	const uint32 Wanted = ForClass < EGloamHeroClass::Count ? GloamRulesInner::ClassBit(ForClass) : ~0u;
+	const uint64 Wanted = ForClass < EGloamHeroClass::Count ? GloamRulesInner::ClassBit(ForClass) : ~0ull;
 	const EGloamSlot Seat = Slot == EGloamSlot::None ? RollSlot(Rng) : Slot;
 	const auto Suits = [Wanted, Seat](const FGloamItemBase& Base)
 	{
@@ -474,7 +491,7 @@ FGloamFindPick GloamArmoury::PickBase(FRandomStream& Rng, EGloamRarity Rarity, E
 		// Region and boss do not add up: a name is three times as likely where either is right.
 		const auto Weight = [&Place](const FGloamNamedRow& Row)
 		{
-			const bool bHere = (Place.Region < EGloamBiome::Count && Row.Region == Place.Region) || (Place.Boss < EGloamFoeKind::Count && Row.Boss == Place.Boss);
+			const bool bHere = GloamAtlas::Belongs(Place.Region, Row.Region) || (Place.Boss < EGloamFoeKind::Count && Row.Boss == Place.Boss);
 			return bHere ? 3.f : 1.f;
 		};
 		TArray<const FGloamNamedRow*> Names;
@@ -501,11 +518,28 @@ FGloamFindPick GloamArmoury::PickBase(FRandomStream& Rng, EGloamRarity Rarity, E
 		}
 	}
 
-	TArray<const FGloamItemBase*> Choices;
-	for (const FGloamItemBase& Base : GloamRules::ItemBases())
+	// Regular chest and salvage rolls all use this immutable pool. Avoid scanning
+	// the entire catalogue or allocating a fresh array for every monster drop.
+	struct FCatalogue
 	{
-		if (Suits(Base)) { Choices.Add(&Base); }
-	}
+		TArray<const FGloamItemBase*> Pools[GloamCount<EGloamHeroClass>()+1][GloamCount<EGloamSlot>()];
+		FCatalogue()
+		{
+			for (const auto& Base : GloamRules::ItemBases())
+			{
+				const int32 S=GloamIndex(Base.Slot==EGloamSlot::RingRight?EGloamSlot::RingLeft:Base.Slot);
+				Pools[GloamCount<EGloamHeroClass>()][S].Add(&Base);
+				for (int32 I=0;I<GloamCount<EGloamHeroClass>();++I)
+				{
+					if (Base.ForClass(static_cast<EGloamHeroClass>(I))) { Pools[I][S].Add(&Base); }
+				}
+			}
+		}
+	};
+	if (Seat >= EGloamSlot::Count) { return Pick; }
+	static const FCatalogue Book;
+	const int32 Column=GloamIndex(Seat==EGloamSlot::RingRight?EGloamSlot::RingLeft:Seat);
+	const auto& Choices=Book.Pools[FMath::Min(GloamIndex(ForClass),GloamCount<EGloamHeroClass>())][Column];
 	const FGloamFinder Read = !Place.Finder && Place.Hero ? FinderOf(*Place.Hero) : FGloamFinder();
 	const FGloamFinder* Finder = Place.Finder ? Place.Finder : Place.Hero ? &Read : nullptr;
 	if (Seat == EGloamSlot::Weapon && Finder && Choices.Num() > 0)
@@ -523,7 +557,7 @@ FGloamFindPick GloamArmoury::PickBase(FRandomStream& Rng, EGloamRarity Rarity, E
 			const bool bIn = Roll < 60 ? IsUsed(Base) : Roll < 85 ? !IsUsed(Base) : !Finder->Kinds.Contains(Base->Id);
 			if (bIn) { Group.Add(Base); }
 		}
-		if (Group.Num() > 0) { Choices = MoveTemp(Group); }
+		if (Group.Num() > 0) { Pick.Base = Group[Rng.RandHelper(Group.Num())]->Id; return Pick; }
 	}
 	if (Choices.Num() > 0)
 	{

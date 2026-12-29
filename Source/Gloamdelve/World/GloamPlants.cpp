@@ -1,4 +1,5 @@
 #include "World/GloamPlants.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Foes/GloamFoeHand.h"
 #include "Foes/GloamWild.h"
@@ -128,7 +129,7 @@ AGloamPlants* AGloamPlants::Grow(AGloamGameMode& InMode)
 	Weather.bDive = Info.Below.SunkLevel != INDEX_NONE; // bladders: air for the sunk level
 	FPlace Out[MostPlants];
 	const uint32 Seed = HashCombine(static_cast<uint32>(Info.Seed), 0x91A7u);
-	const int32 Count = Lay(*Ground, RoomOf.GetData(), Info.Floor, 1u << static_cast<uint32>(Info.Biome), Weather, Seed, Clear.GetData(), Clear.Num(), Out);
+	const int32 Count = Lay(*Ground, RoomOf.GetData(), Info.Floor, GloamAtlas::Mask(Info.Biome), Weather, Seed, Clear.GetData(), Clear.Num(), Out);
 	if (Count == 0) { return nullptr; }
 	AGloamPlants* Plants = InMode.GetWorld()->SpawnActor<AGloamPlants>();
 	if (!Plants) { return nullptr; }

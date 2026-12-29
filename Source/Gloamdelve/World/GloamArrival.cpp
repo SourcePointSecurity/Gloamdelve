@@ -1,4 +1,6 @@
 #include "World/GloamArrival.h"
+#include "Rules/GloamAtlas.h"
+#include "World/GloamArchitecture.h"
 
 #include "GloamAssets.h"
 #include "Dev/GloamTour.h"
@@ -123,7 +125,16 @@ namespace GloamArrivalLocal
 			for (int32 Index = 0; Index < GloamCount<EGloamBiome>(); ++Index)
 			{
 				const FString Word = GloamGroundSkins::SetOf(static_cast<EGloamBiome>(Index));
+				if (Made.Contains(Word)) { continue; }
 				TArray<FString>& Mine = Made.Add(Word);
+				if (Index == GloamIndex(EGloamBiome::DrownedHalls))
+				{
+					for (const TCHAR* Role : GloamArchitecture::Roles)
+					{
+						const FString Mesh = GloamArchitecture::PartFor(EGloamBiome::DrownedHalls, Role).ToString();
+						if (!Mesh.StartsWith(TEXT("SM_Halls_"))) { Mine.AddUnique(Mesh); }
+					}
+				}
 				for (const TCHAR* const Each : Names) { const FString Name(Each); if (Name.StartsWith(TEXT("SM_") + Word + TEXT("_"), ESearchCase::CaseSensitive)) { Mine.Add(Name); } }
 			}
 			return Made;
@@ -417,6 +428,20 @@ void UGloamArrival::Begin(FHeld& Set, FName Place, bool bAhead) const
 		}
 		if (!bStone) { Add(Plain + Rich, Rich[0] != TEXT('\0') ? Plain : FString()); }
 	}
+	// In the new lands only these six pieces come from the neighbouring kit.
+	if (GloamAtlas::IsDeep(Biome))
+	{
+		for (const TCHAR* Part : GloamArchitecture::Borrowed)
+		{
+			const FName Simple = GloamArchitecture::PartFor(Biome, Part);
+			const FString Name = Simple.ToString();
+			const FName Better = GloamHdStone::Named(Simple, 1);
+			if (Better != Simple) { Add(Better.ToString(), Name); }
+			else { Add(Name + Rich, Rich[0] != TEXT('\0') ? Name : FString()); }
+		}
+	}
+	const FName Sconce = GloamHdStone::Sconce(Biome);
+	if (!Sconce.IsNone()) { Add(Sconce.ToString(), FString()); }
 	const FName Landmark = GloamHdStone::Landmark(Biome);
 	if (!Landmark.IsNone()) { Add(Landmark.ToString(), FString()); }
 }

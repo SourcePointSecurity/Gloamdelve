@@ -1,5 +1,6 @@
 // The part of the armoury that grows with a hero: remarks on items, names, mastery, notches, pearls, engravings, and what all of it does.
 #include "Rules/GloamArmoury.h"
+#include "Rules/GloamVigil.h"
 
 #define LOCTEXT_NAMESPACE "GloamArmouryGrowth"
 
@@ -143,6 +144,7 @@ namespace GloamArmouryGrowthLocal
 			One.Work.A *= Strength;
 			One.Work.B *= bBothGrow ? Strength : 1.f;
 			One.Source = Source;
+			GloamVigil::Apply(Out, One.Work);
 		}
 	}
 }

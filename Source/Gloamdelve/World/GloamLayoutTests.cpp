@@ -351,6 +351,27 @@ bool FGloamWorldSetPieceTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamWorldChestTest, "Gloamdelve.World.CausewayChest", GloamLayoutTestsLocal::Flags)
+bool FGloamWorldChestTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamLayoutTestsLocal;
+	const GloamLevels::FForce Flat(1);
+	constexpr EGloamBiome Here = EGloamBiome::ReefHunt;
+	const FGloamLayout Layout = GloamLayouts::Make(8449, EGloamFloorStyle::Causeways, 29, Here);
+	FDressed Made(Layout, Here, EGloamFoeKind::Count);
+	TestTrue(TEXT("Every chest in the coral causeways is reachable"), Spoilt(Layout, Made).IsEmpty());
+	TestFalse(TEXT("The regression floor has treasure"), Layout.ChestCells.IsEmpty());
+	const FGloamFloorInfo Facts = InfoOf(Layout);
+	FRandomStream Dice(8449);
+	GloamSetPieces::FScene Scene{ Layout, Facts, Here, Dice, Made.Grid, Made.Taken, Made.KeepOpen };
+	for (const FIntPoint& Chest : Layout.ChestCells)
+	{
+		TestFalse(TEXT("Centred fixtures cannot claim a reserved chest cell"),
+			GloamSetPieces::Claim(Scene, FVector(140, 125, 220), Facts.CellToWorld(Chest), 23.f));
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamWorldEverySetTest, "Gloamdelve.World.EverySetPieceFindsRoom", GloamLayoutTestsLocal::Flags)
 bool FGloamWorldEverySetTest::RunTest(const FString& Parameters)
 {
@@ -613,7 +634,7 @@ bool FGloamWorldVarietyTest::RunTest(const FString& Parameters)
 			{
 				const EGloamFoeKind Kind = static_cast<EGloamFoeKind>(Index);
 				const FGloamFoeInfo& Row = GloamRules::Foe(Kind);
-				if (Row.bBoss || Row.SpawnWeight <= 0.f || Row.MinFloor > Floor || (Row.BiomeMask >> GloamIndex(Biome) & 1u) == 0) { continue; }
+				if (Row.bBoss || Row.SpawnWeight <= 0.f || Row.MinFloor > Floor || (Row.BiomeMask & FGloamBiomeMask::Bit(Biome)) == 0) { continue; }
 				++Kinds;
 				const float Share = Row.SpawnWeight * GloamOmens::FoeTaste(Seed, Kind);
 				if (Share > Most) { Most = Share; Leader = Index; }

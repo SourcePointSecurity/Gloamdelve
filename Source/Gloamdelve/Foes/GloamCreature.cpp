@@ -1,4 +1,5 @@
 #include "GloamCreature.h"
+#include "Hero/GloamCrossHand.h"
 
 #include "Gloamdelve.h"
 #include "GloamFoe.h"
@@ -14,6 +15,9 @@
 #include "Hero/GloamMachine.h"
 #include "Hero/GloamWickPaths.h"
 #include "Rules/GloamFindSounds.h"
+#include "Rules/GloamDiscoveries.h"
+#include "World/GloamDailyDive.h"
+#include "World/GloamTell.h"
 #include "World/GloamCityStreets.h"
 #include "World/GloamDebris.h"
 #include "World/GloamFloorState.h"
@@ -30,6 +34,12 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Templates/UnrealTemplate.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "GloamRules.h"
+#include "Misc/AutomationTest.h"
+#endif
 
 namespace GloamCreatureLocal
 {
@@ -45,6 +55,20 @@ namespace GloamCreatureLocal
 	constexpr float SideEvery = 0.35f;      // seconds between looks for the hero's companions
 	constexpr float BossRootShare = 0.34f;
 
+	// Above 2^24 HP a float cannot always express Health - 1. Remember the
+	// intended result separately from the damage used for feedback and credit.
+	float ProtectedDamage(float Health, float Amount, bool& bLeaveOne)
+	{
+		if (Amount <= 0.f || Health - Amount >= 1.f) { return Amount; }
+		bLeaveOne = true;
+		return FMath::Max(Health - 1.f, 0.f);
+	}
+
+	float RemainingHealth(float Health, float Damage, bool bLeaveOne)
+	{
+		return bLeaveOne ? FMath::Min(1.f, Health) : FMath::Max(Health - Damage, 0.f);
+	}
+
 	// A wide blow can land on forty foes in one frame. A few hit sounds say as much as forty.
 	bool MayCue(const UWorld* World)
 	{
@@ -57,6 +81,43 @@ namespace GloamCreatureLocal
 		return true;
 	}
 }
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamLeaveOneHealthTest, "Gloamdelve.Combat.LeaveOneHealth",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamLeaveOneHealthTest::RunTest(const FString&)
+{
+	using namespace GloamCreatureLocal;
+	bool bLeaveOne = false;
+	const auto Protected = [&bLeaveOne](float Health, float Amount)
+	{
+		const TGuardValue<bool> Scope(bLeaveOne, false);
+		const float Damage = ProtectedDamage(Health, Amount, bLeaveOne);
+		return RemainingHealth(Health, Damage, bLeaveOne);
+	};
+	TestEqual(TEXT("Ordinary hit still chips health"), Protected(20.f, 3.f), 17.f);
+	TestEqual(TEXT("Protecting a sliver does not heal it"), Protected(.75f, 10.f), .75f);
+	TestEqual(TEXT("A hit crossing the last point stops there"), Protected(20.f, 19.5f), 1.f);
+	TestEqual(TEXT("Rounding the damage down cannot leave two"), Protected(16777218.f, 16777218.f), 1.f);
+	TestEqual(TEXT("A genuine two-point remainder survives"), Protected(16777218.f, 16777216.f), 2.f);
+	{
+		const TGuardValue<bool> Outer(bLeaveOne, true);
+		TestEqual(TEXT("Nested hit starts unprotected"), Protected(20.f, 2.f), 18.f);
+		TestTrue(TEXT("Outer protection remains active"), bLeaveOne);
+	}
+	for (const int32 Floor : { 320, 360 })
+	{
+		FGloamHeroSave Hero;
+		Hero.CurrentFloor = Hero.Level = Floor;
+		const float Health = GloamRules::BuildSheet(Hero, {}).MaxHealth;
+		TestTrue(TEXT("This depth exceeds single-point precision"), Health > 33554432.f);
+		TestEqual(TEXT("Protected lethal hit"), Protected(Health, Health), 1.f);
+		TestEqual(TEXT("Protected overkill"), Protected(Health, 2.f * Health), 1.f);
+		TestEqual(TEXT("Protection does not leak to a later hit"), RemainingHealth(Health, Health, bLeaveOne), 0.f);
+	}
+	return true;
+}
+#endif
 
 AGloamCreature::AGloamCreature(const FObjectInitializer& Init)
 	: Super(Init)
@@ -118,6 +179,11 @@ void AGloamCreature::Weaken(float Share, float Seconds)
 	WeakLeft = FMath::Max(WeakLeft, Seconds);
 }
 
+float AGloamCreature::LeaveOneHealth(float Amount)
+{
+	return GloamCreatureLocal::ProtectedDamage(Health, Amount, bLeaveOneHealth);
+}
+
 float AGloamCreature::TakeHit(FGloamHit Hit, AActor* Causer)
 {
 	UWorld* World = GetWorld();
@@ -125,14 +191,59 @@ float AGloamCreature::TakeHit(FGloamHit Hit, AActor* Causer)
 
 	// A hit of zero is allowed: it carries only its status and push.
 	const float Raw = FMath::IsFinite(Hit.Amount) ? FMath::Max(Hit.Amount, 0.f) : 0.f;
-	Hit.Amount = (JoltLeft > 0.f ? Raw * GloamCreatureLocal::JoltScale : Raw) * GloamState::Hurt(*this, Hit.Element) * GloamRegions::Softened(*this) * GloamSides::Softened(*this, Causer);
+	// Only an accepted, direct strike from a friendly creature can spend the
+	// primer. A poison tick, environmental hazard or immune hit cannot steal it.
+	const auto* Attacker = ::Cast<AGloamCreature>(Causer);
+	const bool FriendlyHit = Hit.bStatus && Raw>0.f && Team==EGloamTeam::Foe && Attacker && Attacker->GetTeam()==EGloamTeam::Hero;
+	const GloamElements::FCombo* Pair = FriendlyHit?Primer.Preview(Hit.Element):nullptr;
+	// Bad Chemistry doubles the reaction bonus, never the base hit.
+	const float Bonus = (ExposedLeft>0.f?1.12f:1.f)*(Pair?1.f+GloamDiscoveries::Extra(*Pair,UGloamDailyDive::ReactionScale(this)):1.f);
+	if (FriendlyHit)
+	{
+		if (Hit.Element==EGloamElement::Earth) { Hit.StaggerExtra+=4.f; }
+		if (Hit.Element==EGloamElement::Wind && FMath::IsNearlyZero(Hit.PushSpeed)) { Hit.PushSpeed=87.f; }
+		if (Pair)
+		{
+			using K=GloamElements::EEffect;
+			if (Pair->Effect==K::Scatter) { Hit.PushSpeed=FMath::Max(Hit.PushSpeed,345.f); }
+			if (Pair->Effect==K::Draw) { Hit.PushSpeed=FMath::Min(Hit.PushSpeed,-380.f); Hit.Origin=Attacker->GetActorLocation(); }
+			if (Pair->Effect==K::Stun) { Hit.bStagger=true; Hit.StaggerExtra+=9.f; }
+		}
+	}
+	Hit.Amount = (JoltLeft>0.f ? Raw*GloamCreatureLocal::JoltScale : Raw)*Bonus*GloamState::Hurt(*this,Hit.Element)*GloamRegions::Softened(*this)*GloamSides::Softened(*this,Causer);
+	// Reflections and reactions can nest another hit on this same actor.
+	const TGuardValue<bool> Protection(bLeaveOneHealth, false);
 	const float Final = FilterHit(Hit, Causer);
 	if (bFallen || Final < 0.f || (Raw > 0.f && Final <= 0.f)) { return 0.f; }
 
 	const float Before = Health;
-	Health = FMath::Max(Health - Final, 0.f);
+	Health = GloamCreatureLocal::RemainingHealth(Health, Final, bLeaveOneHealth);
 	GloamSides::Harmed(*this, HarmTaken, Before - Health, Causer);
-	if (Hit.bStatus) { ApplyStatus(Hit, Raw, Causer); }
+	if (Hit.bStatus)
+	{
+		ApplyStatus(Hit,Raw,Causer);
+		if (Hit.bAlsoScorch && Hit.Element != EGloamElement::Ember)
+		{
+			// An extra status on a landed hit, never a second primer, hit or reward.
+			FGloamHit Heat;
+			Heat.Element = EGloamElement::Ember;
+			ApplyStatus(Heat,Raw,Causer);
+		}
+		if (FriendlyHit && Final>0.f)
+		{
+			Primer.Commit(Hit.Element,Pair!=nullptr);
+#if !UE_BUILD_SHIPPING
+			static const bool bShowHit=FParse::Param(FCommandLine::Get(),TEXT("GloamTraceElements"));
+			if (bShowHit)
+			{
+				UE_LOG(LogGloam,Display,TEXT("ELEMENT landed %s addedHeat %d scorching %d"),
+					*StaticEnum<EGloamElement>()->GetNameStringByValue(GloamIndex(Hit.Element)),Hit.bAlsoScorch,IsScorched());
+			}
+#endif
+			if (Pair) { ApplyReaction(*Pair,Hit,Raw,Causer); }
+		}
+	}
+	else { Pair=nullptr; }
 	ApplyPush(Hit, Causer);
 
 	if (Final > 0.f)
@@ -142,7 +253,7 @@ float AGloamCreature::TakeHit(FGloamHit Hit, AActor* Causer)
 		GloamImpact::Weigh(*this, Hit, Final);
 		if (UGloamUi* Ui = UGloamUi::Get(this))
 		{
-			Ui->Number(At + FVector(0.f, 0.f, Top + 20.f), Final, Hit.bCrit, Hit.Element, Team == EGloamTeam::Hero);
+			Ui->Number(At + FVector(0.f, 0.f, Top + 20.f), Final, Hit.bCrit, Hit.Element, Team==EGloamTeam::Hero, Pair?Pair->Name:nullptr);
 		}
 		// Ticks (bStatus false) stay quiet, or a burning crowd would flicker and rattle.
 		if (Hit.bStatus)
@@ -228,9 +339,76 @@ void AGloamCreature::ApplyStatus(const FGloamHit& Hit, float RawAmount, AActor* 
 	case EGloamElement::Volt:
 		JoltLeft = FMath::Max(JoltLeft, GloamCreatureLocal::JoltSeconds);
 		break;
+	case EGloamElement::Frost:
+		ChillFor(3.f);
+		break;
+	case EGloamElement::Venom:
+		if (Poison.Add(Team==EGloamTeam::Hero ? RawAmount*.58f : RawAmount)) { PoisonCauser=Causer; }
+		break;
+	case EGloamElement::Shade:
+		Weaken(.14f,2.f);
+		break;
+	case EGloamElement::Radiance:
+		ExposeFor(2.5f);
+		break;
 	default:
 		break;
 	}
+}
+
+void AGloamCreature::ClearReactions()
+{
+	Primer={};
+	Poison={};
+	PoisonCauser.Reset();
+	ExposedLeft=0.f;
+}
+
+void AGloamCreature::ApplyReaction(const GloamElements::FCombo& Pair,const FGloamHit& Hit,float Raw,AActor* Causer)
+{
+	if (Pair.A==EGloamElement::Ember && Pair.B==EGloamElement::Brine)
+	{
+		if (AGloamWizard* Dealer=Cast<AGloamWizard>(Causer)) { UGloamCrossHand::Steam(*Dealer,*this); }
+	}
+	using K=GloamElements::EEffect;
+	switch (Pair.Effect)
+	{
+	case K::Stun: case K::Bind: Root(Pair.Duration); break;
+	case K::Weaken: Weaken(.26f,Pair.Duration); break;
+	case K::Expose: ExposeFor(Pair.Duration); break;
+	case K::Slow: ChillFor(Pair.Duration); break;
+	case K::Poison:
+		if (Poison.Add(Raw)) { PoisonCauser=Causer; }
+		break;
+	case K::Burn:
+		if (!GloamSunk::Smothers(*this))
+		{
+			if (ScorchLeft<=0.f) { ScorchBeat=GloamCreatureLocal::ScorchEvery; }
+			ScorchLeft=FMath::Max(ScorchLeft,Pair.Duration);
+			ScorchPerSecond=FMath::Max(ScorchPerSecond,Raw*.117f);
+			ScorchCauser=Causer;
+		}
+		break;
+	case K::WetShock: case K::Surge: JoltLeft=FMath::Max(JoltLeft,Pair.Duration); break;
+	default: break;   // Push, stagger and direct damage were resolved with the original hit.
+	}
+	if (UGloamFx* Fx=UGloamFx::Get(this))
+	{
+		const FVector At=GetActorLocation();
+		const auto Prior=Hit.Element==Pair.A?Pair.B:Pair.A;
+		Fx->Motes(GloamElements::Secondary(Prior),At,FVector::UpVector,7,227.f,.82f,1.12f,GloamElementColour(Prior));
+		if (Pair.A==EGloamElement::Ember && Pair.B==EGloamElement::Brine)
+		{ Fx->Motes(EGloamMote::Steam,At,FVector::UpVector,6,146.f,.65f,1.24f); }
+	}
+	const AGloamFoe* Subject = Cast<AGloamFoe>(this);
+	const AGloamGameMode* Mode = AGloamGameMode::Get(this);
+	const bool bCounts = Subject && Mode && Mode->IsFloorReady() &&
+		GloamDiscoveries::Eligible(Mode->GetFloorInfo(),Subject->GetSpawn().bNoRewards);
+	if (bCounts) { GloamTell::Reaction(this,GloamDiscoveries::Event(Pair),GetActorLocation(),1); }
+#if !UE_BUILD_SHIPPING
+	static const bool bTrace=FParse::Param(FCommandLine::Get(),TEXT("GloamTraceElements"));
+	if (bTrace) { UE_LOG(LogGloam,Display,TEXT("REACTION %s, +%.0f percent credit %d"),Pair.Name,GloamDiscoveries::Extra(Pair,UGloamDailyDive::ReactionScale(this))*100.f,bCounts); }
+#endif
 }
 
 void AGloamCreature::ApplyPush(const FGloamHit& Hit, AActor* Causer)
@@ -279,6 +457,20 @@ void AGloamCreature::TickStatus(float DeltaTime)
 	JoltLeft = FMath::Max(JoltLeft - DeltaTime, 0.f);
 	RootLeft = FMath::Max(RootLeft - DeltaTime, 0.f);
 	WeakLeft = FMath::Max(WeakLeft - DeltaTime, 0.f);
+	ExposedLeft=FMath::Max(0.f,ExposedLeft-DeltaTime);
+	Primer.Step(DeltaTime);
+	if (const float TickDamage=Poison.Step(DeltaTime); TickDamage>0.f)
+	{
+		FGloamHit PoisonHit;
+		PoisonHit.Amount=TickDamage;
+		PoisonHit.Element=EGloamElement::Venom;
+		PoisonHit.bStatus=false;
+		PoisonHit.Origin=GetActorLocation();
+		if (UGloamFx* Fx=UGloamFx::Get(this))
+		{ Fx->Motes(EGloamMote::Spore,PoisonHit.Origin,FVector::UpVector,3,91.f,.61f,1.f,GloamElementColour(PoisonHit.Element)); }
+		TakeHit(PoisonHit,PoisonCauser.Get());
+		if (bFallen || IsActorBeingDestroyed()) { return; }
+	}
 	if (ScorchLeft <= 0.f) { return; }
 
 	ScorchLeft -= DeltaTime;
@@ -322,6 +514,7 @@ void AGloamCreature::Fall(AActor* Causer)
 	if (bFallen) { return; }
 	bFallen = true;
 	Health = 0.f;
+	ClearReactions();
 	ChillLeft = 0.f;
 	ScorchLeft = 0.f;
 	ScorchPerSecond = 0.f;

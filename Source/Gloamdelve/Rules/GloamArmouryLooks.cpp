@@ -1,4 +1,5 @@
 #include "Rules/GloamArmouryLooks.h"
+#include "Rules/GloamVigil.h"
 
 #include "GloamRules.h"
 #include "Rules/GloamArmoury.h"
@@ -100,7 +101,7 @@ namespace GloamArmouryLooksLocal
 FName GloamArmouryLooks::Older(FName Base)
 {
 	const GloamArmouryLooksLocal::FLook* Row = GloamArmouryLooksLocal::Looks().Find(Base);
-	if (!Row) { return Base; }
+	if (!Row) { return GloamVigil::Fitting(Base); }
 	if (Row->Older) { return FName(Row->Older); }
 	const FGloamJewelRow* Jewel = GloamArmoury::Jewels().FindByPredicate([Base](const FGloamJewelRow& Each) { return Each.Base == Base; });
 	return Jewel ? Jewel->Icon : Base;

@@ -35,6 +35,25 @@ namespace GloamPlayerRules
 	inline constexpr float LongestStep = 0.04f;         // seconds: a game at 25 frames
 	float SpeedFor(float Wanted, float RealFrame);
 
+	// Rank the unseen cells separately on each decision. If the current cell is
+	// still eligible, keep its route even when a detour makes another look closer.
+	// Compete against loot, enemies and other tasks at the actual cost.
+	class FFrontierChoice
+	{
+	public:
+		bool Offer(double Cost, bool bCurrent)
+		{
+			if (bKept || (!bCurrent && Cost >= Least)) { return false; }
+			Least = Cost;
+			bKept = bCurrent;
+			return true;
+		}
+		bool Beats(double OtherCost) const { return Least < OtherCost; }
+	private:
+		double Least = TNumericLimits<double>::Max();
+		bool bKept = false;
+	};
+
 	// ---------------------------------------------------------------- Stuck
 	inline constexpr float StuckAfter = 40.f;           // seconds of play without any progress
 	inline constexpr float HelpEvery = 20.f;            // and again after each kind of help that did not help

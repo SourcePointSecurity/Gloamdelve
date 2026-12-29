@@ -56,7 +56,7 @@ namespace GloamYoung
 		EGloamFoeKind Foe = EGloamFoeKind::KelpHound;       // whose shape and voice it has
 		FText Name;                                         // "kelp hound"
 		FText Story;
-		uint32 Homes = 0;                                   // bits of EGloamBiome where one is found
+		FGloamBiomeMask Homes = 0;                                   // bits of EGloamBiome where one is found
 		float Health = 0.9f;                                // grown; shares of the hero's
 		float Blow = 0.35f;
 		float Every = 0.9f;

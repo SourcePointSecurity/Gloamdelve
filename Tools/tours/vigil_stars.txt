@@ -1,0 +1,38 @@
+# Temporary hero with -GloamFittingTest -GloamTraceCasts and an isolated -UserDir.
+ready 120
+Gloam.God
+Gloam.Peace 1
+DisableAllScreenMessages
+Gloam.PlayAs Harrier 65
+wait 1
+Gloam.FittingCheck stars
+wait .45
+tap Gamepad_Special_Left
+wait .55
+shot star_01_solo
+tap Gamepad_FaceButton_Bottom
+wait .5
+Gloam.FittingCheck checkstars
+tap Gamepad_DPad_Right
+wait .5
+shot star_02_link
+tap Gamepad_FaceButton_Bottom
+wait .5
+Gloam.FittingCheck checkstars
+tap Gamepad_DPad_Right
+wait .5
+shot star_03_loss
+tap Gamepad_FaceButton_Bottom
+wait .5
+Gloam.FittingCheck checkstars
+tap Gamepad_DPad_Right
+wait .5
+shot star_04_new_link
+tap Gamepad_FaceButton_Right
+wait .5
+tap Gamepad_Special_Right
+wait .65
+shot star_05_controls
+tap Gamepad_FaceButton_Right
+wait .38
+report

@@ -2,6 +2,11 @@
 
 #include "GloamAssets.h"
 #include "GloamDebris.h"
+#include "Gloamdelve.h"
+#include "GloamFoe.h"
+#include "GloamGameInstance.h"
+#include "GloamUi.h"
+#include "Foes/GloamWild.h"
 #include "GloamFlowGrid.h"
 #include "GloamFx.h"
 #include "GloamGameMode.h"
@@ -13,7 +18,15 @@
 #include "Engine/CollisionProfile.h"
 #include "Engine/Scene.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "Rules/GloamAtlas.h"
+#include "Rules/GloamDice.h"
 #include "Rules/GloamHdStone.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
+
+#define LOCTEXT_NAMESPACE "GloamBreakables"
 
 namespace GloamBreakablesLocal
 {
@@ -27,6 +40,63 @@ namespace GloamBreakablesLocal
 	constexpr float GlowReach = 1000.f;         // a shut crate nearer than this is lit
 	const FLinearColor Amber(1.f, 0.62f, 0.24f);
 	const FLinearColor SpecimenGlow(0.25f, 1.f, 0.62f);
+
+	// One chance per floor. Both parts are private to the seal, separate from
+	// the loot turns. Count every original lid, even on a half-explored floor.
+	int32 SealLid(const FGloamFloorInfo& Info, int32 LidCount)
+	{
+		if (LidCount <= 0 || Info.Floor < 3 || Info.bPractice || Info.bBossFloor || Info.IsMooring() ||
+			Info.Style == EGloamFloorStyle::Arena || Info.Biome >= EGloamBiome::Count) { return INDEX_NONE; }
+		const auto Roll = [&Info](int32 Part)
+		{
+			return static_cast<uint32>(GloamDice::Number(Info.Seed, GloamDice::EWho::Breakable, Info.Floor, Part));
+		};
+		if (Roll(0x544944) % 3u != 0u) { return INDEX_NONE; }
+		return static_cast<int32>(Roll(0x534541) % static_cast<uint32>(LidCount));
+	}
+
+	bool HoldsSeal(int32 Lid, EGloamBreakable Kind, int32 Index, bool bBroken, bool bEmpty)
+	{
+		return Lid != INDEX_NONE && Kind == EGloamBreakable::Crate && Index == Lid && !bBroken && !bEmpty;
+	}
+
+	enum class EPulse : uint8 { Chill, Root, Weaken, Expose };
+	struct FSeal
+	{
+		EPulse Pulse;
+		EGloamElement Element;
+		FLinearColor Colour;
+	};
+
+	FSeal SealOf(EGloamBiome Where)
+	{
+		using B = EGloamBiome;
+		const auto Make = [Where](EPulse Pulse, EGloamElement Element, const FLinearColor& Base)
+		{
+			const GloamAtlas::FLand* Land = GloamAtlas::Find(Where);
+			return FSeal{ Pulse, Element, Land ? FMath::Lerp(Base, Land->Glow, 0.28f) : Base };
+		};
+		switch (GloamAtlas::Stone(Where))
+		{
+		case B::KelpGardens: case B::Rootwell: case B::Maw:
+			return Make(EPulse::Root, EGloamElement::Earth, FLinearColor(0.26f, 1.f, 0.42f));
+		case B::BoilerDeeps: case B::InkArchive: case B::Town:
+			return Make(EPulse::Weaken, EGloamElement::Shade, FLinearColor(0.92f, 0.30f, 1.f));
+		case B::StarVault: case B::GlassReef:
+			return Make(EPulse::Expose, EGloamElement::Radiance, FLinearColor(1.f, 0.87f, 0.31f));
+		default:
+			return Make(EPulse::Chill, EGloamElement::Frost, FLinearColor(0.15f, 0.77f, 1.f));
+		}
+	}
+
+	constexpr float SealReach = 550.f;
+	constexpr int32 SealTargets = 6;
+	float Warded(float Existing, float Life) { return FMath::Max(Existing, Life * 0.15f); }
+	bool WithinSeal(const FVector& Centre, const FVector& Foe)
+	{
+		return FMath::Abs(Centre.Z - Foe.Z) <= 180.0 && FVector::DistSquared2D(Centre, Foe) <= FMath::Square(SealReach);
+	}
+
 
 	const TCHAR* BitName(EGloamBit What)
 	{
@@ -225,6 +295,7 @@ int32 AGloamBreakables::BreakAll(const TArray<int32>& Hit, const FVector& From)
 void AGloamBreakables::Break(int32 Index, const FVector& Way, bool bLoud)
 {
 	using namespace GloamBreakablesLocal;
+	const bool bSealed = TideCrate() == Index;
 	FThing& Thing = Things[Index];
 	Thing.bBroken = true;
 	const EGloamBreakable Kind = Thing.Kind;
@@ -265,6 +336,9 @@ void AGloamBreakables::Break(int32 Index, const FVector& Way, bool bLoud)
 			Fx->Cue(Sound, Middle, FMath::FRandRange(0.92f, 1.08f));
 		}
 	}
+	// Spend the seal first. A broken crate cannot release it again, even
+	// if this blow sets off a chain and comes back to the same spot.
+	if (bSealed) { ReleaseSeal(At, false); }
 	// Last: what comes out may be a foe, or set off something else.
 	if (Mode) { Mode->ThingBroke(At, Kind, false, bEmpty); }
 }
@@ -287,6 +361,7 @@ void AGloamBreakables::Open(int32 Index)
 {
 	using namespace GloamBreakablesLocal;
 	if (!Things.IsValidIndex(Index) || Things[Index].bBroken || Things[Index].bEmpty) { return; }
+	const bool bSealed = TideCrate() == Index;
 	FThing& Thing = Things[Index];
 	Thing.bEmpty = true;
 	const FVector At = Thing.At;
@@ -304,6 +379,7 @@ void AGloamBreakables::Open(int32 Index)
 		Fx->Cue(EGloamCue::ChestOpen, Top, 1.25f);
 	}
 	GlowLook = 0.f;
+	if (bSealed) { ReleaseSeal(At, true); }
 	if (Mode) { Mode->ThingBroke(At, EGloamBreakable::Crate, true, false); }
 }
 
@@ -318,6 +394,111 @@ int32 AGloamBreakables::NearestLeft(const FVector& At) const
 {
 	double Far = 0.0;
 	return FindShut(At, 1000000.f, Far);
+}
+
+// ---------------------------------------------------------------- Tide-sealed crates
+
+int32 AGloamBreakables::TideCrate() const
+{
+	using namespace GloamBreakablesLocal;
+	if (!Mode || !Mode->IsFloorReady()) { return INDEX_NONE; }
+	const int32 Lid = SealLid(Mode->GetFloorInfo(), Lids.Num());
+	if (Lid == INDEX_NONE) { return INDEX_NONE; }
+	if (const auto* Game = UGloamGameInstance::Get(this); Game && Game->IsLent()) { return INDEX_NONE; }
+	return Things.IndexOfByPredicate([Lid](const FThing& One)
+	{
+		return HoldsSeal(Lid, One.Kind, One.Index, One.bBroken, One.bEmpty);
+	});
+}
+
+FText AGloamBreakables::CrateVerb(int32 Index) const
+{
+	using namespace GloamBreakablesLocal;
+	if (Index == INDEX_NONE || Index != TideCrate()) { return LOCTEXT("VerbCrate", "Open the crate"); }
+	switch (SealOf(Biome).Pulse)
+	{
+	case EPulse::Root:   return LOCTEXT("WardOrRoot", "Open for ward  /  Smash to root");
+	case EPulse::Weaken: return LOCTEXT("WardOrWeaken", "Open for ward  /  Smash to weaken");
+	case EPulse::Expose: return LOCTEXT("WardOrExpose", "Open for ward  /  Smash to expose");
+	default:             return LOCTEXT("WardOrChill", "Open for ward  /  Smash to chill");
+	}
+}
+
+void AGloamBreakables::ReleaseSeal(const FVector& At, bool bOpened)
+{
+	using namespace GloamBreakablesLocal;
+	AGloamWizard* Hero = AGloamWizard::Find(this);
+	if (!Mode || !Hero || !Hero->IsUp()) { return; }
+
+	const FSeal Seal = SealOf(Biome);
+	const FVector Centre = At + FVector(0.0, 0.0, 86.0);
+	UGloamFx* Fx = UGloamFx::Get(this);
+	UGloamUi* Ui = UGloamUi::Get(this);
+	if (bOpened)
+	{
+		// Shield replaces an existing ward. Never reduce it or stack it across floors.
+		const float Before = Hero->GetWard();
+		const float After = Warded(Before, Hero->GetMaxHealth());
+		if (After > Before) { Hero->Shield(After); }
+		if (Fx)
+		{
+			Fx->Beam(Centre, Hero->GetActorLocation(), 6.f, 0.33f, EGloamElement::Radiance);
+			Fx->Ring(Hero->GetActorLocation() - FVector(0.0, 0.0, 67.0), 155.f, 0.45f, EGloamElement::Radiance);
+		}
+		if (Ui) { Ui->Toast(After > Before ? LOCTEXT("SealWard", "Tide seal   Ward raised") :
+			LOCTEXT("SealKeep", "Tide seal   Your ward is full"), Seal.Colour); }
+#if !UE_BUILD_SHIPPING
+		UE_LOG(LogGloam, Display, TEXT("TIDESEAL open floor %d seed %d ward %.2f -> %.2f life %.2f"),
+			Mode->GetFloorInfo().Floor, Mode->GetFloorInfo().Seed, Before, Hero->GetWard(), Hero->GetMaxHealth());
+#endif
+		return;
+	}
+
+	// Apply status directly. No hit, credit, wake-up, or roll for a kill.
+	const FCollisionQueryParams Query(SCENE_QUERY_STAT(TideSeal), false, this);
+	TArray<AGloamFoe*> Nearby;
+	for (const auto& Weak : Mode->GetFoes())
+	{
+		AGloamFoe* Foe = Weak.Get();
+		if (!Foe || !Foe->IsUp() || Foe->IsBoss() || Foe->GetTeam() != EGloamTeam::Foe || Foe->IsBuried() ||
+			!Foe->IsAwake() || Foe->IsUnaware() || !Foe->MayBeLocked() || UGloamWild::IsLiving(*Foe)) { continue; }
+		const FVector Point = Foe->GetActorLocation();
+		if (!WithinSeal(Centre, Point) || GetWorld()->LineTraceTestByObjectType(Centre, Point, FCollisionObjectQueryParams(ECC_WorldStatic), Query)) { continue; }
+		Nearby.AddUnique(Foe);
+	}
+	Nearby.StableSort([&At](const AGloamFoe& A, const AGloamFoe& B)
+	{
+		return FVector::DistSquared2D(At, A.GetActorLocation()) < FVector::DistSquared2D(At, B.GetActorLocation());
+	});
+	const int32 Hits = FMath::Min(SealTargets, Nearby.Num());
+	if (Fx)
+	{
+		Fx->Ring(At + FVector(0.0, 0.0, 14.0), SealReach, 0.38f, Seal.Element);
+		Fx->Motes(EGloamMote::Glint, Centre, FVector::UpVector, 20, 260.f, 0.65f, 1.25f, Seal.Colour);
+	}
+	for (int32 Index = 0; Index < Hits; ++Index)
+	{
+		AGloamFoe* Foe = Nearby[Index];
+		switch (Seal.Pulse)
+		{
+		case EPulse::Root:   Foe->Root(2.25f); break;
+		case EPulse::Weaken: Foe->Weaken(0.25f, 5.f); break;
+		case EPulse::Expose: Foe->ExposeFor(4.f); break;
+		case EPulse::Chill:  Foe->ChillFor(5.f); break;
+		}
+		if (Fx) { Fx->Motes(EGloamMote::Glint, Foe->GetActorLocation(), FVector::UpVector, 6, 125.f, 0.52f, 1.05f, Seal.Colour); }
+	}
+	if (Ui && Hits > 0)
+	{
+		const FText Word = Seal.Pulse == EPulse::Root ? LOCTEXT("SealRoot", "Rooted") :
+			Seal.Pulse == EPulse::Weaken ? LOCTEXT("SealWeak", "Weakened") :
+			Seal.Pulse == EPulse::Expose ? LOCTEXT("SealExpose", "Exposed") : LOCTEXT("SealChill", "Chilled");
+		Ui->Toast(FText::Format(LOCTEXT("SealAffected", "Tide seal   {0}  ×{1}"), Word, Hits), Seal.Colour);
+	}
+#if !UE_BUILD_SHIPPING
+	UE_LOG(LogGloam, Display, TEXT("TIDESEAL smash floor %d seed %d pulse %d targets %d eligible %d"),
+		Mode->GetFloorInfo().Floor, Mode->GetFloorInfo().Seed, static_cast<int32>(Seal.Pulse), Hits, Nearby.Num());
+#endif
 }
 
 // ---------------------------------------------------------------- Flying parts
@@ -486,7 +667,7 @@ void AGloamBreakables::TickGlow(float DeltaTime)
 			{
 				// On the side of the camera, where the light falls on what the player sees of it.
 				CrateGlow->SetRelativeLocation(Things[Found].At + FVector(-62.0, -62.0, 96.0));
-				CrateGlow->SetLightColor(Found % 7 == 3 ? SpecimenGlow : Amber);
+				CrateGlow->SetLightColor(Found == TideCrate() ? SealOf(Biome).Colour : (Found % 7 == 3 ? SpecimenGlow : Amber));
 				CrateGlow->SetAttenuationRadius(320.f);
 				if (Mode) { Mode->ShowCrateHint(); }
 			}
@@ -500,7 +681,21 @@ void AGloamBreakables::TickGlow(float DeltaTime)
 		GlintLeft = FMath::FRandRange(0.7f, 1.3f);
 		if (UGloamFx* Fx = UGloamFx::Get(this))
 		{
-			Fx->Motes(EGloamMote::Glint, Things[GlowOn].At + FVector(0.0, 0.0, 94.0 * Things[GlowOn].Scale), FVector::UpVector, 3, 60.f, 0.8f, 0.9f, Amber);
+			const int32 Sealed = TideCrate();
+			if (GlowOn != Sealed)
+			{
+				Fx->Motes(EGloamMote::Glint, Things[GlowOn].At + FVector(0.0, 0.0, 94.0 * Things[GlowOn].Scale), FVector::UpVector, 3, 60.f, 0.8f, 0.9f, Amber);
+			}
+			// The two pinpoints rise side by side even if the next crate is closer.
+			if (Sealed != INDEX_NONE && Hero && FVector::DistSquared2D(Hero->GetActorLocation(), Things[Sealed].At) < FMath::Square(GlowReach))
+			{
+				const FVector Top = Things[Sealed].At + FVector(0.0, 0.0, CrateTall * Things[Sealed].Scale + 10.0);
+				const FLinearColor Hue = SealOf(Biome).Colour;
+				for (const double Sign : { -1.0, 1.0 })
+				{
+					Fx->Motes(EGloamMote::Glint, Top + FVector(23.0, -23.0, 0.0) * Sign, FVector::UpVector, 5, 68.f, 1.05f, 1.4f, Hue);
+				}
+			}
 		}
 	}
 }
@@ -514,3 +709,78 @@ void AGloamBreakables::Tick(float DeltaTime)
 	TickBits(Step);
 	TickGlow(DeltaTime);
 }
+
+#undef LOCTEXT_NAMESPACE
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamTideSealTest, "Gloamdelve.Vigil.TideSeal",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+
+bool FGloamTideSealTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamBreakablesLocal;
+	using K = EGloamBreakable;
+	FGloamFloorInfo Floor;
+	Floor.Floor = 8;
+	Floor.Seed = 1234;
+	constexpr int32 Crates = 13;
+	const int32 Lid = SealLid(Floor, Crates);
+	TestTrue(TEXT("The QA seed selects a valid original lid"), Lid >= 0 && Lid < Crates);
+	TestEqual(TEXT("Same result after reconstruction"), SealLid(Floor, Crates), Lid);
+	TestEqual(TEXT("No crates"), SealLid(Floor, 0), INDEX_NONE);
+	TestEqual(TEXT("Exactly one crate"), SealLid(Floor, 1), 0);
+	TestTrue(TEXT("Shut"), HoldsSeal(Lid, K::Crate, Lid, false, false));
+	TestFalse(TEXT("Restored open"), HoldsSeal(Lid, K::Crate, Lid, false, true));
+	TestFalse(TEXT("Restored broken"), HoldsSeal(Lid, K::Crate, Lid, true, false));
+	TestFalse(TEXT("Open then smash"), HoldsSeal(Lid, K::Crate, Lid, true, true));
+	TestFalse(TEXT("No duplicate on urn in same slot"), HoldsSeal(Lid, K::Urn, Lid, false, false));
+	TestFalse(TEXT("No duplicate on region prop"), HoldsSeal(Lid, K::Native, Lid, false, false));
+	TestFalse(TEXT("Unrelated crate"), HoldsSeal(Lid, K::Crate, (Lid + 1) % Crates, false, false));
+	TestFalse(TEXT("No relocation after the chosen lid is spent"), HoldsSeal(SealLid(Floor, Crates), K::Crate, (Lid + 1) % Crates, false, false));
+	Floor.bBossFloor = true;
+	TestEqual(TEXT("Boss floors"), SealLid(Floor, Crates), INDEX_NONE);
+	Floor.bBossFloor = false;
+	Floor.bPractice = true;
+	TestEqual(TEXT("Practice raft"), SealLid(Floor, Crates), INDEX_NONE);
+	Floor.bPractice = false;
+	Floor.Style = EGloamFloorStyle::Mooring;
+	TestEqual(TEXT("Mooring"), SealLid(Floor, Crates), INDEX_NONE);
+	Floor.Style = EGloamFloorStyle::Arena;
+	TestEqual(TEXT("Arena"), SealLid(Floor, Crates), INDEX_NONE);
+	Floor.Style = EGloamFloorStyle::Rings;
+	Floor.Floor = 2;
+	TestEqual(TEXT("Tutorial"), SealLid(Floor, Crates), INDEX_NONE);
+
+	int32 Chance = 0;
+	int32 Visited[Crates] = {};
+	int32 Pulses[4] = {};
+	for (int32 BiomeId = 0; BiomeId < GloamCount<EGloamBiome>(); ++BiomeId)
+	{
+		Floor.Biome = static_cast<EGloamBiome>(BiomeId);
+		const FSeal Seal = SealOf(Floor.Biome);
+		Pulses[static_cast<int32>(Seal.Pulse)]++;
+		TestTrue(TEXT("Each region has a readable glint"), Seal.Colour.GetMax() > 0.5f && Seal.Element < EGloamElement::Count);
+		// Sample ordinary floor hands instead of an editor override.
+		for (int32 Index = 0; Index < 100; ++Index)
+		{
+			Floor.Floor = 6 + BiomeId * 5 + Index % 4;
+			Floor.Seed = GloamDice::FloorNumber(100 * BiomeId + Index + 1, Index % GloamDice::Hands);
+			const int32 Chosen = SealLid(Floor, Crates);
+			if (Chosen == INDEX_NONE) { continue; }
+			if (Chosen < 0 || Chosen >= Crates) { AddError(TEXT("Seal beyond the last lid")); return false; }
+			++Visited[Chosen];
+			++Chance;
+		}
+	}
+	TestTrue(TEXT("Roughly a third of ordinary floors"), Chance > 2100 && Chance < 2700);
+	for (const int32 N : Visited) { TestTrue(TEXT("Every original lid is eligible"), N > 100); }
+	for (const int32 N : Pulses) { TestTrue(TEXT("All four effects occur"), N > 0); }
+	TestEqual(TEXT("Shield scales with life"), Warded(0.f, 200.f), 30.f, 0.001f);
+	TestEqual(TEXT("Keep the stronger ward"), Warded(47.f, 200.f), 47.f);
+	TestTrue(TEXT("Local target"), WithinSeal(FVector::ZeroVector, FVector(549.0, 0.0, 0.0)));
+	TestFalse(TEXT("Out of reach"), WithinSeal(FVector::ZeroVector, FVector(551.0, 0.0, 0.0)));
+	TestFalse(TEXT("Another level"), WithinSeal(FVector::ZeroVector, FVector(0.0, 0.0, 190.0)));
+	return true;
+}
+#endif

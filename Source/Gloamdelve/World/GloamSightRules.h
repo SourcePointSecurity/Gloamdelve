@@ -18,7 +18,7 @@ struct FGloamSightRow
 	FVector Foot;               // cm, what blocks; zero for one that hangs
 	float High;                 // cm, the top above the floor
 	float Hangs;                // cm, the height its underside hangs at; 0: it stands
-	uint32 Regions;             // one bit per EGloamBiome, three or more
+	FGloamBiomeMask Regions;             // one bit per EGloamBiome, three or more
 	FLinearColor Light;
 };
 

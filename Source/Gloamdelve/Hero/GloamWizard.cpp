@@ -1,4 +1,8 @@
 #include "GloamWizard.h"
+#include "Rules/GloamReach.h"
+#include "Rules/GloamCrests.h"
+#include "Hero/GloamFamiliar.h"
+#include "Hero/GloamGateCrown.h"
 
 #include "Foes/GloamBosses.h"
 #include "Foes/GloamCompanion.h"
@@ -201,6 +205,9 @@ AGloamWizard::AGloamWizard(const FObjectInitializer& Init)
 	WardShell->SetCastShadow(false);
 	WardShell->SetVisibility(false);
 
+	Familiar = CreateDefaultSubobject<UGloamFamiliar>(TEXT("Familiar"));
+	Familiar->SetupAttachment(GetRootComponent());
+	Familiar->SetAbsolute(true,true,true);
 	Caster = CreateDefaultSubobject<UGloamSpellCaster>(TEXT("Caster"));
 	HandTwo = CreateDefaultSubobject<UGloamSecondHand>(TEXT("SecondHand"));
 }
@@ -239,6 +246,7 @@ void AGloamWizard::BeginPlay()
 	}
 	LastSafe = GetActorLocation();
 	Restore();
+	UGloamGateCrown::Bind(*this);
 }
 
 void AGloamWizard::EndPlay(const EEndPlayReason::Type Reason)
@@ -299,12 +307,17 @@ void AGloamWizard::FigureOf(EGloamHeroClass Which, FName& Figure, EGloamStance& 
 {
 	const TCHAR* Usual = TEXT("SK_Wizard");
 	Stance = EGloamStance::Staff;
-	switch (Which)
+	switch (GloamReach::Parent(Which))
 	{
 	case EGloamHeroClass::Bellwarden:  Stance = EGloamStance::TwoHanded; Usual = TEXT("SK_Bellwarden"); break;
 	case EGloamHeroClass::Harrier:     Stance = EGloamStance::Bow; Usual = TEXT("SK_Harrier"); break;
 	case EGloamHeroClass::Wickblade:   Stance = EGloamStance::Knives; Usual = TEXT("SK_Wickblade"); break;
 	case EGloamHeroClass::Clockwright: Stance = EGloamStance::OneHanded; Usual = TEXT("SK_Clockwright"); break;
+	case EGloamHeroClass::Tidecaller:  Stance = EGloamStance::Staff; Usual = TEXT("SK_Tidecaller"); break;
+	case EGloamHeroClass::Ashsmith:    Stance = EGloamStance::TwoHanded; Usual = TEXT("SK_Ashsmith"); break;
+	case EGloamHeroClass::Thornkeeper: Stance = EGloamStance::Bow; Usual = TEXT("SK_Thornkeeper"); break;
+	case EGloamHeroClass::Stormrunner: Stance = EGloamStance::Knives; Usual = TEXT("SK_Stormrunner"); break;
+	case EGloamHeroClass::Gravebinder: Stance = EGloamStance::Staff; Usual = TEXT("SK_Gravebinder"); break;
 	default: break;
 	}
 	Figure = GloamRules::Class(Which).BodyMesh;
@@ -346,7 +359,9 @@ void AGloamWizard::DressClass()
 	EGloamStance Stance = EGloamStance::Staff;
 	FigureOf(Now, Figure, Stance);
 	// A body that is not there yet borrows the Wizard's: a person in the wrong coat is better than a puppet.
-	const FName Spare(TEXT("SK_Wizard"));
+	const FName Spare(Now == EGloamHeroClass::Ashsmith ? TEXT("SK_Bellwarden")
+		: Now == EGloamHeroClass::Thornkeeper ? TEXT("SK_Harrier")
+		: Now == EGloamHeroClass::Stormrunner ? TEXT("SK_Wickblade") : TEXT("SK_Wizard"));
 	bool bDressed = Body->Dress(Figure, Stance);
 	if (!bDressed && Figure != Spare)
 	{
@@ -818,6 +833,7 @@ void AGloamWizard::Tick(float DeltaTime)
 	}
 	UpdateFeel(DeltaTime);
 	UpdateCamera(DeltaTime);
+	Familiar->Follow(*this,BoundHero.Get(),DeltaTime,bInputOn);
 	if (bFallen)
 	{
 		return;
@@ -1672,6 +1688,7 @@ void AGloamWizard::Restore()
 	Mana = GloamWizardLocal::ClassRow(this).bGaugeStartsEmpty ? 0.f : Sheet.MaxMana;
 	LastMaxMana = Sheet.MaxMana;
 	Tonics = UGloamHarbour::MostTonics(this);
+	ClearReactions();
 	ChillLeft = 0.f;
 	ScorchLeft = 0.f;
 	ScorchPerSecond = 0.f;
@@ -1901,7 +1918,7 @@ struct FGloamWizardCommands
 			UE_LOG(LogGloam, Warning, TEXT("Gloam.Learn needs a hero."));
 			return;
 		}
-		const int32 Rank = Args.Num() > 0 ? FMath::Clamp(FCString::Atoi(*Args[0]), 1, GloamConst::MaxRank) : 1;
+		const int32 Rank = Args.Num() > 0 ? FMath::Clamp(FCString::Atoi(*Args[0]), 1, GloamCrests::Limit(150)) : 1;
 		const int32 Page = Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 1;
 
 		FGloamHeroSave Copy = Hero->Data();
@@ -1944,7 +1961,7 @@ struct FGloamWizardCommands
 		EGloamHeroClass Which = EGloamHeroClass::Wizard;
 		if (!Game || Args.Num() == 0 || !ReadName(Args[0], Which))
 		{
-			UE_LOG(LogGloam, Warning, TEXT("Gloam.PlayAs <Wizard|Bellwarden|Harrier|Wickblade|Clockwright> [level]"));
+			UE_LOG(LogGloam, Warning, TEXT("Gloam.PlayAs <hero class> [level]"));
 			return;
 		}
 		if (!Game->CreateHero(TEXT("Tester"), true, Which) || !Game->GetHero())
@@ -1974,20 +1991,20 @@ struct FGloamWizardCommands
 		{
 			return;
 		}
-		uint32& Mask = Wizard->Caster->DebugStones;
+		TSet<EGloamKeystone>& Mask = Wizard->Caster->DebugStones;
 		for (const FString& Word : Args)
 		{
 			EGloamKeystone Stone = EGloamKeystone::None;
 			if (Word.Equals(TEXT("all"), ESearchCase::IgnoreCase))
 			{
-				Mask = ~1u;
+				for (int32 i=1; i<GloamCount<EGloamKeystone>(); ++i) { Mask.Add(static_cast<EGloamKeystone>(i)); }
 			}
 			else if (ReadName(Word, Stone))
 			{
-				Mask = Stone == EGloamKeystone::None ? 0u : Mask | (1u << GloamIndex(Stone));
+				if (Stone == EGloamKeystone::None) { Mask.Reset(); } else { Mask.Add(Stone); }
 			}
 		}
-		UE_LOG(LogGloam, Display, TEXT("Gloam.Keystone mask %x"), Mask);
+		UE_LOG(LogGloam, Display, TEXT("Gloam.Keystone known %d"), Mask.Num());
 	}
 
 	// Gloam.Cast <spell>: goes off at once, whatever its rank, cost and cooldown.
@@ -2031,6 +2048,8 @@ struct FGloamWizardCommands
 			Blow.Amount = Wizard->GetMaxHealth() * (Args.Num() > 0 ? FCString::Atof(*Args[0]) : 0.2f);
 			Blow.Origin = Wizard->GetActorLocation() + Wizard->GetActorForwardVector() * 100.0;
 			Wizard->TakeHit(Blow, nullptr);
+			UE_LOG(LogGloam, Display, TEXT("HURT result %.0f of %.0f, standing %d"),
+				Wizard->GetHealth(), Wizard->GetMaxHealth(), Wizard->IsUp() ? 1 : 0);
 		}
 	}
 
@@ -2052,24 +2071,24 @@ struct FGloamWizardCommands
 		{
 			return;
 		}
-		uint64& Mask = Wizard->Caster->DebugPowers;
+		FGloamPowerMask& Mask = Wizard->Caster->DebugPowers;
 		for (const FString& Word : Args)
 		{
 			if (Word.Equals(TEXT("none"), ESearchCase::IgnoreCase))
 			{
-				Mask = 0;
+				Mask = FGloamPowerMask();
 			}
 			for (int32 Index = 1; Index < GloamCount<EGloamPower>(); ++Index)
 			{
 				if (Word.Equals(TEXT("all"), ESearchCase::IgnoreCase) || Word.Equals(Names->GetNameStringByValue(Index), ESearchCase::IgnoreCase))
 				{
-					Mask |= 1ull << Index;
+					Mask.Add(static_cast<EGloamPower>(Index));
 				}
 			}
 		}
 		for (int32 Index = 1; Index < GloamCount<EGloamPower>(); ++Index)
 		{
-			UE_LOG(LogGloam, Display, TEXT("  %s %s"), (Mask & (1ull << Index)) != 0 ? TEXT("[on] ") : TEXT("[off]"),
+			UE_LOG(LogGloam, Display, TEXT("  %s %s"), Mask.Has(static_cast<EGloamPower>(Index)) ? TEXT("[on] ") : TEXT("[off]"),
 				*Names->GetNameStringByValue(Index));
 		}
 	}
@@ -2082,20 +2101,21 @@ struct FGloamWizardCommands
 		{
 			return;
 		}
-		uint32& Mask = Wizard->Caster->DebugSets;
+		TSet<EGloamSetPower>& Powers = Wizard->Caster->DebugSets;
 		for (const FString& Word : Args)
 		{
 			EGloamSetPower Which = EGloamSetPower::None;
 			if (Word.Equals(TEXT("all"), ESearchCase::IgnoreCase))
 			{
-				Mask = ~1u;
+				for (int32 I = 1; I < GloamCount<EGloamSetPower>(); ++I) { Powers.Add(static_cast<EGloamSetPower>(I)); }
 			}
 			else if (ReadName(Word, Which))
 			{
-				Mask = Which == EGloamSetPower::None ? 0u : Mask | (1u << GloamIndex(Which));
+				if (Which == EGloamSetPower::None) { Powers.Reset(); }
+				else { Powers.Add(Which); }
 			}
 		}
-		UE_LOG(LogGloam, Display, TEXT("Gloam.SetPower mask %x"), Mask);
+		UE_LOG(LogGloam, Display, TEXT("Gloam.SetPower count %d"), Powers.Num());
 	}
 
 	// Gloam.Lens <skill> <lens|none> [quality] [lens] [quality]: sets the lenses of one skill. This changes the saved hero.
@@ -2172,7 +2192,7 @@ static FAutoConsoleCommandWithWorldAndArgs GloamLearnCommand(TEXT("Gloam.Learn")
 	FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FGloamWizardCommands::Learn));
 static FAutoConsoleCommandWithWorldAndArgs GloamPowerCommand(TEXT("Gloam.Power"), TEXT("Gloam.Power <name|all|none>: Storied powers without items."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FGloamWizardCommands::Power));
-static FAutoConsoleCommandWithWorldAndArgs GloamPlayAsCommand(TEXT("Gloam.PlayAs"), TEXT("Gloam.PlayAs <Wizard|Bellwarden|Harrier|Wickblade|Clockwright> [level]: a throw-away hero."),
+static FAutoConsoleCommandWithWorldAndArgs GloamPlayAsCommand(TEXT("Gloam.PlayAs"), TEXT("Gloam.PlayAs <hero class> [level]: a throw-away hero."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FGloamWizardCommands::PlayAs));
 static FAutoConsoleCommandWithWorldAndArgs GloamKeystoneCommand(TEXT("Gloam.Keystone"), TEXT("Gloam.Keystone <name|all|none>: keystones without points."),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FGloamWizardCommands::Keystone));

@@ -16,7 +16,7 @@ class UInstancedStaticMeshComponent;
 class USceneComponent;
 class USpotLightComponent;
 class UStaticMeshComponent;
-enum class EGloamSpell : uint8;
+enum class EGloamSpell : uint16;
 struct FGloamDeed;
 
 // What a save has to remember of a piece. Only those that somebody has touched are in the list. Number is that of the plan, which is

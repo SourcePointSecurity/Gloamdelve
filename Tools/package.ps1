@@ -1,12 +1,12 @@
 # Builds the playable copy of the game into Dist\Windows, with console, log and tours.
-# With -Config Shipping: the release, into "Dist\Gloamdelve 1.0". Dist\Windows and the heroes in it stay as they are.
+# With -Config Shipping: the release, into "Dist\Gloamdelve 2.0". Dist\Windows and the heroes in it stay as they are.
 # Then: python Tools\check_release.py
 # Build GloamdelveEditor first: that step is skipped here because it is refused while any Unreal editor is open.
 # Held to a few jobs at once, and stops only its own processes if the computer is nearly out of memory.
 param([string] $Config = "Development", [switch] $Again, [switch] $Pipelines, [int] $Compilers = 4)
 # -Pipelines: also writes the lasting names of all shaders, which Tools\pipelines.ps1 needs. Later builds do so by themselves once there is a recording.
 $root = Split-Path $PSScriptRoot -Parent
-$uat = "C:\Program Files\Epic Games\UE_5.9\Engine\Build\BatchFiles\RunUAT.bat"
+$uat = "$HOME\Epic Games\UE_5.9\Engine\Build\BatchFiles\RunUAT.bat"
 $log = "$root\Saved\package.log"
 $release = $Config -eq "Shipping"
 $archive = if ($release) { "$root\Saved\Release" } else { "$root\Dist" }
@@ -46,7 +46,7 @@ Select-String -Path $log -Pattern 'error C\d+|error LNK|: Error:|ERROR:|Missing|
 "--- Result"
 $code = $job.ExitCode
 if ($release -and $code -eq 0) {
-	$made = "$root\Dist\Gloamdelve 1.0"
+	$made = "$root\Dist\Gloamdelve 2.0"
 	python "$PSScriptRoot\release\make_release.py" "$archive\Windows" $made
 	if ($LASTEXITCODE -ne 0) { "the release folder could not be made"; $code = 1 }
 }

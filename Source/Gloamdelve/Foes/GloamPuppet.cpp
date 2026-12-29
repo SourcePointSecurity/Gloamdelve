@@ -1,4 +1,6 @@
 #include "GloamPuppet.h"
+#include "GloamFoe.h"
+#include "GloamFoeMotion.h"
 
 #include "Gloamdelve.h"
 #include "GloamAssets.h"
@@ -371,6 +373,9 @@ void UGloamPuppet::SetGlass(bool bOn)
 				Part.Mesh->SetVisibility(false);        // no veil to wear: simply gone
 				continue;
 			}
+			// A translucent veil cannot render on the Nanite path. Use the imported
+			// fallback only for the duration of the monster's glass state.
+			Part.Mesh->SetForceDisableNanite(true);
 			Part.Clothes.Reset();
 			for (int32 Slot = 0; Slot < Part.Mesh->GetNumMaterials(); ++Slot)
 			{
@@ -386,6 +391,7 @@ void UGloamPuppet::SetGlass(bool bOn)
 		Part.Mesh->SetCastShadow(true);
 		Part.Mesh->SetVisibility(true);
 		for (int32 Slot = 0; Slot < Part.Clothes.Num(); ++Slot) { Part.Mesh->SetMaterial(Slot, Part.Clothes[Slot]); }
+		Part.Mesh->SetForceDisableNanite(false);
 		Part.Clothes.Reset();
 	}
 	if (GlowAmount > 0.f) { SetGlow(GlowColour, GlowAmount); }
@@ -649,6 +655,32 @@ void UGloamPuppet::SolvePose(float DeltaTime)
 		break;                                      // stays down until another pose is played
 	default:
 		break;
+	}
+
+	// Author per-species tells on the live joints, before their spring solve.
+	// Leave non-foes (companions and scenery), stagger and death untouched.
+	if (PoseNow == EGloamPose::Windup || PoseNow == EGloamPose::Strike || PoseNow == EGloamPose::Cast)
+	{
+		if (const AGloamFoe* Foe = Cast<AGloamFoe>(GetOwner()); Foe && Foe->GetKind() < EGloamFoeKind::Count)
+		{
+			const auto Phase = PoseNow == EGloamPose::Windup ? GloamFoeMotion::ETime::Windup
+				: PoseNow == EGloamPose::Strike ? GloamFoeMotion::ETime::Strike : GloamFoeMotion::ETime::Cast;
+			const auto& Key = GloamFoeMotion::Keys[GloamIndex(Foe->GetKind())];
+			const auto Stroke = GloamFoeMotion::Sample(Key, Phase, T);
+			Goal[BodyPitch] += Stroke.Pitch;
+			Goal[BodyYaw] += Stroke.Yaw;
+			Goal[BodyRoll] += Stroke.Roll;
+			// Keep low creatures above the floor when a heavy rear compresses their stance.
+			Goal[BodyLift] += bLowBody ? FMath::Max(-4.f, Stroke.Height) : Stroke.Height;
+			Goal[BodyPush] += Stroke.Reach;
+			Goal[HeadPitch] += Stroke.Head;
+			Goal[ArmLeft] += Stroke.Left;
+			Goal[ArmRight] += Stroke.Right;
+			Goal[ArmOut] += Stroke.Spread;
+			Goal[WingOut] += Stroke.Wing;
+			Goal[LegTuck] += Stroke.Tuck;
+			Goal[Open] = FMath::Clamp(Goal[Open] + Stroke.Jaw, -0.10f, 1.20f);
+		}
 	}
 
 	Goal[BodyPitch] *= Style.Bend;

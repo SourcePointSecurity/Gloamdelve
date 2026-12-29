@@ -815,7 +815,7 @@ void UGloamFlow4::BeginWarm(const FGloamFloorInfo& Info)
 		TArray<const TCHAR*> Signs;
 		AGloamWildSigns::Shapes(Signs);
 		for (const TCHAR* Name : Signs) { Mesh(Name); }
-		const uint32 Here = 1u << static_cast<uint32>(Info.Biome);
+		const FGloamBiomeMask Here = FGloamBiomeMask::Bit(Info.Biome);
 		for (const FKindBody& Row : KindBodies)
 		{
 			const FGloamFoeInfo& Kind = GloamRules::Foe(Row.Kind);

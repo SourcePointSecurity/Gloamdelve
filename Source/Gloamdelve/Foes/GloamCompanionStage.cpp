@@ -5,6 +5,7 @@
 #include "Components/PointLightComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/SceneComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 
@@ -93,12 +94,66 @@ void AGloamCompanionStage::Show(EGloamCompanion Who, bool bKnown)
 	Figure = AGloamCompanion::Bring(GetWorld(), Who, AGloamCompanion::EPost::Model, GetActorLocation(), 0.f);
 	if (!Figure) { return; }
 	Eye->ShowOnlyActors.Add(Figure);
+	// The little stage lives well below the gameplay camera. Ask for the
+	// active model's mips only, expiring naturally when its page closes.
+	Figure->PrestreamTextures(4.f, true);
+	NextStream = 2.f;
 	// Somebody unknown is a shape against a cold light, no more.
 	Key->SetIntensity(bKnown ? 34.f : 0.f);
 	Rim->SetIntensity(bKnown ? 26.f : 16.f);
-	const bool bAnimal = GloamCompanions::Row(Who).bAnimal;
-	const FVector Look(0.0, 0.0, bAnimal ? 48.0 : 98.0);
-	const FVector At = Look + FVector(bAnimal ? 330.0 : 470.0, 0.0, bAnimal ? 70.0 : 28.0);
+	// Frame the *visible* panel above the story. Isolt carries a spear
+	// much taller than she is. Her old framing cut the tip off mid-turn.
+	double Distance = Who == EGloamCompanion::Isolt ? 535.0 : 470.0;
+	double Aim = Who == EGloamCompanion::Isolt ? 90.0 : 81.0;
+	double Rise = 28.0;
+	if (GloamCompanions::Row(Who).bAnimal || Who == EGloamCompanion::Young)
+	{
+		// Raised animals vary in size and proportions. Sweep every static
+		// part's local box around the spindle once, including the pincers,
+		// wing tips and tail. Keep a fixed camera while the actor turns.
+		const TInlineComponentArray<UStaticMeshComponent*> Parts(Figure.Get());
+		const FVector Base = GetActorLocation();
+		FBox Span(ForceInit);
+		double Sweep = 0.0;
+		for (const UStaticMeshComponent* Piece : Parts)
+		{
+			if (!Piece || !Piece->GetStaticMesh() || !Piece->IsVisible()) { continue; }
+			FVector Low, High;
+			Piece->GetLocalBounds(Low, High);
+			for (int32 Corner = 0; Corner < 8; ++Corner)
+			{
+				const FVector Tip((Corner & 1) ? High.X : Low.X, (Corner & 2) ? High.Y : Low.Y, (Corner & 4) ? High.Z : Low.Z);
+				const FVector Offset = Piece->GetComponentTransform().TransformPosition(Tip) - Base;
+				Sweep = FMath::Max(Sweep, Offset.Size2D());
+				Span += Offset;
+			}
+		}
+		// At a 30-degree field of view, tangent coverage needs ~3.87
+		// radii. Allow for idle motion, perspective and the inset border.
+		Distance = Span.IsValid ? FMath::Max3(245.0, Sweep * 4.48, Span.GetExtent().Z * 4.70) : 420.0;
+		double Elevation = .198;
+		const GloamYoung::FKind* Young = Who == EGloamCompanion::Young ? GloamYoung::Kind(Figure->GetYoung().Kind) : nullptr;
+		if (Who == EGloamCompanion::OldNan) { Distance *= .91; }
+		if (Young)
+		{
+			// The jelly's strands trail below the resting mesh as it pulses.
+			// A higher angle shows the long, low bodies and swept wings end on.
+			switch (Young->Foe)
+			{
+			case EGloamFoeKind::BellJelly:   Distance *= 1.16; break;
+			case EGloamFoeKind::GutterEel:   Distance *= .68; Elevation = .52; break;
+			case EGloamFoeKind::InkRay:      Distance *= .82; Elevation = .39; break;
+			case EGloamFoeKind::CinderMoth:  Distance *= .94; Elevation = .28; break;
+			case EGloamFoeKind::KelpHound:   Distance *= .86; break;
+			case EGloamFoeKind::LanternCrab: Distance *= .93; break;
+			default: break;
+			}
+		}
+		Aim = Span.IsValid ? Span.GetCenter().Z - Distance * .067 : 44.0;
+		Rise = Distance * Elevation;
+	}
+	const FVector Look(0.0, 0.0, Aim);
+	const FVector At = Look + FVector(Distance, 0.0, Rise);
 	Eye->SetRelativeLocationAndRotation(At, (Look - At).Rotation());
 }
 
@@ -111,6 +166,8 @@ void AGloamCompanionStage::Step(float DeltaTime, float Yaw)
 {
 	if (!Figure) { return; }
 	Figure->SetActorRotation(FRotator(0.f, Yaw, 0.f));
+	NextStream -= DeltaTime;
+	if (NextStream <= 0.f) { Figure->PrestreamTextures(4.f, true); NextStream = 2.f; }
 	Clock -= DeltaTime;
 	if (Clock > 0.f) { return; }
 	Clock = GloamCompanionStageLocal::PictureEvery;

@@ -1,0 +1,29 @@
+# Test the low-health display before and after a real tonic and a real class ward.
+# Use -GloamAuto=4 -GloamSeed=1234 and a fresh isolated QA hero.
+ready 90
+Gloam.Peace 1
+Gloam.Catalogue
+wait 3
+shot light_full
+report
+Gloam.Hurt .42
+wait 1.3
+shot light_half
+report
+Gloam.Hurt .41
+wait 1.3
+shot light_low
+report
+tap Gamepad_DPad_Up .16
+wait 1.1
+shot light_tonic
+report
+tap Gamepad_LeftTrigger .19
+wait .42
+shot light_ward
+report
+tap Gamepad_FaceButton_Right .19
+wait .43
+shot light_dodge
+report
+wait .6

@@ -1,6 +1,7 @@
 // The hands of the player that plays by itself: a pad that is moved through Slate, exactly where a real one comes in, and how it
 // finds its way through the pages. It walks the highlight box by box with the d-pad and presses what a person would press; it never
-// calls a page. A page that cannot be left, or a box that no way leads to, is written down. Not in a shipped game.
+// calls a page. NullRHI tests can feed that same pad into the player controller without Slate.
+// A page that cannot be left, or a box that no way leads to, is written down. Not in a shipped game.
 #pragma once
 
 #include "Dev/GloamPlayerRules.h"
@@ -17,6 +18,9 @@ class UGloamUi;
 struct FGloamPlayerEyes
 {
 	static UGloamHost* HostOf(const UWorld* World);
+	static bool Send(UGloamHost& Host, const FKey& Key, bool bDown);
+	static void Lay(UGloamHost& Host);
+	static void Advance(UGloamHost& Host, float Real);
 	static const TArray<FGloamHot>& Boxes(const UGloamHost& Host);
 	static const FSlateRect& Highlight(const UGloamHost& Host);
 	static const FGloamQuestion* Question(const UGloamHost& Host);
@@ -26,6 +30,7 @@ struct FGloamPlayerEyes
 class FGloamPlayerPad
 {
 public:
+	void Observe(UWorld* InWorld) { InputWorld = InWorld; }
 	void Hold(const FKey& Key, bool bDown);
 	bool IsDown(const FKey& Key) const { return Down.Contains(Key); }
 	void Tap(const FKey& Key, float Seconds = 0.08f);           // lets go by itself, never before the second frame
@@ -37,6 +42,7 @@ public:
 	void Calm();
 private:
 	struct FTap { FKey Key; float Left = 0.f; int32 Frames = 0; };
+	TWeakObjectPtr<UWorld> InputWorld;
 	TSet<FKey> Down;
 	TMap<FKey, float> Axes;
 	TArray<FTap> Taps;

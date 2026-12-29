@@ -1,4 +1,6 @@
 #include "World/GloamBorders.h"
+#include "Foes/GloamRoomPlan.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamRules.h"
 #include "Rules/GloamDice.h"
@@ -14,13 +16,13 @@ namespace GloamBordersLocal
 	const float Facing[2] = { 180.f, -90.f };           // of what leans on one of the two tall walls
 
 	int32 Apart(const FIntPoint& A, const FIntPoint& B) { return FMath::Max(FMath::Abs(A.X - B.X), FMath::Abs(A.Y - B.Y)); }
-	uint32 Bit(EGloamBiome Biome) { return 1u << static_cast<uint32>(Biome); }
+	FGloamBiomeMask Bit(EGloamBiome Biome) { return FGloamBiomeMask::Bit(Biome); }
 
 	template <typename T>
 	void Mix(TArray<T>& List, FRandomStream& Rng) { for (int32 Index = List.Num() - 1; Index > 0; --Index) { List.Swap(Index, Rng.RandRange(0, Index)); } }
 
-	bool IsSupport(EGloamFoeKind Kind) { return Kind == EGloamFoeKind::ChimeTender || Kind == EGloamFoeKind::TideCantor || Kind == EGloamFoeKind::WickPriest || Kind == EGloamFoeKind::PearlDigger; }
-	bool IsHeavy(EGloamFoeKind Kind) { return Kind == EGloamFoeKind::StarOwl || Kind == EGloamFoeKind::RustBoar || Kind == EGloamFoeKind::ShieldBailiff || Kind == EGloamFoeKind::BombRunner || Kind == EGloamFoeKind::Shutterback; }
+	using GloamRoomPlan::IsSupport;
+	using GloamRoomPlan::IsHeavy;
 	// One comes in couples, the other wants to be left alone: neither fills a place in a pack.
 	bool IsOdd(EGloamFoeKind Kind) { return Kind == EGloamFoeKind::WaxDancer || Kind == EGloamFoeKind::Dreamcalf; }
 
@@ -171,6 +173,7 @@ namespace GloamBordersLocal
 
 FLinearColor GloamBorders::LightOf(EGloamBiome Old)
 {
+	if (const GloamAtlas::FLand* Land = GloamAtlas::Find(Old)) { return Land->Lamp; }
 	switch (Old)
 	{
 	case EGloamBiome::KelpGardens:  return FLinearColor(0.74f, 1.f, 0.80f);
@@ -189,6 +192,17 @@ FLinearColor GloamBorders::LightOf(EGloamBiome Old)
 
 TArray<GloamBorders::FPiece> GloamBorders::Pieces(EGloamBiome Old)
 {
+	if (const GloamAtlas::FLand* Land = GloamAtlas::Find(Old))
+	{
+		TArray<FPiece> Mix = Pieces(Land->Stone);
+		const TArray<FPiece> Guest = Pieces(Land->Guest);
+		// Match the lamps, tall objects, breakables and clutter of the coast just left.
+		for (const int32 Index : { 0, 1, 4, 5 })
+		{
+			if (Mix.IsValidIndex(Index) && Guest.IsValidIndex(Index)) { Mix[Index] = Guest[Index]; }
+		}
+		return Mix;
+	}
 	auto Make = [](const TCHAR* Mesh, const FVector& Own, float Scale, bool bTurned, bool bSolid, EGloamMat Skin, const FLinearColor& Tint)
 	{
 		FPiece One;
@@ -258,7 +272,7 @@ TArray<EGloamFoeKind> GloamBorders::Lent(EGloamBiome Old, EGloamBiome New, int32
 		const EGloamFoeKind Kind = static_cast<EGloamFoeKind>(Index);
 		const FGloamFoeInfo& Row = GloamRules::Foe(Kind);
 		if (Row.bBoss || Row.SpawnWeight <= 0.f || Row.MinFloor > Floor || IsOdd(Kind) || (Row.BiomeMask & Bit(Old)) == 0) { continue; }
-		Ranks[Row.BiomeMask == ~0u ? 2 : (Row.BiomeMask & Bit(New)) != 0 ? 1 : 0].Add(Kind);
+		Ranks[Row.BiomeMask == FGloamBiomeMask::Full() ? 2 : (Row.BiomeMask & Bit(New)) != 0 ? 1 : 0].Add(Kind);
 	}
 	TArray<EGloamFoeKind> Out;
 	for (TArray<EGloamFoeKind>& Rank : Ranks)

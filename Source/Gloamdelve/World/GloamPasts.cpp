@@ -101,7 +101,7 @@ TArray<EGloamFoeKind, TInlineAllocator<2>> GloamPasts::Leans(FName Past, EGloamB
 	for (const EGloamFoeKind Kind : Row->Foes)
 	{
 		const FGloamFoeInfo& Info = GloamRules::Foe(Kind);
-		const bool bLives = Biome >= EGloamBiome::Count || (Info.BiomeMask >> GloamIndex(Biome) & 1u) != 0;
+		const bool bLives = Biome >= EGloamBiome::Count || (Info.BiomeMask & FGloamBiomeMask::Bit(Biome)) != 0;
 		if (bLives && Info.MinFloor <= Floor && Info.SpawnWeight > 0.f && Out.Num() < 2) { Out.Add(Kind); }
 	}
 	return Out;

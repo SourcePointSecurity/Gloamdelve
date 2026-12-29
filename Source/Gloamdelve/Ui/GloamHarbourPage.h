@@ -22,8 +22,9 @@ public:
 	virtual void StartKey() override { FGloamPage::Back(); }
 
 private:
-	enum : int32 { CardBase = 1, PotBase = 20, DiveId = 30, CaseBase = 40, HangId = 60, TakeId = 61, BookId = 62, FriendsId = 63 };
+	enum : int32 { CardBase = 1, PotBase = 20, DiveId = 30, HangId = 60, TakeId = 61, BookId = 62, FriendsId = 63, CrownId = 64, ShelfId = 65, CaseBase = 100, CasesAcross = 12, ShelfSize = CasesAcross * 4 };
 
+	void ShowCase(int32 Index);
 	void Refresh();                                                 // what the drawing needs, worked out once for each change
 	int32 FirstChoice() const;                                      // 0: this place has none yet
 	void Give(bool bFilings);
@@ -47,5 +48,6 @@ private:
 	TArray<EGloamPart> Order;                                       // the parts of Whole, always in the same order
 	TArray<EGloamPart> Tokens;                                      // of all bosses
 	TArray<int32> Storied;                                          // cells of the pack that may hang under the dome
+	int32 Shelf = 0;
 	int32 HangAt = 0;
 };

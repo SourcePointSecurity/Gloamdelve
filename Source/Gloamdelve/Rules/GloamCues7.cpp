@@ -219,6 +219,28 @@ void GloamSynth::PlayNewest(FGloamTrack& Track, EGloamCue Which)
 		Track.Thump(0.02f, 132.f, 0.45f, 26.f);
 		Track.Grains(0.24f, 0.35f, 11, 420.f, 1500.f, 0.28f, 48.f);
 		break;
+	case EGloamCue::PipCall:
+		Track.Tone(GloamTones::Hollow,0.f,.28f,710.f,1120.f,.55f,.02f,10.f);
+		Track.Tone(GloamTones::Glass,.08f,.75f,876.f,820.f,.44f,.012f,6.f);
+		break;
+	case EGloamCue::BrackenCall:
+		Track.Grains(0.f,.29f,15,430.f,2400.f,.26f,54.f);
+		Track.Tone(GloamTones::Wood,.05f,.39f,440.f,184.f,.9f,.004f,13.f);
+		break;
+	case EGloamCue::CinderCall:
+		Track.Thump(.03f,142.f,.69f,24.f);
+		Track.Hiss(.02f,.31f,3700.f,680.f,170.f,.82f,.004f,16.f);
+		Track.Tone(GloamTones::Brass,0.f,.24f,670.f,430.f,.4f,.002f,19.f);
+		break;
+	case EGloamCue::RillCall:
+		Track.Band(0.f,.56f,470.f,1840.f,7.f,.45f,.04f,8.f);
+		Track.Tone(GloamTones::Glass,.12f,.52f,1254.f,930.f,.36f,.01f,7.f);
+		break;
+	case EGloamCue::VesperCall:
+		Track.Tone(GloamTones::Bell,0.f,.76f,532.f,465.f,.41f,.018f,6.f);
+		Track.Band(.05f,.55f,1970.f,394.f,5.f,.35f,.03f,7.f);
+		Track.Grains(.02f,.25f,8,740.f,1920.f,.17f,49.f);
+		break;
 	case EGloamCue::BlastSmall:                             // a cork, not a cannon
 		Track.Thump(0.f, 92.f, 0.9f, 15.f);
 		Track.Hiss(0.f, 0.32f, 2400.f, 420.f, 130.f, 1.0f, 0.003f, 12.f);

@@ -1,0 +1,64 @@
+# Time each 1080p preset in the same room. Native speed and an isolated profile.
+ready 120
+Gloam.Peace 1
+Gloam.God
+r.MegaLights.Allowed 0
+Gloam.Regions.Go KelpGardens 8 1234
+ready 110
+Gloam.Peace 1
+calm
+wait 5
+Gloam.Quality report
+wait 6
+Gloam.Quality report
+shot pc_01_baseline
+r.Lumen.Reflections.Allow 0
+r.SSR.Quality 2
+r.Lumen.ScreenProbeGather.DownsampleFactor 32
+r.Lumen.ScreenProbeGather.TracingOctahedronResolution 4
+r.Lumen.ScreenProbeGather.ScreenTraces 0
+r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget 50
+wait 4
+Gloam.Quality report
+wait 6
+Gloam.Quality report
+shot pc_02_reflections
+r.Lumen.DiffuseIndirect.Allow 0
+r.AmbientOcclusionLevels 1
+r.AmbientOcclusionMaxQuality 50
+wait 4
+Gloam.Quality report
+wait 6
+Gloam.Quality report
+shot pc_03_indirect
+r.VolumetricFog 0
+r.Shadow.Virtual.SMRT.RayCountDirectional 0
+r.Shadow.Virtual.SMRT.RayCountLocal 0
+r.ContactShadows 0
+r.TranslucencyLightingVolume.Dim 24
+wait 4
+Gloam.Quality report
+wait 6
+Gloam.Quality report
+shot pc_04_fog
+r.ShadowQuality 2
+r.Shadow.Virtual.Enable 0
+r.Shadow.MaxResolution 512
+r.Shadow.MaxCSMResolution 1024
+r.Shadow.CSM.MaxCascades 1
+r.Shadow.RadiusThreshold 0.08
+wait 5
+Gloam.Quality report
+wait 6
+Gloam.Quality report
+shot pc_05_shadow
+r.ShadowQuality 0
+r.BloomQuality 2
+r.SSR.Quality 0
+r.AmbientOcclusionLevels 0
+wait 4
+Gloam.Quality report
+wait 6
+Gloam.Quality report
+shot pc_06_low
+report

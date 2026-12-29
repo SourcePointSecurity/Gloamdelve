@@ -6,6 +6,8 @@
 
 #include "GloamRules.h"
 #include "Hero/GloamSecondHand.h"
+#include "Hero/GloamGrip.h"
+#include "Rules/GloamVigil.h"
 #include "Hero/GloamWrightKit.h"
 #include "Rules/GloamCalling.h"
 #include "Rules/GloamPaths.h"
@@ -83,7 +85,20 @@ bool FGloamSecondHandToolsTest::RunTest(const FString& Parameters)
 			if (Row)
 			{
 				TestTrue(*FString::Printf(TEXT("%s: the tool has a mesh"), *Name), Row->Mesh != nullptr && FCString::Strlen(Row->Mesh) > 3);
-				TestTrue(*FString::Printf(TEXT("%s: it is in the fist"), *Name), Row->Shift.Size() < 40.0);
+				const FTransform Grip = GloamGrip::OnPalm(FName(Row->Mesh), Row->Shift);
+				TestTrue(*FString::Printf(TEXT("%s: it is in the fist"), *Name), Grip.GetTranslation().Size() < 40.0);
+				const FName Id(*FString(Row->Mesh).Mid(7));
+				const FName Family = GloamVigil::Fitting(Id);
+				if (Id != Family && Family == TEXT("ReelBow"))
+				{
+					TestTrue(Name + TEXT(" centers the riser on the left and turns the string inward"),
+						!Row->bRight && Grip.GetTranslation().IsNearlyZero() && Grip.TransformVector(FVector::ForwardVector).X < -.95);
+				}
+				if (Id != Family && Family == TEXT("WickKnives"))
+				{
+					TestTrue(Name + TEXT(" lends the right handed knife at its leather grip"),
+						Row->bRight && Grip.GetTranslation().Equals(FVector(0., 0., 9.)));
+				}
 			}
 		}
 		TestNull(TEXT("A basic attack is never lent"), GloamSecondHandRules::ToolOf(GloamRules::Class(static_cast<EGloamHeroClass>(Class)).Spells[0]));

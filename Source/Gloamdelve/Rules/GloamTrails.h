@@ -5,6 +5,7 @@
 
 #include "CoreMinimal.h"
 #include "GloamTradesSave.h"
+#include "Rules/GloamBiomeMask.h"
 
 struct FGloamLayout;
 enum class EGloamFoeKind : uint8;
@@ -37,7 +38,7 @@ namespace GloamTrails
 		FText Hide;                                     // what the forge gets from it
 		EGloamFoeKind Body = EGloamFoeKind(0);          // it moves and fights like this kind until it has a body of its own
 		ERule Rule = ERule::Any;
-		uint32 Regions = 0;                             // one bit for each EGloamBiome
+		FGloamBiomeMask Regions = 0;                             // one bit for each EGloamBiome
 		FLinearColor Colour = FLinearColor::White;
 		float Health = 2.4f;                            // of its kind
 		FSign Signs[4];

@@ -6,6 +6,7 @@
 #pragma once
 
 #include "GloamTypes.h"
+#include "Rules/GloamLinks.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "GloamCrossHand.generated.h"
 
@@ -22,6 +23,8 @@ class UGloamCrossHand : public UTickableWorldSubsystem
 public:
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
+	static void Released(UGloamSpellCaster* Caster,EGloamSpell Spell);
+	static void Steam(AGloamWizard& Wizard,AGloamCreature& Enemy);
 
 	// ---- From UGloamSpellCaster::Strike
 	static float StrikeShare(const UGloamSpellCaster* Caster, const AGloamCreature& Victim);          // before a blow: Pointed Prey
@@ -55,6 +58,9 @@ private:
 	void Spark(UGloamSpellCaster& Caster, AGloamCreature& Victim);
 
 	uint8 LitNow = 0;
+	GloamLinks::FSequence Sequence;
+	double SteamRest=0.;
+	void Grant(UGloamSpellCaster& Caster,GloamLinks::EGift Gift,EGloamElement Element);
 	EGloamHeroClass ClassNow = EGloamHeroClass::Count;
 	float LookLeft = 0.f;
 	float MendLeft = 1.f;

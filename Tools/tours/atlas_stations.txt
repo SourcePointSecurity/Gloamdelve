@@ -1,0 +1,232 @@
+# Tools/run_tour.ps1 -Tour atlas_stations -Limit 540 -Extra "-GloamAuto=8 -GloamSeed=0"
+# Temporary hero only. Normal optional placement still applies. The log reports each result before and after Xbox A.
+ready 120
+Gloam.Peace 1
+Gloam.God
+
+Gloam.Regions.Go DrownedHalls 2
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_DrownedHalls_2
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go DrownedHalls 4
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_DrownedHalls_4
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go BrassAbbey 77
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_BrassAbbey_77
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# The fourth floor here favours the reef gong. Check the warning light
+# and that a gong with nobody to wake remains available.
+Gloam.Regions.Go BrassAbbey 79
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_BrassAbbey_79
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go CompassCourt 207
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_CompassCourt_207
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go PoppyBanks 202
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_PoppyBanks_202
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go CopperMarsh 189
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_CopperMarsh_189
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go PaperFleet 267
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_PaperFleet_267
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go AmberWake 297
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_AmberWake_297
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go DyeWorks 317
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_DyeWorks_317
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go Icebreaker 329
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_Icebreaker_329
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go OysterBanks 342
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_OysterBanks_342
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# The last two gates before World Anchor both favour signal flares.
+Gloam.Regions.Go ThunderHead 349
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_ThunderHead_349
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go GlassComet 354
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_GlassComet_354
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go WorldAnchor 357
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_WorldAnchor_357
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+Gloam.Regions.Go WorldAnchor 359
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot station_WorldAnchor_359
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report

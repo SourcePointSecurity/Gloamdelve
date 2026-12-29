@@ -100,7 +100,7 @@ bool FGloamCompanyWordsTest::RunTest(const FString& Parameters)
 	for (const GloamJobs::FRow& Each : GloamJobs::Rows())
 	{
 		TestTrue(TEXT("Two to five floors"), Each.Floors >= 2 && Each.Floors <= 5);
-		TestEqual(TEXT("Two things it takes"), static_cast<int32>(FMath::CountBits(static_cast<uint64>(Each.Tags))), 2);
+		TestEqual(TEXT("Two things it takes"), static_cast<int32>(FMath::CountBits64(static_cast<uint64>(Each.Tags))), 2);
 		TestTrue(*Each.Asks.ToString(), Words(Each.Asks) <= 60);
 		for (const FText* Line : { &Each.Good, &Each.More, &Each.Trouble }) { TestTrue(*Line->ToString(), Words(*Line) <= 14 && Words(*Line) > 0); }
 	}

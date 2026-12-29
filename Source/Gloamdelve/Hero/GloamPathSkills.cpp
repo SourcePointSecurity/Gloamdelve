@@ -16,6 +16,7 @@
 #include "Hero/GloamPathsWarden.h"
 #include "Hero/GloamPathsWizard.h"
 #include "Hero/GloamPathSkillsWright.h"
+#include "Hero/GloamVigilKit.h"
 #include "Hero/GloamSpellCaster.h"
 #include "Hero/GloamWickPaths.h"
 
@@ -254,6 +255,7 @@ UClass* UGloamPathBook::ClassFor(FName Id)
 	if (UClass* Warden = GloamWardenPathClass(Id)) { return Warden; }
 	if (UClass* Wick = UGloamWickPath::ClassFor(Id)) { return Wick; }
 	if (UClass* Wizard = GloamWizardPaths::ClassFor(Id)) { return Wizard; }
+	if (UClass* Vigil = UGloamVigilPath::ClassFor(Id)) { return Vigil; }
 	return nullptr;
 }
 
@@ -341,9 +343,10 @@ void UGloamPathBook::Refresh()
 	for (const EGloamSpell Spell : GloamPaths::Skills())
 	{
 		const int32 Wanted = bOn ? Hero->PathOf(Spell) : 0;
+		UGloamPathSkill* Now = Of(Spell);
+		if ((Now ? Now->GetRow().Path : 0) == Wanted) { continue; }
 		const FGloamPathInfo& Row = GloamPaths::Row(Spell, Wanted);
 		UClass* Kind = Row.Path > 0 ? ClassFor(Row.Id) : nullptr;
-		UGloamPathSkill* Now = Of(Spell);
 		if ((Now ? Now->GetRow().Path : 0) == (Kind ? Row.Path : 0))
 		{
 			continue;

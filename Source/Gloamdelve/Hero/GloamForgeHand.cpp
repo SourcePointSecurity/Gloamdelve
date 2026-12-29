@@ -77,7 +77,8 @@ void UGloamForgeHand::HeroChanged()
 bool UGloamForgeHand::IsKitShot(EGloamMove Shape) const
 {
 	return (Shape == EGloamMove::Shot || Shape == EGloamMove::Fan)
-		&& (Class == EGloamHeroClass::Wizard || Class == EGloamHeroClass::Harrier || Class == EGloamHeroClass::Clockwright);
+		&& (Class == EGloamHeroClass::Wizard || Class == EGloamHeroClass::Harrier || Class == EGloamHeroClass::Clockwright
+			|| Class == EGloamHeroClass::Tidecaller || Class == EGloamHeroClass::Thornkeeper || Class == EGloamHeroClass::Gravebinder);
 }
 
 bool UGloamForgeHand::Begins(EGloamSpell Spell, float& OutLead, float& OutWhole)
@@ -265,7 +266,7 @@ void UGloamForgeHand::DressDart(const UGloamSpellCaster* From, FGloamDartPlan& P
 
 EGloamAct UGloamForgeHand::ActFor(const FGloamMove& Move, int32 Place) const
 {
-	const bool bKnives = Class == EGloamHeroClass::Wickblade;
+	const bool bKnives = Class == EGloamHeroClass::Wickblade || Class == EGloamHeroClass::Stormrunner;
 	const bool bWright = Class == EGloamHeroClass::Clockwright;
 	switch (Move.Shape)
 	{

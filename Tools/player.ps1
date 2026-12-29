@@ -1,7 +1,9 @@
 # Lets the game play itself (Dev/GloamPlayer.cpp), one class after the other, and prints a page of what came of it.
-#   Tools\player.ps1                                            all five classes, five floors or 20 minutes each
+#   Tools\player.ps1                                            all 60 classes, five floors or 20 minutes each
 #   Tools\player.ps1 -Classes Harrier,Wizard -Floors 10 -Minutes 40 -Speed 2
 #   Tools\player.ps1 -Classes all -From 21 -Floors 5            a hero of that depth, with fair level and gear
+#   Tools\player.ps1 -Development Saved\VigilStage_Dev01\Windows -Headless -Classes Coralwright -Floors 5 -FloorSeed 1234
+# Use -Headless for simulated pad events via the player controller. Omit for actual Slate and rendering.
 # Every class gets a process of its own, so that memory begins anew and a crash costs one class only. Nothing is ever saved: the hero
 # lives for the session. Stops only the game process it started, and does so early when the computer is nearly out of memory.
 # The tables stay in Saved\Player (one row a floor, one for each trouble with place and seed). -Only prints the page of old tables again.
@@ -17,7 +19,9 @@ param(
 	[int] $Total = 0,                   # minutes for everything together; 0: no such limit. Classes that no longer fit are left out
 	[string] $Size = "1280x720",
 	[string] $Extra = "",
-	[switch] $Packaged,                 # the finished copy in Dist instead of the project. Not with a Shipping build: the player is not in there
+	[switch] $Packaged,                 # old path Dist\Windows, Development only
+	[string] $Development,             # alternate Development Windows directory
+	[switch] $Headless,
 	[string[]] $Only                    # tables to print; nothing is played
 )
 $root = Split-Path $PSScriptRoot -Parent
@@ -70,13 +74,24 @@ function Show-Page([string[]] $Tables) {
 
 if ($Only) { Show-Page $Only; return }
 
-$all = "Wizard", "Bellwarden", "Harrier", "Wickblade", "Clockwright"
+$types = Get-Content -Raw -LiteralPath "$root\Source\Gloamdelve\GloamTypes.h"
+$body = [regex]::Match($types, '(?s)enum\s+class\s+EGloamHeroClass\s*:\s*uint8\s*\{(.*?)\bCount\s+UMETA').Groups[1].Value
+$all = @([regex]::Replace($body, '//[^\r\n]*', '') -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+if (!$all.Count -or @($all | Where-Object { $_ -notmatch '^\w+$' }).Count) { throw 'Cannot read class names from GloamTypes.h' }
 $list = @($Classes | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 if ($list -contains "all") { $list = $all }
 foreach ($one in $list) { if ($all -notcontains $one) { throw "No class called $one. There are: $($all -join ', ')" } }
-$engine = "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"
-if ($Packaged) { $engine = "$root\Dist\Windows\Gloamdelve\Binaries\Win64\Gloamdelve.exe" }
+$engine = "$HOME\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+if ($Development) {
+	$Packaged = $true
+	$Development = (Resolve-Path -LiteralPath $Development -ErrorAction Stop).Path
+} elseif ($Packaged) {
+	$Development = "$root\Dist\Windows"
+}
+if ($Packaged) { $engine = "$Development\Gloamdelve\Binaries\Win64\Gloamdelve.exe" }
+if ($Extra -match '(?i)-UserDir=') { throw 'The test controls its own isolated save directory' }
 if (-not (Test-Path $engine)) { throw "There is no $engine" }
+if ($Size -notmatch '^\d+x\d+$') { throw 'Expected a resolution like 1280x720' }
 $w, $h = $Size.Split('x')
 New-Item -ItemType Directory -Force $folder | Out-Null
 $env:UE_SKIP_UBT_SDK_SETUP = '1'        # as in run_tour.ps1
@@ -90,10 +105,14 @@ foreach ($class in $list) {
 	$play = "-GloamPlayer=$class -GloamPlayerFloors=$Floors -GloamPlayerMinutes=$($Minutes.ToString($dot)) -GloamPlayerFrom=$From -GloamPlayerSpeed=$($Speed.ToString($dot)) -GloamPlayerSkill=$Skill -GloamPlayerSeed=$Seed -GloamPlayerOut=`"$folder`""
 	if ($FloorSeed -ne 0) { $play += " -GloamSeed=$FloorSeed" }
 	$limit = [int] ($Minutes * 60 + 420)                # a first start may have to compile shaders
-	$line = "`"$root\Gloamdelve.uproject`" /Game/Maps/L_Delve -game -AgentMode -ResX=$w -ResY=$h -AgentSeed=1234 $play $Extra -ExitTimeout=$limit -ModelContextProtocolPort=8017 -abslog=`"$log`" -ini:Engine:[DevOptions.Shaders]:WorkerProcessPriority=0,[DevOptions.Shaders]:PercentageUnusedShaderCompilingThreads=75"
+	$line = "`"$root\Gloamdelve.uproject`" /Game/Maps/L_Delve -game -unattended -RenderOffscreen -windowed -ForceRes -ResX=$w -ResY=$h -NoLiveCoding -AssetRegistryCacheRootFolder=`"$root\Intermediate`" -NoAssetRegistryCacheWrite $play $Extra -ExitTimeout=$limit -ModelContextProtocolPort=8017 -abslog=`"$log`" -ini:Engine:[DevOptions.Shaders]:WorkerProcessPriority=0,[DevOptions.Shaders]:PercentageUnusedShaderCompilingThreads=75"
 	if ($Packaged) { $line = "-RenderOffscreen -windowed -ForceRes -ResX=$w -ResY=$h -unattended $play $Extra -abslog=`"$log`"" }
+	$profile = Join-Path $folder ("QA_" + [Guid]::NewGuid().ToString('N'))
+	New-Item -ItemType Directory -Path $profile -ErrorAction Stop | Out-Null
+	$line += " -NoGamepad -Multiprocess -NoSplash -UserDir=`"$profile`""
+	if ($Headless) { $line += ' -NoSound -NullRHI -GloamHeadlessPad -UseFixedTimeStep -FPS=30' }
 	"--- $class from floor $From, $Floors floors or $Minutes minutes, speed $Speed, $(Get-Date -Format HH:mm)"
-	$game = Start-Process $engine -ArgumentList $line -PassThru
+	$game = Start-Process $engine -ArgumentList $line -PassThru -WindowStyle Hidden
 	$least = 999
 	$why = ""
 	while (-not $game.HasExited) {

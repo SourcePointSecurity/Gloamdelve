@@ -1,4 +1,5 @@
 #include "GloamLevels.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamLayout.h"
 #include "GloamLayoutShapes5.h"
@@ -398,8 +399,11 @@ int32 GloamLevels::CountFor(int32 Seed, int32 Floor, EGloamFloorStyle Style, EGl
 	if (Biome == EGloamBiome::Rootwell) { return MostLevels; }
 	if (Floor < LeastFloor) { return 1; }
 	FRandomStream Coin(static_cast<int32>(HashCombine(static_cast<uint32>(Seed), 0x1E7E15u)));
-	if (Coin.FRand() >= FloorShare) { return 1; }
-	return Floor >= DeepFloor && Coin.FRand() < 0.5f ? 3 : 2;
+	// Deep chambers and tall keeps are more often linked vertically. Exposed coasts
+	// favour broad single maps, with room for islands and paired layouts.
+	const GloamAtlas::FLand* Land = GloamAtlas::Find(Biome);
+	if (Coin.FRand() >= (Land ? Land->Levels : FloorShare)) { return 1; }
+	return Floor >= DeepFloor && Coin.FRand() < (Land ? Land->ThirdLevel : 0.5f) ? 3 : 2;
 }
 
 bool GloamLevels::MustHave(EGloamBiome Biome)

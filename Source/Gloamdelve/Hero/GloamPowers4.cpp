@@ -414,7 +414,7 @@ float UGloamPowers4::AffixShare(const AGloamCreature& Victim, EGloamSpell Which,
 		const UGloamGuard* Guard = UGloamGuard::Get(Caster);
 		const AGloamFoe* Foe = Guard ? ::Cast<AGloamFoe>(&Victim) : nullptr;
 		const FGloamStaggerBar* Bar = Foe ? Guard->BarOf(*Foe) : nullptr;
-		More += Victim.IsRootedNow() || (Bar && Bar->IsOpen()) ? Line(EGloamStat::VersusOpen) : 0.f;
+		More += Victim.IsRootedNow() || Victim.IsExposed() || (Bar && Bar->IsOpen()) ? Line(EGloamStat::VersusOpen) : 0.f;
 	}
 	More += Clock - DodgedAt < DodgeHolds ? Line(EGloamStat::AfterDodge) : 0.f;
 	More += Line(EGloamStat::PerFoeNear) * static_cast<float>(FMath::Min(NearFoes, MostNear));

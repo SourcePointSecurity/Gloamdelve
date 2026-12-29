@@ -58,7 +58,10 @@ public:
 	virtual void Shutdown() override;                            // blocking save
 
 	TArray<FGloamHeroSummary> ListHeroes() const;                // newest first
-	bool CreateHero(const FString& Name, bool bTemporary = false, EGloamHeroClass Class = EGloamHeroClass::Wizard);  // makes, saves and selects; temporary is never saved
+	TArray<FGloamHeroSummary> ListHeroSlots() const;             // stable display order, including empty slots
+	void RequestHeroSlot(int32 Number) { RequestedHeroSlot = Number; }
+	int32 TakeHeroSlot() { const int32 Number = RequestedHeroSlot; RequestedHeroSlot = 0; return Number; }
+	bool CreateHero(const FString& Name, bool bTemporary = false, EGloamHeroClass Class = EGloamHeroClass::Wizard, int32 SlotNumber = 0);
 	bool SelectHero(const FGuid& Id);                            // falls back to the backup slot
 	bool DeleteHero(const FGuid& Id);                            // its copies stay, and one of the last state is added
 
@@ -99,6 +102,8 @@ private:
 	void NoteSaveFailed();
 	void KeepCopies(const FString& HeroSlot, TArray<uint8> Bytes) const;     // of the hero and of the stash; runs on the worker
 	void StopTimers();
+	void RememberSlots(TArray<FGloamHeroSummary> Slots) const;
+	int32 RequestedHeroSlot = 0;
 
 	UPROPERTY() TObjectPtr<UGloamHero> Hero;
 	UPROPERTY() TObjectPtr<UGloamStash> Stash;

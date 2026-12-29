@@ -8,6 +8,8 @@
 namespace GloamCabin
 {
 	inline constexpr int32 Places = 3;
+	inline constexpr int32 TrophyCount = 96;
+	inline constexpr int32 RackSize = 8;               // two rows of four, newest first in the room
 	inline constexpr int32 FirstThings = 3;             // come with the cabin, and the cabin comes with the first boss
 	inline constexpr float Bite = 0.12f;                // Whetstone
 	inline constexpr float Deeper = 0.75f;              // Hourglass: of the distance at which foes wake

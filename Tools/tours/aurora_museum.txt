@@ -1,0 +1,74 @@
+# Temporary hero only, -GloamAuto=4 -GloamSeed=1234 with an empty disposable -UserDir.
+# Check case one, forty-nine and ninety-six before using the bulk command.
+# HARBOR gives should report 3 then 96 tokens. The scripted bulk deposit should add 93.
+ready 120
+calm
+Gloam.Harbour.Stage Museum 2 seen
+Gloam.Parts.Fill 2
+Gloam.Mooring
+ready 90
+wait 1.2
+Gloam.Harbour.Goto Museum
+wait 0.7
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+tap Gamepad_DPad_Right
+wait 0.3
+shot museum01_first
+tap Gamepad_FaceButton_Bottom
+wait 0.35
+tap Gamepad_RightShoulder
+wait 0.4
+shot museum02_next
+tap Gamepad_FaceButton_Bottom
+wait 0.25
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+wait 0.35
+shot museum03_final_token
+tap Gamepad_FaceButton_Bottom
+wait 0.45
+Gloam.Harbour.Show
+tap Gamepad_LeftShoulder
+wait 0.3
+shot museum04_first_end
+tap Gamepad_DPad_Down
+wait 0.4
+shot museum05_cross_shelf
+tap Gamepad_FaceButton_Right
+wait 0.3
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Harbour.Tokens
+wait 1.1
+Gloam.Harbour.Show
+Gloam.Harbour.Stage Museum 3 seen
+Gloam.Harbour.Goto Museum
+wait 1.4
+shot museum06_crown
+tap Gamepad_FaceButton_Bottom
+wait 0.35
+tap Gamepad_DPad_Right
+wait 0.4
+shot museum07_filled
+tap Gamepad_RightShoulder
+wait 0.4
+shot museum08_filled_other
+tap Gamepad_FaceButton_Right
+wait 0.3
+tap Gamepad_FaceButton_Right
+wait 0.4
+report
+calm

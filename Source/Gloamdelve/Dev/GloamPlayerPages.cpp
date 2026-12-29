@@ -13,12 +13,28 @@
 #include "Ui/GloamHeroScreens.h"
 #include "Ui/GloamPages4.h"
 #include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+#include "InputKeyEventArgs.h"
+#include "Input/Events.h"
+#include "Input/HittestGrid.h"
+#include "Rendering/DrawElements.h"
+#include "Types/PaintArgs.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
 #include "UObject/UObjectIterator.h"
 
 namespace GloamPlayerPagesLocal
 {
+	// Automation under NullRHI has no active scene viewport. Keep all real
+	// game bindings and input thresholds, but enter one step after Slate.
+	bool SimulatePad()
+	{
+		static const bool bUse = FParse::Param(FCommandLine::Get(), TEXT("GloamHeadlessPad"));
+		return bUse;
+	}
+
 	constexpr float LooksFirst = 0.8f;                          // seconds: a person reads a little before anything is pressed
 	constexpr float Between = 0.26f;
 	constexpr float LongestOpen = 90.f;
@@ -110,12 +126,60 @@ const FSlateRect& FGloamPlayerEyes::Highlight(const UGloamHost& Host) { return H
 const FGloamQuestion* FGloamPlayerEyes::Question(const UGloamHost& Host) { return Host.Page ? Host.Page->Question.Get() : nullptr; }
 float FGloamPlayerEyes::HoldFor(const UGloamHost& Host, EGloamKey Key) { return Host.Page ? Host.Page->HoldFor(Key) : 0.f; }
 
+// NullRHI does not present a viewport. Use the actual UMG handlers and
+// NativePaint pass for navigation in these accelerated development runs.
+// No button gets an item ID, or direct access to the action behind it.
+bool FGloamPlayerEyes::Send(UGloamHost& Host, const FKey& Key, bool bDown)
+{
+	const FGeometry Room = FGeometry::MakeRoot(FVector2f(1920.f, 1080.f), FSlateLayoutTransform());
+	const FKeyEvent Event(Key, FModifierKeysState(), IPlatformInputDeviceMapper::Get().GetDefaultInputDevice(), false, 0, 0);
+	return (bDown ? Host.NativeOnKeyDown(Room, Event) : Host.NativeOnKeyUp(Room, Event)).IsEventHandled();
+}
+
+void FGloamPlayerEyes::Lay(UGloamHost& Host)
+{
+	const FGeometry Room = FGeometry::MakeRoot(FVector2f(1920.f, 1080.f), FSlateLayoutTransform());
+	FHittestGrid Grid;
+	FSlateWindowElementList Elements{ TSharedPtr<SWindow>() };
+	const FPaintArgs Args(nullptr, Grid, FVector2f::ZeroVector, FPlatformTime::Seconds(), 0.f);
+	Host.NativePaint(Args, Room, FSlateRect(0.f, 0.f, 1920.f, 1080.f), Elements, 0, FWidgetStyle(), true);
+}
+
+void FGloamPlayerEyes::Advance(UGloamHost& Host, float Real)
+{
+	// UI holds and the opening guard normally use wall time. With fixed
+	// simulation steps, advance by the part a headless frame skipped.
+	const float Virtual = Real;
+	Host.OpenedAt -= Virtual;
+	if (Host.HoldKey != EGloamKey::None) { Host.HoldFrom -= Virtual; }
+}
+
 // ---------------------------------------------------------------- The pad
 
 void FGloamPlayerPad::Hold(const FKey& Key, bool bDown)
 {
-	if (!FSlateApplication::IsInitialized() || !Key.IsValid() || bDown == Down.Contains(Key)) { return; }
+	if (!Key.IsValid() || bDown == Down.Contains(Key)) { return; }
 	const IPlatformInputDeviceMapper& Mapper = IPlatformInputDeviceMapper::Get();
+	if (GloamPlayerPagesLocal::SimulatePad())
+	{
+		UWorld* World = InputWorld.Get();
+		if (APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr)
+		{
+			if (bDown) { Down.Add(Key); }
+			else { Down.Remove(Key); }
+			if (const UGloamUi* Ui = UGloamUi::Get(World); Ui && Ui->GetScreen() != EGloamScreen::None)
+			{
+				if (UGloamHost* Host = FGloamPlayerEyes::HostOf(World))
+				{
+					if (FGloamPlayerEyes::Send(*Host, Key, bDown)) { return; }
+				}
+			}
+			PC->InputKey(FInputKeyEventArgs::CreateSimulated(Key, bDown ? IE_Pressed : IE_Released,
+				bDown ? 1.f : 0.f, 1, Mapper.GetDefaultInputDevice()));
+		}
+		return;
+	}
+	if (!FSlateApplication::IsInitialized()) { return; }
 	FSlateApplication& Slate = FSlateApplication::Get();
 	if (bDown)
 	{
@@ -157,11 +221,21 @@ void FGloamPlayerPad::Trigger(bool bLeft, bool bDown)
 
 void FGloamPlayerPad::Step(float DeltaTime)
 {
-	if (!FSlateApplication::IsInitialized()) { return; }
+	const bool bHeadless = GloamPlayerPagesLocal::SimulatePad();
+	if (!bHeadless && !FSlateApplication::IsInitialized()) { return; }
 	const IPlatformInputDeviceMapper& Mapper = IPlatformInputDeviceMapper::Get();
+	UWorld* World = InputWorld.Get();
+	APlayerController* PC = bHeadless && World ? World->GetFirstPlayerController() : nullptr;
 	for (auto It = Axes.CreateIterator(); It; ++It)
 	{
-		FSlateApplication::Get().OnControllerAnalog(It.Key().GetFName(), Mapper.GetPrimaryPlatformUser(), Mapper.GetDefaultInputDevice(), It.Value());
+		if (PC)
+		{
+			PC->InputKey(FInputKeyEventArgs::CreateSimulated(It.Key(), IE_Axis, It.Value(), 1, Mapper.GetDefaultInputDevice()));
+		}
+		else if (!bHeadless)
+		{
+			FSlateApplication::Get().OnControllerAnalog(It.Key().GetFName(), Mapper.GetPrimaryPlatformUser(), Mapper.GetDefaultInputDevice(), It.Value());
+		}
 		if (It.Value() == 0.f) { It.RemoveCurrent(); }          // the zero has been told once
 	}
 	// Letting go can open or shut a page, which may ask for a tap of its own: the list is changed first.
@@ -444,12 +518,17 @@ void FGloamPlayerPages::Step(UWorld& World, UGloamUi& Ui, FGloamPlayerPad& Pad, 
 		UE_LOG(LogGloam, Log, TEXT("PLAYER page %s"), *UEnum::GetValueAsString(Screen));
 		return;
 	}
+	if (SimulatePad())
+	{
+		if (UGloamHost* Host = FGloamPlayerEyes::HostOf(&World)) { FGloamPlayerEyes::Advance(*Host, Real); }
+	}
 	Open += Real;
 	Wait -= Real;
 	if (Wait > 0.f || Pad.IsTapping() || Screen == EGloamScreen::None) { return; }
 	Wait = Between;
 
-	const UGloamHost* Host = FGloamPlayerEyes::HostOf(&World);
+	UGloamHost* Host = FGloamPlayerEyes::HostOf(&World);
+	if (SimulatePad() && Host) { FGloamPlayerEyes::Lay(*Host); }
 	if (!Host)
 	{
 		if (Open < 5.f) { return; }

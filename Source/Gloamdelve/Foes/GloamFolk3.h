@@ -108,6 +108,7 @@ private:
 	bool bLit = false;
 	bool bSpent = false;
 	float FuseLeft = 0.f;
+	uint64 LitFrame = 0;                   // the lighting frame belongs to the approach
 	float Granted = 0.f;                    // seconds added because it was knocked about
 	float SparkLeft = 0.f;
 };

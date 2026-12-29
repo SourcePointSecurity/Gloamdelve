@@ -92,6 +92,11 @@ namespace GloamCues5Local
 		{ 0.34f, 32000, 4, 0.5f, false, false },    // WorkHammer
 		{ 0.32f, 32000, 4, 0.7f, false, false },    // WorkDig
 		{ 0.38f, 24000, 6, 0.7f, false, false },    // BlastSmall: what goes off as a gift of a gem, a power or a path, often several at once
+		{ 0.30f, 32000, 4, 0.94f, false, false },    // Pip
+		{ 0.31f, 32000, 4, 0.63f, false, false },    // Bracken
+		{ 0.27f, 32000, 5, 0.54f, false, false },    // Cinder
+		{ 0.30f, 32000, 4, 0.75f, false, false },    // Rill
+		{ 0.32f, 32000, 4, 0.90f, false, false },    // Vesper
 	};
 	static_assert(UE_ARRAY_COUNT(LaterRows) == GloamCount<EGloamCue>() - FirstLater, "one row for each cue from round five on");
 

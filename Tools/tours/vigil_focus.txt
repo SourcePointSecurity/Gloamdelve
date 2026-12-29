@@ -1,0 +1,29 @@
+# Start in an isolated dev profile with -GloamAuto=4 -GloamSeed=1234.
+ready 120
+Gloam.Catalogue
+Gloam.God
+Gloam.Peace 1
+wait .4
+tap Gamepad_Special_Left
+wait .3
+shot focus_start
+report
+tap Gamepad_DPad_Left
+wait .2
+shot focus_dial
+tap Gamepad_FaceButton_Top
+wait .35
+report
+shot focus_select
+tap Gamepad_FaceButton_Top
+wait .4
+report
+tap Gamepad_DPad_Down
+wait .25
+tap Gamepad_FaceButton_Top
+wait 1.1
+report
+shot focus_change
+tap Gamepad_FaceButton_Right
+wait .45
+report

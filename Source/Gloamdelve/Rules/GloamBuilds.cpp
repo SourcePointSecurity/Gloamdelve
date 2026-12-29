@@ -18,7 +18,6 @@ namespace GloamBuildsLocal
 {
 	constexpr int32 MostPlaces = 4;
 	// The same as in GloamHero.cpp.
-	constexpr int32 StartAttribute = 5;
 	constexpr int32 AttributePointsPerLevel = 3;
 
 	bool IsOwn(const FGloamClassInfo& Who, EGloamSpell Spell)
@@ -29,7 +28,7 @@ namespace GloamBuildsLocal
 
 	int32 GiftRank(const FGloamHeroSave& Hero, const FGloamClassInfo& Who, EGloamSpell Spell)
 	{
-		return GloamCalling::IsBorrowed(Hero, Spell) || Spell == Who.Spells[0] || Spell == Who.Spells[1] ? 1 : 0;
+		return GloamCalling::IsBorrowed(Hero, Spell) ? 1 : GloamRules::TrainingRank(Who, Spell);
 	}
 
 	bool SameRack(const FGloamLensRack& A, const FGloamLensRack& B)
@@ -98,6 +97,7 @@ namespace GloamBuildsLocal
 		for (int32 Index = 0; Index < GloamCount<EGloamAttribute>(); ++Index)
 		{
 			const EGloamAttribute Which = static_cast<EGloamAttribute>(Index);
+			const int32 StartAttribute = GloamAttributeBase(Which);
 			const int32* Found = Build.Attributes.Find(Which);
 			const int32 Spent = FMath::Clamp((Found ? *Found : StartAttribute) - StartAttribute, 0, Left);
 			Hero.Attributes.Add(Which, StartAttribute + Spent);
@@ -123,6 +123,12 @@ namespace GloamBuildsLocal
 			Left -= Rank - Gift;
 		}
 		for (const TPair<EGloamSpell, int32>& Pair : Build.SpellRanks) { if (Pair.Value > 0 && !All.Contains(Pair.Key)) { Report.bBorrowed = true; } }
+		Hero.Crests.Reset();
+		for (const EGloamSpell Each : Who.Spells)
+		{
+			const int32 Crest = Build.Crests.FindRef(Each);
+			if (Crest >= 1 && Crest <= 3) { Hero.Crests.Add(Each, Crest); }
+		}
 		Hero.SpellRanks = Ranks;
 		Hero.SpellPoints = Left;
 
@@ -133,7 +139,7 @@ namespace GloamBuildsLocal
 			const bool bGood = IsOwn(Who, Each) && Each != Who.Spells[0] && Ranks.Contains(Each) && !Buttons.Contains(Each);
 			Buttons.Add(bGood ? Each : EGloamSpell::None);
 		}
-		if (!Buttons.ContainsByPredicate([](EGloamSpell One) { return One != EGloamSpell::None; })) { Buttons[0] = Who.Spells[1]; }
+		GloamRules::FillBar(Who, Buttons);
 		Hero.Buttons = Buttons;
 
 		// The borrowed three only trade places here. Another calling is Orla's business and costs filings.
@@ -257,6 +263,7 @@ bool GloamBuilds::Keep(FGloamHeroSave& Hero, int32 Place, const FString& Name)
 	Out.Buttons = Hero.Buttons;
 	Out.SecondButtons = Hero.SecondButtons;
 	Out.Paths = Hero.Paths;
+	Out.Crests = Hero.Crests;
 	Out.Lenses = Hero.SetLenses;
 	Out.Masteries = Hero.Masteries;
 	Out.Marks = Hero.Life.Marks;
@@ -317,7 +324,7 @@ bool GloamBuilds::IsOn(const FGloamHeroSave& Hero, int32 Place)
 		if (!((Worn && Worn->IsValid() ? Worn->Id : FGuid()) == Build->Gear.FindRef(Slot))) { return false; }
 	}
 	if (!SameCounts(Hero.Attributes, Build->Attributes) || !SameCounts(Hero.SpellRanks, Build->SpellRanks) || !SameCounts(Hero.Masteries, Build->Masteries)
-		|| Hero.Buttons != Build->Buttons || Hero.SetLenses.Num() != Build->Lenses.Num())
+		|| !SameCounts(Hero.Crests, Build->Crests) || Hero.Buttons != Build->Buttons || Hero.SetLenses.Num() != Build->Lenses.Num())
 	{
 		return false;
 	}

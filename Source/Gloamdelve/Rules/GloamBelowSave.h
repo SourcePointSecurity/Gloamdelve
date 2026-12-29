@@ -5,6 +5,7 @@
 
 #include "CoreMinimal.h"
 #include "World/GloamSideSave.h"
+#include "Rules/GloamBiomeMask.h"
 #include "GloamBelowSave.generated.h"
 
 // All of these are saved or written into kept floors: never rename or move one, new ones go before Count.
@@ -57,6 +58,23 @@ struct FGloamBelowSave
 
 	// The first floor on which the Salt Stair and the Rootwell may come. 0: not settled yet, UGloamHero::Repair does it.
 	UPROPERTY() int32 LandsFrom = 0;
+	// First five-floor stretch on the expanded chart. Absent on old saves, resolved after their last promised road.
+	UPROPERTY() int32 AtlasFrom = 0;
+	// One byte per stretch, biome + 1, zero for unchosen. Keeps a visit stable even after the 40-road log rolls over.
+	UPROPERTY() TArray<uint8> AtlasRoute;
+	// One lifetime mark per region for defeating a boss there. A replay cannot repay the same milestone.
+	UPROPERTY() uint32 AtlasSeals = 0;
+	// Keep the first word under its old name and width. The second is absent on earlier saves.
+	UPROPERTY() uint32 AtlasSealsHigh = 0;
+	// Existing two-word saves keep their 36 stamps. Words for the outer islands start empty.
+	UPROPERTY() uint64 AtlasSealsOuter = 0;
+	FGloamBiomeMask Seals() const { return {AtlasSeals | (static_cast<uint64>(AtlasSealsHigh) << 32), AtlasSealsOuter}; }
+	void SetSeals(FGloamBiomeMask Value)
+	{
+		AtlasSeals = static_cast<uint32>(Value.Low);
+		AtlasSealsHigh = static_cast<uint32>(Value.Low >> 32);
+		AtlasSealsOuter = Value.High;
+	}
 	UPROPERTY() float WatchClock = 0.f;                 // seconds into the four watches
 	UPROPERTY() EGloamWeather HarbourWeather = EGloamWeather::None;     // of the last visit; the next floor under open sky most likely has it, and then it is spent
 	UPROPERTY() TArray<FGloamTravelEntry> Travels;      // the newest last

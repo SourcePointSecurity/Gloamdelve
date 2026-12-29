@@ -4,6 +4,7 @@
 #include "GloamGameInstance.h"
 #include "GloamHero.h"
 #include "GloamRules.h"
+#include "Rules/GloamSkillHits.h"
 #include "GloamUi.h"
 #include "Rules/GloamCalling.h"
 #include "Rules/GloamPaths.h"
@@ -223,6 +224,40 @@ namespace GloamHeroParts
 		case EGloamSpell::WalkingEngine:   W.Damage = TEXT("Damage of each blow"); W.Radius = TEXT("Radius of the stomp"); W.Seconds = TEXT("Stays for"); W.Count = TEXT("Engines"); break;
 		case EGloamSpell::MagnetCrank:     W.Damage = TEXT("Damage, twice a second"); W.Radius = TEXT("Pulls from"); W.Seconds = TEXT("Pulls for"); break;
 		case EGloamSpell::GreatOrrery:     W.Damage = TEXT("Damage of each pass"); W.Count = TEXT("Planets"); break;
+		case EGloamSpell::SaltNeedle:      W.Count = TEXT("Shards"); break;
+		case EGloamSpell::BoreWave:        Wide(); break;
+		case EGloamSpell::Undertow:        W.Damage = TEXT("Damage per lash"); break;
+		case EGloamSpell::FoamMantle:
+		case EGloamSpell::IronApron:
+		case EGloamSpell::StaticVeil:      W.Damage = TEXT("Damage on expiry"); break;
+		case EGloamSpell::RimeLattice:     W.Seconds = TEXT("Roots for"); break;
+		case EGloamSpell::Moonwell:
+		case EGloamSpell::Crucible:
+		case EGloamSpell::FurnaceMarch:
+		case EGloamSpell::BramblePatch:
+		case EGloamSpell::BallLightning:
+		case EGloamSpell::MourningPool:    W.Damage = TEXT("Damage per pulse"); break;
+		case EGloamSpell::DrowningSky:     W.Damage = TEXT("Damage per column"); W.Count = TEXT("Columns"); break;
+		case EGloamSpell::ForgeBlow:
+		case EGloamSpell::ArcKnife:        W.Range = TEXT("Reach"); break;
+		case EGloamSpell::CinderFan:       W.Damage = TEXT("Damage per coal"); W.Count = TEXT("Coals"); break;
+		case EGloamSpell::AnvilDrop:
+		case EGloamSpell::WhiteHeat:
+		case EGloamSpell::CanopyFall:
+		case EGloamSpell::FuneralPyre:     W.Seconds = TEXT("Impact after"); break;
+		case EGloamSpell::BriarArrow:      W.Count = TEXT("Arrows"); break;
+		case EGloamSpell::SeedBurst:       W.Damage = TEXT("Damage per seed"); break;
+		case EGloamSpell::SporeFlight:     W.Damage = TEXT("Damage per spore"); W.Count = TEXT("Spores"); break;
+		case EGloamSpell::Barkskin:        W.Damage = TEXT("Damage per volley"); break;
+		case EGloamSpell::RootKnot:        Wide(); W.Seconds = TEXT("Roots for"); break;
+		case EGloamSpell::WildOrchard:     W.Damage = TEXT("Damage per shot"); W.Radius = TEXT("Firing range"); break;
+		case EGloamSpell::ForkedSky:       W.Count = TEXT("Targets"); W.Radius = TEXT("Jump distance"); break;
+		case EGloamSpell::Cloudburst:      W.Damage = TEXT("Damage per hit"); break;
+		case EGloamSpell::FlashLine:       Wide(); W.Seconds = TEXT("Dash time"); break;
+		case EGloamSpell::SkyBreak:        W.Damage = TEXT("Damage per bolt"); W.Count = TEXT("Bolts"); break;
+		case EGloamSpell::SoulThread:      Wide(); break;
+		case EGloamSpell::PaleRiders:      W.Damage = TEXT("Damage per rider"); W.Count = TEXT("Riders"); break;
+		case EGloamSpell::LastRites:       W.Radius = TEXT("Jolt radius"); break;
 		default: break;
 		}
 		return W;
@@ -230,7 +265,10 @@ namespace GloamHeroParts
 
 	const TCHAR* ElementName(EGloamElement Element)
 	{
-		static const TCHAR* const Names[] = { TEXT("Force"), TEXT("Ember"), TEXT("Brine"), TEXT("Volt") };
+		static const TCHAR* const Names[] = {
+			TEXT("Force"), TEXT("Ember"), TEXT("Brine"), TEXT("Volt"), TEXT("Frost"),
+			TEXT("Venom"), TEXT("Shade"), TEXT("Radiance"), TEXT("Earth"), TEXT("Wind")
+		};
 		static_assert(UE_ARRAY_COUNT(Names) == static_cast<int32>(EGloamElement::Count), "One name per element");
 		return Names[FMath::Clamp(GloamIndex(Element), 0, GloamCount<EGloamElement>() - 1)];
 	}
@@ -290,13 +328,14 @@ namespace GloamHeroParts
 		else if (EffectA.Extra != 0 || EffectB.Extra != 0) { Line(TEXT("More at once"), static_cast<float>(EffectA.Extra), static_cast<float>(EffectB.Extra), Whole); }
 
 		// What the lenses add beyond the numbers.
-		if (EffectA.Element != EffectB.Element || EffectA.Element < EGloamElement::Count)
+		const EGloamElement KindA = GloamRules::HitElement(Spell,RankA,EffectA.Element);
+		const EGloamElement KindB = GloamRules::HitElement(Spell,RankB,EffectB.Element);
+		if (KindA != KindB || EffectA.Element < EGloamElement::Count || EffectB.Element < EGloamElement::Count)
 		{
-			const EGloamElement Own = GloamRules::Spell(Spell).Element;
 			FSkillLine One;
 			One.Name = TEXT("Element");
-			One.Before = ElementName(EffectA.Element < EGloamElement::Count ? EffectA.Element : Own);
-			One.After = ElementName(EffectB.Element < EGloamElement::Count ? EffectB.Element : Own);
+			One.Before = ElementName(KindA);
+			One.After = ElementName(KindB);
 			One.Change = One.Before != One.After ? 1 : 0;
 			List.Add(MoveTemp(One));
 		}

@@ -1,0 +1,66 @@
+# Tools/run_tour.ps1 -Tour atlas_materials -Limit 200 -Extra "-GloamAuto=12 -GloamSeed=1234"
+# A fresh temporary hero and exactly one craft's worth of each regional part.
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.Level 20
+Gloam.Mooring
+ready 60
+wait 2
+Gloam.Craft.Parts 4 200000
+Gloam.Craft.Show make
+wait 0.8
+shot materials_00_prompt
+tap Gamepad_FaceButton_Top 0.13
+wait 0.55
+shot materials_01_first
+wait 3.25
+shot materials_01a_ready
+tap Gamepad_FaceButton_Top 0.13
+wait 0.55
+shot materials_02_second
+wait 3.25
+shot materials_02a_ready
+tap Gamepad_DPad_Up 0.13
+wait 0.25
+tap Gamepad_DPad_Left 0.13
+wait 0.25
+tap Gamepad_FaceButton_Top 0.13
+wait 0.55
+shot materials_03_last
+# X held inside the picker must spend nothing.
+down Gamepad_FaceButton_Left
+wait 0.9
+up Gamepad_FaceButton_Left
+wait 0.28
+tap Gamepad_FaceButton_Bottom 0.13
+wait 0.55
+shot materials_04_applied
+tap Gamepad_FaceButton_Top 0.13
+wait 0.33
+tap Gamepad_RightShoulder 0.13
+wait 0.28
+tap Gamepad_LeftShoulder 0.13
+wait 0.28
+tap Gamepad_LeftShoulder 0.13
+wait 0.28
+tap Gamepad_FaceButton_Right 0.13
+wait 0.5
+shot materials_05_cancelled
+# The same X outside the picker must make the selected item and spend the last stack.
+down Gamepad_FaceButton_Left
+wait 0.9
+up Gamepad_FaceButton_Left
+wait 0.6
+shot materials_06_crafted
+tap Gamepad_FaceButton_Top 0.13
+wait 0.5
+shot materials_07_empty
+tap Gamepad_RightShoulder 0.13
+wait 0.28
+tap Gamepad_LeftShoulder 0.13
+wait 0.5
+shot materials_08_skipped
+tap Gamepad_FaceButton_Right 0.13
+wait 0.3
+report

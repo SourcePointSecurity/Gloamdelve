@@ -147,7 +147,8 @@ bool GloamVows::Fits(const FGloamHeroSave& Hero, const FVow& Row)
 	using namespace GloamVowsLocal;
 	switch (Row.Act)
 	{
-	case EAct::Skill: return SkillsInHand(Hero) >= SkillsForOne;
+	// Leave the first five levels free for learning the six starting controls, as before.
+	case EAct::Skill: return Hero.Level >= 6 && SkillsInHand(Hero) >= SkillsForOne;
 	case EAct::Change: return Hero.Level >= CoatFromLevel && CoatOf(Hero).Num() >= CoatPieces;
 	case EAct::Friend:
 		for (const TPair<EGloamCompanion, FGloamCompanionState>& Pair : Hero.Companions) { if (Pair.Value.bKnown) { return true; } }

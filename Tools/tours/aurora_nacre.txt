@@ -1,0 +1,36 @@
+# Isolated temporary -GloamAuto=5 -GloamSeed=1234 hero.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.BossMood Lights
+Gloam.Boss MotherNacre
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck MotherNacre enter
+Gloam.Trial.Guard 1
+Gloam.BossMove Charge
+nacre 10
+wait 0.45
+shot nacre_01_windup
+wait 0.30
+Gloam.Trial.Answer
+wait 0.35
+shot nacre_02_guard
+Gloam.BossMove Charge
+wait 0.5
+shot nacre_03_rush
+nacre 12
+wait 0.55
+shot nacre_04_return
+wait 1.1
+shot nacre_05_crossing
+wait 3.6
+Gloam.KillAll
+wait 0.75
+Gloam.BossCheck MotherNacre down
+Gloam.BossMood None
+report
+calm

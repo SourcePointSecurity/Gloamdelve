@@ -8,6 +8,7 @@
 #pragma once
 
 #include <cstdint>
+#include "Rules/GloamBiomeMask.h"
 
 namespace GloamWildRules
 {
@@ -63,7 +64,7 @@ namespace GloamWildRules
 		double HeroNear;                        // the hero may come this near before it minds
 		int MinFloor;
 		double Cost;                            // of a floor's foe budget
-		uint32_t Homes;                         // bits of EGloamBiome
+		FGloamBiomeMask Homes;                         // bits of EGloamBiome
 	};
 	const FRow& Row(ESort Sort);
 
@@ -237,10 +238,10 @@ namespace GloamWildRules
 	struct FWeb { ESort A; int AMin, AMax; ESort B; int BMin, BMax; };     // two kinds that have something to do with each other
 	int NumWebs();
 	const FWeb& Web(int Index);
-	bool WebFits(int Index, int Floor, uint32_t Home);                      // Home: the bit of the floor's region
+	bool WebFits(int Index, int Floor, FGloamBiomeMask Home);                      // Home: the bit of the floor's region
 	EDraw LureOf(int Index);                // lies within three metres of the nest of the first kind and brings the second one there
 	EDraw TableOf(int Index);               // what the first kind lives on, to be laid beside the nest of the second; Count: it only hunts
-	int PickWeb(int Floor, uint32_t Home, uint32_t Without, FDice& Dice);   // -1: none lives here yet. Without: webs that were taken already
+	int PickWeb(int Floor, FGloamBiomeMask Home, uint32_t Without, FDice& Dice);   // -1: none lives here yet. Without: webs that were taken already
 
 	// ---------------------------------------------------------------- Signs
 

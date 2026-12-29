@@ -116,6 +116,94 @@ FName GloamCabin::TrophyOf(EGloamFoeKind Boss)
 	case EGloamFoeKind::OrphanEngine:   return TEXT("OrphanEngine");
 	case EGloamFoeKind::MayorOfTin:     return TEXT("MayorOfTin");
 	case EGloamFoeKind::TheDream:       return TEXT("TheDream");
+	case EGloamFoeKind::KilnCaptain:      return TEXT("KilnCaptain");
+	case EGloamFoeKind::OrchardWidow:     return TEXT("OrchardWidow");
+	case EGloamFoeKind::FerrymanOfRime:   return TEXT("FerrymanOfRime");
+	case EGloamFoeKind::MoonBroker:       return TEXT("MoonBroker");
+	case EGloamFoeKind::OssuarySaint:     return TEXT("OssuarySaint");
+	case EGloamFoeKind::WireMother:       return TEXT("WireMother");
+	case EGloamFoeKind::PageTurner:       return TEXT("PageTurner");
+	case EGloamFoeKind::CombRegent:       return TEXT("CombRegent");
+	case EGloamFoeKind::ChainStar:        return TEXT("ChainStar");
+	case EGloamFoeKind::MireBeacon:       return TEXT("MireBeacon");
+	case EGloamFoeKind::RibKing:          return TEXT("RibKing");
+	case EGloamFoeKind::WellSinger:       return TEXT("WellSinger");
+	case EGloamFoeKind::ShardHeron:       return TEXT("ShardHeron");
+	case EGloamFoeKind::TarAdmiral:       return TEXT("TarAdmiral");
+	case EGloamFoeKind::EclipseTwin:      return TEXT("EclipseTwin");
+	case EGloamFoeKind::LastAurora:       return TEXT("LastAurora");
+	case EGloamFoeKind::SableMaw: return TEXT("SableMaw");
+	case EGloamFoeKind::FacetWarden: return TEXT("FacetWarden");
+	case EGloamFoeKind::GaleRook: return TEXT("GaleRook");
+	case EGloamFoeKind::RootGovernor: return TEXT("RootGovernor");
+	case EGloamFoeKind::CenserBear: return TEXT("CenserBear");
+	case EGloamFoeKind::TideEmpress: return TEXT("TideEmpress");
+	case EGloamFoeKind::BellDiver: return TEXT("BellDiver");
+	case EGloamFoeKind::TangleHart: return TEXT("TangleHart");
+	case EGloamFoeKind::PistonDrake: return TEXT("PistonDrake");
+	case EGloamFoeKind::GlassScorpion: return TEXT("GlassScorpion");
+	case EGloamFoeKind::MoonHarvester: return TEXT("MoonHarvester");
+	case EGloamFoeKind::BlackQuill: return TEXT("BlackQuill");
+	case EGloamFoeKind::WhiteCrucible: return TEXT("WhiteCrucible");
+	case EGloamFoeKind::SaltMatron: return TEXT("SaltMatron");
+	case EGloamFoeKind::OrchidHydra: return TEXT("OrchidHydra");
+	case EGloamFoeKind::SapphireJudge: return TEXT("SapphireJudge");
+	case EGloamFoeKind::BronzeAbbot: return TEXT("BronzeAbbot");
+	case EGloamFoeKind::FlourTitan: return TEXT("FlourTitan");
+	case EGloamFoeKind::NightPorter: return TEXT("NightPorter");
+	case EGloamFoeKind::SpoolHound: return TEXT("SpoolHound");
+	case EGloamFoeKind::RoyalDrone: return TEXT("RoyalDrone");
+	case EGloamFoeKind::FenOracle: return TEXT("FenOracle");
+	case EGloamFoeKind::IvoryCarver: return TEXT("IvoryCarver");
+	case EGloamFoeKind::KeeperOfDawn: return TEXT("KeeperOfDawn");
+	case EGloamFoeKind::BaleenMonarch: return TEXT("BaleenMonarch");
+	case EGloamFoeKind::VerdigrisLord: return TEXT("VerdigrisLord");
+	case EGloamFoeKind::SkiffOfMirrors: return TEXT("SkiffOfMirrors");
+	case EGloamFoeKind::PottersBull: return TEXT("PottersBull");
+	case EGloamFoeKind::ScarletSleeper: return TEXT("ScarletSleeper");
+	case EGloamFoeKind::NorthDuelist: return TEXT("NorthDuelist");
+	case EGloamFoeKind::DustCantor: return TEXT("DustCantor");
+	case EGloamFoeKind::MotherTallow: return TEXT("MotherTallow");
+	case EGloamFoeKind::HookMarshal: return TEXT("HookMarshal");
+	case EGloamFoeKind::DynamoRay: return TEXT("DynamoRay");
+	case EGloamFoeKind::ReedBaron: return TEXT("ReedBaron");
+	case EGloamFoeKind::NoonJackal: return TEXT("NoonJackal");
+	case EGloamFoeKind::FoamSculptor: return TEXT("FoamSculptor");
+	case EGloamFoeKind::BasaltAlbatross: return TEXT("BasaltAlbatross");
+	case EGloamFoeKind::SulfurWyrm: return TEXT("SulfurWyrm");
+	case EGloamFoeKind::ScrewPine: return TEXT("ScrewPine");
+	case EGloamFoeKind::RubyBehemoth: return TEXT("RubyBehemoth");
+	case EGloamFoeKind::FoldedAdmiral: return TEXT("FoldedAdmiral");
+	case EGloamFoeKind::JarBearer: return TEXT("JarBearer");
+	case EGloamFoeKind::ReefSmith: return TEXT("ReefSmith");
+	case EGloamFoeKind::IronHarpoon: return TEXT("IronHarpoon");
+	case EGloamFoeKind::LaceWeaver: return TEXT("LaceWeaver");
+	case EGloamFoeKind::SpineColossus: return TEXT("SpineColossus");
+	case EGloamFoeKind::FossilQueen: return TEXT("FossilQueen");
+	case EGloamFoeKind::FossilRam: return TEXT("FossilRam");
+	case EGloamFoeKind::UmbraOracle: return TEXT("UmbraOracle");
+	case EGloamFoeKind::CinderIsle: return TEXT("CinderIsle");
+	case EGloamFoeKind::IndigoSpinner: return TEXT("IndigoSpinner");
+	case EGloamFoeKind::BladeHeron: return TEXT("BladeHeron");
+	case EGloamFoeKind::FloeBreaker: return TEXT("FloeBreaker");
+	case EGloamFoeKind::SpiralSinger: return TEXT("SpiralSinger");
+	case EGloamFoeKind::SawtoothKing: return TEXT("SawtoothKing");
+	case EGloamFoeKind::CageMother: return TEXT("CageMother");
+	case EGloamFoeKind::LightningStag: return TEXT("LightningStag");
+	case EGloamFoeKind::EmeraldMeteor: return TEXT("EmeraldMeteor");
+	case EGloamFoeKind::WorldChain: return TEXT("WorldChain");
+	case EGloamFoeKind::SootHound: return TEXT("SootHound");
+	case EGloamFoeKind::ThornBride: return TEXT("ThornBride");
+	case EGloamFoeKind::OssifiedWhaler: return TEXT("OssifiedWhaler");
+	case EGloamFoeKind::WardenOfGlass: return TEXT("WardenOfGlass");
+	case EGloamFoeKind::Sailmaker: return TEXT("Sailmaker");
+	case EGloamFoeKind::DrownedHeir: return TEXT("DrownedHeir");
+	case EGloamFoeKind::BoneNavigator: return TEXT("BoneNavigator");
+	case EGloamFoeKind::WestViper: return TEXT("WestViper");
+	case EGloamFoeKind::WhiteNarwhal: return TEXT("WhiteNarwhal");
+	case EGloamFoeKind::StarCradle: return TEXT("StarCradle");
+	case EGloamFoeKind::PetalRonin: return TEXT("PetalRonin");
+	case EGloamFoeKind::SunBelow: return TEXT("SunBelow");
 	default:                            return NAME_None;
 	}
 }
@@ -130,6 +218,94 @@ FText GloamCabin::TrophyName(FName Trophy)
 	if (Trophy == FName(TEXT("OrphanEngine")))   { return LOCTEXT("TrophyOrphan", "A furnace door that still ticks"); }
 	if (Trophy == FName(TEXT("MayorOfTin")))     { return LOCTEXT("TrophyMayor", "A tin hat with a dent in it"); }
 	if (Trophy == FName(TEXT("TheDream")))       { return LOCTEXT("TrophyDream", "A window that shows another room"); }
+	if (Trophy == FName(TEXT("KilnCaptain"))) { return LOCTEXT("TrophyKilnCaptain", "A helmet with the smell of hot pennies"); }
+	if (Trophy == FName(TEXT("OrchardWidow"))) { return LOCTEXT("TrophyOrchardWidow", "A mask carved from one black seed"); }
+	if (Trophy == FName(TEXT("FerrymanOfRime"))) { return LOCTEXT("TrophyFerrymanOfRime", "An oar with frost on both sides"); }
+	if (Trophy == FName(TEXT("MoonBroker"))) { return LOCTEXT("TrophyMoonBroker", "One scale that weighs the moon"); }
+	if (Trophy == FName(TEXT("OssuarySaint"))) { return LOCTEXT("TrophyOssuarySaint", "A skull crowned in coral"); }
+	if (Trophy == FName(TEXT("WireMother"))) { return LOCTEXT("TrophyWireMother", "A spindle with a live thread"); }
+	if (Trophy == FName(TEXT("PageTurner"))) { return LOCTEXT("TrophyPageTurner", "An owl with the last word"); }
+	if (Trophy == FName(TEXT("CombRegent"))) { return LOCTEXT("TrophyCombRegent", "The gilded face behind the veil"); }
+	if (Trophy == FName(TEXT("ChainStar"))) { return LOCTEXT("TrophyChainStar", "A star that blinks when you look away"); }
+	if (Trophy == FName(TEXT("MireBeacon"))) { return LOCTEXT("TrophyMireBeacon", "A little lamp hungry for moths"); }
+	if (Trophy == FName(TEXT("RibKing"))) { return LOCTEXT("TrophyRibKing", "A skull older than the desert"); }
+	if (Trophy == FName(TEXT("WellSinger"))) { return LOCTEXT("TrophyWellSinger", "A crown that hums with the well"); }
+	if (Trophy == FName(TEXT("ShardHeron"))) { return LOCTEXT("TrophyShardHeron", "A beak that cuts glass"); }
+	if (Trophy == FName(TEXT("TarAdmiral"))) { return LOCTEXT("TrophyTarAdmiral", "A tarred hat that never dries"); }
+	if (Trophy == FName(TEXT("EclipseTwin"))) { return LOCTEXT("TrophyEclipseTwin", "Eight moons on a hoop of glass"); }
+	if (Trophy == FName(TEXT("LastAurora"))) { return LOCTEXT("TrophyLastAurora", "A fluke full of stars"); }
+	if (Trophy == FName(TEXT("SableMaw"))) { return LOCTEXT("TrophySableMaw", "Jaw that still drips ink"); }
+	if (Trophy == FName(TEXT("FacetWarden"))) { return LOCTEXT("TrophyFacetWarden", "A drill tipped with opal"); }
+	if (Trophy == FName(TEXT("GaleRook"))) { return LOCTEXT("TrophyGaleRook", "Feathers that rattle before a storm"); }
+	if (Trophy == FName(TEXT("RootGovernor"))) { return LOCTEXT("TrophyRootGovernor", "The green engine saw"); }
+	if (Trophy == FName(TEXT("CenserBear"))) { return LOCTEXT("TrophyCenserBear", "A censer of cold smoke"); }
+	if (Trophy == FName(TEXT("TideEmpress"))) { return LOCTEXT("TrophyTideEmpress", "The golden trident"); }
+	if (Trophy == FName(TEXT("BellDiver"))) { return LOCTEXT("TrophyBellDiver", "The helmet of the drowned"); }
+	if (Trophy == FName(TEXT("TangleHart"))) { return LOCTEXT("TrophyTangleHart", "An antler still in leaf"); }
+	if (Trophy == FName(TEXT("PistonDrake"))) { return LOCTEXT("TrophyPistonDrake", "One warm iron tail"); }
+	if (Trophy == FName(TEXT("GlassScorpion"))) { return LOCTEXT("TrophyGlassScorpion", "A stinger full of splinters"); }
+	if (Trophy == FName(TEXT("MoonHarvester"))) { return LOCTEXT("TrophyMoonHarvester", "A sickle carved from moonlight"); }
+	if (Trophy == FName(TEXT("BlackQuill"))) { return LOCTEXT("TrophyBlackQuill", "The pen that wrote the floods"); }
+	if (Trophy == FName(TEXT("WhiteCrucible"))) { return LOCTEXT("TrophyWhiteCrucible", "A frost-caked exhaust"); }
+	if (Trophy == FName(TEXT("SaltMatron"))) { return LOCTEXT("TrophySaltMatron", "A claw with a taste for salt"); }
+	if (Trophy == FName(TEXT("OrchidHydra"))) { return LOCTEXT("TrophyOrchidHydra", "A hungry orchid"); }
+	if (Trophy == FName(TEXT("SapphireJudge"))) { return LOCTEXT("TrophySapphireJudge", "The mallet of final appeal"); }
+	if (Trophy == FName(TEXT("BronzeAbbot"))) { return LOCTEXT("TrophyBronzeAbbot", "A bell beaten into a hood"); }
+	if (Trophy == FName(TEXT("FlourTitan"))) { return LOCTEXT("TrophyFlourTitan", "The last millstone"); }
+	if (Trophy == FName(TEXT("NightPorter"))) { return LOCTEXT("TrophyNightPorter", "A key to every midnight"); }
+	if (Trophy == FName(TEXT("SpoolHound"))) { return LOCTEXT("TrophySpoolHound", "A leash of live wire"); }
+	if (Trophy == FName(TEXT("RoyalDrone"))) { return LOCTEXT("TrophyRoyalDrone", "A sting dipped in gold"); }
+	if (Trophy == FName(TEXT("FenOracle"))) { return LOCTEXT("TrophyFenOracle", "The lantern of second sight"); }
+	if (Trophy == FName(TEXT("IvoryCarver"))) { return LOCTEXT("TrophyIvoryCarver", "An ivory carving tool"); }
+	if (Trophy == FName(TEXT("KeeperOfDawn"))) { return LOCTEXT("TrophyKeeperOfDawn", "The wheel of the first sunrise"); }
+	if (Trophy == FName(TEXT("BaleenMonarch"))) { return LOCTEXT("TrophyBaleenMonarch", "Baleen Crown from the Baleen Monarch"); }
+	if (Trophy == FName(TEXT("VerdigrisLord"))) { return LOCTEXT("TrophyVerdigrisLord", "Green Penny from the Verdigris Lord"); }
+	if (Trophy == FName(TEXT("SkiffOfMirrors"))) { return LOCTEXT("TrophySkiffOfMirrors", "Silver Oar from the Skiff of Mirrors"); }
+	if (Trophy == FName(TEXT("PottersBull"))) { return LOCTEXT("TrophyPottersBull", "Porcelain Horn from the Potter's Bull"); }
+	if (Trophy == FName(TEXT("ScarletSleeper"))) { return LOCTEXT("TrophyScarletSleeper", "Poppy Pistil from the Scarlet Sleeper"); }
+	if (Trophy == FName(TEXT("NorthDuelist"))) { return LOCTEXT("TrophyNorthDuelist", "North Foil from the North Duelist"); }
+	if (Trophy == FName(TEXT("DustCantor"))) { return LOCTEXT("TrophyDustCantor", "Velvet Antenna from the Dust Cantor"); }
+	if (Trophy == FName(TEXT("MotherTallow"))) { return LOCTEXT("TrophyMotherTallow", "Votive Halo from Mother Tallow"); }
+	if (Trophy == FName(TEXT("HookMarshal"))) { return LOCTEXT("TrophyHookMarshal", "Crane Hook from the Hook Marshal"); }
+	if (Trophy == FName(TEXT("DynamoRay"))) { return LOCTEXT("TrophyDynamoRay", "Dynamo Fin from the Dynamo Ray"); }
+	if (Trophy == FName(TEXT("ReedBaron"))) { return LOCTEXT("TrophyReedBaron", "Lily Tongue from the Reed Baron"); }
+	if (Trophy == FName(TEXT("NoonJackal"))) { return LOCTEXT("TrophyNoonJackal", "Noon Fang from the Noon Jackal"); }
+	if (Trophy == FName(TEXT("FoamSculptor"))) { return LOCTEXT("TrophyFoamSculptor", "Marble Chisel from the Foam Sculptor"); }
+	if (Trophy == FName(TEXT("BasaltAlbatross"))) { return LOCTEXT("TrophyBasaltAlbatross", "Basalt Plume from the Basalt Albatross"); }
+	if (Trophy == FName(TEXT("SulfurWyrm"))) { return LOCTEXT("TrophySulfurWyrm", "Sulfur Gland from the Sulfur Wyrm"); }
+	if (Trophy == FName(TEXT("ScrewPine"))) { return LOCTEXT("TrophyScrewPine", "Spiral Cone from the Screw Pine"); }
+	if (Trophy == FName(TEXT("RubyBehemoth"))) { return LOCTEXT("TrophyRubyBehemoth", "Ruby Spine from the Ruby Behemoth"); }
+	if (Trophy == FName(TEXT("FoldedAdmiral"))) { return LOCTEXT("TrophyFoldedAdmiral", "Folded Flag from the Folded Admiral"); }
+	if (Trophy == FName(TEXT("JarBearer"))) { return LOCTEXT("TrophyJarBearer", "Brimming Jar from the Jar Bearer"); }
+	if (Trophy == FName(TEXT("ReefSmith"))) { return LOCTEXT("TrophyReefSmith", "Glass Anvil from the Reef Smith"); }
+	if (Trophy == FName(TEXT("IronHarpoon"))) { return LOCTEXT("TrophyIronHarpoon", "Whalers Barb from the Iron Harpoon"); }
+	if (Trophy == FName(TEXT("LaceWeaver"))) { return LOCTEXT("TrophyLaceWeaver", "Sail Spindle from the Lace Weaver"); }
+	if (Trophy == FName(TEXT("SpineColossus"))) { return LOCTEXT("TrophySpineColossus", "Urchin Sceptre from the Spine Colossus"); }
+	if (Trophy == FName(TEXT("FossilQueen"))) { return LOCTEXT("TrophyFossilQueen", "Amber Wing from the Fossil Queen"); }
+	if (Trophy == FName(TEXT("FossilRam"))) { return LOCTEXT("TrophyFossilRam", "Chalk Horn from the Fossil Ram"); }
+	if (Trophy == FName(TEXT("UmbraOracle"))) { return LOCTEXT("TrophyUmbraOracle", "Eclipse Lens from the Umbra Oracle"); }
+	if (Trophy == FName(TEXT("CinderIsle"))) { return LOCTEXT("TrophyCinderIsle", "Pumice Core from the Cinder Isle"); }
+	if (Trophy == FName(TEXT("IndigoSpinner"))) { return LOCTEXT("TrophyIndigoSpinner", "Indigo Bobbin from the Indigo Spinner"); }
+	if (Trophy == FName(TEXT("BladeHeron"))) { return LOCTEXT("TrophyBladeHeron", "Reed Sabre from the Blade Heron"); }
+	if (Trophy == FName(TEXT("FloeBreaker"))) { return LOCTEXT("TrophyFloeBreaker", "Frost Prow from the Floe Breaker"); }
+	if (Trophy == FName(TEXT("SpiralSinger"))) { return LOCTEXT("TrophySpiralSinger", "Singing Conch from the Spiral Singer"); }
+	if (Trophy == FName(TEXT("SawtoothKing"))) { return LOCTEXT("TrophySawtoothKing", "Sawtooth Crown from the Sawtooth King"); }
+	if (Trophy == FName(TEXT("CageMother"))) { return LOCTEXT("TrophyCageMother", "Oyster Latch from the Cage Mother"); }
+	if (Trophy == FName(TEXT("LightningStag"))) { return LOCTEXT("TrophyLightningStag", "Antler Rod from the Lightning Stag"); }
+	if (Trophy == FName(TEXT("EmeraldMeteor"))) { return LOCTEXT("TrophyEmeraldMeteor", "Comet Shard from the Emerald Meteor"); }
+	if (Trophy == FName(TEXT("WorldChain"))) { return LOCTEXT("TrophyWorldChain", "World Link from the World Chain"); }
+	if (Trophy == FName(TEXT("SootHound"))) { return LOCTEXT("TrophySootHound", "Soot Collar from the Soot Hound"); }
+	if (Trophy == FName(TEXT("ThornBride"))) { return LOCTEXT("TrophyThornBride", "Thorn Veil from the Thorn Bride"); }
+	if (Trophy == FName(TEXT("OssifiedWhaler"))) { return LOCTEXT("TrophyOssifiedWhaler", "Bone Whistle from the Ossified Whaler"); }
+	if (Trophy == FName(TEXT("WardenOfGlass"))) { return LOCTEXT("TrophyWardenOfGlass", "Prison Lens from the Warden of Glass"); }
+	if (Trophy == FName(TEXT("Sailmaker"))) { return LOCTEXT("TrophySailmaker", "Sail Needle from the Sailmaker"); }
+	if (Trophy == FName(TEXT("DrownedHeir"))) { return LOCTEXT("TrophyDrownedHeir", "Sunken Diadem from the Drowned Heir"); }
+	if (Trophy == FName(TEXT("BoneNavigator"))) { return LOCTEXT("TrophyBoneNavigator", "Baleen Sextant from the Bone Navigator"); }
+	if (Trophy == FName(TEXT("WestViper"))) { return LOCTEXT("TrophyWestViper", "West Needle from the West Viper"); }
+	if (Trophy == FName(TEXT("WhiteNarwhal"))) { return LOCTEXT("TrophyWhiteNarwhal", "Spiral Tusk from the White Narwhal"); }
+	if (Trophy == FName(TEXT("StarCradle"))) { return LOCTEXT("TrophyStarCradle", "Astral Egg from the Star Cradle"); }
+	if (Trophy == FName(TEXT("PetalRonin"))) { return LOCTEXT("TrophyPetalRonin", "Stone Katana from the Petal Ronin"); }
+	if (Trophy == FName(TEXT("SunBelow"))) { return LOCTEXT("TrophySunBelow", "Lost Sun from the Sun Below"); }
 	return Trophy.IsNone() ? FText::GetEmpty() : LOCTEXT("TrophyOther", "Something large, under a cloth");       // of a boss that a later build knows
 }
 

@@ -1,4 +1,5 @@
 #include "GloamHdStone.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Gloamdelve.h"
 #include "GloamQuality.h"
@@ -136,8 +137,19 @@ FString GloamHdStone::StateLine()
 		DetailSwitch.GetValueOnGameThread() != 0 ? TEXT("on") : TEXT("off"), VersionTable().Num(), Rich, Light);
 }
 
+FName GloamHdStone::Sconce(EGloamBiome Biome)
+{
+	const FName Key = GloamAtlas::Sconce(Biome);
+	return !Key.IsNone() && GloamHdStoneLocal::IsImported(Key) ? Key : NAME_None;
+}
+
 FName GloamHdStone::Landmark(EGloamBiome Biome)
 {
+	if (const GloamAtlas::FLand* Land = GloamAtlas::Find(Biome))
+	{
+		const FName Vigil = GloamAtlas::Landmark(Biome);
+		return GloamHdStoneLocal::IsImported(Vigil) ? Vigil : Landmark(Land->Stone);
+	}
 	static const TCHAR* const Sets[] = { TEXT("Halls"), TEXT("Kelp"), TEXT("Boiler"), TEXT("Reef"), TEXT("Star"), TEXT("Ink"), TEXT("Frost"), TEXT("Town"), TEXT("Maw"), TEXT("Salt"), TEXT("Root") };
 	const int32 Which = static_cast<int32>(Biome);
 	if (Which < 0 || Which >= static_cast<int32>(UE_ARRAY_COUNT(Sets))) { return NAME_None; }

@@ -310,6 +310,11 @@ void UGloamTraits::LetGo()
 
 void UGloamTraits::EndPlay(const EEndPlayReason::Type Reason)
 {
+	if (TideMark)
+	{
+		if (UGloamFx* Fx = UGloamFx::Get(this)) { Fx->CancelWarning(TideMark); }
+		TideMark = 0;
+	}
 	LetGo();
 	EndFour(true);
 	if (bBurstWarned)
@@ -426,6 +431,11 @@ void UGloamTraits::TickTide(float DeltaTime)
 	if (RingLeft > 0.f)
 	{
 		RingLeft -= DeltaTime;
+		if (TideMark)
+		{
+			if (UGloamFx* Fx = UGloamFx::Get(Me)) { Fx->SyncWarning(TideMark, RingLeft); }
+			if (RingLeft <= 0.f) { TideMark = 0; }
+		}
 		if (RingLeft > 0.f) { return; }
 		if (UGloamFx* Fx = UGloamFx::Get(Me))
 		{
@@ -443,7 +453,7 @@ void UGloamTraits::TickTide(float DeltaTime)
 	// Not one of the foe's own warnings: a stagger ends an attack, but not this ring.
 	if (UGloamFx* Fx = UGloamFx::Get(Me))
 	{
-		GloamGuard::OwnMark(*Me, Fx->WarnCircle(RingAt, GloamTraitsLocal::TideRadius, GloamTraitsLocal::TideWarning));
+		TideMark = GloamGuard::OwnMark(*Me, Fx->WarnCircle(RingAt, GloamTraitsLocal::TideRadius, GloamTraitsLocal::TideWarning));
 		Fx->Cue(EGloamCue::FoeWindup, RingAt, 0.9f);
 	}
 }

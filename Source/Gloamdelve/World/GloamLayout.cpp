@@ -1,9 +1,11 @@
 #include "GloamLayout.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamLayoutShapes4.h"
 #include "GloamLayoutShapes5.h"
 #include "GloamRules.h"
 #include "GloamArenas.h"
+#include "Foes/GloamGatekeepers.h"
 
 namespace GloamLayoutLocal
 {
@@ -599,7 +601,7 @@ namespace GloamLayoutLocal
 		TArray<FIntPoint> Out;
 		for (const FIntPoint& C : Box(Middle - FIntPoint(Reach + 2, Reach + 2), Middle + FIntPoint(Reach + 2, Reach + 2)))
 		{
-			if (Hall > 0) { if (GloamArenas::Holds(Boss, Hall, C - Middle, Reach)) { Out.Add(C); } continue; }
+			if (Hall > 0 || GloamGatekeepers::IsKeeper(Boss)) { if (GloamArenas::Holds(Boss, Hall, C - Middle, Reach)) { Out.Add(C); } continue; }
 			const int32 X = FMath::Abs(C.X - Middle.X);
 			const int32 Y = FMath::Abs(C.Y - Middle.Y);
 			const bool bRound = X * X + Y * Y <= (Reach + 0.5) * (Reach + 0.5);
@@ -914,7 +916,7 @@ namespace GloamLayoutLocal
 		bool bMiddle;                       // something stands in the middle
 		bool bWall;                         // needs a tall wall to lean on, so not on causeways
 		int32 Share;
-		uint32 Biomes;
+		FGloamBiomeMask Biomes;
 	};
 	const FSetRule SetRules[] =
 	{
@@ -1222,7 +1224,7 @@ bool GloamLayouts::TakesMiddle(EGloamRoomSet Set)
 bool GloamLayouts::LivesIn(EGloamRoomSet Set, EGloamBiome Biome)
 {
 	const GloamLayoutLocal::FSetRule* Row = GloamLayoutLocal::RuleOf(Set);
-	return Row && (Biome == EGloamBiome::Count || (Row->Biomes & (1u << static_cast<uint32>(Biome))) != 0);
+	return Row && (Biome == EGloamBiome::Count || (Row->Biomes & GloamAtlas::Mask(Biome)) != 0);
 }
 
 bool GloamLayouts::MayHold(const FGloamLayout& Layout, int32 Room, EGloamRoomSet Set)

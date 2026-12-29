@@ -222,15 +222,29 @@ static const TArray<FText>& GloamFirstLines(EGloamCompanion Who)
 	}
 }
 
+#include "Rules/GloamAtlasNotice.inl"
+
 const TArray<FName>& GloamNotice::Subjects()
 {
-	static const TArray<FName> All = []() { TArray<FName> Out = GloamFirstSubjects(); Out.Append(MoreSubjects()); return Out; }();
+	static const TArray<FName> All = []()
+	{
+		TArray<FName> Out = GloamFirstSubjects();
+		Out.Append(MoreSubjects());
+		for (const auto& Greeting : GloamAtlasNotice::All()) { Out.Add(Greeting.Place); }
+		return Out;
+	}();
 	return All;
 }
 
 const TArray<FText>& GloamNotice::Lines(EGloamCompanion Who)
 {
-	static const auto Both = [](EGloamCompanion Each, int32 Voice) { TArray<FText> Out = GloamFirstLines(Each); Out.Append(MoreLines(Voice)); return Out; };
+	static const auto Both = [](EGloamCompanion Each, int32 Voice)
+	{
+		TArray<FText> Out = GloamFirstLines(Each);
+		Out.Append(MoreLines(Voice));
+		for (const auto& Greeting : GloamAtlasNotice::All()) { Out.Add(Greeting.Voices[Voice]); }
+		return Out;
+	};
 	static const TArray<FText> All[6] = { Both(EGloamCompanion::Wenna, 0), Both(EGloamCompanion::Isolt, 1), Both(EGloamCompanion::Corvin, 2),
 		Both(EGloamCompanion::Biscuit, 3), Both(EGloamCompanion::OldNan, 4), Both(EGloamCompanion::Young, 5) };
 	switch (Who)

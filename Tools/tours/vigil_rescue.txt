@@ -1,0 +1,20 @@
+# A real, isolated temporary hero on a floor with max health greater than 2^24.
+ready 120
+Gloam.Peace 1
+Gloam.God
+DisableAllScreenMessages
+Gloam.Life.Origin TwiceDrowned
+wait 5
+report
+shot rescue_1_before
+Gloam.God 0
+Gloam.Hurt 25
+report
+Gloam.Hurt 25
+wait .2
+shot rescue_2_after
+wait 1.8
+Gloam.Hurt 25
+wait 3
+report
+shot rescue_3_consumed

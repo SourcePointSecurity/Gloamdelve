@@ -12,11 +12,14 @@
 #include "GloamUi.h"
 #include "GloamWizard.h"
 #include "Foes/GloamCompanion.h"
+#include "Foes/GloamBrain.h"
+#include "Foes/GloamSupportCalls.h"
 #include "Hero/GloamGuard.h"
 #include "Hero/GloamSpellCaster.h"
 #include "Hero/GloamVowHand.h"
 #include "Rules/GloamBirthright.h"
 #include "Rules/GloamDeeds.h"
+#include "Rules/GloamDiscoveries.h"
 #include "Rules/GloamReactions.h"
 #include "Ui/GloamLifeOthers.h"
 #include "World/GloamFloorBuilder.h"
@@ -52,8 +55,6 @@ namespace GloamLifeHandLocal
 	FName Named(const TCHAR* Front, TEnum Value) { return FName(*(Front + StaticEnum<TEnum>()->GetNameStringByValue(static_cast<int64>(Value)))); }
 
 	bool IsAiling(const AGloamCreature& Who) { return Who.IsScorched() || Who.IsChilled() || Who.IsJolted(); }
-
-	bool Sings(EGloamFoeKind Kind) { return Kind == EGloamFoeKind::TideCantor || Kind == EGloamFoeKind::ChimeTender || Kind == EGloamFoeKind::ChoirmasterEbb; }
 
 	// Nobody has dealt it: a trap, a hazard, the floor. Burning on after its foe has fallen comes without a causer too, but is no blow.
 	bool IsHazard(const FGloamHit& Hit, const AActor* Causer) { return !Causer && Hit.bStatus; }
@@ -153,7 +154,8 @@ float GloamLifeWorld::HazardShare(const AGloamFoe& Foe, const FGloamHit& Hit, co
 
 float GloamLifeWorld::SongWait(const AGloamFoe& Foe)
 {
-	if (!GloamLifeHandLocal::Sings(Foe.GetKind())) { return 0.f; }
+	const AGloamBrain* Brain = ::Cast<AGloamBrain>(Foe.GetController());
+	if (!GloamSupportCalls::Sings(Foe.GetKind(), Brain ? Brain->CurrentMoveId() : INDEX_NONE, Foe.IsBoss())) { return 0.f; }
 	const FGloamLifeNow* Works = GloamLifeHandLocal::Works(&Foe);
 	return Works && Works->Has(EGloamLifeGift::SingersWait) ? 1.f : 0.f;
 }
@@ -321,12 +323,40 @@ void UGloamLifeHand::Heard(const UWorld* World, const FGloamDeed& Deed)
 		break;
 	case EGloamDeed::Reaction:
 		Count(TEXT("Reactions"));
-		if (!Deed.Id.IsNone()) { Count(FName(*(FString(TEXT("React.")) + Deed.Id.ToString()))); }
+		if (const auto* Pair = GloamDiscoveries::FromEvent(Deed.Id))
+		{
+			// Daily dives use a borrowed hero. They score each pair separately.
+			if (UGloamHero* Player = OwnHero())
+			{
+				const auto Discovery = GloamDiscoveries::Record(*Player,*Pair);
+				if (Discovery.Number > 0)
+				{
+					const FText Line = GloamDiscoveries::Notice(*Pair,Discovery);
+					if (UGloamUi* Ui = UGloamUi::Get(this))
+					{
+						if (Discovery.Gift.IsValid()) { Ui->Toast(Line,FLinearColor(1.f,.72f,.31f)); }
+						else { Ui->Toast(Line,FLinearColor(.36f,.93f,.81f)); }
+					}
+#if !UE_BUILD_SHIPPING
+					UE_LOG(LogGloam,Display,TEXT("DISCOVERY %d %s quality %d filings %d"),Discovery.Number,Pair->Name,Discovery.Gift.IsValid()?Discovery.Gift.Quality:0,Discovery.Filings);
+#endif
+				}
+			}
+		}
+		else if (!Deed.Id.IsNone()) { Count(FName(*(FString(TEXT("React.")) + Deed.Id.ToString()))); }
 		break;
 	case EGloamDeed::SecretFound:  Count(TEXT("Secrets")); break;
 	case EGloamDeed::ChestOpened:  Count(TEXT("Chests")); break;
 	case EGloamDeed::ThingSmashed: Count(TEXT("Smashed")); break;
-	case EGloamDeed::TonicDrunk:   Count(TEXT("Tonics")); break;
+	case EGloamDeed::TonicDrunk:
+		// A refill in the same frame can hide a drink from the inventory check.
+		// Brews and tonics send this only after a successful drink.
+		if (AGloamGameMode* Arena = AGloamGameMode::Get(this); Arena && Arena->bBossSeen && !Arena->bHatchOpen)
+		{
+			Arena->bTonicTaken = true;
+		}
+		Count(TEXT("Tonics"));
+		break;
 	case EGloamDeed::Dodge:        Count(TEXT("Dodges")); break;
 	case EGloamDeed::HarmTaken:    Count(TEXT("HarmPercent"), FMath::RoundToInt32(Deed.Amount * 100.f)); break;
 	case EGloamDeed::LateDodge:
@@ -576,7 +606,7 @@ float UGloamLifeHand::LastWord(AGloamWizard& Hero, const FGloamHit& Hit, const A
 		if (Own) { Own->Change([&bSaved, Descent](FGloamHeroSave& Data) { bSaved = GloamLife::Use(Data, EGloamLifeGift::LastBreath, Descent); return false; }); }
 		if (bSaved)
 		{
-			Left = FMath::Max(Hero.GetHealth() - 1.f, 0.f);
+			Left = Hero.LeaveOneHealth(Amount);
 			Hero.SafeLeft = FMath::Max(Hero.SafeLeft, 0.8f);         // one point of health is worth nothing against the second shot of a volley
 			Say(LOCTEXT("LastBreath", "Not yet. You know this water"), Amber);
 			if (UGloamFx* Fx = UGloamFx::Get(this))

@@ -1,0 +1,78 @@
+# Temporary game only, isolated -UserDir, -GloamAuto=4 -GloamSeed=1234. No graphics required.
+# Expect three down checks and exactly two TWINSTARS lines for the first and third wins.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.BossMood Lights
+Gloam.Boss OldMeridian
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck OldMeridian enter
+wait 4.3
+tap Gamepad_DPad_Up
+wait .3
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck OldMeridian 1
+Gloam.BossStage 2
+wait .9
+Gloam.BossCheck OldMeridian 2
+Gloam.KillAll
+wait .75
+Gloam.KillAll
+wait .5
+Gloam.BossCheck OldMeridian down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss OldMeridian
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck OldMeridian enter
+wait 4.3
+Gloam.God 0
+Gloam.Hurt .4
+Gloam.God
+wait .20
+report
+tap Gamepad_DPad_Up
+wait 1.9
+report
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck OldMeridian 1
+Gloam.BossStage 2
+wait .9
+Gloam.BossCheck OldMeridian 2
+Gloam.KillAll
+wait .75
+Gloam.KillAll
+wait .5
+Gloam.BossCheck OldMeridian down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss OldMeridian
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck OldMeridian enter
+wait 4.3
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck OldMeridian 1
+Gloam.BossStage 2
+wait .9
+Gloam.BossCheck OldMeridian 2
+Gloam.KillAll
+wait .75
+Gloam.KillAll
+wait .5
+Gloam.BossCheck OldMeridian down
+report

@@ -1,0 +1,155 @@
+# Run from the title with a fresh -UserDir. Exercise the live meter, then create and save the last hero on page one.
+wait 6
+shot controller_title
+tap Gamepad_DPad_Down
+wait 0.3
+tap Gamepad_DPad_Down
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+report
+shot controller_options
+tap Gamepad_FaceButton_Top
+wait 0.6
+report
+shot controller_empty
+tap Gamepad_FaceButton_Bottom
+tap Gamepad_FaceButton_Right
+tap Gamepad_FaceButton_Left
+tap Gamepad_FaceButton_Top
+tap Gamepad_LeftShoulder
+tap Gamepad_RightShoulder
+tap Gamepad_LeftThumbstick
+tap Gamepad_RightThumbstick
+tap Gamepad_Special_Left
+tap Gamepad_Special_Right
+tap Gamepad_DPad_Left
+tap Gamepad_DPad_Up
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Down
+axis Gamepad_LeftTriggerAxis 0.64
+axis Gamepad_RightTriggerAxis 0.87
+down Gamepad_LeftTrigger
+down Gamepad_RightTrigger
+axis Gamepad_LeftX -0.67
+axis Gamepad_LeftY 0.36
+axis Gamepad_RightX 0.4
+axis Gamepad_RightY 0.8
+wait 0.7
+shot controller_all
+calm
+wait .1
+axis Gamepad_LeftTriggerAxis 1
+axis Gamepad_RightTriggerAxis 1
+wait .18
+axis Gamepad_LeftTriggerAxis 0
+axis Gamepad_RightTriggerAxis 0
+axis Gamepad_LeftX 0
+axis Gamepad_LeftY 1
+axis Gamepad_RightX 0
+axis Gamepad_RightY -1
+wait .11
+axis Gamepad_LeftX 0.8
+axis Gamepad_LeftY 0.8
+axis Gamepad_RightX -0.8
+axis Gamepad_RightY -0.8
+wait .11
+axis Gamepad_LeftX 1
+axis Gamepad_LeftY 0
+axis Gamepad_RightX -1
+axis Gamepad_RightY 0
+wait .11
+axis Gamepad_LeftX 0.8
+axis Gamepad_LeftY -0.8
+axis Gamepad_RightX -0.8
+axis Gamepad_RightY 0.8
+wait .11
+axis Gamepad_LeftX 0
+axis Gamepad_LeftY -1
+axis Gamepad_RightX 0
+axis Gamepad_RightY 1
+wait .11
+axis Gamepad_LeftX -0.8
+axis Gamepad_LeftY -0.8
+axis Gamepad_RightX 0.8
+axis Gamepad_RightY 0.8
+wait .11
+axis Gamepad_LeftX -1
+axis Gamepad_LeftY 0
+axis Gamepad_RightX 1
+axis Gamepad_RightY 0
+wait .11
+axis Gamepad_LeftX -0.8
+axis Gamepad_LeftY 0.8
+axis Gamepad_RightX 0.8
+axis Gamepad_RightY -0.8
+wait .11
+report
+shot controller_ranges
+calm
+wait .4
+calm
+wait 0.5
+shot controller_released
+tap Gamepad_FaceButton_Right 1.0
+wait 0.5
+report
+shot controller_exit
+tap Gamepad_FaceButton_Right
+wait 0.6
+report
+shot controller_resume
+tap Gamepad_DPad_Up
+wait 0.3
+tap Gamepad_DPad_Up
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.6
+report
+shot controller_roster
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+tap Gamepad_DPad_Right
+wait 0.35
+report
+shot controller_hero
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+tap Gamepad_FaceButton_Bottom
+ready 90
+wait 5
+report
+shot controller_play
+tap Gamepad_Special_Left
+wait 1
+report
+shot controller_figure
+tap Gamepad_FaceButton_Right
+wait 0.45
+tap Gamepad_DPad_Right
+wait 0.4
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_FaceButton_Bottom
+wait 0.35
+report
+tap Gamepad_FaceButton_Right
+wait 0.45
+tap Gamepad_Special_Right
+wait 0.6
+tap Gamepad_DPad_Up
+wait 0.3
+report
+shot controller_leave
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+report
+shot controller_question
+tap Gamepad_FaceButton_Bottom
+wait 4
+report
+shot controller_saved

@@ -1,4 +1,5 @@
 #include "World/GloamBorderThings.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Gloamdelve.h"
 #include "GloamFlowGrid.h"
@@ -173,11 +174,16 @@ namespace GloamBorderThingsLocal
 namespace GloamBordersConsole
 {
 	const TCHAR* Words[] = { TEXT("halls"), TEXT("kelp"), TEXT("boiler"), TEXT("reef"), TEXT("star"), TEXT("ink"), TEXT("frost"), TEXT("town"), TEXT("maw"), TEXT("salt"), TEXT("root") };
-	static_assert(UE_ARRAY_COUNT(Words) == static_cast<int32>(EGloamBiome::Count), "One word for each region");
+	static_assert(UE_ARRAY_COUNT(Words) == GloamAtlas::OldRegions, "Preserve console shorthand for the first eleven regions");
 
 	EGloamBiome Named(const TArray<FString>& Args)
 	{
 		for (int32 Index = 0; Args.Num() > 0 && Index < UE_ARRAY_COUNT(Words); ++Index) { if (Args[0].Equals(Words[Index], ESearchCase::IgnoreCase)) { return static_cast<EGloamBiome>(Index); } }
+		for (int32 Index = GloamAtlas::OldRegions; Args.Num() > 0 && Index < GloamCount<EGloamBiome>(); ++Index)
+		{
+			const EGloamBiome Here = static_cast<EGloamBiome>(Index);
+			if (Args[0].Equals(GloamAtlas::Find(Here)->Key, ESearchCase::IgnoreCase)) { return Here; }
+		}
 		return EGloamBiome::Count;
 	}
 
@@ -188,7 +194,7 @@ namespace GloamBordersConsole
 		if (First == TEXT("off")) { bForced = false; Forced = EGloamBiome::Count; return true; }
 		if (First == TEXT("none")) { bForced = true; Forced = EGloamBiome::Count; return true; }
 		const EGloamBiome Old = Named(Args);
-		if (Old == EGloamBiome::Count) { UE_LOG(LogGloam, Display, TEXT("halls|kelp|boiler|reef|star|ink|frost|town|maw|salt|root; none: no borders; off: as the floor says")); return false; }
+		if (Old == EGloamBiome::Count) { UE_LOG(LogGloam, Display, TEXT("Choose halls, kelp, boiler, reef, star, ink, frost, town, maw, salt, root or an atlas region such as AshQuay. Use none or off to clear.")); return false; }
 		bForced = true;
 		Forced = Old;
 		return true;

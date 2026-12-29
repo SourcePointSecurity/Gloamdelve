@@ -63,7 +63,7 @@ namespace GloamClassText
 	FString Gauge(EGloamHeroClass Which);                      // "Pressure"
 	const TCHAR* Skill(EGloamHeroClass Which);                 // "spell" for the Wizard, "skill" for the others
 	FString Points(int32 Count, const TCHAR* Kind);            // "1 mastery point", "3 mastery points"
-	FString OnlyFor(uint32 ClassMask);                         // "Only for the Harrier"; empty when everyone may wear it
+	FString OnlyFor(uint64 ClassMask);                         // "Only for the Harrier"; empty when everyone may wear it
 }
 
 namespace GloamNav
@@ -126,6 +126,7 @@ public:
 	void ItemLines(const FSlateRect& R, const FGloamItem& Item, bool bWithName = true);  // short form in two columns
 	// The set an item belongs to: its pieces, what two do and what four do. Returns the height used. Hero may be null.
 	float SetLines(float X, float Y, float Room, const FGloamItem& Item, const UGloamHero* Hero);
+	void Caption(const FSlateRect& R, const FString& Words, float Size, const FLinearColor& Colour, EGloamAlign Align);
 	void Lantern(const FVector2f& Middle, float Tall, const FLinearColor& Light, float Glow);  // our emblem
 
 private:
@@ -167,6 +168,8 @@ public:
 	virtual float HoldFor(EGloamKey Key) const { return 0.f; }
 	virtual void Back();                                       // default: to the title, pause or bell screen it came from, else close
 	virtual void StartKey() { Back(); }
+	virtual bool RawRelease(const FKey& Key) { return false; }
+	virtual bool RawAnalog(const FKey& Key, float Value) { return false; }
 	virtual bool RawKey(const FKey& Key) { return false; }     // sees every new key press first
 	virtual bool Typing() const { return false; }
 	virtual void Typed(TCHAR Letter) {}
@@ -246,6 +249,7 @@ private:
 	void DrawQuestion(FGloamGui& G, const FGloamQuestion& Q) const;
 
 	TSharedPtr<FGloamPage> Page;
+	FGuid RememberedHero;                                     // discard the last tab selection when changing slots
 	TMap<EGloamScreen, int32> Remembered;                      // the last highlight on each screen
 	int32 FocusId = 0;
 	int32 HoverId = 0;

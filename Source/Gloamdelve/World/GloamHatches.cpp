@@ -1,4 +1,5 @@
 #include "World/GloamHatches.h"
+#include "Rules/GloamAtlas.h"
 #include "Rules/GloamTrades.h"
 
 #include "GloamLayout.h"
@@ -63,8 +64,9 @@ namespace GloamHatchesLocal
 	{
 		static const TCHAR* const Words[] = { TEXT("DrownedHalls"), TEXT("KelpGardens"), TEXT("BoilerDeeps"), TEXT("GlassReef"), TEXT("StarVault"),
 			TEXT("InkArchive"), TEXT("FrostedPumps"), TEXT("Town"), TEXT("Maw"), TEXT("Salt"), TEXT("Rootwell") };
-		static_assert(UE_ARRAY_COUNT(Words) == static_cast<int32>(EGloamBiome::Count), "A word for the new region");
-		return Biome < EGloamBiome::Count ? FString(Words[static_cast<int32>(Biome)]) : FString();
+		static_assert(UE_ARRAY_COUNT(Words) == GloamAtlas::OldRegions, "Preserve old face IDs");
+		if (const GloamAtlas::FLand* Land = GloamAtlas::Find(Biome)) { return Land->Key; }
+		return GloamIndex(Biome) < GloamAtlas::OldRegions ? FString(Words[GloamIndex(Biome)]) : FString();
 	}
 
 	// The same shape, or two floors of which one half is the same: the Hive with the River, and the River alone.

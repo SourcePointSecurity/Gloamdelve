@@ -20,12 +20,78 @@
 #include "Ui/GloamHud.h"
 #include "Ui/GloamWidgets.h"
 #include "Widgets/SViewport.h"
+#include "CoreGlobals.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
 
 namespace GloamUiLocal
 {
 	constexpr int32 HudLayer = 10;
 	constexpr int32 MenuLayer = 50;
 	constexpr int32 CoverLayer = 100;
+
+	// A real-time menu can be moving while the game is paused. Only prune
+	// between paints, and leave the previous three rendered frames intact.
+	// An unusually full page is allowed to exceed the budget while visible.
+	constexpr uint64 ProtectedFrames = 3;
+	constexpr int32 BrushLimit = 256;
+	constexpr int64 MiB = 1024 * 1024;
+	TAutoConsoleVariable<int32> IconBudget(TEXT("Gloam.IconBudgetMB"), 320,
+		TEXT("Per player budget in MiB for recently used interface textures. Visible pictures stay resident."));
+
+	// During editor compilation the RHI can report a 32x32 stand-in for a
+	// 2-megapixel picture. Count the actual imported BC7 mip chain from the
+	// first use, including block rounding and the final 2x2 and 1x1 levels.
+	int64 PictureBytes(FIntPoint Size, int64 Reported)
+	{
+		if (Size.X <= 0 || Size.Y <= 0) { return Reported; }
+		int64 Total = 0;
+		for (;;)
+		{
+			const int64 X = FMath::DivideAndRoundUp(Size.X, 4);
+			const int64 Y = FMath::DivideAndRoundUp(Size.Y, 4);
+			Total += 16 * X * Y;
+			if (Size.X == 1 && Size.Y == 1) { return FMath::Max(Total, Reported); }
+			Size.X = FMath::Max(1, Size.X / 2);
+			Size.Y = FMath::Max(1, Size.Y / 2);
+		}
+	}
+
+	int32 TrimIcons(TMap<FName, FGloamCachedIcon>& Icons, int64& Bytes, uint64 Now, int64 Budget)
+	{
+		if (Bytes <= Budget && Icons.Num() <= BrushLimit) { return 0; }
+		struct FCandidate
+		{
+			FName Name;
+			uint64 Last;
+			int64 Size;
+		};
+		TArray<FCandidate, TInlineAllocator<64>> Cold;
+		for (const auto& Pair : Icons)
+		{
+			const FGloamCachedIcon& Icon = Pair.Value;
+			if (Now > Icon.Painted && Now - Icon.Painted > ProtectedFrames)
+			{
+				Cold.Add(FCandidate{ Pair.Key, Icon.Painted, Icon.Bytes });
+			}
+		}
+		Cold.Sort([](const FCandidate& A, const FCandidate& B)
+		{
+			return A.Last == B.Last ? A.Size > B.Size : A.Last < B.Last;
+		});
+		int32 Dropped = 0;
+		for (const FCandidate& Old : Cold)
+		{
+			if (Bytes <= Budget && Icons.Num() <= BrushLimit) { break; }
+			Icons.Remove(Old.Name);
+			Bytes -= Old.Size;
+			++Dropped;
+		}
+		return Dropped;
+	}
 
 	// Title, hero select, new hero and death leave the world running. Everything else stops it.
 	bool Pauses(EGloamScreen Which)
@@ -70,6 +136,7 @@ void UGloamUi::Deinitialize()
 		GloamUiLocal::Drop(CoverLayer);
 	}
 	IconBrushes.Empty();
+	IconBytes = 0;
 	Super::Deinitialize();
 }
 
@@ -125,6 +192,18 @@ bool UGloamUi::EnsureWidgets()
 bool UGloamUi::Step(float DeltaTime)
 {
 	if (!EnsureWidgets()) { return true; }
+	const int64 Budget = FMath::Clamp(GloamUiLocal::IconBudget.GetValueOnGameThread(), 32, 4096) * GloamUiLocal::MiB;
+	const int32 Dropped = GloamUiLocal::TrimIcons(IconBrushes, IconBytes, GFrameCounter, Budget);
+#if !UE_BUILD_SHIPPING
+	static const bool bReport = FParse::Param(FCommandLine::Get(), TEXT("GloamTracePreview"));
+	if (bReport && Dropped > 0)
+	{
+		UE_LOG(LogGloam, Display, TEXT("ICONCACHE released %d retained %d bytes %lld budget %lld"),
+			Dropped, IconBrushes.Num(), IconBytes, Budget);
+	}
+#else
+	(void)Dropped;
+#endif
 	if (bPending)
 	{
 		bPending = false;
@@ -264,11 +343,11 @@ void UGloamUi::Caption(const FText& Speaker, const FText& Line, bool bNow)
 	if (EnsureWidgets()) { CoverLayer->SetCaption(Speaker, Line, bNow); }
 }
 
-void UGloamUi::Number(const FVector& At, float Amount, bool bCrit, EGloamElement Element, bool bOnHero)
+void UGloamUi::Number(const FVector& At, float Amount, bool bCrit, EGloamElement Element, bool bOnHero, const TCHAR* Reaction)
 {
 	const UGloamGameInstance* Game = UGloamGameInstance::Get(GetLocalPlayer());
 	if (Game && !Game->GetOptions().bDamageNumbers) { return; }
-	if (EnsureWidgets()) { Hud->AddNumber(At, Amount, bCrit, Element, bOnHero); }
+	if (EnsureWidgets()) { Hud->AddNumber(At, Amount, bCrit, Element, bOnHero, Reaction); }
 }
 
 UGloamHud* UGloamUi::GetHud() const
@@ -278,21 +357,26 @@ UGloamHud* UGloamUi::GetHud() const
 
 const FSlateBrush* UGloamUi::IconBrush(FName IconName)
 {
-	const FSlateBrush* Known = IconBrushes.Find(IconName);
+	FGloamCachedIcon* Known = IconBrushes.Find(IconName);
 	if (!Known)
 	{
 		UGloamAssets* Assets = UGloamAssets::Get(GetLocalPlayer());
 		if (!Assets) { return nullptr; }
-		FSlateBrush Fresh;
-		Fresh.DrawAs = ESlateBrushDrawType::Image;
+		FGloamCachedIcon Fresh;
+		Fresh.Brush.DrawAs = ESlateBrushDrawType::Image;
 		if (UTexture2D* Picture = Assets->Icon(IconName))
 		{
-			Fresh.SetResourceObject(Picture);
-			Fresh.SetImageSize(FVector2f(static_cast<float>(Picture->GetSizeX()), static_cast<float>(Picture->GetSizeY())));
+			Fresh.Brush.SetResourceObject(Picture);
+			FIntPoint Size = Picture->GetImportedSize();
+			if (Size.X <= 0 || Size.Y <= 0) { Size = FIntPoint(Picture->GetSizeX(), Picture->GetSizeY()); }
+			Fresh.Brush.SetImageSize(FVector2f(static_cast<float>(Size.X), static_cast<float>(Size.Y)));
+			Fresh.Bytes = GloamUiLocal::PictureBytes(Size, Picture->CalcTextureMemorySizeEnum(TMC_AllMips));
+			IconBytes += Fresh.Bytes;
 		}
-		Known = &IconBrushes.Add(IconName, Fresh);     // a missing picture is remembered too
+		Known = &IconBrushes.Add(IconName, MoveTemp(Fresh));
 	}
-	return Known->GetResourceObject() ? Known : nullptr;
+	Known->Painted = GFrameCounter;
+	return Known->Brush.GetResourceObject() ? &Known->Brush : nullptr;
 }
 
 // ---------------------------------------------------------------- Console
@@ -376,5 +460,71 @@ namespace GloamUiLocal
 	}
 	FAutoConsoleCommandWithWorldAndArgs PeekEntry(TEXT("Gloam.UiPeek"), TEXT("Holds the peek map open. With 0 it lets go."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&PeekCommand));
+}
+#endif
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamIconCacheTest, "Gloamdelve.Ui.IconCache",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+
+bool FGloamIconCacheTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamUiLocal;
+	TestEqual(TEXT("Compiling square icons reserve their full BC7 chain"), PictureBytes(FIntPoint(1152,1152),4096), static_cast<int64>(1769632));
+	TestEqual(TEXT("Non-power-of-two figure reserves every mip"), PictureBytes(FIntPoint(1080,1692),4096), static_cast<int64>(2439296));
+	TestEqual(TEXT("Lantern source accounting"), PictureBytes(FIntPoint(1152,2088),4096), static_cast<int64>(3208512));
+	TestEqual(TEXT("Retain a larger device-reported allocation"), PictureBytes(FIntPoint(1152,1152),4*MiB), 4*MiB);
+	TestEqual(TEXT("A missing header falls back to the runtime size"), PictureBytes(FIntPoint(0,0),MiB), MiB);
+	TMap<FName, FGloamCachedIcon> Icons;
+	int64 Bytes = 0;
+	const auto Draw = [&](FName Id, uint64 Frame, int64 Cost)
+	{
+		FGloamCachedIcon& Slot = Icons.FindOrAdd(Id);
+		Bytes += Cost - Slot.Bytes;
+		Slot.Bytes = Cost;
+		Slot.Painted = Frame;
+	};
+	const auto Name = [](int32 N) { return FName(*FString::Printf(TEXT("IconCacheTest_%d"), N)); };
+
+	Draw(Name(0), 1, 100);
+	Draw(Name(1), 2, 100);
+	Draw(Name(0), 5, 100);
+	Draw(Name(2), 7, 100);
+	TestEqual(TEXT("Only least recently painted icon released"), TrimIcons(Icons, Bytes, 8, 200), 1);
+	TestTrue(TEXT("Visible and recently used references survive"), Icons.Contains(Name(0)) && Icons.Contains(Name(2)) && !Icons.Contains(Name(1)));
+	TestEqual(TEXT("Can temporarily exceed budget to protect active brushes"), TrimIcons(Icons, Bytes, 8, 0), 0);
+	TestEqual(TEXT("Frames out of flight release both"), TrimIcons(Icons, Bytes, 11, 0), 2);
+	TestTrue(TEXT("Released all cold bytes"), Icons.IsEmpty() && Bytes == 0);
+
+	// Simulate browsing the entire gallery. No real textures are loaded by
+	// this test. Each view uses ten 7 MiB pictures and one shared HUD icon.
+	constexpr int64 Budget = 320 * MiB;
+	constexpr int32 Pages = GloamCount<EGloamHeroClass>();
+	const FName Shared = Name(Pages * 10);
+	int32 Retired = 0;
+	bool bIntact = true;
+	for (int32 Page = 0; Page < Pages; ++Page)
+	{
+		const uint64 Frame = 20 + Page * 6;
+		for (int32 Slot = 0; Slot < 10; ++Slot) { Draw(Name(Page * 10 + Slot), Frame, 7 * MiB); }
+		Draw(Shared, Frame, MiB);
+		Retired += TrimIcons(Icons, Bytes, Frame + 1, Budget);
+		for (int32 Slot = 0; Slot < 10; ++Slot) { bIntact &= Icons.Contains(Name(Page * 10 + Slot)); }
+		bIntact &= Icons.Contains(Shared) && Bytes <= Budget && Bytes == (Icons.Num() - 1) * 7 * MiB + MiB;
+	}
+	TestTrue(TEXT("All visible artwork survives as old pages are released"), bIntact);
+	TestEqual(TEXT("All brushes accounted for"), Retired + Icons.Num(), Pages * 10 + 1);
+	TestTrue(TEXT("Old gallery page can be reloaded"), !Icons.Contains(Name(0)));
+	Draw(Name(0), 10000, 7 * MiB);
+	TrimIcons(Icons, Bytes, 10001, Budget);
+	TestTrue(TEXT("Returning to first page respects the budget"), Icons.Contains(Name(0)) && Bytes <= Budget);
+
+	// Tiny legacy and unavailable icons have a separate entry bound.
+	TrimIcons(Icons, Bytes, 20000, 0);
+	for (int32 i = 0; i < BrushLimit + 10; ++i) { Draw(Name(i), 30000, 0); }
+	TestEqual(TEXT("Count cap never prunes a live page"), TrimIcons(Icons, Bytes, 30001, Budget), 0);
+	TestEqual(TEXT("Count cap prunes after leaving page"), TrimIcons(Icons, Bytes, 30010, Budget), 10);
+	TestEqual(TEXT("Empty brushes also bounded"), Icons.Num(), BrushLimit);
+	return true;
 }
 #endif

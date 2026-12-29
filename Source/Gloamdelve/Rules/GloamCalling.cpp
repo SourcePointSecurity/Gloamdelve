@@ -1,4 +1,5 @@
 #include "Rules/GloamCalling.h"
+#include "Rules/GloamCrests.h"
 
 #include "GloamRules.h"
 #include "Rules/GloamErrands.h"
@@ -17,7 +18,7 @@ namespace GloamCallingLocal
 	{
 		using C = EGloamHeroClass;
 		TArray<GloamCalling::FPair> Rows;
-		Rows.Reserve(20);
+		Rows.Reserve(GloamCount<C>() * (GloamCount<C>() - 1));
 		const auto Put = [&Rows](C First, C Second, float Gauge, float Damage, FText&& Name, FText&& Knot)
 		{
 			GloamCalling::FPair& Row = Rows.AddDefaulted_GetRef();
@@ -73,6 +74,46 @@ namespace GloamCallingLocal
 			LOCTEXT("KennelSmithKnot", "The hound counts as a machine while it is there, and what it bites is marked for the others."));
 		Put(C::Clockwright, C::Wickblade, 0.95f, StartDamage, LOCTEXT("LanternFitter", "Lantern Fitter"),
 			LOCTEXT("LanternFitterKnot", "A machine that ends its life leaves a flame of 100% weapon damage, 1.5 meters around, and gives 6 Tension."));
+
+		// For a Vigil pairing each calling brings one part of the knot. Cost and damage
+		// follow the lender. Keep the original twenty pairs and their tuning untouched.
+		struct FPart { FText Source, Companion, Gift, Reply; float Price, Power; };
+		const FPart Parts[] = {
+			{ LOCTEXT("SourceWizard", "Lamplit"), LOCTEXT("CompanionWizard", "Reader"),
+				LOCTEXT("GiftWizard", "Mend 2% of your health."), LOCTEXT("ReplyWizard", "Gain a 6% ward for 3 seconds."), 1.15f, 0.92f },
+			{ LOCTEXT("SourceBellwarden", "Brass"), LOCTEXT("CompanionBellwarden", "Keeper"),
+				LOCTEXT("GiftBellwarden", "Gain 4 Pressure."), LOCTEXT("ReplyBellwarden", "Push foes within 3 meters away."), 0.90f, 0.95f },
+			{ LOCTEXT("SourceHarrier", "Reef"), LOCTEXT("CompanionHarrier", "Scout"),
+				LOCTEXT("GiftHarrier", "Gain 4 Focus."), LOCTEXT("ReplyHarrier", "Root the nearest foe within 7 meters for 1 second."), 0.80f, 0.92f },
+			{ LOCTEXT("SourceWickblade", "Veiled"), LOCTEXT("CompanionWickblade", "Blade"),
+				LOCTEXT("GiftWickblade", "Mend 2% of your health."), LOCTEXT("ReplyWickblade", "Weaken nearby foes by 15% for 3 seconds."), 1.00f, 0.92f },
+			{ LOCTEXT("SourceClockwright", "Clockwork"), LOCTEXT("CompanionClockwright", "Tinker"),
+				LOCTEXT("GiftClockwright", "Gain 4 Tension."), LOCTEXT("ReplyClockwright", "Gain 6 more gauge."), 1.05f, 0.95f },
+			{ LOCTEXT("SourceTidecaller", "Salt"), LOCTEXT("CompanionTidecaller", "Diver"),
+				LOCTEXT("GiftTidecaller", "Gain 4 Tide."), LOCTEXT("ReplyTidecaller", "Call a small wave that chills nearby foes."), 1.08f, 0.91f },
+			{ LOCTEXT("SourceAshsmith", "Tempered"), LOCTEXT("CompanionAshsmith", "Smith"),
+				LOCTEXT("GiftAshsmith", "Gain 4 Heat."), LOCTEXT("ReplyAshsmith", "Cast a shower of sparks that burns nearby foes."), 0.91f, 0.93f },
+			{ LOCTEXT("SourceThornkeeper", "Wild"), LOCTEXT("CompanionThornkeeper", "Gardener"),
+				LOCTEXT("GiftThornkeeper", "Gain 4 Sap."), LOCTEXT("ReplyThornkeeper", "Mend 3% of your health."), 1.00f, 0.93f },
+			{ LOCTEXT("SourceStormrunner", "Tempest"), LOCTEXT("CompanionStormrunner", "Dancer"),
+				LOCTEXT("GiftStormrunner", "Gain 4 Charge."), LOCTEXT("ReplyStormrunner", "Jolt the nearest foe within 8 meters."), 1.06f, 0.92f },
+			{ LOCTEXT("SourceGravebinder", "Hollow"), LOCTEXT("CompanionGravebinder", "Mourner"),
+				LOCTEXT("GiftGravebinder", "Gain 4 Vigil."), LOCTEXT("ReplyGravebinder", "Mend 5% of your health if you are below half."), 1.04f, 0.92f },
+#include "Rules/GloamReachPairs.inl"
+		};
+		static_assert(UE_ARRAY_COUNT(Parts) == static_cast<int32>(C::Count), "Every calling needs a pair of gifts");
+		for (int32 i = 0; i < GloamCount<C>(); ++i)
+		{
+			for (int32 j = 0; j < GloamCount<C>(); ++j)
+			{
+				if (i == j || (i < GloamIndex(C::Tidecaller) && j < GloamIndex(C::Tidecaller))) { continue; }
+				const FPart& One = Parts[i];
+				const FPart& Two = Parts[j];
+				Put(static_cast<C>(i), static_cast<C>(j), Two.Price, Two.Power,
+					FText::Format(LOCTEXT("VigilPair", "{0} {1}"), One.Source, Two.Companion),
+					FText::Format(LOCTEXT("VigilKnot", "After a borrowed skill succeeds, receive both gifts. {0} {1}"), One.Gift, Two.Reply));
+			}
+		}
 		return Rows;
 	}
 
@@ -323,7 +364,7 @@ bool GloamCalling::Knows(const FGloamHeroSave& Hero, EGloamSpell Spell)
 
 int32 GloamCalling::TopRank(const FGloamHeroSave& Hero, EGloamSpell Spell)
 {
-	return IsOwn(Hero, Spell) ? GloamConst::MaxRank : IsBorrowed(Hero, Spell) ? TopBorrowed : 0;
+	return IsOwn(Hero, Spell) ? GloamCrests::Limit(Hero.Level) : IsBorrowed(Hero, Spell) ? TopBorrowed : 0;
 }
 
 void GloamCalling::Shape(const FGloamHeroSave& Hero, EGloamSpell Spell, FGloamSpellNumbers& Numbers, FGloamLensEffect& Effect)

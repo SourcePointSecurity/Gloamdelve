@@ -1,4 +1,5 @@
 #include "GloamLayoutShapes5.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamLayoutShapes4.h"
 #include "GloamLevels.h"
@@ -1840,6 +1841,11 @@ FGloamFaces GloamShapes5::FacesFor(int32 Seed, EGloamFloorStyle Style, int32 Flo
 	if (Region < 0.4f && Biome == EGloamBiome::Maw) { Out.First = Kind < 0.4f ? EGloamShape5::River : (Kind < 0.7f ? EGloamShape5::Spiral : EGloamShape5::LongCut); }
 	// The Rootwell winds round its shaft and along its roots.
 	if (Region < 0.4f && Biome == EGloamBiome::Rootwell) { Out.First = Kind < 0.6f ? EGloamShape5::Spiral : EGloamShape5::River; }
+	// An atlas coast favours two silhouettes. The rest is still open to all shapes and to mixed floors.
+	if (const GloamAtlas::FLand* Land = GloamAtlas::Find(Biome); Land && Region < 0.52f)
+	{
+		Out.First = Kind < 0.63f ? Land->First : Land->Second;
+	}
 	if (Floor >= PairFromFloor && Half < PairShare)
 	{
 		Out.Second = PickShape(Dice, Floor, Out.First, 0.95f);

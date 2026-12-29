@@ -1,0 +1,50 @@
+# Append-only. Boss order 97..144, then regular foes 145..192. Row 37 onward are rivals.
+# region | boss_id | name | element | trophy_part | regular_foe_id | rig | signature | second | third
+WhaleRoad | BaleenMonarch | The Baleen Monarch | Brine | BaleenCrown | BonePilot | BaleenPilot | SpoutRun | UndertowDrums | WhaleFall
+CopperMarsh | VerdigrisLord | The Verdigris Lord | Venom | GreenPenny | PennySlug | MarshSlug | PennyRain | VerdantRust | CopperTracks
+MirrorDock | SkiffOfMirrors | The Skiff of Mirrors | Shade | SilverOar | EchoSailor | MirrorSailor | GhostRace | SilverKeel | MirrorVolley
+KilnBay | PottersBull | The Potter's Bull | Ember | PorcelainHorn | GlazeTick | FireTick | KilnRush | GlazePool | ClayFracture
+PoppyBanks | ScarletSleeper | The Scarlet Sleeper | Venom | PoppyPistil | DrowseBat | PoppyBat | SleepWalk | PetalDrift | PollenBlight
+CompassCourt | NorthDuelist | The North Duelist | Volt | NorthFoil | CompassSquire | LodestoneSquire | TrueNorth | NeedleFlurry | FalseBearing
+MothBelfry | DustCantor | The Dust Cantor | Wind | VelvetAntenna | HushMoth | RingMoth | BellDust | ChoirWings | QuietHour
+CandleDrift | MotherTallow | Mother Tallow | Radiance | VotiveHalo | WaxDrifter | CandleSkiff | WaxWake | LampMarch | LanternFeast
+JettyNine | HookMarshal | The Hook Marshal | Force | CraneHook | ChainHauler | WinchThrall | HookSwing | DroppedCargo | WinchLock
+EelRun | DynamoRay | The Dynamo Ray | Volt | DynamoFin | BatteryFry | CellFish | PowerLoop | JumpStart | SparkShoal
+LilySteps | ReedBaron | The Reed Baron | Brine | LilyTongue | LilyHopper | LeafFrog | LongTongue | PadLeap | BubbleNest
+Sundial | NoonJackal | The Noon Jackal | Radiance | NoonFang | SunScarab | HaloBeetle | NoonShadow | HourArc | SearingSand
+MarbleBaths | FoamSculptor | The Foam Sculptor | Brine | MarbleChisel | SoapJelly | FoamMedusa | BasinFlow | MarbleColumns | LatherBurst
+GullRookery | BasaltAlbatross | The Basalt Albatross | Wind | BasaltPlume | CliffGull | BlackGull | Breakwater | ClifftopGust | FeatherFall
+Fumarole | SulfurWyrm | The Sulfur Wyrm | Ember | SulfurGland | VentImp | AshImp | VentRake | SulfurBreath | FaultLine
+SpindleWood | ScrewPine | The Screw Pine | Earth | SpiralCone | SpindleCrab | RootCrab | SpiralRoot | ThornCage | NeedleBed
+RubyFissure | RubyBehemoth | The Ruby Behemoth | Earth | RubySpine | GarnetBorer | DrillWorm | RedRift | CrystalShoulder | ShatterPoint
+PaperFleet | FoldedAdmiral | The Folded Admiral | Wind | FoldedFlag | PaperSwift | FoldedBird | PaperSquall | FoldLine | SparrowDive
+Cistern | JarBearer | The Jar Bearer | Force | BrimmingJar | ChainPot | JarSpider | HangingJars | BrokenVessel | VesselRain
+CoralKilns | ReefSmith | The Reef Smith | Ember | GlassAnvil | CoralAnvil | FurnaceCrab | CoralForge | SmithsTongs | RedBlow
+ReefHunt | IronHarpoon | The Iron Harpoon | Force | WhalersBarb | NetRunner | NetSkiff | SpearCast | NetClosing | HuntingHorn
+WindFarm | LaceWeaver | The Lace Weaver | Wind | SailSpindle | SailKite | LaceKite | WindRose | SailCloth | MillRace
+UrchinBed | SpineColossus | The Spine Colossus | Venom | UrchinSceptre | BarbCreeper | ThornUrchin | PinCushion | BarbStorm | NeedleRing
+AmberWake | FossilQueen | The Fossil Queen | Earth | AmberWing | ResinWasp | AmberWasp | AmberDrop | ResinVeins | HiveWake
+ChalkMaze | FossilRam | The Fossil Ram | Force | ChalkHorn | ChalkCrawler | ChalkLouse | RamGate | HornSweep | WhiteMaze
+MoonPool | UmbraOracle | The Umbra Oracle | Shade | EclipseLens | ShadowFry | MoonFish | BlackHalo | LunarPull | CrescentRoad
+PumiceReach | CinderIsle | The Cinder Isle | Earth | PumiceCore | RaftLouse | StoneLouse | IslandDrift | PumiceRoll | SinkHole
+DyeWorks | IndigoSpinner | The Indigo Spinner | Venom | IndigoBobbin | DyeLeech | InkWorm | DyeThread | BlueStain | WeftKnife
+SwordGarden | BladeHeron | The Blade Heron | Force | ReedSabre | SedgeMantis | SwordMantis | ReedFencing | CraneStep | ScissorGarden
+Icebreaker | FloeBreaker | The Floe Breaker | Frost | FrostProw | IceOtter | FloeOtter | BowWave | IceFracture | FrozenCargo
+ConchHall | SpiralSinger | The Spiral Singer | Brine | SingingConch | TrumpetSnail | ShellSnail | EchoChamber | SonicShell | WhisperWall
+SharkTeeth | SawtoothKing | The Sawtooth King | Force | SawtoothCrown | RazorFin | SawFish | FrenzyRun | JawClamp | FeedingGround
+OysterBanks | CageMother | The Cage Mother | Brine | OysterLatch | OysterKnight | CageKnight | IronBasket | WhitePearls | DredgingHook
+ThunderHead | LightningStag | The Lightning Stag | Volt | AntlerRod | RodKnight | ThunderKnight | SkyBranch | ForkFlash | ChargedGround
+GlassComet | EmeraldMeteor | The Emerald Meteor | Ember | CometShard | MeteorWisp | GreenWisp | StarCrash | GreenTail | MeteorRain
+WorldAnchor | WorldChain | The World Chain | Shade | WorldLink | AnchorKeeper | ChainWarden | WorldSink | BrokenChain | DeepestDark
+AshQuay | SootHound | The Soot Hound | Ember | SootCollar | AshProwler | FurnacePup | SootTrail | SmogLeap | CharcoalBite
+BlackOrchard | ThornBride | The Thorn Bride | Venom | ThornVeil | RotBud | BudImp | WeddingCircle | BriarVeil | WiltedBouquet
+CoralGrave | OssifiedWhaler | The Ossified Whaler | Shade | BoneWhistle | GraveDiver | BoneDiver | DeadWater | RibBoat | WidowGong
+StarPrison | WardenOfGlass | The Warden of Glass | Radiance | PrisonLens | PrismJailer | StarKnight | GlassBars | LightCell | LastWindow
+CrowsNest | Sailmaker | The Sailmaker | Wind | SailNeedle | CordWasp | WindWasp | CanvasRip | RiggingKnife | LastGust
+SunkenThrone | DrownedHeir | The Drowned Heir | Frost | SunkenDiadem | FrostPage | RoyalPage | FrostDecree | SilentCourt | IceCoronet
+WhaleRoad | BoneNavigator | The Bone Navigator | Frost | BaleenSextant | BluePilot | FrostFish | BluePassage | PoleStar | IceSounding
+CompassCourt | WestViper | The West Viper | Volt | WestNeedle | RibbonAdder | CoilSnake | CompassCoil | Sidewinder | ThunderFangs
+ReefHunt | WhiteNarwhal | The White Narwhal | Frost | SpiralTusk | SpearFry | IvoryFish | IvoryRush | FrostWake | TuskDrill
+MoonPool | StarCradle | The Star Cradle | Radiance | AstralEgg | OrbitWisp | GoldWisp | FirstLight | OrbitNest | CradleSong
+SwordGarden | PetalRonin | The Petal Ronin | Earth | StoneKatana | StoneDueller | BladeSquire | StoneDraw | SilentCut | LastPetal
+WorldAnchor | SunBelow | The Sun Below | Radiance | LostSun | AnchorSeraph | SolarSeraph | FirstDawn | SunWheel | WorldsEnd

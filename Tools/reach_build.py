@@ -1,0 +1,243 @@
+"""Regenerate append-only C++ content declarations consumed by the game. Run with python Tools/reach_build.py."""
+from reach_heroes import CASES, skills, key_name, element, PEOPLE, NAMES, ROOT, MOTIFS, words, gear
+from pathlib import Path
+from collections import Counter
+import re
+import aurora_heroes as A
+from reach_audio import cast_cue
+assert len(NAMES) == len(CASES) == 50
+SOURCE = ROOT / "Source/Gloamdelve"
+RULES = SOURCE / "Rules"
+ALL = [(i,j,t,s) for i in range(len(CASES)) for j,(t,s) in enumerate(skills(i))]
+FORMS = sorted(set(t for _,_,t,_ in ALL))
+ELEMENTS = "Frost Venom Shade Radiance Earth Wind".split()
+ATTRS = "Might Spirit Fortitude Fortune Cunning Discipline Agility Bond".split()
+
+def write(file,content):
+    data=content.encode("utf-8")
+    if not file.exists() or file.read_bytes()!=data: file.write_bytes(data)
+
+def section(mark, names, width=8):
+    return "\t// Reach "+mark+"\n"+"".join("\t"+", ".join(names[i:i+width])+",\n" for i in range(0,len(names),width))+"\t// End Reach\n"
+
+def enums():
+    path=SOURCE/"GloamTypes.h"
+    source=path.read_text(encoding="utf-8")
+    entries={
+        "HeroClass":(NAMES,5),
+        "Spell":([s for i,j,t,s in ALL],8),
+        "Keystone":([key_name(i,j) for i in range(len(CASES)) for j in range(3)],3),
+        "Power":(["Relic"+s for i,j,t,s in ALL],4),
+        "SetPower":([name+"Oath" for name in NAMES],5),
+        "Element":(ELEMENTS,6),
+        "Attribute":(ATTRS,8),
+        "Stat":(ATTRS+[name+"Power" for name in ELEMENTS],8),
+    }
+    for key,(names,width) in entries.items():
+        if len(set(names)) != len(names): raise ValueError(key)
+        wide=key in ("Power","Spell")
+        intro="enum class EGloam"+key+(" : uint16" if wide else " : uint8")
+        a=source.index("{", source.index(intro))+1
+        b=source.index("Count UMETA",a)
+        old=source[a:b]
+        old=re.sub(r"\s*// Reach "+key+r"\n.*?// End Reach\s*","",old,flags=re.S)
+        existing=re.sub(r"//[^\n]*","",old).replace("\n","").replace("\t","").replace(" ","").split(",")
+        existing=[v for v in existing if v]
+        assert not set(existing).intersection(names), (key,set(existing).intersection(names))
+        print(key, len(existing),"+",len(names),"=",len(existing)+len(names))
+        assert len(existing)+len(names)<(65535 if wide else 255)
+        old=old.rstrip()
+        if not old.startswith("\n"):old="\n\t"+old.strip()
+        source=source[:a]+old+"\n"+section(key,names,width)+"\t"+source[b:]
+    write(path,source)
+
+if __name__=="__main__": enums()
+
+
+from reach_patterns import PATTERNS
+TINTS = [
+    (1,.71,.24),(.58,.88,.58),(.92,.71,.3),(.36,.83,1),(1,.62,.82),
+    (.28,.93,.78),(.24,.76,.82),(.98,.71,.22),(.77,.44,1),(.32,.6,1),
+    (.55,.54,1),(1,.87,.59),(.62,.89,.26),(1,.34,.13),(.41,.95,.46),
+    (1,.64,.34),(.99,.39,.2),(.68,.78,1),(.54,1,.75),(.38,.71,1),
+]
+STATS = [
+    (81,8,524),(118,11.5,461),(92,9,544),(94,9.1,580),(88,8.6,508),
+    (87,8.4,519),(114,11,480),(97,9.4,536),(89,8.7,584),(90,9,520),
+    (78,7.8,533),(108,10.7,489),(102,9.9,515),(96,9.2,564),(98,9.5,497),
+    (89,8.7,508),(126,12,448),(86,8.4,556),(100,9.6,540),(92,9.3,516),
+]
+TINTS.extend(A.TINTS)
+STATS.extend(A.STATS)
+# The slowest warning in the combat telegraph library assumes 500 cm/s.
+STATS=[(hp,hpl,max(500,speed)) for hp,hpl,speed in STATS]
+
+def q(s):
+    return 'TEXT(' + __import__('json').dumps(s) + ')'
+def group(it):
+    return '{' + ','.join(q(s) for s in it) + '}'
+def f(v):
+    return ('%.4f'%v).rstrip('0')+'f'
+def fs(it):
+    return ','.join(f(v) for v in it)
+# Tune the opening pair separately from the full rotation. Single-target
+# shooters need a stronger opener, while the wide arcs of close fighters
+# get multiple contacts per charge. Checked in Gloamdelve.Rules.Balance.
+KIT_DAMAGE={
+    #                  RT+X, other six skills
+    "Anchorite":       (0.96,0.818), "Falconer":    (1.35,1.07),
+    "Rimeblade":       (0.94,0.844),  "Glasswright": (1.19,1.03),
+    "Dunestalker":     (1.14,.97), "Sparkmason":  (1.25,.98),
+    "Emberfox":        (0.95,0.846),  "Moonhunter":  (1.31,1.16),
+    "Revenant":        (0.946,0.86),  "Kitewarden":  (1.32,1.05),
+    "Thornveil":       (0.86,0.674),  "Sandwright":  (1.21,1.02),
+    "Flintlock":       (1.30,.98), "Oathbreaker": (0.928,0.823),
+    "Swarmkeeper":     (1.46,1.02),"Basaltborn":  (0.958,0.786),
+    "Fenrider":        (1.25,.96), "Mirage":      (0.918,0.79),
+    "Wirewalker":      (1.25,1.02),"Stagcaller":  (1.19,.88),
+    "Cuttleblade":     (0.93,0.787),  "Starforger":  (1.46,1.03),
+    "Spindrifter":     (1.35,1.13),"Scorchwing":  (0.91,0.76),
+    "Gravetinker":     (1.405,0.81), "Aurorist":    (1.12,1.08),
+    "Nightjar":        (1.28,1.09),"Stormscar":   (0.933,0.861),
+    "Coralwright":     (1.38,0.856),
+}
+assert KIT_DAMAGE.keys()<=set(NAMES)
+
+def rows():
+    assert set(FORMS) == set(PATTERNS)
+    prefix = "// Data generated by Tools/reach_build.py from Tools/reach_heroes.py and Tools/reach_patterns.py.\n"
+    crew,tech,measure,gestures,tools = [prefix]*5
+    actions = ["CastOne CastBoth Place Blink Guard CastUp CastBoth CastUp",
+               "SwingA HeavySwing Shout Dash Guard Slam Spin Slam",
+               "Shoot Volley Place Blink Guard CastUp Volley CastUp",
+               "CutA KnifeFan Throw Blink Guard CrossCut Flurry CastUp",
+               "Shoot CastBoth Build Blink Guard Place Crank CastUp"]
+    motes={"Force":"Dust","Earth":"Chip","Radiance":"Glint","Ember":"Ember","Volt":"Spark","Brine":"Splash",
+           "Wind":"Leaf","Shade":"Smoke","Venom":"Spore","Frost":"Frost"}
+    for i,(name,gauge,main,alt,b1,b2,b3,tag,trait,_) in enumerate(CASES):
+        ids = gear(i)
+        motifs = MOTIFS[i].split()[:4]
+        crew+=f"\t{{EGloamHeroClass::{name},{q('The '+name)},{q(name)},{q(gauge)},{q(tag)},{q(trait)},{q('SK_'+name)},\n"
+        crew+=f"\t EGloamElement::{main},EGloamElement::{alt},EGloamStat::{main}Power,EGloamStat::{alt}Power,FLinearColor({fs(TINTS[i])}),{fs(STATS[i])},\n"
+        crew+=f"\t {group([b1,b2,b3])},{group(motifs)},\n\t {group(ids)}}},\n"
+        chosen=set()
+        for j,(form,spell) in enumerate(skills(i)):
+            damage,mana,cd,reach,radius,seconds,count,blurb,pa,ba,pb,bb=PATTERNS[form]
+            if j==0:
+                measure+=f"\t{{{q(ids[0])}, {f(cd)}}},\n"
+                blurb=blurb.split(" Each hit restores")[0]
+                blurb+=f" Hits restore {gauge}."
+                five,ten="Gain 25% more gauge per hit.","Your third attack deals 40% more damage."
+            else:
+                # Vary the feel of abilities using the same shape, keeping their damage per second close.
+                pace = (1,.93,1.08,.98,1.03)[(i+j*2)%5]
+                dmg = (1,.95,1.03,1.06,.98)[(3*i+j)%5]
+                cd=round(cd*pace,2)
+                damage=round(damage*pace*dmg,3)
+                if j>=6 and cd<9:
+                    # Higher tier of the attack with the same shape
+                    cd=round(cd*1.6,2)
+                    mana=round(mana*1.35)
+                    damage=round(damage*1.6,3)
+                if radius:radius=round(radius*(1+(i%3-1)*.07))
+                if reach:reach=round(reach*(1+(i%4-2)*.035))
+                if seconds and j==4:five="Stay protected 25% longer."
+                elif count:five="Add one more strike or projectile."
+                elif radius:five="Increase the radius by 25%."
+                else:five="Reach 25% farther."
+                if j==4:ten="Restore 7% health when you raise your defense."
+                elif j==3:ten="Move 30% faster for 3 seconds."
+                elif j>=6:ten="Gain a ward for 18% of your health for 5 seconds."
+                else:ten="Cost 25% less and deal 12% more damage."
+            if name in KIT_DAMAGE:
+                damage=round(damage*KIT_DAMAGE[name][int(j>1)],3)
+            elem=element(i,j)
+            paths=["Reach"+spell+c for c in "AB"]
+            titles=[b+" "+c for b,c in (([b1,b2,b3][j%3],pa),([b3,b1,b2][j%3],pb))]
+            # With sixty kits, an archer and a bird keeper can share a
+            # branch motif. The paths remain distinct in the discovery list.
+            unique={"Silkflight":(0,"Silk Barb"),"GaleLift":(0,"Kite Decoy"),
+                    "Stormcloth":(1,"Storm Wings"),"WindSalute":(0,"Sky Hunt"),
+                    "DawnChant":(0,"Dawn Funnel"),"CrownCharge":(1,"Coin Anchor"),
+                    "SilentWing":(0,"Feather Decoy"),"QuietArrow":(0,"Hush Barb"),
+                    "SunClock":(1,"Sun Spire")}
+            if spell in unique:
+                at,label=unique[spell]
+                titles[at]=label
+            # Every power bears the corresponding local name, visible at the engraver.
+            power=motifs[j%4]+" "+[pa,pb][j//4]
+            tech+=f"\t{{EGloamSpell::{spell},EGloamHeroClass::{name},EForm::{form},EGloamElement::{elem},{{{fs([damage,mana,cd,reach,radius,seconds])},{count}}},\n"
+            tech+=f"\t {q(words(spell))},{q(blurb)},{q(five)},{q(ten)},\n\t {group(paths)},{group(titles)},{group([ba,bb])},{q(power)}}},\n"
+            if j:
+                hand="false" if i%5==2 else "true"
+                shift=("(0,0,8)","(0,0,13)","(-9,0,0)","(0,0,20)","(0,0,12)")[i%5]
+                tools+=f'\t\t{{ EGloamSpell::{spell}, {q("SM_Held"+ids[0])}, {hand}, FVector{shift} }},\n'
+            action=actions[i%5].split()[j]
+            if j==2:action={"Slam":"Slam","Fan":"Throw","Vortex":"CastUp","Chain":"CastBoth","Hook":"Hook","Wake":"Slam","Hunt":"CastUp","Ring":"Spin","Cone":"Shout"}.get(form,action)
+            if j==3:action={"Quake":"Slam","Ring":"Shout","Vortex":"CastBoth","Line":"CastBoth","Field":"Place"}.get(form,action)
+            cue=cast_cue(form,elem,chosen)
+            if j==0:timing=[(.07,.21,.42,.92),(.14,.32,.55,.78),(.065,.19,.36,.96),(.055,.16,.29,.95),(.065,.2,.39,.91)][i%5]
+            elif j==4 or form in ("Dash","Blink","Retreat","Jump","Lunge","Jaw"):timing=(.05,.22,.44,.96)
+            elif j>=6:timing=(.2,.42,.75,.56)
+            else:timing=((.13,.31,.53,.75),(.16,.36,.62,.59),(.11,.28,.51,.85),(.1,.24,.46,.9),(.12,.3,.52,.71))[i%5]
+            gestures+=f"\t{{EGloamSpell::{spell},EGloamAct::{action},EGloamCue::{cue},EGloamMote::{motes[elem]},{fs(timing)}}},\n"
+    write(RULES/'GloamReachCrews.inl',crew)
+    write(RULES/'GloamReachTechniques.inl',tech)
+    write(RULES/'GloamReachMeasures.inl',measure)
+    write(SOURCE/'Hero/GloamReachGestures.inl',gestures)
+    write(SOURCE/'Hero/GloamReachTools.inl',tools)
+    print("Generated" ,len(CASES),"crews,",len(ALL),"skills,",len(ALL)*2,"branches.")
+if __name__=="__main__": rows()
+
+
+# From the left branch across: the class-specific special, a guard and a response to using a great skill.
+TALENTS=[
+    ("Twice Risen","Your flare strikes a second time after 0.4 seconds.","White Fire","Solar Choir"),
+    ("Cairn Circle","Your shockwave roots enemies for 2 seconds.","Pilgrim's Rest","Stone Choir"),
+    ("Hunting Pair","A second hawk dives in from the opposite side.","Talon Guard","Gather the Flock"),
+    ("Deep Winter","Your freeze lasts twice as long.","Rime Armor","Long Night"),
+    ("Prism Choir","Send your prism shards on a return flight.","Tinted Glass","Solar Furnace"),
+    ("Still Air","Toxic rain weakens its victims for 5 seconds.","Soft Rain","Miasma"),
+    ("Haul Together","A successful haul mends 7% of your health.","Hard Shell","Mutiny"),
+    ("Sifting Sands","The sand trap bursts twice in quick succession.","Heat Haze","Red Sand"),
+    ("Second Skin","Drain twice as much health with the silk pulse.","Silken Step","Twilight"),
+    ("High Tension","Your free current jumps to three more enemies.","Live Wire","Short Circuit"),
+    ("Binary Star","A second collapse strikes the same spot.","Comet Tail","Tidal Force"),
+    ("Enduring Oath","Your oath grants twice as much protection.","Bright Oath","Pilgrim's Light"),
+    ("Bog Roots","Reeds snare for twice as long and cover a wider area.","Nettle Salve","Rushlight"),
+    ("Brushfire","Your spark circle ignites a second time farther out.","Fox Trail","Running Fire"),
+    ("Double Measure","The healing vial now mends 12% health.","Quick Cure","Red Vapour"),
+    ("Encore","Your refrain sends a third, much larger wave.","Clear Voice","Coda"),
+    ("Hot Rivets","Steam vents leave you protected for 3 extra seconds.","Banked Heat","Blast Furnace"),
+    ("Eclipsed","Your lunar arrow explodes in a wider area and roots foes.","Silver Thread","Quiet Stars"),
+    ("Hungry Spirits","Rip a spirit from two more nearby enemies.","Death's Door","Pale Horse"),
+    ("Second Script","Detonate the timed rune a second time for full damage.","Living Ink","Golden Word")
+]
+TALENTS.extend(A.TALENTS)
+
+def talent_rows():
+    assert len(TALENTS)==len(CASES)
+    companions="Weaver Hermit Falcon Duelist Glazier Seer Salvager Tracker Moth Mason Oracle Knight Warden Fox Brewer Cantor Sentinel Hunter Spirit Scribe".split()
+    companions.extend(A.COMPANIONS)
+    gifts=["Gain a ward for 7% health.","Push nearby enemies out of reach.","Pull nearby enemies into a knot.","Mend 4% of your health.",
+           "Chill foes within the burst.","Restore 9 gauge.","Weaken nearby foes for 3 seconds.",
+           "Root nearby foes for 1 second.","An aftershock follows the burst.","Expose nearby enemies for 3 seconds."]
+    guards=["Gain a ward for 13% health as you cast","Recover 16 gauge as you cast","Root enemies within 4 meters as you cast","Weaken foes within 5 meters by 24% for 4 seconds as you cast","Mend 8% health as you cast"]
+    greats=["calls a ring of {0} around you.","pulls enemies toward a {0} burst.","restores 22 {0}.","gives 40% faster movement for 5 seconds.","restores 10% health."]
+    rel,branches,title,how=['// Generated by Tools/reach_build.py.\n']*4
+    for i,(key,blurb,defense,finisher) in enumerate(TALENTS):
+        name,gauge,main,alt,b1,b2,b3,*_=CASES[i]
+        # Burst type and utility depend on the lender.
+        reply="Strike nearby foes with "+main+". "+gifts[i//5]
+        rel+=f"\t\t\t{{FText::FromString({q(MOTIFS[i].split()[0])}),FText::FromString({q(companions[i])}),FText::FromString({q('Gain 4 '+gauge+'.')}),FText::FromString({q(reply)}),{f([1.04,.91,1.,1.07,.98][i%5])},{f(.89+.01*(i%4))}}},\n"
+        branches+="\t\t{"+",".join('FText::FromString('+q(s)+')' for s in [b1,b2,b3])+"},\n"
+        title+="\t\t"+",".join(q(s) for s in [key,defense,finisher])+",\n"
+        defense_text=guards[i%5]+" "+words(skills(i)[4][1])+"."
+        g=(i+i//5+1)%5
+        great_text="Either great skill "+greats[g].format(gauge if g==2 else alt)
+        how+="\t\t"+",".join(q(s) for s in [blurb,defense_text,great_text])+",\n"
+    write(RULES/'GloamReachPairs.inl',rel)
+    write(RULES/'GloamReachBranches.inl',branches)
+    write(RULES/'GloamReachKeys.inl',title)
+    write(RULES/'GloamReachTalents.inl',how)
+if __name__=="__main__": talent_rows()

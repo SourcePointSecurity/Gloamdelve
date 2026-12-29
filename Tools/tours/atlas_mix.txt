@@ -1,0 +1,68 @@
+# Audio enabled, rendering on. Temporary player only. -NonRealtimeAudio -GloamAuto=8 -GloamSeed=1234 -GloamQuality=small
+# No captured audio. Each window reports only aggregate levels.
+ready 120
+# Keep this offline test's audio buffers near real time on very fast hardware.
+t.MaxFPS 30
+Gloam.Peace 1
+Gloam.PlayAs Sunweaver 40
+Gloam.Learn 5
+Gloam.God
+Gloam.Peace 1
+wait 8
+Gloam.FxStats
+Gloam.Sound.Peak bed
+wait 1.5
+# Repeat the same two cast-and-impact pairs at all three ranges. A lone
+# lance has too little energy to stand out from a changing music phrase.
+Gloam.Sound.Peak near
+Gloam.Sound.Probe 100 LanceCast FaultLine
+wait 0.6
+Gloam.Sound.Probe 100 LanceCast LodestarLand
+wait 1.65
+Gloam.Sound.Peak middle
+Gloam.Sound.Probe 2050 LanceCast FaultLine
+wait 0.6
+Gloam.Sound.Probe 2050 LanceCast LodestarLand
+wait 1.65
+Gloam.Sound.Peak beyond
+Gloam.Sound.Probe 4000 LanceCast FaultLine
+wait 0.6
+Gloam.Sound.Probe 4000 LanceCast LodestarLand
+wait 1.65
+Gloam.Sound.Peak sunweaver
+Gloam.Cast Sunbeam
+wait 0.34
+Gloam.Cast Corona
+wait 0.4
+Gloam.Cast GoldenHour
+wait 0.45
+Gloam.Cast Sunshield
+wait 0.5
+Gloam.Cast CrownOfNoon
+wait 0.7
+Gloam.Cast StarShower
+wait 1.4
+Gloam.Sound.Peak parry
+Gloam.Sound.Probe 120 GuardUp GuardHit HitShell MaulHit
+wait 0.7
+Gloam.Sound.Probe 250 IceCrack GuardHit HitGlass Crit
+wait 0.8
+Gloam.Sound.Peak eclipse
+Gloam.Sound.Probe 0 LodestarCall AirBell
+wait 0.48
+Gloam.Sound.Probe 490 ThunderFar HitFlesh Crit MarkBurst
+wait 0.8
+Gloam.Sound.Probe 510 ThunderStrike FoeFall HitShell
+wait 3.6
+Gloam.Sound.Peak swarm
+Gloam.Sound.Probe 0 Overwind AirBell
+wait 0.23
+Gloam.Sound.Probe 400 BarbRain HitSoft HitShell
+wait 0.28
+Gloam.Sound.Probe 600 BlastSmall HitFlesh Crit
+wait 0.23
+Gloam.Sound.Probe 610 FoeFall HitShell
+wait 1.6
+Gloam.Sound.Peak end
+Gloam.FxStats
+report

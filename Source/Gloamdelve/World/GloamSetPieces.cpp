@@ -23,6 +23,7 @@
 #include "GloamUsable.h"
 #include "GloamWizard.h"
 #include "Foes/GloamBossBody.h"
+#include "Foes/GloamGatekeepers.h"
 #include "Components/BoxComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -226,7 +227,9 @@ const TCHAR* GloamSetPieces::WorkName(EGloamWork Kind)
 bool GloamSetPieces::Claim(FScene& Scene, const FVector& Size, const FVector& At, float Yaw)
 {
 	const FIntPoint Cell = Scene.Facts.WorldToCell(At);
-	if (!Scene.Plan.IsOpen(Cell) || Scene.KeepOpen.Contains(Cell)) { return false; }
+	// The centre of a claimed prop may be a cell its own recipe reserved.
+	// Chests are independent of the recipe and always need their own cell.
+	if (!Scene.Plan.IsOpen(Cell) || Scene.KeepOpen.Contains(Cell) || Scene.Plan.ChestCells.Contains(Cell)) { return false; }
 	// Which cell middles it covers, with room for a body.
 	const FGloamFlowGrid::FMark Before = Scene.Grid.Save();
 	const FRotator Back(0.f, -Yaw, 0.f);
@@ -1230,6 +1233,13 @@ void AGloamSetPieces::ArenaStrike(FWork& One)
 	case EGloamFoeKind::MayorOfTin:     Element = EGloamElement::Volt;  Mote = EGloamMote::Spark; Sound = EGloamCue::CoilHum; break;
 	case EGloamFoeKind::TheDream:       Mote = EGloamMote::Feather; Sound = EGloamCue::OmenToll; break;
 	default:                            Sound = EGloamCue::ChandelierFall; break;
+	}
+	if (const auto* Gate = GloamGatekeepers::Find(Boss))
+	{
+		Element = Gate->Element;
+		Mote = Gate->Mote;
+		if (Element == EGloamElement::Volt) { Sound = EGloamCue::CoilHum; }
+		if (Element == EGloamElement::Brine) { Sound = EGloamCue::IceCrack; }
 	}
 	// The boss knows its own room: only the hero's side is hurt here.
 	Hurt(One.Plan.At, One.Plan.Reach, 1.35f, 0.f, Element, 260.f);

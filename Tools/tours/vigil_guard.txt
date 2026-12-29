@@ -1,0 +1,55 @@
+# Supply -GloamTestPadGuard -GloamAuto=4. Offscreen. Real attachment telemetry and synthetic loss events are separate.
+ready 120
+Gloam.Peace 1
+Gloam.God
+calm
+wait 2
+Gloam.PadGuard.Pretend report
+axis Gamepad_RightX 1
+wait .4
+axis Gamepad_RightX 0
+wait .2
+Gloam.PadGuard.Pretend pad
+wait .65
+Gloam.PadGuard.Pretend report
+report
+shot guard_pad
+tap Gamepad_FaceButton_Right
+wait .2
+Gloam.PadGuard.Pretend report
+report
+wait 2
+Gloam.PadGuard.Pretend report
+report
+axis Gamepad_RightX 1
+wait .4
+axis Gamepad_RightX 0
+wait .2
+Gloam.PadGuard.Pretend window
+wait .65
+Gloam.PadGuard.Pretend report
+report
+shot guard_window
+tap Gamepad_FaceButton_Right
+wait .2
+Gloam.PadGuard.Pretend report
+report
+wait 2
+Gloam.PadGuard.Pretend report
+report
+axis Gamepad_RightX 1
+wait .4
+axis Gamepad_RightX 0
+wait .2
+Gloam.PadGuard.Pretend sleep
+wait .65
+Gloam.PadGuard.Pretend report
+report
+shot guard_sleep
+tap Gamepad_FaceButton_Right
+wait .2
+Gloam.PadGuard.Pretend report
+report
+wait 2
+Gloam.PadGuard.Pretend report
+report

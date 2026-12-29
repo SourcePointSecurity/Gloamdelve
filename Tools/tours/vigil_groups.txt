@@ -1,0 +1,90 @@
+# Disposable progression only. Confirm filters skip empty groups and keep the original page.
+ready 120
+Gloam.God
+Gloam.Peace 1
+DisableAllScreenMessages
+wait .7
+Gloam.KillAll
+wait .65
+Gloam.FieldBook.Fill 0
+Gloam.FieldBook.Fill 1 Foe_BrassUsher
+Gloam.FieldBook.Fill 3 Foe_SunBelow
+Gloam.FieldBook.Fill 1 Region_DrownedHalls
+Gloam.FieldBook.Open Foe_SunBelow
+wait .65
+shot groups_00_full
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_01_found
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_02_bosses
+tap Gamepad_FaceButton_Top
+wait .4
+shot groups_03_sun
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_04_enemies
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_05_united
+tap Gamepad_RightShoulder
+wait .4
+shot groups_06_region
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_07_visited
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_08_seals
+tap Gamepad_LeftShoulder
+wait .4
+shot groups_09_repeat
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_10_again
+tap Gamepad_RightShoulder
+wait .4
+shot groups_11_stored
+tap Gamepad_RightShoulder
+wait .4
+shot groups_12_places
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_13_incomplete
+tap Gamepad_RightShoulder
+wait .4
+shot groups_14_animals
+tap Gamepad_RightShoulder
+wait .4
+shot groups_15_goals
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_16_class
+tap Gamepad_LeftTrigger
+wait .4
+shot groups_17_open
+tap Gamepad_LeftShoulder
+wait .4
+shot groups_18_return
+tap Gamepad_LeftShoulder
+wait .4
+shot groups_19_previous
+tap Gamepad_LeftShoulder
+wait .4
+shot groups_20_compare
+tap G
+wait .4
+shot groups_21_desktop
+tap Gamepad_FaceButton_Right
+wait .5
+Gloam.FieldBook.Fill 0
+Gloam.FieldBook.Open Foe_BrassUsher
+wait .6
+tap Gamepad_LeftTrigger
+wait .38
+shot groups_22_skip
+report
+tap Gamepad_FaceButton_Right
+wait .4
+report

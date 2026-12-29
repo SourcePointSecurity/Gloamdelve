@@ -1,0 +1,24 @@
+# Actual AI selection, warnings, strikes and recovery on a temporary -GloamAuto=4 -GloamSeed=1234 hero.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.KillAll
+wait 0.7
+Gloam.KillAll
+wait 0.45
+Gloam.PackTrace 1
+# BombRunner
+Gloam.Swarm BombRunner 1 180 123 0
+wait 0.35
+Gloam.FoeCheck BombRunner
+wait 0.32
+shot pack_01_BombRunner
+wait 4.65
+Gloam.KillAll
+wait 0.42
+Gloam.KillAll
+wait 0.28
+Gloam.PackTrace 0
+report
+calm

@@ -1,6 +1,7 @@
 // A hundred floors on paper, for every class: what is found, how much of it is worn, and how long the hero and his foes last with it.
 // The heroes wear what they find and nothing else. No raising, no craft, no tides: whoever uses the bench is stronger than these.
 #include "Misc/AutomationTest.h"
+#include "Gloamdelve.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -96,7 +97,7 @@ namespace GloamDescentLocal
 		Hero.SpellRanks.Add(GloamRules::Class(Hero.HeroClass).Spells[0], FMath::Min(20, 1 + Gained / 5));
 	}
 
-	void Go(EGloamHeroClass Class, int32 Seed, FBand (&Out)[Bands])
+	void Go(EGloamHeroClass Class, int32 Seed, FBand (&Out)[Bands], bool bTrace=false)
 	{
 		const FGloamClassInfo& Info = GloamRules::Class(Class);
 		FGloamHeroSave Hero;
@@ -128,22 +129,59 @@ namespace GloamDescentLocal
 			Keeper.Fill(Load, Givers);
 			double Now = Score(Hero);
 			bool bAny = false;
+			FString Choices;
+			const double StartedAt=Now;
+			const bool bReview=bTrace && Without>=3;
 			for (const FGiver& Giver : Givers)
 			{
 				for (const FGloamItem& Item : GloamFinds::Open(Load, Giver, Keeper).Items)
 				{
 					++Row.Finds;
 					++Row.Of[GloamIndex(Item.Rarity)];
+					if (bReview && Giver.Kind==EGiver::Chest)
+					{
+						const auto* Base=GloamRules::FindBase(Item.Base);
+						if (Base)
+						{
+							const FGloamItem* Worn=Hero.Worn.Find(Base->Slot);
+							FGloamHeroSave Try=Hero;
+							Try.Worn.Add(Base->Slot,Item);
+							Choices+=FString::Printf(TEXT("  %s%d%s vs %s%d@%d%s %.4f"),
+								*Item.Base.ToString(),GloamIndex(Item.Rarity),GloamFinds::Tempered(Item)?TEXT("+"):TEXT(""),
+								Worn?*Worn->Base.ToString():TEXT("-"),Worn?GloamIndex(Worn->Rarity):0,Worn?Worn->ItemLevel:0,
+								Worn && GloamFinds::Tempered(*Worn)?TEXT("+"):TEXT(""),Score(Try)-Now);
+						}
+					}
 					Row.Rank += GloamRarityRank(Item.Rarity);
 					if (TryOn(Hero, Item, Now)) { ++Row.Worn; bAny = true; }
 				}
 			}
 			Without = bAny ? 0 : Without + 1;
 			Row.Dry = FMath::Max(Row.Dry, Without);
+			if (bReview)
+			{
+				UE_LOG(LogGloam,Display,TEXT("FIND-DIAG %d floor %d gap %d gain %.3f stale %d slot %d%s"),Seed,Floor,Without,Now-StartedAt,
+					Load.Eyes.bFallenBehind,GloamIndex(Load.Eyes.Protection),*Choices);
+			}
 			// Half of the crowd's budget again comes from elites, events and what the floors' ends give.
 			Grow(Hero, 1.35f * 5.f * GloamRules::FoeBudget(Floor) * GloamRules::FoeXpScale(Floor));
 		}
 	}
+}
+
+// A shorter reproducer for a late-game equipment plateau. This runs the
+// same rolled gear, decisions and pass condition as the full class sweep.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamDryRunTest,"Gloamdelve.Finds.LateGear",GloamDescentLocal::Flags)
+bool FGloamDryRunTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamDescentLocal;
+	FBand Sum[Bands];
+	for (int32 Seed=1;Seed<=Heroes;++Seed) { Go(EGloamHeroClass::Orchidist,7000+Seed*131,Sum,true); }
+	for (int32 I=0;I<Bands;++I)
+	{
+		TestTrue(FString::Printf(TEXT("Useful find within four floors across band %d (worst %d)"),I+1,Sum[I].Dry),Sum[I].Dry<=4);
+	}
+	return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamDescentTest, "Gloamdelve.Finds.HundredFloors", GloamDescentLocal::Flags)

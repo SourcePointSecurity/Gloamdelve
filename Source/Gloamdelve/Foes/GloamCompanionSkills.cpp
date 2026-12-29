@@ -8,6 +8,7 @@
 #include "Foes/GloamFoeHand.h"
 #include "Foes/GloamFoeShot.h"
 #include "Foes/GloamTraits.h"
+#include "Foes/GloamSupportCalls.h"
 #include "GloamBody.h"
 #include "GloamFoe.h"
 #include "GloamFx.h"
@@ -40,12 +41,6 @@ namespace GloamCompanionSkillsLocal
 	constexpr float LampEvery = 1.2f;
 
 	AGloamBrain* BrainOf(const AGloamFoe& Foe) { return ::Cast<AGloamBrain>(Foe.GetController()); }
-
-	bool IsSinger(const AGloamFoe& Foe)
-	{
-		const EGloamFoeKind Kind = Foe.GetKind();
-		return Kind == EGloamFoeKind::WickPriest || Kind == EGloamFoeKind::ChimeTender || Kind == EGloamFoeKind::TideCantor;
-	}
 
 	bool SameBoon(const FGloamAffix& A, const FGloamAffix& B) { return A.Stat == B.Stat && A.Value == B.Value; }
 }
@@ -429,10 +424,9 @@ bool AGloamCompanion::Unlinking(bool bForce)
 	using namespace GloamCompanionSkillsLocal;
 	AGloamFoe* Foe = Nearest(Master()->GetActorLocation(), 1100.f, [this, bForce](const AGloamFoe& Each)
 	{
-		if (!IsSinger(Each) || !Sees(Each.GetActorLocation())) { return false; }
-		if (bForce || Each.KeepsOthers()) { return true; }
-		const AGloamBrain* Brain = BrainOf(Each);
-		return Brain && Brain->GetMind() == EGloamMind::Windup;
+		const AGloamBrain* Mind = BrainOf(Each);
+		return Mind && GloamSupportCalls::CanUnlink(Each.GetKind(), Mind->CurrentMoveId(),
+			Mind->GetMind() == EGloamMind::Windup, bForce, Each.KeepsOthers()) && Sees(Each.GetActorLocation());
 	});
 	AGloamBrain* Brain = Foe ? BrainOf(*Foe) : nullptr;
 	if (!Brain) { return false; }

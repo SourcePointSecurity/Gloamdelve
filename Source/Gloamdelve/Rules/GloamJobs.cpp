@@ -1,6 +1,7 @@
 #include "Rules/GloamJobs.h"
 
 #include "Rules/GloamDice.h"
+#include "Rules/GloamAtlas.h"
 #include "Rules/GloamParts.h"
 #include "Rules/GloamTrust.h"
 #include "Rules/GloamYoung.h"
@@ -19,10 +20,27 @@ namespace GloamJobsLocal
 	const FName More(TEXT("More"));
 	const FName Trouble(TEXT("Trouble"));
 
-	// Regions the hero has been to: five floors each, the parts of the first seven.
-	EGloamPart AnyRegion(FRandomStream& Rng, int32 Level)
+	// Freeze the destination while sending the companion. Their return may be many seals later.
+	// Only the two regional rolls use these streams, so the other rewards keep their old sequence.
+	uint8 Destination(const FGloamHeroSave& Hero, int32 Seed, int32 Lane)
 	{
-		return GloamParts::OfRegion(static_cast<EGloamBiome>(Rng.RandHelper(FMath::Clamp((Level + 4) / 5, 1, 7))));
+		const FGloamBiomeMask Seals = Hero.Below.Seals();
+		const int32 Count = GloamAtlas::ClearedCount(Seals);
+		if (!Count) { return 0; }
+		int32 Which = GloamDice::Stream(Seed, PayDice, Lane).RandHelper(Count);
+		for (int32 I = 0; I < GloamCount<EGloamBiome>(); ++I)
+		{
+			if (GloamAtlas::Cleared(Seals, static_cast<EGloamBiome>(I)) && Which-- == 0) { return static_cast<uint8>(I + 1); }
+		}
+		return 0;
+	}
+
+	EGloamPart AnyRegion(FRandomStream& Rng, int32 Level, uint8 Cargo)
+	{
+		// Consume the original die even with a sealed destination. This keeps Biscuit's foe drop identical.
+		const int32 Old = Rng.RandHelper((FMath::Clamp(Level, 1, 35) + 4) / 5);
+		const int32 Here = Cargo > 0 && Cargo <= GloamCount<EGloamBiome>() ? Cargo - 1 : Old;
+		return GloamParts::OfRegion(static_cast<EGloamBiome>(Here));
 	}
 	EGloamPart AnyFoe(FRandomStream& Rng)
 	{
@@ -195,7 +213,7 @@ TArray<GloamJobs::FWho> GloamJobs::All(const FGloamHeroSave& Hero)
 
 int32 GloamJobs::Suits(const FGloamHeroSave& Hero, const FRow& Row, const FWho& Who)
 {
-	return FMath::Min(static_cast<int32>(FMath::CountBits(static_cast<uint64>(Row.Tags & TagsOf(Hero, Who)))), 2);
+	return FMath::Min(static_cast<int32>(FMath::CountBits64(static_cast<uint64>(Row.Tags & TagsOf(Hero, Who)))), 2);
 }
 
 GloamJobs::FOdds GloamJobs::Odds(int32 Suited)
@@ -250,6 +268,8 @@ bool GloamJobs::Send(FGloamHeroSave& Hero, int32 Offer, const FWho& Who, int32 F
 	Run.Floors = FMath::Clamp(Taken.Floors - FMath::Max(FloorsLess, 0), 1, 5);
 	Run.Seed = Taken.Seed;
 	Run.Level = FMath::Max(Hero.DeepestFloor, 1);
+	if (What->Pays == EPay::RegionPart) { Run.RegionalCargo = GloamJobsLocal::Destination(Hero, Run.Seed, 2); }
+	if (Who.Young <= 0 && Who.Who == EGloamCompanion::Biscuit) { Run.BiscuitCargo = GloamJobsLocal::Destination(Hero, Run.Seed, 3); }
 	const FOdds Fair = Odds(Suits(Hero, *What, Who));
 	const int32 Roll = FRandomStream(static_cast<int32>(GloamDice::Stir(static_cast<uint32>(Taken.Seed)))).RandHelper(100);
 	Run.End = Roll < Fair.Good ? GloamJobsLocal::Good : Roll < Fair.Good + Fair.More ? GloamJobsLocal::More : GloamJobsLocal::Trouble;
@@ -291,7 +311,7 @@ GloamJobs::FPay GloamJobs::PayOf(const FGloamHeroSave& Hero, const FGloamJobRun&
 	switch (What->Pays)
 	{
 	case EPay::Filings:    Out.Filings = Money * 2; break;
-	case EPay::RegionPart: Out.Parts.FindOrAdd(GloamJobsLocal::AnyRegion(Rng, Out.Level)) += Heap * 2; break;
+	case EPay::RegionPart: Out.Parts.FindOrAdd(GloamJobsLocal::AnyRegion(Rng, Out.Level, Run.RegionalCargo)) += Heap * 2; break;
 	case EPay::FoePart:    Out.Parts.FindOrAdd(GloamJobsLocal::AnyFoe(Rng)) += Heap; break;
 	// One thing cannot be halved: with trouble there is money first and the thing when the guards are felled.
 	case EPay::Item:       Out.Filings = Money / 2; Out.bItem = !bHalf; Out.Rarity = bMore && Out.Level >= 15 ? EGloamRarity::Storied : EGloamRarity::Gilded; break;
@@ -305,7 +325,7 @@ GloamJobs::FPay GloamJobs::PayOf(const FGloamHeroSave& Hero, const FGloamJobRun&
 	case EGloamCompanion::Wenna:   Out.Filings += Money / 3; break;                                          // she reads the small print
 	case EGloamCompanion::Isolt:   Out.Parts.FindOrAdd(EGloamPart::EelNerve) += 1; Out.Parts.FindOrAdd(EGloamPart::KelpCord) += 1; break;
 	case EGloamCompanion::Corvin:  Out.Parts.FindOrAdd(EGloamPart::MothWax) += 1; Out.Parts.FindOrAdd(EGloamPart::ArchiveVellum) += 1; break;
-	case EGloamCompanion::Biscuit: Out.Parts.FindOrAdd(GloamJobsLocal::AnyFoe(Rng)) += 1; Out.Parts.FindOrAdd(GloamJobsLocal::AnyRegion(Rng, Out.Level)) += 1; break;
+	case EGloamCompanion::Biscuit: Out.Parts.FindOrAdd(GloamJobsLocal::AnyFoe(Rng)) += 1; Out.Parts.FindOrAdd(GloamJobsLocal::AnyRegion(Rng, Out.Level, Run.BiscuitCargo)) += 1; break;
 	case EGloamCompanion::OldNan:  Out.Parts.FindOrAdd(EGloamPart::ShellPlate) += 2; break;
 	default:
 		if (const FGloamYoungOne* One = GloamYoung::Find(Hero, Run.Young))
@@ -320,13 +340,20 @@ GloamJobs::FPay GloamJobs::PayOf(const FGloamHeroSave& Hero, const FGloamJobRun&
 	return Out;
 }
 
-FText GloamJobs::Promise(const FRow& Row, int32 Level)
+FText GloamJobs::Promise(const FRow& Row, const FGloamHeroSave& Hero, int32 Seed)
 {
+	const int32 Level = FMath::Max(Hero.DeepestFloor, 1);
 	const int32 Money = FMath::RoundToInt32(GloamJobsLocal::FilingsAt(FMath::Max(Level, 1)) * Row.Floors / 3.f);
 	const int32 Heap = FMath::Max(FMath::RoundToInt32((3.f + FMath::Max(Level, 1) * 0.04f) * Row.Floors / 3.f), 1);
 	switch (Row.Pays)
 	{
-	case EPay::RegionPart: return FText::Format(LOCTEXT("PaysRegion", "{0} parts of a region"), Heap * 2);
+	case EPay::RegionPart:
+	{
+		// Only the size of the haul depends on how the job ends. Show the material before choosing a companion.
+		FRandomStream Rng = GloamDice::Stream(Seed, GloamJobsLocal::PayDice, 0);
+		const EGloamPart Part = GloamJobsLocal::AnyRegion(Rng, Level, GloamJobsLocal::Destination(Hero, Seed, 2));
+		return FText::Format(LOCTEXT("CargoFromRegion", "{0} x {1}    ({2} owned)"), Heap * 2, GloamParts::Name(Part), GloamParts::Have(Hero, Part));
+	}
 	case EPay::FoePart:    return FText::Format(LOCTEXT("PaysFoe", "{0} parts of a foe"), Heap);
 	case EPay::Item:       return FText::Format(LOCTEXT("PaysItem", "A piece of gear and {0} filings"), GloamRules::ShortNumber(Money / 2));
 	case EPay::Lens:       return FText::Format(LOCTEXT("PaysLens", "A lens and {0} filings"), GloamRules::ShortNumber(Money / 2));
@@ -383,6 +410,8 @@ void GloamJobs::Repair(FGloamHeroSave& Hero)
 		Each.Floors = FMath::Clamp(Each.Floors, 0, 5);
 		Each.Level = FMath::Clamp(Each.Level, 1, 1000000);
 		Each.Young = FMath::Max(Each.Young, 0);
+		if (Each.RegionalCargo > GloamCount<EGloamBiome>()) { Each.RegionalCargo = 0; }
+		if (Each.BiscuitCargo > GloamCount<EGloamBiome>()) { Each.BiscuitCargo = 0; }
 		if (Each.End.IsNone()) { Each.End = GloamJobsLocal::Good; }
 	}
 	// Nobody is at two places, and never more than two are away: whoever is one too many is home, with the pay.

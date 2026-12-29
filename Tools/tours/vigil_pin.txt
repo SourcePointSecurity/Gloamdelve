@@ -1,0 +1,75 @@
+# Reserve Steam on a Wizard. RB would normally be the highest-priority answer.
+ready 120
+Gloam.God
+Gloam.Mana
+Gloam.Peace 1
+DisableAllScreenMessages
+wait 1
+calm
+Gloam.KillAll
+wait .25
+Gloam.PlayAs Wizard 1
+wait .5
+calm
+Gloam.KillAll
+wait .24
+Gloam.Goto exit
+wait .6
+tap Gamepad_Special_Right
+wait .48
+tap Gamepad_RightShoulder
+wait .48
+tap Gamepad_DPad_Down
+wait .34
+shot pin_01_ready
+tap Gamepad_LeftTrigger
+wait .48
+shot pin_02_steam
+tap Gamepad_FaceButton_Right
+wait .38
+tap Gamepad_FaceButton_Right
+wait .54
+Gloam.Screen LensGrinder
+wait .64
+shot pin_03_wheel
+tap Gamepad_FaceButton_Right
+wait .54
+axis Gamepad_RightY -1
+wait .32
+Gloam.Swarm BrassUsher 1 200 265
+wait .35
+tap Gamepad_RightThumbstick
+wait .33
+tap Gamepad_RightTrigger
+wait .71
+shot pin_04_goal
+tap Gamepad_FaceButton_Top
+wait 1.12
+tap Gamepad_RightTrigger
+wait .72
+shot pin_05_fallback
+calm
+wait .45
+tap Gamepad_Special_Right
+wait .45
+tap Gamepad_RightShoulder
+wait .48
+shot pin_06_return
+tap Gamepad_FaceButton_Bottom
+wait .38
+tap G
+wait .5
+shot pin_07_clear
+tap Gamepad_FaceButton_Right
+wait .44
+tap Gamepad_FaceButton_Right
+wait .5
+calm
+wait 4.5
+axis Gamepad_RightY -1
+wait .35
+tap Gamepad_RightTrigger
+wait .71
+shot pin_08_normal
+calm
+report

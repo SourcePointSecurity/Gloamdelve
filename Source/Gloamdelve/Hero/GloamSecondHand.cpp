@@ -1,4 +1,5 @@
 #include "Hero/GloamSecondHand.h"
+#include "Rules/GloamReach.h"
 
 #include "Gloamdelve.h"
 #include "Hero/GloamHarrierKit.h"
@@ -17,6 +18,7 @@
 #include "Rules/GloamPaths.h"
 #include "GloamAssets.h"
 #include "GloamBody.h"
+#include "Hero/GloamGrip.h"
 #include "GloamFoe.h"
 #include "GloamFx.h"
 #include "GloamGameInstance.h"
@@ -172,6 +174,7 @@ const GloamSecondHandRules::FTool* GloamSecondHandRules::ToolOf(EGloamSpell Spel
 	// Hounds, gulls, mice and snares come from no tool, and a basic attack is never lent.
 	static const FTool Tools[] =
 	{
+#include "Hero/GloamReachTools.inl"
 		{ EGloamSpell::GlassLance,      TEXT("SM_HeldLampstaff"),    true,  FVector(0, 0, 8) },
 		{ EGloamSpell::VoltTether,      TEXT("SM_HeldLampstaff"),    true,  FVector(0, 0, 8) },
 		{ EGloamSpell::Lodestar,        TEXT("SM_HeldLampstaff"),    true,  FVector(0, 0, 8) },
@@ -203,6 +206,41 @@ const GloamSecondHandRules::FTool* GloamSecondHandRules::ToolOf(EGloamSpell Spel
 		{ EGloamSpell::Overwind,        TEXT("SM_HeldWindingKey"),   true,  FVector(0, 0, 14) },
 		{ EGloamSpell::MagnetCrank,     TEXT("SM_HeldWindingKey"),   true,  FVector(0, 0, 14) },
 		{ EGloamSpell::GreatOrrery,     TEXT("SM_HeldWindingKey"),   true,  FVector(0, 0, 14) },
+		{ EGloamSpell::BoreWave,        TEXT("SM_HeldSaltCrook"),      true , FVector(0, 0, 8) },
+		{ EGloamSpell::SoundingBell,    TEXT("SM_HeldSaltCrook"),      true , FVector(0, 0, 8) },
+		{ EGloamSpell::Undertow,        TEXT("SM_HeldSaltCrook"),      true , FVector(0, 0, 8) },
+		{ EGloamSpell::FoamMantle,      TEXT("SM_HeldSaltCrook"),      true , FVector(0, 0, 8) },
+		{ EGloamSpell::RimeLattice,     TEXT("SM_HeldSaltCrook"),      true , FVector(0, 0, 8) },
+		{ EGloamSpell::Moonwell,        TEXT("SM_HeldSaltCrook"),      true , FVector(0, 0, 8) },
+		{ EGloamSpell::DrowningSky,     TEXT("SM_HeldSaltCrook"),      true , FVector(0, 0, 8) },
+		{ EGloamSpell::Crucible,        TEXT("SM_HeldAnvilHammer"),    true , FVector(0, 0, 25) },
+		{ EGloamSpell::CinderFan,       TEXT("SM_HeldAnvilHammer"),    true , FVector(0, 0, 25) },
+		{ EGloamSpell::AnvilDrop,       TEXT("SM_HeldAnvilHammer"),    true , FVector(0, 0, 25) },
+		{ EGloamSpell::IronApron,       TEXT("SM_HeldAnvilHammer"),    true , FVector(0, 0, 25) },
+		{ EGloamSpell::Quench,          TEXT("SM_HeldAnvilHammer"),    true , FVector(0, 0, 25) },
+		{ EGloamSpell::FurnaceMarch,    TEXT("SM_HeldAnvilHammer"),    true , FVector(0, 0, 25) },
+		{ EGloamSpell::WhiteHeat,       TEXT("SM_HeldAnvilHammer"),    true , FVector(0, 0, 25) },
+		{ EGloamSpell::BramblePatch,    TEXT("SM_HeldBriarBow"),       false, FVector(-9, 0, 0) },
+		{ EGloamSpell::SeedBurst,       TEXT("SM_HeldBriarBow"),       false, FVector(-9, 0, 0) },
+		{ EGloamSpell::SporeFlight,     TEXT("SM_HeldBriarBow"),       false, FVector(-9, 0, 0) },
+		{ EGloamSpell::Barkskin,        TEXT("SM_HeldBriarBow"),       false, FVector(-9, 0, 0) },
+		{ EGloamSpell::RootKnot,        TEXT("SM_HeldBriarBow"),       false, FVector(-9, 0, 0) },
+		{ EGloamSpell::WildOrchard,     TEXT("SM_HeldBriarBow"),       false, FVector(-9, 0, 0) },
+		{ EGloamSpell::CanopyFall,      TEXT("SM_HeldBriarBow"),       false, FVector(-9, 0, 0) },
+		{ EGloamSpell::ForkedSky,       TEXT("SM_HeldArcKnives"),      true , FVector(0, 0, 20) },
+		{ EGloamSpell::Cloudburst,      TEXT("SM_HeldArcKnives"),      true , FVector(0, 0, 20) },
+		{ EGloamSpell::FlashLine,       TEXT("SM_HeldArcKnives"),      true , FVector(0, 0, 20) },
+		{ EGloamSpell::StaticVeil,      TEXT("SM_HeldArcKnives"),      true , FVector(0, 0, 20) },
+		{ EGloamSpell::Thunderclap,     TEXT("SM_HeldArcKnives"),      true , FVector(0, 0, 20) },
+		{ EGloamSpell::BallLightning,   TEXT("SM_HeldArcKnives"),      true , FVector(0, 0, 20) },
+		{ EGloamSpell::SkyBreak,        TEXT("SM_HeldArcKnives"),      true , FVector(0, 0, 20) },
+		{ EGloamSpell::WakeFlame,       TEXT("SM_HeldMourningStaff"),  true , FVector(0, 0, 8) },
+		{ EGloamSpell::BoneChime,       TEXT("SM_HeldMourningStaff"),  true , FVector(0, 0, 8) },
+		{ EGloamSpell::PaleRiders,      TEXT("SM_HeldMourningStaff"),  true , FVector(0, 0, 8) },
+		{ EGloamSpell::Shroud,          TEXT("SM_HeldMourningStaff"),  true , FVector(0, 0, 8) },
+		{ EGloamSpell::MourningPool,    TEXT("SM_HeldMourningStaff"),  true , FVector(0, 0, 8) },
+		{ EGloamSpell::LastRites,       TEXT("SM_HeldMourningStaff"),  true , FVector(0, 0, 8) },
+		{ EGloamSpell::FuneralPyre,     TEXT("SM_HeldMourningStaff"),  true , FVector(0, 0, 8) },
 	};
 	for (const FTool& Each : Tools)
 	{
@@ -819,7 +857,7 @@ void UGloamSecondHand::Opens(EGloamSpell Spell)
 void UGloamSecondHand::Closes(EGloamSpell Spell, bool bDone, float Paid)
 {
 	UGloamSpellCaster* Caster = Mine();
-	const AGloamWizard* Who = Me();
+	AGloamWizard* Who = Me();
 	if (!IsReady() || !Caster || !Who)
 	{
 		return;
@@ -855,6 +893,98 @@ void UGloamSecondHand::Closes(EGloamSpell Spell, bool bDone, float Paid)
 	bBack = Game && Game->GetOptions().bHandTurnsBack;
 
 	using EClass = EGloamHeroClass;
+	if (First >= EClass::Tidecaller || Second >= EClass::Tidecaller)
+	{
+		// Borrowed skills pay on return from this call. Owed is handed out after that,
+		// so the user can still recover gauge when casting from full.
+		const FGloamCredit Credit(Caster, EGloamSpell::None);
+		const FVector Here = GloamKitLib::FeetOf(Who);
+		if (First == EClass::Wizard || First == EClass::Wickblade) { Who->Heal(0.02f * Who->GetMaxHealth()); }
+		else { Owed += 4.f; }
+		if (GloamReach::Is(Second))
+		{
+			const int32 District = GloamReach::Index(Second) / 5;
+			FGloamHit Burst;
+			Burst.Origin = Here;
+			Burst.Element = GloamReach::Crew(Second).Primary;
+			Burst.Amount = Caster->PowerDamage(.34f, Burst.Element);
+			Burst.PushSpeed = District == 1 ? 560.f : District == 2 ? -530.f : 0.f;
+			Caster->Blast(Here, 350.f, .29f, Burst);
+			if (District == 0) { Caster->TimedWard(.07f, 3.f); }
+			if (District == 3) { Who->Heal(Who->GetMaxHealth() * .04f); }
+			if (District==5) { Owed+=9.f; }
+			if (District==8)
+			{
+				TWeakObjectPtr<UGloamSpellCaster> ActiveCaster=Caster;
+				Caster->Later(.42f,[ActiveCaster,Here,Burst]()
+				{
+					if (ActiveCaster.IsValid()) { ActiveCaster->Blast(Here,415.f,.25f,Burst); }
+				});
+			}
+			if (District==4 || District==6 || District==7 || District==9)
+			{
+				TArray<AGloamCreature*> Group;
+				Caster->Gather(Here,350.f,Group);
+				for (auto* Foe:Group)
+				{
+					if (!IsValid(Foe) || !Foe->IsUp() || !Caster->CanSee(Here,Foe)) { continue; }
+					if (District==4) { Foe->ChillFor(2.3f); }
+					if (District==6) { Foe->Weaken(.19f,3.f); }
+					if (District==7) { Foe->Root(1.f); }
+					if (District==9) { Foe->ExposeFor(3.f); }
+				}
+			}
+		}
+		if (Second == EClass::Wizard) { Caster->TimedWard(0.06f, 3.f); }
+		if (Second == EClass::Clockwright) { Owed += 6.f; }
+		if (Second == EClass::Thornkeeper) { Who->Heal(0.03f * Who->GetMaxHealth()); }
+		if (Second == EClass::Gravebinder && Who->HealthFraction() < 0.5f) { Who->Heal(0.05f * Who->GetMaxHealth()); }
+		if (Second == EClass::Tidecaller || Second == EClass::Ashsmith)
+		{
+			FGloamHit Burst;
+			Burst.Origin = Here;
+			Burst.Element = Second == EClass::Tidecaller ? EGloamElement::Brine : EGloamElement::Ember;
+			Burst.Amount = Caster->PowerDamage(0.38f, Burst.Element);
+			Caster->Blast(Here, 320.f, 0.3f, Burst);
+		}
+		if (Second == EClass::Bellwarden || Second == EClass::Wickblade)
+		{
+			TArray<AGloamCreature*> Victims;
+			Caster->Gather(Here, 300.f, Victims);
+			for (AGloamCreature* Victim : Victims)
+			{
+				if (!IsValid(Victim) || !Victim->IsUp() || !Caster->CanSee(Here, Victim)) { continue; }
+				if (Second == EClass::Wickblade) { Victim->Weaken(0.15f, 3.f); }
+				else
+				{
+					FGloamHit Push;
+					Push.Origin = Here;
+					Push.PushSpeed = 650.f;
+					Push.bStatus = false;
+					Victim->TakeHit(Push, Who);
+				}
+			}
+		}
+		if (Second == EClass::Harrier || Second == EClass::Stormrunner)
+		{
+			const float Range = Second == EClass::Harrier ? 700.f : 800.f;
+			TArray<AGloamCreature*> Victims;
+			Caster->Gather(Here, Range, Victims);
+			AGloamCreature* Closest = nullptr;
+			double Gap = TNumericLimits<double>::Max();
+			for (AGloamCreature* Victim : Victims)
+			{
+				const double Distance = FVector::DistSquared2D(Victim->GetActorLocation(), Here);
+				if (Distance < Gap && Caster->CanSee(Here, Victim)) { Closest = Victim; Gap = Distance; }
+			}
+			if (Closest)
+			{
+				if (Second == EClass::Harrier) { Closest->Root(1.f); }
+				else { Caster->Jolt(Closest); }
+			}
+		}
+		return;
+	}
 	if (Has(EClass::Wizard, EClass::Wickblade))
 	{
 		QuickLeft = GloamSecondHandRules::QuickFor;
@@ -1432,7 +1562,7 @@ void UGloamSecondHand::ShowTool(EGloamSpell Spell, float Seconds)
 		Tool->RegisterComponent();
 	}
 	ToolJoint->AttachToComponent(Fist, FAttachmentTransformRules::KeepRelativeTransform);
-	ToolJoint->SetRelativeLocation(Row->Shift);
+	ToolJoint->SetRelativeTransform(GloamGrip::OnPalm(MeshName, Row->Shift));
 	ToolJoint->SetRelativeScale3D(FVector(0.05));
 	if (ToolMesh != MeshName)
 	{

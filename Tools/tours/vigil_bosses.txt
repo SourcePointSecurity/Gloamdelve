@@ -1,0 +1,652 @@
+# All 24 bosses. Run on a temporary hero with -GloamAuto=4 -GloamSeed=1234.
+# Allow 900 seconds on slow cards. Expect 96 BOSS CHECK OK lines and zero BOSS CHECK FAIL.
+# Every new signature is forced first for the attack portrait. GATE STRIKE logs include actual mark counts.
+# The final fight also loads all eight new enemy types with a target of 24 live enemies.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.BossMood Lights
+Gloam.Boss OldMeridian
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck OldMeridian enter
+Gloam.BossMove DayLine
+wait 0.8
+shot gk_01_OldMeridian_entrance
+wait 2.55
+shot gk_01_DayLine
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck OldMeridian 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck OldMeridian 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck OldMeridian down
+report
+calm
+Gloam.BossMood Restless
+Gloam.Boss Underbloom
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck Underbloom enter
+Gloam.BossMove Thorns
+wait 0.8
+shot gk_02_Underbloom_entrance
+wait 2.55
+shot gk_02_Thorns
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck Underbloom 1
+Gloam.BossStage 2
+# Its shell closes once for each transition. The next phase waits for the first one to reopen.
+wait 8.2
+Gloam.BossCheck Underbloom 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck Underbloom down
+report
+calm
+Gloam.BossMood Armoured
+Gloam.Boss Lampwright
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck Lampwright enter
+Gloam.BossMove LampSkip
+wait 0.8
+shot gk_03_Lampwright_entrance
+wait 2.55
+shot gk_03_LampSkip
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck Lampwright 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck Lampwright 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck Lampwright down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss MotherNacre
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck MotherNacre enter
+Gloam.BossMove TideBand
+wait 0.8
+shot gk_04_MotherNacre_entrance
+wait 2.55
+shot gk_04_TideBand
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck MotherNacre 1
+Gloam.BossStage 2
+# Its shell closes once for each transition. The next phase waits for the first one to reopen.
+wait 16.2
+Gloam.BossCheck MotherNacre 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck MotherNacre down
+report
+calm
+Gloam.BossMood Restless
+Gloam.Boss ChoirmasterEbb
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck ChoirmasterEbb enter
+Gloam.BossMove Keys
+wait 0.8
+shot gk_05_ChoirmasterEbb_entrance
+wait 2.55
+shot gk_05_Keys
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck ChoirmasterEbb 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck ChoirmasterEbb 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck ChoirmasterEbb down
+report
+calm
+Gloam.BossMood Armoured
+Gloam.Boss OrphanEngine
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck OrphanEngine enter
+Gloam.BossMove Banked
+wait 0.8
+shot gk_06_OrphanEngine_entrance
+wait 2.55
+shot gk_06_Banked
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck OrphanEngine 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck OrphanEngine 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck OrphanEngine down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss MayorOfTin
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck MayorOfTin enter
+Gloam.BossMove ClockHands
+wait 0.8
+shot gk_07_MayorOfTin_entrance
+wait 2.55
+shot gk_07_ClockHands
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck MayorOfTin 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck MayorOfTin 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck MayorOfTin down
+report
+calm
+Gloam.BossMood Restless
+Gloam.Boss TheDream
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck TheDream enter
+Gloam.BossMove OpenDoor
+wait 0.8
+shot gk_08_TheDream_entrance
+wait 2.55
+shot gk_08_OpenDoor
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck TheDream 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck TheDream 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck TheDream down
+report
+calm
+Gloam.BossMood Armoured
+Gloam.Boss KilnCaptain
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck KilnCaptain enter
+Gloam.BossMove AnchorFall
+wait 0.8
+shot gk_09_KilnCaptain_entrance
+wait 2.55
+shot gk_09_AnchorFall
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck KilnCaptain 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck KilnCaptain 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck KilnCaptain down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss OrchardWidow
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck OrchardWidow enter
+Gloam.BossMove SilkCradle
+wait 0.8
+shot gk_10_OrchardWidow_entrance
+wait 2.55
+shot gk_10_SilkCradle
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck OrchardWidow 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck OrchardWidow 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck OrchardWidow down
+report
+calm
+Gloam.BossMood Restless
+Gloam.Boss FerrymanOfRime
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck FerrymanOfRime enter
+Gloam.BossMove FerryWake
+wait 0.8
+shot gk_11_FerrymanOfRime_entrance
+wait 2.55
+shot gk_11_FerryWake
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck FerrymanOfRime 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck FerrymanOfRime 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck FerrymanOfRime down
+report
+calm
+Gloam.BossMood Armoured
+Gloam.Boss MoonBroker
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck MoonBroker enter
+Gloam.BossMove Counterweight
+wait 0.8
+shot gk_12_MoonBroker_entrance
+wait 2.55
+shot gk_12_Counterweight
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck MoonBroker 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck MoonBroker 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck MoonBroker down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss OssuarySaint
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck OssuarySaint enter
+Gloam.BossMove BoneChoir
+wait 0.8
+shot gk_13_OssuarySaint_entrance
+wait 2.55
+shot gk_13_BoneChoir
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck OssuarySaint 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck OssuarySaint 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck OssuarySaint down
+report
+calm
+Gloam.BossMood Restless
+Gloam.Boss WireMother
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck WireMother enter
+Gloam.BossMove Shuttle
+wait 0.8
+shot gk_14_WireMother_entrance
+wait 2.55
+shot gk_14_Shuttle
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck WireMother 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck WireMother 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck WireMother down
+report
+calm
+Gloam.BossMood Armoured
+Gloam.Boss PageTurner
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck PageTurner enter
+Gloam.BossMove Blotter
+wait 0.8
+shot gk_15_PageTurner_entrance
+wait 2.55
+shot gk_15_Blotter
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck PageTurner 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck PageTurner 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck PageTurner down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss CombRegent
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck CombRegent enter
+Gloam.BossMove BroodCells
+wait 0.8
+shot gk_16_CombRegent_entrance
+wait 2.55
+shot gk_16_BroodCells
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck CombRegent 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck CombRegent 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck CombRegent down
+report
+calm
+Gloam.BossMood Restless
+Gloam.Boss ChainStar
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck ChainStar enter
+Gloam.BossMove LockChain
+wait 0.8
+shot gk_17_ChainStar_entrance
+wait 2.55
+shot gk_17_LockChain
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck ChainStar 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck ChainStar 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck ChainStar down
+report
+calm
+Gloam.BossMood Armoured
+Gloam.Boss MireBeacon
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck MireBeacon enter
+Gloam.BossMove FenLures
+wait 0.8
+shot gk_18_MireBeacon_entrance
+wait 2.55
+shot gk_18_FenLures
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck MireBeacon 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck MireBeacon 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck MireBeacon down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss RibKing
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck RibKing enter
+Gloam.BossMove Stampede
+wait 0.8
+shot gk_19_RibKing_entrance
+wait 2.55
+shot gk_19_Stampede
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck RibKing 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck RibKing 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck RibKing down
+report
+calm
+Gloam.BossMood Restless
+Gloam.Boss WellSinger
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck WellSinger enter
+Gloam.BossMove Undertone
+wait 0.8
+shot gk_20_WellSinger_entrance
+wait 2.55
+shot gk_20_Undertone
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck WellSinger 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck WellSinger 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck WellSinger down
+report
+calm
+Gloam.BossMood Armoured
+Gloam.Boss ShardHeron
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck ShardHeron enter
+Gloam.BossMove SpearDive
+wait 0.8
+shot gk_21_ShardHeron_entrance
+wait 2.55
+shot gk_21_SpearDive
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck ShardHeron 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck ShardHeron 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck ShardHeron down
+report
+calm
+Gloam.BossMood Lights
+Gloam.Boss TarAdmiral
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck TarAdmiral enter
+Gloam.BossMove BlackFleet
+wait 0.8
+shot gk_22_TarAdmiral_entrance
+wait 2.55
+shot gk_22_BlackFleet
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck TarAdmiral 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck TarAdmiral 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck TarAdmiral down
+report
+calm
+Gloam.BossMood Restless
+Gloam.Boss EclipseTwin
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck EclipseTwin enter
+Gloam.BossMove BlackNoon
+wait 0.8
+shot gk_23_EclipseTwin_entrance
+wait 2.55
+shot gk_23_BlackNoon
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck EclipseTwin 1
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck EclipseTwin 2
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck EclipseTwin down
+report
+calm
+Gloam.BossMood Armoured
+Gloam.Boss LastAurora
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck LastAurora enter
+Gloam.BossMove ColourTide
+wait 0.8
+shot gk_24_LastAurora_entrance
+wait 2.55
+shot gk_24_ColourTide
+wait 0.85
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck LastAurora 1
+Gloam.Swarm AshGunner 3 42
+Gloam.Swarm ThornDrone 3 42
+Gloam.Swarm RimeOarsman 3 42
+Gloam.Swarm GiltDecoy 3 42
+Gloam.Swarm WireMite 3 42
+Gloam.Swarm PaperKite 3 42
+Gloam.Swarm BoneLancer 3 42
+Gloam.Swarm TarLeech 3 42
+wait 0.6
+Gloam.Awake
+shot gk_25_outer_pack
+report
+Gloam.BossStage 2
+wait 0.8
+Gloam.BossCheck LastAurora 2
+hunt 4
+shot gk_26_mixed_fight
+report
+calm
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck LastAurora down
+report
+calm
+Gloam.BossMood None
+Gloam.Boss

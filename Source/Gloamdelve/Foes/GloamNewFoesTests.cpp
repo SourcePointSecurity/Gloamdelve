@@ -10,6 +10,7 @@
 #include "Foes/GloamTownFolk.h"
 #include "Foes/GloamTraits4.h"
 #include "GloamRules.h"
+#include "Rules/GloamAtlas.h"
 
 namespace GloamNewFoesTests
 {
@@ -71,7 +72,7 @@ bool FGloamNewFoesRowsTest::RunTest(const FString& Parameters)
 		const FGloamFoeInfo& Row = GloamRules::Foe(GloamNewFoesTests::Six[i]);
 		const FString Name = Row.Name.ToString();
 		TestTrue(Name + TEXT(" has a name"), !Name.IsEmpty());
-		TestEqual(Name + TEXT(" lives where it belongs"), static_cast<int64>(Row.BiomeMask), static_cast<int64>(i < 3 ? Town : Maw));
+		TestTrue(Name + TEXT(" lives where it belongs"), Row.BiomeMask == GloamAtlas::Extend(i < 3 ? Town : Maw));
 		TestTrue(Name + TEXT(" waits in the deep"), Row.MinFloor >= (i < 3 ? 36 : 41) && Row.MinFloor < (i < 3 ? 41 : 46));
 		TestTrue(Name + TEXT(" is no boss and costs something"), !Row.bBoss && Row.PackCost > 0.f && Row.SpawnWeight > 0.f);
 	}
@@ -232,7 +233,7 @@ bool FGloamNewFoesWhereTest::RunTest(const FString& Parameters)
 			const EGloamGroup Which = Pick(Floor, static_cast<EGloamBiome>(Biome), 0u, Rng);
 			if (Which == EGloamGroup::Count) { TestTrue(TEXT("from floor 5 on somebody lives everywhere"), Floor < FromFloor); continue; }
 			const FGloamGroupRow& Of = Row(Which);
-			const bool bHome = (Of.Homes & (1u << Biome)) != 0;
+			const bool bHome = (Of.Homes & GloamAtlas::Mask(static_cast<EGloamBiome>(Biome))) != 0;
 			TestTrue(TEXT("not too early"), Floor >= Of.FromFloor);
 			TestTrue(TEXT("at home, or deep enough to be a guest"), bHome || (Floor >= EveryoneFrom && !Of.bOnlyHome));
 		}

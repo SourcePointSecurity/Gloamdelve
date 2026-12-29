@@ -1,0 +1,54 @@
+# A controlled duel at the exit. Only normal controls prime and consume windows.
+ready 120
+Gloam.God
+Gloam.Mana
+Gloam.Peace 1
+DisableAllScreenMessages
+wait 1
+calm
+Gloam.KillAll
+wait .25
+Gloam.PlayAs Wizard 1
+wait .5
+calm
+Gloam.KillAll
+wait .24
+Gloam.Goto exit
+wait .26
+axis Gamepad_RightY -1
+wait .32
+Gloam.Swarm BrassUsher 1 200 330
+wait .34
+tap Gamepad_RightThumbstick
+wait .27
+shot follow_01_clear
+tap Gamepad_RightTrigger
+wait .75
+shot follow_02_ember
+wait .42
+shot follow_03_shorter
+tap Gamepad_RightShoulder
+wait .4
+shot follow_04_reaction
+wait .58
+tap Gamepad_RightTrigger
+wait .64
+shot follow_05_again
+tap Gamepad_FaceButton_Left
+wait .53
+shot follow_06_force
+wait 1.29
+tap Gamepad_RightTrigger
+wait .75
+shot follow_07_prime
+wait 3.80
+shot follow_08_timeout
+calm
+wait .65
+tap LeftMouseButton
+wait .69
+shot follow_09_keyboard
+tap T
+wait .4
+shot follow_10_unlock
+report

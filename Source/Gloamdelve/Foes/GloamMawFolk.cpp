@@ -2,6 +2,7 @@
 
 #include "GloamAssets.h"
 #include "GloamBrain.h"
+#include "GloamPackTrial.h"
 #include "GloamFoeTools.h"
 #include "GloamFx.h"
 #include "GloamGameMode.h"
@@ -362,7 +363,7 @@ void AGloamClingLamprey::LieOnBack(float Seconds)
 
 void AGloamClingLamprey::AwakeTick(float DeltaTime)
 {
-	Mark.Step(DeltaTime);
+	Mark.Step(DeltaTime, this);
 	if (BackLeft > 0.f)
 	{
 		BackLeft -= DeltaTime;
@@ -640,7 +641,8 @@ void AGloamPearlDigger::StrikeTick(const FGloamFoeMove& Move, float Elapsed, flo
 	if (Hump) { Hump->SetWorldLocationAndRotation(Here, FRotator(0.f, static_cast<float>(GetActorRotation().Yaw), 3.f * FMath::Sin(Elapsed * 26.f))); }
 	if (RiseMark.IsOn())
 	{
-		if (!RiseMark.Step(DeltaTime)) { return; }
+		if (!RiseMark.Step(DeltaTime, this)) { return; }
+		GloamPackTrial::Report(*this, Move, TEXT("emerge"), 1);
 		const FVector At = RiseMark.At;
 		ComeUp();
 		if (Fx)
@@ -665,6 +667,7 @@ void AGloamPearlDigger::StrikeTick(const FGloamFoeMove& Move, float Elapsed, flo
 	}
 	if (Follow < 0.35f) { return; }                     // even right beside him it takes a breath first
 	RiseMark.Circle(*this, Feet(), RiseRadius, RiseWarning);
+	GloamPackTrial::Report(*this, Move, TEXT("rise"), 1);
 	if (Fx) { Fx->Cue(EGloamCue::HazardWarn, Here, 1.1f); }
 }
 
@@ -691,7 +694,7 @@ void AGloamPearlDigger::AwakeTick(float DeltaTime)
 	DiveRest = FMath::Max(DiveRest - DeltaTime, 0.f);
 	NacreRest = FMath::Max(NacreRest - DeltaTime, 0.f);
 	if (!LobMark.IsOn()) { return; }
-	const bool bDown = LobMark.Step(DeltaTime);
+	const bool bDown = LobMark.Step(DeltaTime, this);
 	if (!bStoneFlies) { return; }
 	if (!bDown)
 	{
@@ -951,7 +954,7 @@ float AGloamDreamcalf::FilterHit(FGloamHit& Hit, AActor* Causer)
 	// The blow that wakes it never fells it: that would skip the whole creature.
 	bWantsUp = true;
 	Hit.PushSpeed = 0.f;
-	return FMath::Min(Amount, FMath::Max(Health - 1.f, 0.f));
+	return LeaveOneHealth(Amount);
 }
 
 void AGloamDreamcalf::Startle()

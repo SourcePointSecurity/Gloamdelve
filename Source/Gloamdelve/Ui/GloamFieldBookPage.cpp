@@ -3,6 +3,11 @@
 #include "Gloamdelve.h"
 #include "GloamGameInstance.h"
 #include "GloamGameMode.h"
+#include "GloamFoe.h"
+#include "GloamWizard.h"
+#include "Rules/GloamParts.h"
+#include "Rules/GloamAtlas.h"
+#include "Rules/GloamWeaponMatch.h"
 #include "GloamHero.h"
 #include "GloamRules.h"
 #include "GloamUi.h"
@@ -19,7 +24,7 @@ namespace GloamFieldBookPageLocal
 	constexpr int32 Across = 6;
 	constexpr float CellSide = 126.f;
 	constexpr float CellStep = 138.f;
-	constexpr float RowStep = 160.f;                    // the name stands below the picture
+	constexpr float RowStep = 176.f;                    // the name stands below the picture
 	constexpr float GridTop = 176.f;
 	constexpr float GridHigh = 800.f;
 
@@ -28,6 +33,7 @@ namespace GloamFieldBookPageLocal
 	// Where the book lay open last. Kept over the whole session, as everybody does with a book.
 	int32 LastLeaf = 0;
 	int32 LastShown[5] = {};
+	bool OpenNotes = false;
 }
 
 // ---------------------------------------------------------------- Drawings
@@ -95,6 +101,24 @@ void GloamBookArt::NameFrame(FGloamGui& G, const FSlateRect& R, int32 Which, flo
 			G.Line(At(-10.f, -H), At(16.f, H), Colour, 2.f);
 			G.Line(At(-10.f, H), At(16.f, -H), Colour, 2.f);
 			break;
+		case 10:        // waves
+			for (int32 i = 0; i < 2; ++i) { G.Arc(At(-1.f, (i - 0.5f) * H), H * 0.56f, -80.f, 160.f, Colour, 2.f); }
+			break;
+		case 11:        // forge rivets
+			G.Line(At(1.f, -H), At(1.f, H), Dim, 2.f);
+			for (int32 i = -1; i <= 1; ++i) { G.Disc(At(1.f, H * 0.72f * i), 3.f, Colour); }
+			break;
+		case 12:        // a thorn branch
+			G.Line(At(-10.f, H), At(10.f, -H), Colour, 2.f);
+			G.Path({ At(-9.f, -H * 0.5f), At(1.f, -H * 0.1f), At(11.f, H * 0.2f) }, Colour, 2.f);
+			break;
+		case 13:        // forked lightning
+			G.Path({ At(7.f, -H), At(-6.f, 2.f), At(6.f, -2.f), At(-7.f, H) }, Colour, 2.5f);
+			break;
+		case 14:        // spirits
+			G.Arc(At(2.f, 0.f), H * 0.58f, 0.f, 360.f, Colour, 1.7f);
+			G.Disc(At(2.f, 0.f), 3.f, Colour);
+			break;
 		default:        // a cog
 			G.Arc(At(4.f, 0.f), H * 0.55f, 0.f, 360.f, Colour, 2.f);
 			for (int32 Tooth = 0; Tooth < 8; ++Tooth) { G.Line(Around(At(4.f, 0.f), H * 0.55f, 45.f * Tooth), Around(At(4.f, 0.f), H * 0.85f, 45.f * Tooth), Colour, 3.f); }
@@ -110,10 +134,144 @@ void GloamBookArt::NameFrameOf(FGloamGui& G, const FSlateRect& R, const UGloamHe
 
 // ---------------------------------------------------------------- What it shows
 
-void UGloamFieldBookPage::TurnTo(int32 InLeaf, FName Entry)
+// The pause shortcut only refers to a page already opened by normal exploration.
+// Keep the ID, never a reference to a particular creature across a change of screen.
+FName UGloamFieldBookPage::Nearby(const UObject* Context, const AGloamGameMode* Mode, const AGloamWizard* Body)
+{
+	if (!Context || !Mode || Mode->IsAtMooring() || !Body || Mode->GetFloorInfo().Floor < 1) { return NAME_None; }
+	GloamBook::Flush(Context);
+	const UGloamHarbour* Port = UGloamHarbour::Get(Context);
+	if (!Port) { return NAME_None; }
+	const auto Known = [Port](const FName Id) { return !Id.IsNone() && GloamFieldBook::StepOf(Port->Data(), Id) > 0; };
+	const auto* Locked = ::Cast<AGloamFoe>(Body->GetLocked());
+	const FVector At = Body->GetActorLocation();
+	double Best = FMath::Square(1300.0);
+	FName Which;
+	for (const TWeakObjectPtr<AGloamFoe>& Reference : Mode->GetFoes())
+	{
+		const AGloamFoe* Foe = Reference.Get();
+		if (!Foe || !Foe->IsUp() || Foe->IsBuried() || !Foe->IsAwake() || Foe->IsUnaware()) { continue; }
+		const double D = FVector::DistSquared2D(Foe->GetActorLocation(), At);
+		if (Foe != Locked && D >= Best) { continue; }
+		const FName Id = GloamFieldBook::IdOf(Foe->GetKind());
+		if (!Known(Id)) { continue; }
+		if (Foe == Locked) { return Id; }
+		Which = Id;
+		Best = D;
+	}
+	if (!Which.IsNone()) { return Which; }
+	const FName Land = GloamFieldBook::IdOf(Mode->GetFloorInfo().Biome);
+	return Known(Land) ? Land : NAME_None;
+}
+
+bool UGloamFieldBookPage::HasNotes() const
+{
+	if (Leaf > 1 || !Cells.IsValidIndex(Shown) || !Hero()) { return false; }
+	const UGloamHarbour* Port = UGloamHarbour::Get(Host);
+	return Port && GloamFieldBook::StepOf(Port->Data(), Cells[Shown].Id) > 0;
+}
+
+namespace GloamFieldBookPageLocal
+{
+	// One example per style. This compares the hide adjustment only. The player
+	// still compares all other stats in the satchel and nothing is auto-equipped.
+	const FGloamItem* Example(const UGloamHero& Who, EGloamHurt Style)
+	{
+		const FGloamItem* Found = nullptr;
+		for (const FGloamItem& Item : Who.Data().Pack)
+		{
+			if (!Item.IsValid() || (Found && Found->ItemLevel >= Item.ItemLevel)) { continue; }
+			if (GloamWeaponMatch::Profile(Item.Base) == Style && Who.CanWear(Item)) { Found = &Item; }
+		}
+		return Found;
+	}
+
+	void WeaponRows(FGloamGui& G, const UGloamHero& Who, const GloamFieldBook::FEntry& Entry, float X, float Y, float Width)
+	{
+		using namespace GloamStyle;
+		const EGloamHide Hide = GloamArmoury::HideOf(Entry.Foe);
+		const FGloamItem& Worn = Who.Worn(EGloamSlot::Weapon);
+		const EGloamHurt Equipped = GloamWeaponMatch::Profile(Worn.Base);
+		const FString Armour = Hide == EGloamHide::None ? FString(TEXT("No armor adjustment")) : FString::Printf(TEXT("%s armor"), GloamWeaponMatch::Name(Hide));
+		G.Fit(Box(X, Y, Width, 36.f), Armour + TEXT("     /     Basic attack damage"), 25.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+		Y += 52.f;
+		for (const EGloamHurt Style : { EGloamHurt::Edge, EGloamHurt::Weight, EGloamHurt::Point })
+		{
+			const bool bWorn = Style == Equipped;
+			const FGloamItem* Item = bWorn ? &Worn : Example(Who, Style);
+			const int32 Bonus = FMath::RoundToInt(100.f * (GloamArmoury::HurtFactor(Style, Hide) - 1.f));
+			const FLinearColor Tone = Bonus > 0 ? Teal : Bonus < 0 ? Coral : InkDim;
+			const FString Effect = Bonus == 0 ? FString(TEXT("Neutral")) : FString::Printf(TEXT("%+d%%"), Bonus);
+			G.Plate(Box(X, Y, Width, 76.f), bWorn ? Lit : Night, bWorn ? Brass : BrassDim, 10.f, CutTL | CutBR);
+			G.Fit(Box(X + 20.f, Y + 10.f, 118.f, 56.f), GloamWeaponMatch::Name(Style), 23.f, bWorn ? Amber : Ink, EGloamAlign::Left, EGloamFace::Bold);
+			G.Fit(Box(X + 140.f, Y + 10.f, 110.f, 56.f), Effect, 23.f, Tone, EGloamAlign::Centre, EGloamFace::Bold);
+			if (Item)
+			{
+				const FString Where = FString::Printf(TEXT("%s     /     Level %d"), bWorn ? TEXT("Equipped") : TEXT("In your satchel"), Item->ItemLevel);
+				G.Fit(Box(X + 286.f, Y + 7.f, Width - 306.f, 25.f), Where, 16.f, bWorn ? Amber : InkDim);
+				G.Fit(Box(X + 286.f, Y + 31.f, Width - 306.f, 35.f), GloamHeroParts::NameOf(*Item), 21.f, Ink);
+			}
+			else { G.Fit(Box(X + 286.f, Y + 10.f, Width - 306.f, 56.f), TEXT("No wearable match in your satchel"), 18.f, InkDim); }
+			Y += 88.f;
+		}
+		G.ParaIn(Box(X, Y + 3.f, Width, 68.f), TEXT("Only basic weapon hits get this adjustment. Each other row shows the highest-level example you can equip. Check its full stats before swapping."), 18.f, InkDim);
+	}
+
+	void RegionRows(FGloamGui& G, const UGloamHero& Who, const GloamFieldBook::FEntry& Entry, const FGloamFieldPage& Page, float X, float Y, float Width)
+	{
+		using namespace GloamStyle;
+		const auto Seals = Who.Data().Below.Seals();
+		const bool bCleared = GloamAtlas::Cleared(Seals, Entry.Region);
+		const int32 Total = GloamCount<EGloamBiome>();
+		const int32 Have = GloamAtlas::ClearedCount(Seals);
+		const int32 Step = GloamAtlas::SealsPerChest;
+		G.Fit(Box(X, Y, Width, 36.f), TEXT("Atlas progress"), 25.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+		G.Fit(Box(X, Y + 46.f, Width, 34.f), FString::Printf(TEXT("Floors cleared    %d          Secrets found    %d"), Page.Count, Page.Second), 21.f, Ink);
+		G.Plate(Box(X, Y + 106.f, Width, 226.f), Night, bCleared ? Teal : BrassDim, 14.f, CutTL | CutBR);
+		G.Fit(Box(X + 24.f, Y + 120.f, Width - 48.f, 44.f), bCleared ? TEXT("You hold this region's seal") : TEXT("Defeat a boss here on your chart to earn its seal"), 23.f, bCleared ? Teal : Amber, EGloamAlign::Left, EGloamFace::Bold);
+		G.Fit(Box(X + 24.f, Y + 170.f, Width - 48.f, 30.f), FString::Printf(TEXT("%d of %d regional seals"), Have, Total), 19.f, Ink);
+		const float Gap = (Width - 48.f) / static_cast<float>(Total + Total / Step - 1);
+		for (int32 i = 0; i < Total; ++i)
+		{
+			G.Rect(Box(X + 24.f + (i + i / Step) * Gap, Y + 218.f, Gap - 2.f, 32.f), i < Have ? Teal : BrassDim);
+		}
+		const FString Next = Have == Total ? FString(TEXT("All regional seals collected")) :
+			FString::Printf(TEXT("Next supply reward at %d seals     /     %d to go"), (Have / Step + 1) * Step, Step - Have % Step);
+		G.Fit(Box(X + 24.f, Y + 268.f, Width - 48.f, 40.f), Next, 21.f, Amber);
+	}
+}
+
+void UGloamFieldBookPage::DrawNotes(FGloamGui& G, const FSlateRect& R, const GloamFieldBook::FEntry& Entry, const FGloamFieldPage& Page, float X, float Width)
+{
+	using namespace GloamStyle;
+	const UGloamHero* Who = Hero();
+	if (!Who) { return; }
+	const bool bFoe = Entry.Kind == GloamFieldBook::EPage::Foe;
+	const EGloamPart Part = bFoe ? (Entry.bBoss ? GloamParts::OfBoss(Entry.Foe) : GloamParts::OfFoe(Entry.Foe)) : GloamParts::OfRegion(Entry.Region);
+	const float Y = R.Top + 316.f;
+	if (bFoe) { GloamFieldBookPageLocal::WeaponRows(G, *Who, Entry, X, Y, Width); }
+	else { GloamFieldBookPageLocal::RegionRows(G, *Who, Entry, Page, X, Y, Width); }
+	const float Foot = R.Bottom - 160.f;
+	G.Plate(Box(X, Foot, Width, 132.f), Night, BrassDim, 16.f, CutTL | CutBR);
+	if (Part == EGloamPart::None)
+	{
+		G.Fit(Box(X + 24.f, Foot + 20.f, Width - 48.f, 92.f), TEXT("No crafting material recorded"), 20.f, InkDim);
+		return;
+	}
+	G.Picture(GloamParts::Icon(Part), GloamParts::Name(Part).ToString(), Box(X + 20.f, Foot + 14.f, 104.f, 104.f), FLinearColor::White);
+	const FString Label = FString::Printf(TEXT("%s    /    %d held"), *GloamParts::Name(Part).ToString(), GloamParts::Have(Who->Data(), Part));
+	G.Fit(Box(X + 146.f, Foot + 16.f, Width - 170.f, 42.f), Label, 23.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+	const FString Note = !bFoe ? FString(TEXT("Look in chests, secrets and breakable objects here.")) :
+		Entry.bBoss ? FString(TEXT("A reward for defeating this boss.")) :
+		FString(TEXT("A possible drop. Elite foes are more likely to leave it. Summoned helpers give no materials."));
+	G.ParaIn(Box(X + 146.f, Foot + 59.f, Width - 170.f, 66.f), Note, 18.f, InkDim);
+}
+
+void UGloamFieldBookPage::TurnTo(int32 InLeaf, FName Entry, bool bDetails)
 {
 	using namespace GloamFieldBookPageLocal;
 	LastLeaf = FMath::Clamp(InLeaf, 0, LeafCount - 1);
+	OpenNotes = bDetails;
 	LastShown[LastLeaf] = 0;
 	if (Entry.IsNone()) { return; }
 	if (LastLeaf == GoalLeaf) { LastShown[LastLeaf] = FMath::Max(0, GloamFieldBook::Goals().IndexOfByPredicate([Entry](const GloamFieldBook::FGoal& One) { return One.Id == Entry; })); return; }
@@ -126,22 +284,91 @@ void UGloamFieldBookPage::Opened()
 	// What was seen a moment ago is in the book already when it opens.
 	if (Host) { GloamBook::Flush(Host); }
 	Leaf = FMath::Clamp(GloamFieldBookPageLocal::LastLeaf, 0, LeafCount - 1);
+	bNotes = GloamFieldBookPageLocal::OpenNotes;
+	GloamFieldBookPageLocal::OpenNotes = false;
+	for (int32& Group : Filters) { Group = 0; }
 	Fill();
+}
+
+int32 UGloamFieldBookPage::FilterCount() const
+{
+	return Leaf == 0 || Leaf == GoalLeaf ? 4 : 3;
+}
+
+const TCHAR* UGloamFieldBookPage::FilterLabel() const
+{
+	static const TCHAR* const FilterWords[LeafCount][4] = {
+		{ TEXT("All foes"), TEXT("Encountered"), TEXT("Bosses"), TEXT("Other enemies") },
+		{ TEXT("All regions"), TEXT("Visited"), TEXT("Missing a seal"), nullptr },
+		{ TEXT("All places"), TEXT("Discovered"), TEXT("Unfinished"), nullptr },
+		{ TEXT("All animals"), TEXT("Met"), TEXT("Unfinished"), nullptr },
+		{ TEXT("All goals"), TEXT("For your class"), TEXT("Unfinished"), TEXT("Earned") }
+	};
+	return FilterWords[Leaf][Filters[Leaf]];
+}
+
+void UGloamFieldBookPage::CycleFilter()
+{
+	const int32 Before = Filters[Leaf];
+	// Empty filters would leave the controller without a focus target. Skip
+	// those groups, including Earned for a new hero and Missing after seal 72.
+	for (int32 Attempt = 0; Attempt < FilterCount(); ++Attempt)
+	{
+		Filters[Leaf] = (Filters[Leaf] + 1) % FilterCount();
+		Fill();
+		if (!Cells.IsEmpty()) { break; }
+	}
+	if (Before == Filters[Leaf]) { Deny(TEXT("No other group has entries yet.")); return; }
+	if (Cells.IsValidIndex(Shown)) { GloamFieldBookPageLocal::LastShown[Leaf] = Cells[Shown].Original; }
+	Cue(EGloamCue::PageRustle);
+	if (Host) { Host->Turned(CellBase + Shown); }
+#if !UE_BUILD_SHIPPING
+	UE_LOG(LogGloam, Display, TEXT("BOOK filter %d %d size %d focus %s"), Leaf, Filters[Leaf], Cells.Num(),
+		Cells.IsValidIndex(Shown) ? *Cells[Shown].Id.ToString() : TEXT("none"));
+#endif
 }
 
 void UGloamFieldBookPage::Fill()
 {
 	Cells.Reset();
+	const int32 Group = Filters[Leaf];
+	const UGloamHarbour* Port = UGloamHarbour::Get(Host);
+	const UGloamHero* Who = Hero();
+	int32 Original = 0;
 	if (Leaf == GoalLeaf)
 	{
-		for (const GloamFieldBook::FGoal& One : GloamFieldBook::Goals()) { Cells.Add({ One.Id, {} }); }
+		for (const GloamFieldBook::FGoal& One : GloamFieldBook::Goals())
+		{
+			const bool bMine = Who && GloamFieldBook::IsFor(One, Who->Data().HeroClass);
+			const bool bDone = bMine && GloamFieldBook::IsDone(Who->Data(), One.Id);
+			if (Group == 0 || (bMine && (Group == 1 || (Group == 2 && !bDone) || (Group == 3 && bDone))))
+			{
+				Cells.Add({ One.Id, {}, Original });
+			}
+			++Original;
+		}
 	}
 	else
 	{
-		for (const GloamFieldBook::FEntry* One : GloamFieldBook::Of(static_cast<GloamFieldBook::EPage>(Leaf))) { Cells.Add({ One->Id, GloamFieldBook::ReadSign(One->Sign) }); }
+		for (const GloamFieldBook::FEntry* One : GloamFieldBook::Of(static_cast<GloamFieldBook::EPage>(Leaf)))
+		{
+			bool bKeep = Group == 0;
+			if (Group == 1) { bKeep = Port && GloamFieldBook::StepOf(Port->Data(), One->Id) > 0; }
+			else if (Group >= 2 && Leaf == 0) { bKeep = One->bBoss == (Group == 2); }
+			else if (Group == 2 && Leaf == 1) { bKeep = Who && !GloamAtlas::Cleared(Who->Data().Below.Seals(), One->Region); }
+			else if (Group == 2) { bKeep = Port && !GloamFieldBook::IsFull(Port->Data(), One->Id); }
+			if (bKeep) { Cells.Add({ One->Id, GloamFieldBook::ReadSign(One->Sign), Original }); }
+			++Original;
+		}
 	}
 	List = FGloamScroll();
-	Shown = Cells.Num() > 0 ? FMath::Clamp(GloamFieldBookPageLocal::LastShown[Leaf], 0, Cells.Num() - 1) : 0;
+	const int32 Remember = GloamFieldBookPageLocal::LastShown[Leaf];
+	Shown = FMath::Max(0, Cells.IndexOfByPredicate([Remember](const FCell& Cell) { return Cell.Original == Remember; }));
+	const float Top = (Shown / GloamFieldBookPageLocal::Across) * GloamFieldBookPageLocal::RowStep;
+	List.Show(Top, Top + GloamFieldBookPageLocal::RowStep, GloamFieldBookPageLocal::GridHigh);
+#if !UE_BUILD_SHIPPING
+	if (Cells.IsValidIndex(Shown)) { UE_LOG(LogGloam, Display, TEXT("BOOK leaf %d id %s index %d notes %d known %d"), Leaf, *Cells[Shown].Id.ToString(), Shown, bNotes ? 1 : 0, HasNotes() ? 1 : 0); }
+#endif
 }
 
 int32 UGloamFieldBookPage::FirstFocus() const { return CellBase + Shown; }
@@ -152,7 +379,7 @@ void UGloamFieldBookPage::Focused(int32 Id, bool bByPad)
 	if (!Cells.IsValidIndex(Id - CellBase)) { return; }
 	Shown = Id - CellBase;
 	LastLeaf = Leaf;
-	LastShown[Leaf] = Shown;
+	LastShown[Leaf] = Cells[Shown].Original;
 	if (bByPad)
 	{
 		const float Top = (Shown / Across) * RowStep;
@@ -200,6 +427,15 @@ void UGloamFieldBookPage::Press(EGloamKey Key)
 	if (Key == EGloamKey::Prev) { Turn(-1); }
 	else if (Key == EGloamKey::Next) { Turn(1); }
 	else if (Key == EGloamKey::Act) { NextOpen(); }
+	else if (Key == EGloamKey::Drop) { CycleFilter(); }
+	else if (Key == EGloamKey::Mark && HasNotes())
+	{
+		bNotes = !bNotes;
+#if !UE_BUILD_SHIPPING
+		UE_LOG(LogGloam, Display, TEXT("BOOK toggled %s notes %d"), *Cells[Shown].Id.ToString(), bNotes ? 1 : 0);
+#endif
+		Cue(EGloamCue::PageRustle);
+	}
 }
 
 void UGloamFieldBookPage::Accept(int32 Id, bool bByPad)
@@ -292,12 +528,13 @@ void UGloamFieldBookPage::DrawGrid(FGloamGui& G)
 		Done += Leaf == GoalLeaf ? (Who && GloamFieldBook::IsDone(Who->Data(), Cell.Id) ? 1 : 0) : (Harbour && GloamFieldBook::IsFull(Harbour->Data(), Cell.Id) ? 1 : 0);
 	}
 	int32 Mine = Cells.Num();
-	if (Leaf == GoalLeaf && Who)
+	if (Leaf == GoalLeaf && Who && Filters[Leaf] == 0)
 	{
 		Mine = 0;
 		for (const GloamFieldBook::FGoal& One : GloamFieldBook::Goals()) { Mine += GloamFieldBook::IsFor(One, Who->Data().HeroClass) ? 1 : 0; }
 	}
-	G.Fit(Box(56.f, 112.f, 816.f, 40.f), FString::Printf(TEXT("%d of %d %s"), Done, Mine, Leaf == GoalLeaf ? TEXT("goals reached") : TEXT("pages full")), 20.f, InkDim);
+	G.Fit(Box(56.f, 112.f, 431.f, 40.f), FString::Printf(TEXT("%d of %d %s"), Done, Mine, Leaf == GoalLeaf ? TEXT("goals reached") : TEXT("pages full")), 20.f, InkDim);
+	G.Fit(Box(492.f, 112.f, 366.f, 40.f), FilterLabel(), 20.f, Filters[Leaf] ? Amber : Brass, EGloamAlign::Right, EGloamFace::Bold);
 
 	const FSlateRect View(40.f, GridTop - 10.f, 896.f, GridTop + GridHigh);
 	G.BeginScroll(View);
@@ -347,7 +584,7 @@ void UGloamFieldBookPage::DrawGrid(FGloamGui& G)
 			}
 			Label = At > 0 ? Entry->Name.ToString() : FString(TEXT("?"));
 		}
-		G.Fit(FSlateRect(R.Left - 4.f, R.Bottom + 1.f, R.Right + 4.f, R.Bottom + 33.f), Label, 15.f, bLit ? Amber : InkDim, EGloamAlign::Centre);
+		G.Caption(FSlateRect(R.Left - 4.f, R.Bottom + 2.f, R.Right + 4.f, R.Bottom + 46.f), Label, 15.f, bLit ? Amber : InkDim, EGloamAlign::Centre);
 		if (bLit) { G.FocusFrame(R, 14.f); }
 	}
 	G.EndScroll(View, List, FMath::DivideAndRoundUp(Cells.Num(), Across) * RowStep + 10.f);
@@ -383,6 +620,11 @@ void UGloamFieldBookPage::DrawPage(FGloamGui& G, const FSlateRect& R, const FCel
 	G.ParaIn(FSlateRect(Side, R.Top + 172.f, X + Room, R.Top + 270.f), Next.IsEmpty() ? FString(TEXT("The page is full.")) : FString(TEXT("Next: ")) + Next, 20.f, Next.IsEmpty() ? Teal : Ink);
 
 	G.Rule(X + 5.f, R.Top + 296.f, Room);
+	if (At > 0 && Leaf <= 1 && bNotes && Hero())
+	{
+		DrawNotes(G, R, *Entry, Page, X, Room);
+		return;
+	}
 	struct FPart { const TCHAR* Head; FString Body; };
 	const FPart Parts[] = {
 		{ TEXT("Seen"), Entry->First.ToString() },
@@ -475,7 +717,9 @@ void UGloamFieldBookPage::Draw(FGloamGui& G)
 	if (bWearable) { Row.Add({ EGloamKey::Accept, bWorn ? TEXT("Take it off") : TEXT("Wear it"), 0.f, false }); }
 	Row.Add({ EGloamKey::Prev, TEXT("Leaf back") });
 	Row.Add({ EGloamKey::Next, TEXT("Leaf on") });
+	Row.Add({ EGloamKey::Drop, TEXT("Filter") });
 	Row.Add({ EGloamKey::Act, TEXT("Next one begun") });
+	if (HasNotes()) { Row.Add({ EGloamKey::Mark, bNotes ? TEXT("Read journal") : Leaf == 0 ? TEXT("Tactics & loot") : TEXT("Atlas & loot") }); }
 	Row.Add({ EGloamKey::Back, TEXT("Back") });
 	G.Prompts(Row);
 }

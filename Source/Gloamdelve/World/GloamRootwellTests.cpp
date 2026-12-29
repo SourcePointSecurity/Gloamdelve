@@ -223,7 +223,7 @@ bool FGloamRootwellRegionTest::RunTest(const FString& Parameters)
 	{
 		const EGloamFoeKind Kind = static_cast<EGloamFoeKind>(Index);
 		const FGloamFoeInfo& Foe = GloamRules::Foe(Kind);
-		Kinds += !Foe.bBoss && (Foe.BiomeMask & (1u << GloamIndex(EGloamBiome::Rootwell))) != 0 ? 1 : 0;
+		Kinds += !Foe.bBoss && (Foe.BiomeMask & (1ull << GloamIndex(EGloamBiome::Rootwell))) != 0 ? 1 : 0;
 	}
 	TestTrue(TEXT("Seven kinds of foes at least"), Kinds >= 7);
 

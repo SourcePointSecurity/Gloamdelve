@@ -58,7 +58,8 @@ namespace GloamHdPropsLocal
 		{ TEXT("WeatherGlass"),   { TEXT("BottledStorm"),    TEXT("TideMirror"),      nullptr } },
 		{ TEXT("HarbourDoor"),    { TEXT("HullShield"),      TEXT("PortholeShield"),  nullptr } },
 		{ TEXT("SpikedFender"),   { TEXT("ScallopShield"),   TEXT(""),                nullptr } },
-		{ TEXT("GullGlove"),      { TEXT("Spyglass"),        TEXT("FloatNet"),        nullptr } },
+		{ TEXT("GullGlove"),      { TEXT("GullGlove"),       TEXT("FloatNet"),        TEXT("Spyglass") } },
+		{ TEXT("FerryLedger"),    { TEXT("FerryLedger"),     nullptr,                 nullptr } },
 		{ TEXT("OiledQuiver"),    { TEXT("BoltCase"),        TEXT("SignalFlags"),     nullptr } },
 		{ TEXT("MirrorDirk"),     { TEXT("MirrorBuckler"),   TEXT("SnufferCone"),     nullptr } },
 		{ TEXT("SmokePouch"),     { TEXT("Censer"),          TEXT("MatchBandolier"),  nullptr } },
@@ -403,7 +404,20 @@ bool FGloamHdPropsHeldTest::RunTest(const FString& Parameters)
 		}
 		if (Row.Shapes[1] && IsMade(TEXT("SM_HeldTideCrook_Fine"))) { TestTrue(FString(Row.Base) + TEXT(" has more than one look"), Looks.Num() > 1); }
 	}
-	TestEqual(TEXT("shapes in use"), Seen.Num(), 99);
+	TestEqual(TEXT("shapes in use"), Seen.Num(), 101);
+	for (FName Own : {FName(TEXT("FerryLedger")),FName(TEXT("GullGlove"))})
+	{
+		const auto* Base=GloamRules::FindBase(Own);
+		if (!TestNotNull(Own.ToString(),Base)) { continue; }
+		for (const auto Grade : {EGloamRarity::Plain,EGloamRarity::Gilded,EGloamRarity::Abyssal})
+		{
+			FGloamItem Piece;
+			Piece.Base=Own;
+			Piece.Rarity=Grade;
+			const FName Display=GloamHdProps::Held(*Base,Piece);
+			TestEqual(Own.ToString()+TEXT(" dedicated silhouette"),GloamHdProps::HeldKind(Display).ToString(),FString(TEXT("SM_Held"))+Own.ToString());
+		}
+	}
 	TestEqual(TEXT("shapes that were never imported"), Missing, 0);
 	TestTrue(TEXT("an old name stays"), GloamHdProps::HeldKind(FName(TEXT("SM_HeldLampstaff_Plain_LT"))) == FName(TEXT("SM_HeldLampstaff_Plain_LT")));
 	return true;

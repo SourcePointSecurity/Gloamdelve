@@ -184,7 +184,11 @@ void UGloamHomePage::BuildRows(const UGloamHero& Who)
 			const GloamCabin::FThing* Thing = GloamCabin::Find(Id);
 			if (Thing && !GloamCabin::Stands(Data, Id)) { Row(Wall, Id, Str(Thing->Name), TEXT("stands against the wall")); }
 		}
-		Row(Trophy, NAME_None, TEXT("On the wall"), FString::Printf(TEXT("%d of 8 trophies"), Data.Home.Trophies.Num()));
+		for (int32 Offset = 0; Offset < FMath::Max(1, Data.Home.Trophies.Num()); Offset += GloamCabin::RackSize)
+		{
+			const FString PageTitle = Offset == 0 ? FString(TEXT("On the wall")) : FString::Printf(TEXT("Trophy album, page %d"), Offset / GloamCabin::RackSize + 1);
+			Row(Trophy, NAME_None, PageTitle, FString::Printf(TEXT("%d of %d trophies"), Data.Home.Trophies.Num(), GloamCabin::TrophyCount), FLinearColor::Transparent, Offset);
+		}
 		break;
 	case ETab::Letters:
 		for (int32 Index = Data.Home.Letters.Num() - 1; Index >= 0; --Index)
@@ -687,9 +691,12 @@ void UGloamHomePage::SheetOfCabin(const FGloamHeroSave& Data, const FRow& Row)
 	using namespace GloamHomePageLocal;
 	if (Row.Kind == Trophy)
 	{
-		Title = TEXT("On the wall");
+		Title = Row.Label;
 		if (Data.Home.Trophies.Num() == 0) { Tell(TEXT("Nothing hangs there yet. When a boss has fallen, a piece of it lies there. Take it, and the least of your other finds stays behind."), Ink, 22.f); }
-		for (const FName& One : Data.Home.Trophies) { Tell(Str(GloamCabin::TrophyName(One)), Amber, 21.f); }
+		for (int32 Offset = Row.Index; Offset < FMath::Min(Row.Index + GloamCabin::RackSize, Data.Home.Trophies.Num()); ++Offset)
+		{
+			Tell(Str(GloamCabin::TrophyName(Data.Home.Trophies[Data.Home.Trophies.Num() - 1 - Offset])), Amber, 21.f);
+		}
 		const int32 Next = GloamCabin::NextAt(Data);
 		Tell(Next > 0 ? FString::Printf(TEXT("With %d trophies the next thing for your room comes."), Next) : FString(TEXT("You have everything that can stand in this room.")), InkDim, 19.f);
 		return;

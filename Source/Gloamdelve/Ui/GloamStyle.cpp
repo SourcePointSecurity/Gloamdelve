@@ -52,7 +52,11 @@ FString GloamStyle::Short(double Value)
 
 FString GloamStyle::Percent(float Fraction, int32 Decimals)
 {
-	return Decimals > 0 ? FString::Printf(TEXT("%.1f%%"), Fraction * 100.f) : FString::Printf(TEXT("%.0f%%"), Fraction * 100.f);
+	// A fixed high-level health roll may replace a slot that has no health at all.
+	// Reuse the sheet's compact suffixes, preserving the sign and percentage unit.
+	const double Value = static_cast<double>(Fraction) * 100.0;
+	if (FMath::Abs(Value) >= 10000.) { return Short(Value) + TEXT("%"); }
+	return Decimals > 0 ? FString::Printf(TEXT("%.1f%%"), Value) : FString::Printf(TEXT("%.0f%%"), Value);
 }
 
 // ---------------------------------------------------------------- Painter
@@ -146,6 +150,35 @@ void FGloamPainter::FadeAcross(const FSlateRect& R, const FLinearColor& LeftColo
 	const SlateIndex D = Vertex(FVector2f(R.Left, R.Bottom), LeftColour);
 	Triangle(A, B, C);
 	Triangle(A, C, D);
+}
+
+void FGloamPainter::TopShade(const FSlateRect& R, const FLinearColor& Shade, EShade Anchor)
+{
+	if (R.Right <= R.Left || R.Bottom <= R.Top) { return; }
+	Use(EKind::Mesh);
+	constexpr float Stops[] = {0.f, .16f, .32f, .48f, .64f, .8f, 1.f};
+	constexpr int32 N = UE_ARRAY_COUNT(Stops);
+	SlateIndex Row[N]{};
+	for (int32 J = 0; J < N; ++J)
+	{
+		SlateIndex LeftIndex = 0, AboveLeft = 0;
+		for (int32 I = 0; I < N; ++I)
+		{
+			const float U = Stops[I], V = Stops[J];
+			const bool bTitle = Anchor == EShade::Title;
+			const float Side = bTitle ? FMath::SmoothStep(.0f, .205f, FMath::Min(U, 1.f - U)) : FMath::SmoothStep(.0f, .55f, U);
+			const float A = Side * (1.f - FMath::SmoothStep(bTitle ? .5f : .35f, 1.f, V));
+			const FVector2f P(FMath::Lerp(R.Left, R.Right, U), FMath::Lerp(R.Top, R.Bottom, V));
+			const SlateIndex CurrentIndex = Vertex(P, FLinearColor(Shade.R, Shade.G, Shade.B, Shade.A * A));
+			if (I && J)
+			{
+				Triangle(AboveLeft, Row[I], CurrentIndex);
+				Triangle(AboveLeft, CurrentIndex, LeftIndex);
+			}
+			AboveLeft = Row[I];
+			Row[I] = LeftIndex = CurrentIndex;
+		}
+	}
 }
 
 void FGloamPainter::Cover(const FLinearColor& Top, const FLinearColor& Bottom)

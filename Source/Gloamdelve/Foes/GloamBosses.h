@@ -3,6 +3,7 @@
 
 #include "GloamFoe.h"
 #include "GloamBossMoods.h"
+#include "GloamImpactBudget.h"
 #include "GloamBosses.generated.h"
 
 class AGloamBoss;
@@ -11,7 +12,7 @@ class UStaticMeshComponent;
 // A boss passed two thirds (stage 1) or one third (stage 2) of its health. For the arena and the screens.
 DECLARE_MULTICAST_DELEGATE_TwoParams(FGloamBossStage, AGloamBoss* /*Who*/, int32 /*Stage*/);
 
-// Shared by all eight. It makes an entrance when it wakes, and changes at two thirds and at one third of its health.
+// Shared by all bosses. It makes an entrance when it wakes, and changes at two thirds and at one third of its health.
 UCLASS(Abstract)
 class AGloamBoss : public AGloamFoe
 {
@@ -26,6 +27,7 @@ public:
 	void SkipEntrance();                                    // A on the pad, E or space on the keys, or a blow
 	void ReplayEntrance();                                  // for the console and for pictures: once more from the start
 	int32 GetStage() const { return Stage; }                // 0, 1 below 66%, 2 below 33%
+	float TurnsAt(int32 WhichStage) const;                  // share of its health
 	void ForceStage(int32 Wanted);                          // for the console: takes the health down to it
 	FGloamBossStage OnStage;
 
@@ -45,6 +47,8 @@ protected:
 	virtual void Roar();                                    // at the entrance and at each change
 	virtual void Fall(AActor* Causer) override;
 	virtual void FuseLanded(const FGloamFuse& Fuse) {}
+	FGloamImpactCadence ImpactCadence;
+	bool bStrongImpact = false;
 	virtual void MarkLanded(const FGloamFuse& Fuse) {}      // a mark of GloamBossMoods is about to strike: what else moves with it
 
 	void ClearFuses();
@@ -98,7 +102,6 @@ private:
 	void PourBegins(const FGloamFuse& Fuse);                // water or oil that waits for another mark. In GloamBossScores.cpp
 	void PourFloor(const FGloamFuse& Fuse);
 	bool IsBare() const;
-	float TurnsAt(int32 WhichStage) const;                  // share of its health
 	void TurnRays(TArray<FGloamFuse>& Marks) const;
 	void PlaceScore(int32 Move, const FVector& HeroAt);
 	void ThrowVoices(float Angle);

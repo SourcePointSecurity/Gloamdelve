@@ -1,6 +1,9 @@
 // Pooled effects. Hero magic is drawn as boiling bursts, shock rings and crackling lines with particles around them; foe
 // warnings are always coral. A fixed set of parts is reused, so a busy fight costs no more than the pool.
 #include "GloamFx.h"
+#include "Foes/GloamWarningClock.h"
+#include "Foes/GloamWarningPlane.h"
+#include "Rules/GloamElements.h"
 
 #include "Components/AudioComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -15,6 +18,7 @@
 #include "GloamGameMode.h"
 #include "GloamMotes.h"
 #include "GloamSoundBank.h"
+#include "Rules/GloamScore.h"
 #include "Gloamdelve.h"
 #include "Fx/GloamSparks.h"
 #include "Hero/GloamGuard.h"
@@ -63,26 +67,8 @@ namespace GloamFxLocal
 	constexpr int32 RankWarning = 3;
 
 	// Which particles belong to an element: many small ones, and a few of the second kind.
-	EGloamMote FirstMote(EGloamElement Element)
-	{
-		switch (Element)
-		{
-		case EGloamElement::Ember: return EGloamMote::Ember;
-		case EGloamElement::Brine: return EGloamMote::Splash;
-		case EGloamElement::Volt:  return EGloamMote::Spark;
-		default:                   return EGloamMote::Spark;
-		}
-	}
-	EGloamMote SecondMote(EGloamElement Element)
-	{
-		switch (Element)
-		{
-		case EGloamElement::Ember: return EGloamMote::Smoke;
-		case EGloamElement::Brine: return EGloamMote::Bubble;
-		case EGloamElement::Volt:  return EGloamMote::Glint;
-		default:                   return EGloamMote::Dust;
-		}
-	}
+	EGloamMote FirstMote(EGloamElement Element) { return GloamElements::Primary(Element); }
+	EGloamMote SecondMote(EGloamElement Element) { return GloamElements::Secondary(Element); }
 	// Smoke, dust and what is left of a foe keep their own colour; what glows takes that of the element.
 	FLinearColor MoteTint(EGloamMote Kind, EGloamElement Element)
 	{
@@ -192,7 +178,10 @@ void UGloamFx::Tick(float DeltaTime)
 	const UGloamGuard* Guard = UGloamGuard::Get(this);       // trial: after a late dodge the warnings of slowed foes fill as slowly
 	for (int32 Index = Effects.Num() - 1; Index >= 0; --Index)
 	{
-		Effects[Index].Age += Guard ? DeltaTime * Guard->MarkPace(Effects[Index].Handle) : DeltaTime;
+		FEffect& Effect = Effects[Index];
+		const float LocalStep = Guard ? DeltaTime * Guard->MarkPace(Effect.Handle) : DeltaTime;
+		const bool bWarning = Effect.Kind == EKind::WarnCircle || Effect.Kind == EKind::WarnLine;
+		Effect.Age += bWarning ? GloamWarningClock::Step(Effect.WarningFrame, GFrameCounter, LocalStep) : LocalStep;
 		if (Effects[Index].Age >= Effects[Index].Life)
 		{
 			EndEffect(Index);
@@ -521,7 +510,8 @@ void UGloamFx::PlacePart(int32 Part, const FTransform& Where, const FLinearColor
 }
 
 // Where is the square the mark lies in. Long is the length of the shape in widths; for a sweep it is half its angle.
-// Marks vanish where there is no floor under them; only a sweep hangs in the air.
+// Marks fade over empty space. Sweeps and warnings crossing the raised hatch
+// need to stay legible even where the floor is more than 70 cm down a view ray.
 void UGloamFx::PlaceMark(int32 Part, const FTransform& Where, const FEffect& Effect, float Shape, float Share, float Alpha, float Glow, float Long)
 {
 	static const FName TintName(TEXT("Tint"));
@@ -538,7 +528,8 @@ void UGloamFx::PlaceMark(int32 Part, const FTransform& Where, const FEffect& Eff
 	UMaterialInstanceDynamic* Skin = PartSkins[Part];
 	Skin->SetVectorParameterValue(TintName, FLinearColor(Effect.Colour.R, Effect.Colour.G, Effect.Colour.B, FMath::Clamp(Alpha, 0.f, 1.f)));
 	Skin->SetVectorParameterValue(ParamsName, FLinearColor(Shape, Share, Effect.Seed, static_cast<float>(GloamIndex(Effect.Element))));
-	Skin->SetVectorParameterValue(ExtraName, FLinearColor(Long, Long, 1.f, Effect.Kind == EKind::Arc ? 1.f : 0.f));
+	const bool bHatch = (Effect.Kind == EKind::WarnCircle || Effect.Kind == EKind::WarnLine) && Effect.Lift >= GloamWarningPlane::Hatch;
+	Skin->SetVectorParameterValue(ExtraName, FLinearColor(Long, Long, 1.f, Effect.Kind == EKind::Arc || bHatch ? 1.f : 0.f));
 	Skin->SetScalarParameterValue(GlowName, Glow);
 	Skin->SetScalarParameterValue(NowName, Clock);
 	if (!Parts[Part]->IsVisible())
@@ -550,7 +541,24 @@ void UGloamFx::PlaceMark(int32 Part, const FTransform& Where, const FEffect& Eff
 }
 
 // A band from one end to the other that turns its face to the camera.
-// Look is the number of an element, or 4 for the light over a dropped item.
+namespace GloamFxLocal
+{
+	// The ribbon material reserves pattern 4 for vertical loot beacons.
+	// Ice uses the braided water pattern with its own frost tint.
+	static constexpr float LootRibbon = 4.f;
+	static constexpr float SpellRibbon(EGloamElement Element)
+	{
+		switch (Element)
+		{
+		case EGloamElement::Ember: return 1.f;
+		case EGloamElement::Brine:
+		case EGloamElement::Frost: return 2.f;
+		case EGloamElement::Volt: return 3.f;
+		default: return 0.f;
+		}
+	}
+	static_assert(SpellRibbon(EGloamElement::Frost) != LootRibbon);
+}
 void UGloamFx::PlaceRibbon(int32 Part, const FEffect& Effect, float Look, float Share, float Width, float Alpha, float Glow)
 {
 	if (!Parts.IsValidIndex(Part) || !IsValid(Parts[Part]) || !PartSkins[Part])
@@ -620,6 +628,14 @@ int32 UGloamFx::Begin(FEffect&& Effect, EShape Main, bool bRim, EShape RimShape)
 	}
 	LiftStep = (LiftStep + 1) % 24;
 	Effect.Lift = 0.12f * LiftStep;
+	if (Effect.Kind == EKind::WarnCircle || Effect.Kind == EKind::WarnLine)
+	{
+		if (const AGloamGameMode* Mode = AGloamGameMode::Get(this))
+		{
+			const GloamWarningPlane::FMark Mark{ Effect.From, Effect.To, Effect.Radius, Effect.Kind == EKind::WarnLine };
+			Effect.Lift += Mark.ExtraLift(Mode->GetFloorInfo());
+		}
+	}
 	LastHandle = LastHandle < MAX_int32 ? LastHandle + 1 : 1;
 	Effect.Handle = LastHandle;
 	Effects.Add(MoveTemp(Effect));
@@ -684,6 +700,11 @@ void UGloamFx::Draw(FEffect& Effect)
 
 	const float Part = FMath::Clamp(Effect.Age / Effect.Life, 0.f, 1.f);
 	const FVector Up(0.0, 0.0, Effect.Lift);
+	auto Warning = [&]()
+	{
+		const GloamWarningPlane::FMark Mark{ Effect.From, Effect.To, Effect.Radius, Effect.Kind == EKind::WarnLine };
+		return Mark.Raised(Effect.Lift >= GloamWarningPlane::Arrival ? EyePoint() : FVector::ZeroVector, Effect.Lift);
+	};
 	if (Effect.Kind == EKind::Haze)
 	{
 		if (UMaterialInstanceDynamic* Skin = PlaceFacing(Effect.Main, Effect.From + FVector(0.0, 0.0, 40.0 * Part), Effect.Radius))
@@ -723,17 +744,21 @@ void UGloamFx::Draw(FEffect& Effect)
 			break;
 		}
 		case EKind::Beam:
-			PlaceRibbon(Effect.Main, Effect, static_cast<float>(GloamIndex(Effect.Element)), Part, FMath::Max(Effect.Radius * 5.f, 26.f), 1.f - Part * Part, 1.7f);
+			PlaceRibbon(Effect.Main, Effect, GloamFxLocal::SpellRibbon(Effect.Element), Part, FMath::Max(Effect.Radius * 5.f, 26.f), 1.f - Part * Part, 1.7f);
 			break;
 		case EKind::WarnCircle:
-			PlaceMark(Effect.Main, Sheet(Effect.From + Up, Effect.Radius, Effect.Radius, 0.0), Effect, 1.f, Part, 1.f, 0.85f * GloamSky::WarnGlow(), 1.f);
-			break;
 		case EKind::WarnLine:
 		{
-			const FVector Way = Effect.To - Effect.From;
+			const auto Mark = Warning();
+			if (!Mark.bLine)
+			{
+				PlaceMark(Effect.Main, Sheet(Mark.From, Mark.Radius, Mark.Radius, 0.0), Effect, 1.f, Part, 1.f, 0.85f * GloamSky::WarnGlow(), 1.f);
+				break;
+			}
+			const FVector Way = Mark.To - Mark.From;
 			const double HalfLong = FMath::Max(Way.Size2D() * 0.5, 1.0);
-			PlaceMark(Effect.Main, Sheet((Effect.From + Effect.To) * 0.5 + Up, HalfLong, Effect.Radius, Way.Rotation().Yaw), Effect, 2.f, Part, 1.f, 0.85f * GloamSky::WarnGlow(),
-				static_cast<float>(HalfLong / FMath::Max(Effect.Radius, 1.f)));
+			PlaceMark(Effect.Main, Sheet((Mark.From + Mark.To) * 0.5, HalfLong, Mark.Radius, Way.Rotation().Yaw), Effect, 2.f, Part, 1.f, 0.85f * GloamSky::WarnGlow(),
+				static_cast<float>(HalfLong / FMath::Max(Mark.Radius, 1.f)));
 			break;
 		}
 		case EKind::Pool:
@@ -749,7 +774,7 @@ void UGloamFx::Draw(FEffect& Effect)
 			}
 			const float Shown = HeldShare(Effect);
 			PlaceMark(Effect.Main, Sheet(Effect.From + Up, Effect.Radius, Effect.Radius, Effect.Seed * 360.0), Effect, 8.f, 0.f, Shown, 0.8f * Effect.Strength, 1.f);
-			PlaceRibbon(Effect.Rim, Effect, 4.f, 0.f, 90.f, Shown, Effect.Strength);
+			PlaceRibbon(Effect.Rim, Effect, GloamFxLocal::LootRibbon, 0.f, 90.f, Shown, Effect.Strength);
 			break;
 		}
 		case EKind::Lock:
@@ -762,7 +787,7 @@ void UGloamFx::Draw(FEffect& Effect)
 			FEffect Longer = Effect;
 			Longer.From -= More;
 			Longer.To += More;
-			PlaceRibbon(Effect.Main, Longer, static_cast<float>(GloamIndex(Effect.Element)), 0.25f, 46.f, HeldShare(Effect) * 0.9f, 1.3f);
+			PlaceRibbon(Effect.Main, Longer, GloamFxLocal::SpellRibbon(Effect.Element), 0.25f, 46.f, HeldShare(Effect) * 0.9f, 1.3f);
 		}
 			break;
 		case EKind::Scar:
@@ -804,17 +829,20 @@ void UGloamFx::Draw(FEffect& Effect)
 	case EKind::WarnCircle:
 	{
 		// The rim shows the full reach from the start; the fill reaches it at the moment of the strike.
+		const auto Mark = Warning();
 		const float Beat = 0.75f + 0.25f * Part;
-		PlacePart(Effect.Rim, Flat(Effect.From + Up, Effect.Radius), Effect.Colour, 1.f, 2.5f * Beat * GloamSky::WarnGlow());
-		PlacePart(Effect.Main, Flat(Effect.From + Up, Effect.Radius * FMath::Max(Part, 0.03f)), Effect.Colour, 0.45f, 1.2f + Part);
+		PlacePart(Effect.Rim, Flat(Mark.From, Mark.Radius), Effect.Colour, 1.f, 2.5f * Beat * GloamSky::WarnGlow());
+		PlacePart(Effect.Main, Flat(Mark.From, Mark.Radius * FMath::Max(Part, 0.03f)), Effect.Colour, 0.45f, 1.2f + Part);
 		break;
 	}
 	case EKind::WarnLine:
 	{
-		const float Width = Effect.Radius * 2.f;
-		const FVector Tip = FMath::Lerp(Effect.From, Effect.To, static_cast<double>(FMath::Max(Part, 0.03f)));
-		PlacePart(Effect.Rim, Along(Effect.From + Up, Effect.To + Up, Width, 1.f), Effect.Colour, 0.30f, 1.6f * GloamSky::WarnGlow());
-		PlacePart(Effect.Main, Along(Effect.From + Up * 1.5, Tip + Up * 1.5, Width * 0.92f, 1.f), Effect.Colour, 0.60f, 2.f + Part);
+		const auto Mark = Warning();
+		const float Width = Mark.Radius * 2.f;
+		const FVector Tip = FMath::Lerp(Mark.From, Mark.To, static_cast<double>(FMath::Max(Part, 0.03f)));
+		const FVector Bias(0., 0., 0.5);
+		PlacePart(Effect.Rim, Along(Mark.From, Mark.To, Width, 1.f), Effect.Colour, 0.30f, 1.6f * GloamSky::WarnGlow());
+		PlacePart(Effect.Main, Along(Mark.From + Bias, Tip + Bias, Width * 0.92f, 1.f), Effect.Colour, 0.60f, 2.f + Part);
 		break;
 	}
 	case EKind::Pool:
@@ -1102,6 +1130,7 @@ int32 UGloamFx::WarnCircle(const FVector& At, float Radius, float Seconds)
 	}
 	FEffect Effect;
 	Effect.Kind = EKind::WarnCircle;
+	Effect.WarningFrame = GFrameCounter;
 	Effect.From = GloamFxLocal::OnFloor(At);
 	Effect.Radius = Radius;
 	Effect.Life = Seconds;
@@ -1117,6 +1146,7 @@ int32 UGloamFx::WarnLine(const FVector& From, const FVector& To, float Width, fl
 	}
 	FEffect Effect;
 	Effect.Kind = EKind::WarnLine;
+	Effect.WarningFrame = GFrameCounter;
 	Effect.From = GloamFxLocal::OnFloor(From);
 	Effect.To = GloamFxLocal::OnFloor(To);
 	Effect.Radius = Width * 0.5f;
@@ -1132,6 +1162,28 @@ void UGloamFx::EachWarning(TFunctionRef<void(const FVector& From, const FVector&
 		const bool bLine = Each.Kind == EKind::WarnLine;
 		if (bLine || Each.Kind == EKind::WarnCircle) { See(Each.From, Each.To, Each.Radius, bLine, Each.Age, FMath::Max(Each.Life - Each.Age, 0.f)); }
 	}
+}
+
+void UGloamFx::SyncWarning(int32 Handle, float Remaining)
+{
+	const int32 Index = FindEffect(Handle);
+	if (Index == INDEX_NONE) { return; }
+	FEffect& Effect = Effects[Index];
+	if (Effect.Kind != EKind::WarnCircle && Effect.Kind != EKind::WarnLine) { return; }
+	GloamWarningClock::Follow(Effect.Life, Remaining, GFrameCounter, Effect.WarningFrame, Effect.Age);
+	if (Remaining <= 0.f) { EndEffect(Index); }
+}
+
+void UGloamFx::SyncWindup(int32 Handle, float Elapsed)
+{
+	const int32 Index = FindEffect(Handle);
+	if (Index == INDEX_NONE) { return; }
+	FEffect& Effect = Effects[Index];
+	if (Effect.Kind != EKind::WarnCircle && Effect.Kind != EKind::WarnLine) { return; }
+	// A lane may lead into a charge. Keep its full individual duration
+	// when control passes back to the effect after the windup.
+	GloamWarningClock::Follow(Effect.Life, Effect.Life - Elapsed, GFrameCounter, Effect.WarningFrame, Effect.Age);
+	if (Elapsed >= Effect.Life) { EndEffect(Index); }
 }
 
 void UGloamFx::CancelWarning(int32 Handle)
@@ -1284,6 +1336,11 @@ void UGloamFx::FallOf(const FVector& At, float Size, EGloamElement Killer, bool 
 			const FVector Way = FRotator(FMath::FRandRange(-25.0, 40.0), 120.0 * Leap + FMath::FRandRange(0.0, 90.0), 0.0).Vector();
 			Beam(Middle, Middle + Way * Body * FMath::FRandRange(1.8, 3.0), 7.f, 0.16f + 0.05f * Leap, Killer);
 		}
+		break;
+	case EGloamElement::Frost: case EGloamElement::Venom: case EGloamElement::Shade:
+	case EGloamElement::Earth: case EGloamElement::Radiance: case EGloamElement::Wind:
+		Throw(GloamElements::Primary(Killer),15.f,310.f,.92f,Large,Colour);
+		Throw(GloamElements::Secondary(Killer),7.f,198.f,.73f,.88f*Large,Colour);
 		break;
 	default:
 		Throw(EGloamMote::Dust, 8.f, 230.f, 1.f, 1.1f * Large, FLinearColor::White);
@@ -1703,7 +1760,7 @@ void UGloamFx::SetAmbience(int32 Floor, bool bBoss)
 void UGloamFx::SetRoom(int32 Place)
 {
 	static const FName Tags[] = { TEXT("GloamRoomA"), TEXT("GloamRoomB") };
-	const bool bSecond = PlayingPlace % 2 != 0;
+	const bool bSecond = Place % 2 != 0;
 	UWorld* World = GetWorld();
 	if (Room)
 	{
@@ -1716,8 +1773,22 @@ void UGloamFx::SetRoom(int32 Place)
 		return;
 	}
 	// The biomes, the title screen, the Mooring. Paper swallows sound; ice throws it back; a town answers from its house fronts, soft walls do not.
-	const float Decays[] = { 2.4f, 1.3f, 1.9f, 2.8f, 4.6f, 1.1f, 3.4f, 1.6f, 1.0f, 0.6f, 2.2f, 3.0f, 0.9f };
-	const float Dulls[] = { 0.45f, 0.35f, 0.40f, 0.70f, 0.60f, 0.30f, 0.80f, 0.72f, 0.18f, 0.60f, 0.28f, 0.45f, 0.40f };
+	const float Decays[] = { 2.4f, 1.3f, 1.9f, 2.8f, 4.6f, 1.1f, 3.4f, 1.6f, 1.0f, 0.6f, 2.2f,
+		1.6f, 3.7f, .83f, 2.95f, 4.15f, 1.34f, 2.35f, 1.92f, 1.11f, .74f,
+		4.65f, 1.47f, 1.18f, 1.67f, 4.9f, 3.26f, 1.56f, 3.53f, 4.28f,
+		1.41f, 3.83f, 1.25f, 2.14f, 4.25f, 3.76f,
+		3.52f, 1.07f, 2.74f, 1.68f, 0.88f, 2.82f, 2.42f, 1.85f, 1.57f, 2.55f, 1.04f, 2.16f,
+		3.84f, 1.12f, 2.07f, 1.26f, 3.45f, 0.72f, 4.16f, 1.72f, 1.33f, 1.47f, 1.19f, 2.23f,
+		2.17f, 4.42f, 1.21f, 1.48f, 1.81f, 3.13f, 4.74f, 2.44f, 1.53f, 3.08f, 3.61f, 4.88f,
+		3.0f, 0.9f };
+	const float Dulls[] = { 0.45f, 0.35f, 0.40f, 0.70f, 0.60f, 0.30f, 0.80f, 0.72f, 0.18f, 0.60f, 0.28f,
+		.38f, .71f, .23f, .67f, .72f, .48f, .27f, .6f, .22f, .32f,
+		.52f, .36f, .21f, .45f, .78f, .84f, .28f, .63f, .69f,
+		.31f, .73f, .58f, .39f, .79f, .36f,
+		.39f, .27f, .76f, .45f, .18f, .67f, .31f, .21f, .53f, .61f, .24f, .49f,
+		.83f, .63f, .42f, .32f, .74f, .22f, .48f, .56f, .37f, .41f, .52f, .29f,
+		.35f, .69f, .23f, .31f, .59f, .82f, .68f, .38f, .28f, .56f, .76f, .42f,
+		.45f, .4f };
 	static_assert(UE_ARRAY_COUNT(Decays) == GloamSynth::MusicPlaces && UE_ARRAY_COUNT(Dulls) == GloamSynth::MusicPlaces, "one echo per place");
 	Room = NewObject<UReverbEffect>(this);
 	Room->Density = 1.f;
@@ -1765,21 +1836,51 @@ void UGloamFx::TickSoundscape()
 	// The music rises in a second and calms down over ten.
 	DangerNow = FMath::FInterpConstantTo(DangerNow, DangerWanted, Step, DangerWanted > DangerNow ? 0.8f : 0.1f);
 
-	if (PlayingPlace != Place)
+	// Request once per floor, including descents that stay in the same region.
+	// The title and the Mooring keep their original scores and have no floor key.
+	const AGloamGameMode* ScoreMode = World->GetAuthGameMode<AGloamGameMode>();
+	const FGloamFloorInfo* ScoreFloor = ScoreMode && Place < GloamSynth::TitlePlace && Place == GloamIndex(ScoreMode->GetFloorInfo().Biome)
+		? &ScoreMode->GetFloorInfo() : nullptr;
+	const int32 Floor = ScoreFloor ? ScoreFloor->Floor : 0;
+	const int32 Seed = ScoreFloor ? ScoreFloor->Seed : 0;
+	const uint64 Key = GloamScore::Key(Place, Floor, Seed);
+	if (RequestedPlace != Place || RequestedMusicKey != Key)
+	{
+		if (RequestedPlace != Place)
+		{
+			SetRoom(Place);
+			NextFar = Now + FMath::FRandRange(3.0, 8.0);
+		}
+		RequestedPlace = Place;
+		RequestedMusicKey = Key;
+		Bank->WantMusic(Place, Floor, Seed);
+		if (Mood.Tune != 0) { Bank->WantPhrases(Place, Mood.Tune); }
+		if (Place == GloamSynth::TitlePlace) { Bank->WantMusic(GloamSynth::HomePlace); }
+	}
+
+	// Let the previous performance continue through synthesis. Bring the new
+	// layers in on a single game tick, all starting on their first downbeat.
+	if ((PlayingPlace != Place || PlayingMusicKey != Key) && Bank->MusicReady(Place, Key))
 	{
 		for (const TObjectPtr<UAudioComponent>& Layer : Layers)
 		{
-			if (IsValid(Layer)) { Layer->FadeOut(2.5f, 0.f); }        // destroys itself when silent
+			if (IsValid(Layer)) { Layer->FadeOut(2.5f, 0.f); }
 		}
 		Layers.Init(nullptr, LayerCount);
 		LayerLevels.Init(0.f, LayerCount);
 		PlayingPlace = Place;
-		NextFar = Now + FMath::FRandRange(3.0, 8.0);
-		Bank->WantMusic(Place);
-		if (Mood.Tune != 0) { Bank->WantPhrases(Place, Mood.Tune); }
-		if (Place == GloamSynth::TitlePlace) { Bank->WantMusic(GloamSynth::HomePlace); }      // the hero wakes there, so have it ready
-		SetRoom(Place);
+		PlayingMusicKey = Key;
+		PlayingFloor = Floor;
+		PlayingBeats = 0;
+		PlayingTempo = 0.f;
+		if (Place < GloamSynth::TitlePlace)
+		{
+			const GloamScore::FPlan Plan = GloamScore::Write(Place, Floor, Seed);
+			PlayingBeats = Plan.Beats;
+			PlayingTempo = Plan.Tempo();
+		}
 	}
+	const bool bCurrent = PlayingPlace == Place && PlayingMusicKey == Key;
 
 	// It steps back while a great find rings, and behind a page that stops the world.
 	GloamFxLocal::MusicBack = FMath::FInterpConstantTo(GloamFxLocal::MusicBack, GloamFindSounds::MusicShare() * (World->IsPaused() && !bTitle ? 0.70f : 1.f), Step, 1.6f);
@@ -1792,20 +1893,23 @@ void UGloamFx::TickSoundscape()
 	MoodPitch = FMath::FInterpConstantTo(MoodPitch, Mood.Pitch, Step, 0.03f);
 	MoodDull = FMath::FInterpConstantTo(MoodDull, DullWanted, Step, 0.35f);
 	const bool bShade = MoodPitch != PitchBefore || MoodDull != DullBefore;
-	TickPhrase(Now);
+	if (bCurrent) { TickPhrase(Now); }
 	const float Back = Now < PhraseEnds ? 0.35f : 1.f;
+	const GloamScore::FMix Mix = GloamScore::Balance(Heat, bSoundBoss);
+	const bool bMenu = Place >= GloamSynth::TitlePlace;
 	const float Wanted[LayerCount] =
 	{
-		(0.80f - 0.25f * Heat) * Mood.Bed,                            // Bed
-		(bHome ? 0.62f : Place == GloamSynth::TitlePlace ? 0.60f : 0.40f + 0.20f * Heat) * Mood.Notes * Back,      // Notes
-		bSoundBoss ? 0.35f : 0.70f * Heat,                            // Pulse
-		bSoundBoss ? 0.55f + 0.30f * Heat : 0.f,                      // Boss
+		(bMenu ? 0.80f : Mix.Bed) * Mood.Bed,                            // Bed
+		(bHome ? 0.62f : Place == GloamSynth::TitlePlace ? 0.60f : Mix.Notes) * Mood.Notes * Back,      // Notes
+		bMenu ? 0.f : Mix.Pulse,                            // Pulse
+		bMenu ? 0.f : Mix.Boss,                      // Boss
 	};
-	for (int32 Index = 0; Index < LayerCount; ++Index)
+	for (int32 Index = 0; Index < Layers.Num(); ++Index)
 	{
 		const float Level = FMath::Max(Wanted[Index] * Loud, 0.0001f);     // never quite zero, so all layers keep running
 		if (!IsValid(Layers[Index]))
 		{
+			if (!bCurrent || (bMenu && Index >= GloamIndex(EGloamLayer::Pulse))) { continue; }
 			USoundWavePCMBuffer* Wave = Bank->PickMusic(Place, static_cast<EGloamLayer>(Index));
 			if (!Wave)
 			{
@@ -1814,8 +1918,8 @@ void UGloamFx::TickSoundscape()
 			Layers[Index] = UGameplayStatics::CreateSound2D(World, Wave);
 			if (Layers[Index])
 			{
-				Layers[Index]->FadeIn(4.f, Level);
 				Shade(*Layers[Index]);
+				Layers[Index]->FadeIn(2.5f, Level);
 				LayerLevels[Index] = Level;
 			}
 		}
@@ -1848,10 +1952,20 @@ FString UGloamFx::Report() const
 {
 	const UGloamSoundBank* Bank = UGloamSoundBank::Get(GetWorld());
 	int32 Used = 0;
+	int32 Playing = 0;
+	for (const TObjectPtr<UAudioComponent>& Layer : Layers) { Playing += IsValid(Layer) && Layer->IsPlaying() ? 1 : 0; }
 	for (const bool bUsed : PartUsed) { Used += bUsed ? 1 : 0; }
-	return FString::Printf(TEXT("%s; %d effects, %d of %d parts, %d trails, up to %d particles; own materials %s; place %d, danger %.2f; sound: %s"),
+	const auto LevelOf = [this](EGloamLayer Layer)
+	{
+		const int32 Index = GloamIndex(Layer);
+		return LayerLevels.IsValidIndex(Index) ? LayerLevels[Index] : 0.f;
+	};
+	return FString::Printf(TEXT("%s; %d effects, %d of %d parts, %d trails, up to %d particles; own materials %s; place %d, danger %.2f; score %d floor %d, %.1f bpm, %d beats, %d layers%s; boss %s, pulse %.4f, keeper %.4f; sound: %s"),
 		*GetWorld()->GetMapName(), Effects.Num(), Used, Parts.Num(), Trails.Num(), Swarm ? Swarm->CountAlive() : 0, bRich ? TEXT("yes") : TEXT("no"),
-		SoundPlaceNow(), DangerNow, Bank ? *Bank->Report() : TEXT("none"));
+		SoundPlaceNow(), DangerNow, PlayingPlace, PlayingFloor, PlayingTempo, PlayingBeats, Playing,
+		PlayingPlace != RequestedPlace || PlayingMusicKey != RequestedMusicKey ? TEXT(" (preparing)") : TEXT(""),
+		bSoundBoss ? TEXT("awake") : TEXT("quiet"), LevelOf(EGloamLayer::Pulse), LevelOf(EGloamLayer::Boss),
+		Bank ? *Bank->Report() : TEXT("none"));
 }
 
 // ---------------------------------------------------------------- Console

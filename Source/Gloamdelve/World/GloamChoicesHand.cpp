@@ -37,7 +37,7 @@ namespace GloamChoicesHandLocal
 	bool LivesHere(EGloamFoeKind Kind, const FGloamFloorInfo& Info)
 	{
 		const FGloamFoeInfo& Row = GloamRules::Foe(Kind);
-		return Row.MinFloor <= Info.Floor && (Row.BiomeMask & (1u << static_cast<uint32>(Info.Biome))) != 0;
+		return Row.MinFloor <= Info.Floor && (Row.BiomeMask & FGloamBiomeMask::Bit(Info.Biome)) != 0;
 	}
 
 	EGloamRarity RarityOf(const std::string& Word)
@@ -181,6 +181,7 @@ void FGloamChoicesHand::Spare(AGloamFoe& Foe, float LeastShare)
 {
 	AGloamCreature& Body = Foe;
 	Body.ScorchLeft = 0.f;
+	Body.ClearReactions();
 	SetHealth(Foe, FMath::Max(Body.Health, Body.MaxHealth * LeastShare));
 }
 

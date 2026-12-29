@@ -30,6 +30,7 @@ public:
 
 	// Short badge text for a prompt, for example "A" or "Space".
 	static FText ButtonLabel(EGloamInput Input, bool bPad);
+	static FKey PadButton(EGloamInput Input);
 
 	void Rumble(float Strength, float Seconds);                // respects the option and does nothing on keyboard
 

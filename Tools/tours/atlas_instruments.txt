@@ -1,0 +1,285 @@
+# Tools/run_tour.ps1 -Tour atlas_instruments -Limit 540 -Extra "-GloamAuto=8 -GloamSeed=0"
+# Seeded field trials. Test normal placement, stock, combat radius and interaction.
+# Casting a skill or taking a hit before a refill allows it to succeed.
+ready 120
+Gloam.Peace 1
+Gloam.God
+
+# Sextant
+Gloam.Regions.Go DrownedHalls 2 1234
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_Sextant_DrownedHalls_2
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# TreasureChart
+Gloam.Regions.Go PaperFleet 267 -1615793249
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_TreasureChart_PaperFleet_267
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# SoundingLead
+Gloam.Regions.Go Cistern 274 366
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_SoundingLead_Cistern_274
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# DressingCase
+Gloam.Regions.Go BrassAbbey 79 -743801983
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.God 0
+Gloam.Hurt 0.45
+Gloam.God
+wait 0.55
+Gloam.Sound.Report
+shot instrument_DressingCase_BrassAbbey_79
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# Condenser
+Gloam.Regions.Go WorldAnchor 359 -1417403587
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+tap Gamepad_FaceButton_Left 0.2
+wait 0.5
+Gloam.Sound.Report
+shot instrument_Condenser_WorldAnchor_359
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# TonicStill
+Gloam.Regions.Go PoppyBanks 202 1653680987
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_TonicStill_PoppyBanks_202
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# WardBell
+Gloam.Regions.Go RimeTemple 172 334
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_WardBell_RimeTemple_172
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# FrostWheel
+Gloam.Regions.Go Icebreaker 329 -1389303400
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_FrostWheel_Icebreaker_329
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# NetDrum
+Gloam.Regions.Go WhaleRoad 184 339
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+# The drum deliberately waits for an enemy. Place one in range.
+Gloam.Foes.Show ClingLamprey
+wait 0.25
+Gloam.Sound.Report
+shot instrument_NetDrum_WhaleRoad_184
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# SignalMirror
+Gloam.Regions.Go DrownedHalls 4 1234
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_SignalMirror_DrownedHalls_4
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# SmokeBellows
+Gloam.Regions.Go Fumarole 254 416
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_SmokeBellows_Fumarole_254
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# OrePress
+Gloam.Regions.Go CopperMarsh 189 1305243553
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_OrePress_CopperMarsh_189
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# PrismTray
+Gloam.Regions.Go RubyFissure 264 381
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_PrismTray_RubyFissure_264
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# SpecimenCase
+Gloam.Regions.Go Hive 102 145
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_SpecimenCase_Hive_102
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# SalvageWinch
+Gloam.Regions.Go DrownedHalls 4 -1154059104
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_SalvageWinch_DrownedHalls_4
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# TradeCasket
+Gloam.Regions.Go AmberWake 297 -697132710
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_TradeCasket_AmberWake_297
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# ReefGong
+Gloam.Regions.Go DyeWorks 317 294296731
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_ReefGong_DyeWorks_317
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report
+
+# SignalFlare
+Gloam.Regions.Go ThunderHead 349 288
+ready 90
+Gloam.Peace 1
+wait 0.6
+Gloam.Regions.Station
+wait 2.6
+Gloam.Sound.Report
+shot instrument_SignalFlare_ThunderHead_349
+tap Gamepad_FaceButton_Bottom 0.16
+wait 0.6
+Gloam.Regions.Station inspect
+Gloam.Sound.Report
+report

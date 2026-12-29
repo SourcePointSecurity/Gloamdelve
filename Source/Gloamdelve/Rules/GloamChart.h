@@ -88,6 +88,8 @@ namespace GloamChart
 		EGloamRoad Road = EGloamRoad::None;
 		int32 Stretch = 0;
 		bool bHalf = false;                             // crossed, and Orla has a word for that
+		int32 AtlasSeals = 0;                            // new lifetime total, 0 if already sealed
+		int32 AtlasStock = 0;                            // parts of each sealed land, paid every six
 		bool bPrize = false;                            // three items to choose from wait on the chart
 		bool bToken = false;                            // of the boss that fell
 		bool bTonic = false;                            // at the start of the next stretch

@@ -521,8 +521,8 @@ bool FGloamForgeHandsTest::RunTest(const FString& Parameters)
 	const auto RowOfBase = [](const TCHAR* Base)
 	{
 		EGloamHeroClass Who = EGloamHeroClass::Wizard;
-		const uint32 Mask = GloamArmoury::Family(GloamArmoury::Kind(Base)->Family)->ClassMask;
-		for (int32 Index = GloamCount<EGloamHeroClass>() - 1; Index >= 0; --Index) { if (Mask & (1u << Index)) { Who = static_cast<EGloamHeroClass>(Index); } }
+		const uint64 Mask = GloamArmoury::Family(GloamArmoury::Kind(Base)->Family)->ClassMask;
+		for (int32 Index = GloamCount<EGloamHeroClass>() - 1; Index >= 0; --Index) { if (Mask & (1ull << Index)) { Who = static_cast<EGloamHeroClass>(Index); } }
 		FGloamRowHand Hand;
 		Hand.Take(Thing(Base, EGloamRarity::Plain), Who);
 		return Hand;

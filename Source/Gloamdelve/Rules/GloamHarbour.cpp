@@ -5,6 +5,7 @@
 
 #include "Async/Async.h"
 #include "GloamChart.h"
+#include "GloamCabin.h"
 #include "GloamErrands.h"
 #include "GloamGameInstance.h"
 #include "GloamGameMode.h"
@@ -198,6 +199,25 @@ bool GloamHarbour::Give(FGloamHeroSave& Hero, FGloamHarbourSave& Harbour, EGloam
 	return true;
 }
 
+bool GloamHarbour::HasGateCrown(const FGloamHarbourSave& Harbour)
+{
+	// Derive the unlock even on returning saves. Duplicates and unrelated parts never stand in.
+	if (Stage(Harbour, EGloamPlace::Museum) < 2 || Harbour.Tokens.Num() < GloamCabin::TrophyCount) { return false; }
+	for (int32 I = 1; I < GloamCount<EGloamPart>(); ++I)
+	{
+		const EGloamPart Token = static_cast<EGloamPart>(I);
+		if (GloamHarbourLocal::IsToken(Token) && !Harbour.Tokens.Contains(Token)) { return false; }
+	}
+	return true;
+}
+
+bool GloamHarbour::ToggleGateCrown(FGloamHarbourSave& Harbour)
+{
+	if (!HasGateCrown(Harbour)) { return false; }
+	Harbour.bHideGateCrown = !Harbour.bHideGateCrown;
+	return true;
+}
+
 void GloamHarbour::Repair(FGloamHarbourSave& Harbour)
 {
 	for (auto It = Harbour.Stages.CreateIterator(); It; ++It)
@@ -351,10 +371,12 @@ void GloamHarbour::NoteHung(const FGuid& HeroId, const FGloamHarbourSave* Harbou
 	}
 }
 
-uint64 GloamHarbour::HungBits(const FGloamHeroSave& Hero)
+FGloamPowerMask GloamHarbour::HungBits(const FGloamHeroSave& Hero)
 {
 	const EGloamPower Power = GloamHarbourLocal::HungFor(Hero);
-	return Power != EGloamPower::None ? 1ull << static_cast<uint32>(Power) : 0ull;
+	FGloamPowerMask Result;
+	Result.Add(Power);
+	return Result;
 }
 
 float GloamHarbour::HungPowerShare(const FGloamHeroSave& Hero, EGloamPower Power)
@@ -508,7 +530,7 @@ FText GloamHarbour::Gives(EGloamPlace Place, int32 Step)
 		},
 		{
 			LOCTEXT("GiveMuseum1", "The pages of the field book hang here. What full pages of places give is doubled."),
-			LOCTEXT("GiveMuseum2", "Tokens of bosses can be shown. Each different one gives +1% health."),
+			LOCTEXT("GiveMuseum2", "Each different token adds 1% health, up to the shared 10% cap. Show all 96 for the Crown of the Last Light."),
 			LOCTEXT("GiveMuseum3", "One Storied thing can hang here. From level 40 its power works at half strength for every hero who has none like it."),
 		},
 	};
@@ -863,7 +885,7 @@ void UGloamHarbour::RefreshLasting()
 	UGloamHero* Hero = Watched.Get();
 	if (!Hero || bRefreshing) { return; }
 	TGuardValue<bool> Guard(bRefreshing, true);
-	const uint64 HungBefore = GloamHarbour::HungBits(Hero->Data());
+	const FGloamPowerMask HungBefore = GloamHarbour::HungBits(Hero->Data());
 	GloamHarbour::NoteHung(Hero->Data().Id, &Now);
 	const bool bHungMoved = GloamHarbour::HungBits(Hero->Data()) != HungBefore;
 

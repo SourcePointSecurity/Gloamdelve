@@ -126,7 +126,7 @@ namespace GloamFieldBook
 	// ---------------------------------------------------------------- Goals
 
 	enum class EReward : uint8 { Dye, Lamp, Frame };
-	inline constexpr int32 GoalCount = 28;
+	inline constexpr int32 GoalCount = 8 + 4 * static_cast<int32>(EGloamHeroClass::Count);
 
 	struct FGoal
 	{
@@ -151,9 +151,9 @@ namespace GloamFieldBook
 	void Repair(FGloamHeroSave& Hero);                      // from UGloamHero::Repair
 
 	// ---- Rewards to look at. Dye and frame are worn, one at a time; lamps burn at the harbour by themselves.
-	inline constexpr int32 DyeCount = 10;
-	inline constexpr int32 LampCount = 9;
-	inline constexpr int32 FrameCount = 9;
+	inline constexpr int32 DyeCount = 120;
+	inline constexpr int32 LampCount = 64;
+	inline constexpr int32 FrameCount = 64;
 	bool Owns(const FGloamHeroSave& Hero, EReward Kind, int32 Which);
 	int32 Worn(const FGloamHeroSave& Hero, EReward Kind);   // 0: none. Lamps are never worn
 	bool Wear(FGloamHeroSave& Hero, EReward Kind, int32 Which);              // 0 takes it off; false when it is not owned

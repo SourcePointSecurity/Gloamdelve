@@ -1,0 +1,166 @@
+# Attribute previews and refund safety. Only on a temporary -GloamAuto=6 and isolated -UserDir.
+ready 120
+Gloam.Peace 1
+Gloam.PlayAs Wizard 1
+wait 0.65
+Gloam.Screen Attributes
+wait 0.50
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_empty
+tap Gamepad_DPad_Up
+wait 0.22
+tap Gamepad_DPad_Up
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_none_spent
+Gloam.Screen None
+wait 0.45
+Gloam.PlayAs Bellwarden 5
+wait 0.65
+Gloam.Screen Attributes
+wait 0.50
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_before
+tap Gamepad_FaceButton_Left
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_two
+tap Gamepad_FaceButton_Bottom
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_last
+tap Gamepad_FaceButton_Left
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_spent
+tap Gamepad_RightTrigger
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_combat
+tap Gamepad_LeftTrigger
+wait 0.22
+tap Gamepad_DPad_Down
+wait 0.22
+tap Gamepad_DPad_Down
+wait 0.22
+tap Gamepad_DPad_Down
+wait 0.22
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_short
+Gloam.Filings 500
+wait 0.3
+wait 0.16
+report
+shot aurora_attributes_price
+tap Gamepad_FaceButton_Bottom
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_confirm
+tap Gamepad_FaceButton_Right
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_cancel
+Gloam.Screen None
+wait 0.45
+Gloam.PlayAs Harrier 42
+wait 0.65
+Gloam.Screen Attributes
+wait 0.50
+tap Gamepad_RightTrigger
+wait 0.22
+tap Gamepad_LeftTrigger
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_insight
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_vigor
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_clarity
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_reflex
+tap Gamepad_RightTrigger
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_fortune
+tap Gamepad_DPad_Up
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_fortitude
+tap Gamepad_DPad_Up
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_spirit
+tap Gamepad_DPad_Up
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_might
+tap Gamepad_DPad_Right
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_cunning
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_discipline
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_agility
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_bond
+tap Gamepad_DPad_Down
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_familiar
+tap Gamepad_DPad_Left
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_rest
+tap Gamepad_DPad_Right
+wait 0.22
+tap Gamepad_DPad_Right
+wait 0.22
+wait 0.16
+report
+shot aurora_attributes_follow
+Gloam.Screen None
+wait 0.45
+report

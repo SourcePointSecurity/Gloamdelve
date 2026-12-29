@@ -1,4 +1,9 @@
 #include "Ui/GloamHud.h"
+#include "Ui/GloamReactionCue.h"
+#include "Rules/GloamWeaponMatch.h"
+#include "Hero/GloamFamiliar.h"
+#include "Ui/GloamBossTitle.h"
+#include "Ui/GloamInteractionLayout.h"
 #include "Ui/GloamTradeDial.h"
 
 #include "GloamController.h"
@@ -13,10 +18,12 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Foes/GloamBosses.h"
+#include "Foes/GloamGateActors.h"
 #include "HAL/PlatformTime.h"
 #include "Hero/GloamGuard.h"
 #include "Hero/GloamLens.h"
 #include "Hero/GloamSpellCaster.h"
+#include "Hero/GloamVigilKit.h"
 #include "Hero/GloamVowHand.h"
 #include "Rendering/DrawElements.h"
 #include "Rules/GloamFast.h"
@@ -43,6 +50,18 @@ namespace GloamHudLocal
 		const FLinearColor Dark(0.004f, 0.005f, 0.006f, 0.66f);
 		G.Rect(FSlateRect(Left, Top, Right, Bottom), Dark);
 		G.FadeAcross(FSlateRect(Right, Top, Right + 34.f, Bottom), Dark, FLinearColor(0.004f, 0.005f, 0.006f, 0.f));
+	}
+
+	// Retain the hand's colour on the outer rim. The inset stone identifies the spell element.
+	void Bezel(FGloamGui& G, const FSlateRect& R, const FLinearColor& Rim, float Open = 1.f, float Light = 1.f)
+	{
+		using namespace GloamStyle;
+		if (Open < .04f) { return; }
+		G.Plate(R, FLinearColor(.010f, .013f, .017f, .90f), Rim, 12.f * Open, CutTL | CutBR, 2.f);
+		if (G.HasPicture(TEXT("T_Hud_Bezel")))
+		{
+			G.Picture(TEXT("T_Hud_Bezel"), FString(), R, Rim, Light);
+		}
 	}
 
 	constexpr float ToastLife = 3.4f;
@@ -73,14 +92,6 @@ namespace GloamHudLocal
 			if (GloamRules::OmenBlurb(static_cast<EGloamOmen>(i)).ToString() == Line) { return true; }
 		}
 		return false;
-	}
-
-	// Two short beats and a rest, once a second.
-	float Heartbeat(double Time)
-	{
-		const float T = static_cast<float>(FMath::Fmod(Time, 1.0));
-		auto Beat = [T](float At) { return FMath::Exp(-FMath::Square((T - At) / 0.075f)); };
-		return FMath::Min(1.f, Beat(0.12f) + 0.7f * Beat(0.36f));
 	}
 
 	bool SameContract(const FGloamContractState& A, const FGloamContractState& B)
@@ -130,7 +141,7 @@ void UGloamHud::Restyle(FGloamFloatNumber& One) const
 	GloamImpact::StyleNumber(static_cast<EGloamForce>(One.Force), One.bCrit, One.bOnHero, One.Size, One.Life);
 }
 
-void UGloamHud::AddNumber(const FVector& At, float Amount, bool bCrit, EGloamElement Element, bool bOnHero)
+void UGloamHud::AddNumber(const FVector& At, float Amount, bool bCrit, EGloamElement Element, bool bOnHero, const TCHAR* Reaction)
 {
 	// Burns, spins and swarms strike many times a second. Their hits on one spot grow one figure instead of a cloud of them.
 	// Amounts under a half count too: together they may come to something.
@@ -144,6 +155,7 @@ void UGloamHud::AddNumber(const FVector& At, float Amount, bool bCrit, EGloamEle
 			const bool bSameKind = !Old.bCrit && Old.bOnHero == bOnHero && Old.Element == Element && (Old.Sum < 0.f) == (Amount < 0.f);
 			if (!bSameKind || Old.Age > Window || Old.Held > Longest || FVector::DistSquared2D(Old.At, At) > FMath::Square(90.0)) { continue; }
 			Old.Sum += Amount;
+			if (Reaction) { Old.Reaction=Reaction; }
 			Old.Force = FMath::Max(Old.Force, static_cast<uint8>(GloamImpact::Now()));
 			Old.At = FMath::Lerp(Old.At, At, 0.5);
 			Old.Age = FMath::Min(Old.Age, 0.06f);
@@ -156,6 +168,10 @@ void UGloamHud::AddNumber(const FVector& At, float Amount, bool bCrit, EGloamEle
 	FGloamFloatNumber One;
 	One.At = At;
 	One.Drift = FMath::FRandRange(-34.f, 34.f);
+	// One caption per group, even when a cast catches many enemies at once.
+	if (Reaction && !Numbers.ContainsByPredicate([Reaction](const FGloamFloatNumber& N)
+		{ return N.Age<.31f && N.Reaction==Reaction; }))
+	{ One.Reaction=Reaction; }
 	One.Sum = Amount;
 	One.Element = Element;
 	One.bCrit = bCrit && Amount > 0.f;
@@ -196,7 +212,7 @@ void UGloamHud::Forget()
 	Streak = 0;
 	StreakLeft = 0.f;
 	LastHealth = 1.f;
-	HurtFlash = 0.f;
+	DamageEdge = {};
 	BossNow.Reset();
 	BossName.Reset();
 	BossTraits.Reset();
@@ -232,7 +248,7 @@ void UGloamHud::Demo(const FString& What)
 	}
 	else if (What == TEXT("Turn")) { Hand.Set(!Hand.bUp, false); }                          // one frame only, unless the caster agrees
 	else if (What == TEXT("Again")) { Hand.Demo = (Hand.Demo + 1) & 7u; }                   // hidden plates that wait for a second press
-	else if (What == TEXT("Hurt")) { HurtFlash = HurtFlash > 1.f ? 0.f : 1000.f; }        // far above 1: stays until switched off
+	else if (What == TEXT("Hurt")) { DamageEdge.bPreview = !DamageEdge.bPreview; }
 	else if (What == TEXT("Map"))
 	{
 		bool& bWhole = GloamFloorMap::Trial().bWhole;
@@ -271,12 +287,11 @@ void UGloamHud::Step(float DeltaTime, bool bPaused)
 		if (Shown.Age >= Shown.Life) { Banners.RemoveAt(0); }
 	}
 	auto Follow = [DeltaTime](float& Lag, float Now) { Lag = Now >= Lag ? Now : FMath::Max(Now, Lag - DeltaTime * 0.55f); };
-	if (HurtFlash < 2.f) { HurtFlash = FMath::Max(0.f, HurtFlash - DeltaTime * 2.6f); }
 	if (const AGloamWizard* Wizard = AGloamWizard::Find(this))
 	{
 		const float Health = Wizard->HealthFraction();
 		Follow(LagHealth, Health);
-		if (Health < LastHealth - 0.012f && HurtFlash < 2.f) { HurtFlash = FMath::Min(1.f, HurtFlash + 0.25f + (LastHealth - Health) * 3.f); }
+		DamageEdge.Tick(DeltaTime, LastHealth - Health, FPlatformTime::Seconds());
 		LastHealth = Health;
 		const float Ward = Wizard->GetWard();
 		WardPeak = Ward > 0.f ? FMath::Max(WardPeak, Ward) : 0.f;
@@ -474,16 +489,19 @@ int32 UGloamHud::NativePaint(const FPaintArgs& Args, const FGeometry& AllottedGe
 	if (MapShown()) { Map.DrawLarge(G, *Mode, *Wizard, bPeek); }
 	DrawLamp(G, *Wizard, *Hero);
 	DrawXp(G, *Hero);
-	GloamPartsLine::Draw(G, this);
 	FText Verb;
 	const bool bCanUse = Wizard->IsUp() && Mode->GetInteractPrompt(Wizard, Verb);
+	const bool bShowingPrompt = bCanUse && !GloamTradeDial::HidesPrompt(this);
+	GloamPartsLine::Draw(G, this, bShowingPrompt);
 	DrawSpells(G, *Wizard, *Hero, bCanUse);
 	DrawFloor(G, *Mode, *Wizard, *Hero);
 	DrawBoss(G, Mode->GetBoss());
 	const bool bOmens = DrawOmenNews(G, Mode->GetFloorInfo());
-	DrawLocked(G, *Wizard, !BossName.IsEmpty() && BossGone < 1.6f ? 180.f : bOmens ? 220.f : 44.f);
+	const bool bBar = BossNow.IsValid() || (!BossName.IsEmpty() && BossGone < 1.6f);
+	const bool bOpening = Banners.Num() && GloamBossTitle::AbovePlay(G.Wide, Banners[0].bEntrance, bBar, bOmens);
+	DrawLocked(G, *Wizard, bBar ? 180.f : bOmens ? 220.f : bOpening ? GloamBossTitle::OpeningLock : 44.f);
 	DrawStreak(G);
-	if (bCanUse && !GloamTradeDial::HidesPrompt(this)) { DrawPrompt(G, Verb.ToString()); }
+	if (bShowingPrompt) { DrawPrompt(G, Verb.ToString()); }
 	GloamTradeDial::Draw(G, this, bCanUse);
 	GloamTeach::Draw(G, this);
 	if (Banners.Num() > 0) { DrawBanner(G); }
@@ -550,19 +568,20 @@ void UGloamHud::DrawNumbers(FGloamGui& G) const
 			}
 		}
 		G.Shadowed(Spot.X, Spot.Y, One.Words, Size, GloamStyle::WithAlpha(One.Colour, A), EGloamAlign::Centre, EGloamFace::Bold);
+		if (!One.Reaction.IsEmpty())
+		{
+			G.Shadowed(Spot.X, Spot.Y-20.f, One.Reaction, 15.f, GloamStyle::WithAlpha(One.Colour,A), EGloamAlign::Centre, EGloamFace::Bold);
+		}
 	}
 }
 
-// Red edges: a short flash with every wound, and a slow heartbeat while health is low.
+// Nearby hits share one red edge. At low health the edge rises slowly and subsides.
 void UGloamHud::DrawEdges(FGloamGui& G, const AGloamWizard& Wizard) const
 {
 	if (!Wizard.IsUp()) { return; }
-	const bool bShown = HurtFlash > 2.f;                    // the console command
-	const float Health = bShown ? 0.08f : Wizard.HealthFraction();
-	float A = bShown ? 0.f : HurtFlash * 0.28f;
-	if (Health < 0.35f) { A += (0.35f - Health) / 0.35f * (0.22f + 0.26f * GloamHudLocal::Heartbeat(G.Time)); }
+	const float A = DamageEdge.Alpha(Wizard.HealthFraction(), G.Time);
 	if (A < 0.005f) { return; }
-	const FLinearColor Edge(0.75f, 0.06f, 0.05f, FMath::Min(0.62f, A));
+	const FLinearColor Edge(0.75f, 0.06f, 0.05f, A);
 	const FLinearColor Clear(0.75f, 0.06f, 0.05f, 0.f);
 	const float Deep = FMath::Min(260.f, G.Wide * 0.16f);
 	const float Tall = Deep * 0.7f;
@@ -629,10 +648,29 @@ void UGloamHud::DrawLocked(FGloamGui& G, const AGloamWizard& Wizard, float Top) 
 {
 	using namespace GloamStyle;
 	const AGloamFoe* Foe = ::Cast<AGloamFoe>(Wizard.GetLocked());
-	if (!Foe || !Foe->IsUp() || Foe == BossNow.Get()) { return; }         // the boss has a larger bar already
+	if (!Foe || !Foe->IsUp()) { return; }
 	const float X = G.Wide * 0.5f;
 	const float Half = FMath::Min(200.f, G.Wide * 0.5f - 430.f);
 	if (Half < 60.f) { return; }
+	const auto DrawMatch = [&](float At)
+	{
+		const UGloamHero* Hero = UGloamGameInstance::HeroOf(this);
+		if (!Hero || Half < 126.f) { return; }
+		if (Half >= 198.f && !MapShown() && Banners.IsEmpty())
+		{
+			GloamReactionCue::Draw(G, Wizard, *Foe, *Hero, Hand, X, At + 32.f);
+		}
+		const EGloamHurt Hurt = GloamWeaponMatch::Profile(Hero->Worn(EGloamSlot::Weapon).Base);
+		const EGloamHide Hide = GloamArmoury::HideOf(Foe->GetKind());
+		if (Hurt == EGloamHurt::Count || Hide == EGloamHide::None) { return; }
+		const int32 Bonus = FMath::RoundToInt((GloamArmoury::HurtFactor(Hurt, Hide) - 1.f) * 100.f);
+		const FString Effect = Bonus == 0 ? FString(TEXT("neutral")) : FString::Printf(TEXT("%+d%%"), Bonus);
+		const FString Label = FString::Printf(TEXT("%s    /    %s    %s"), GloamWeaponMatch::Name(Hide), GloamWeaponMatch::Name(Hurt), *Effect);
+		const float Width = FMath::Min(Half, 0.5f * G.Measure(Label, 17.f, EGloamFace::Bold).X + 18.f);
+		G.Rect(Box(X - Width, At, 2.f * Width, 29.f), FLinearColor(0.004f, 0.01f, 0.012f, 0.83f));
+		G.Fit(Box(X - Width + 7.f, At, 2.f * Width - 14.f, 29.f), Label, 17.f, Bonus > 0 ? Teal : Bonus < 0 ? Worse : Ink, EGloamAlign::Centre, EGloamFace::Bold);
+	};
+	if (Foe == BossNow.Get()) { DrawMatch(Top); return; } // the boss already has a full bar
 	const bool bElite = Foe->IsElite();
 	G.Rect(FSlateRect(X - Half - 16.f, Top - 4.f, X + Half + 16.f, Top + 52.f), FLinearColor(0.f, 0.f, 0.f, 0.42f));
 	const float Name = FMath::Min(Half * 2.f - 44.f, G.Measure(Foe->GetFoeName().ToString(), 20.f, EGloamFace::Bold).X + 2.f);
@@ -647,7 +685,8 @@ void UGloamHud::DrawLocked(FGloamGui& G, const AGloamWizard& Wizard, float Top) 
 	const FSlateRect Bar(X - Half, Top + 32.f, X + Half, Top + 42.f);
 	G.Rect(Grow(Bar, 2.f), FLinearColor(0.f, 0.f, 0.f, 0.8f));
 	G.Rect(FSlateRect(Bar.Left, Bar.Top, Bar.Left + Half * 2.f * FMath::Clamp(Foe->HealthFraction(), 0.f, 1.f), Bar.Bottom), bElite ? FLinearColor(0.72f, 0.42f, 0.14f) : FLinearColor(0.72f, 0.20f, 0.13f));
-	GloamGuard::DrawBar(G, Bar, *Foe);
+	const float Extra = GloamGuard::DrawBar(G, Bar, *Foe);
+	DrawMatch(Top + 52.f + Extra);
 }
 
 // What the gauge of a Wickblade or Clockwright is worth right now, and how many machines stand.
@@ -658,6 +697,18 @@ float UGloamHud::DrawKit(FGloamGui& G, const AGloamWizard& Wizard, float X, floa
 	const UGloamKit* Kit = Caster ? Caster->GetKit() : nullptr;
 	const UGloamKit* Lent = Caster ? Caster->GetSecondKit() : nullptr;     // machines can be borrowed
 	if (!Kit && !Lent) { return Y; }
+	for (const UGloamKit* ActiveKit : { Kit, Lent })
+	{
+		const UGloamVigilKit* Vigil = ::Cast<UGloamVigilKit>(ActiveKit);
+		if (!Vigil) { continue; }
+		const FString Label = Vigil->Meter();
+		if (Label.IsEmpty()) { continue; }
+		const EGloamHeroClass Which = ActiveKit == Kit ? Wizard.HeroClass() : Caster->GetSecondClass();
+		GloamHudLocal::Ground(G, X - 9.f, Y - 3.f, X + 147.f, Y + 29.f);
+		G.Disc(FVector2f(X + 7.f, Y + 12.f), 5.f, GloamRules::Class(Which).GaugeColour);
+		G.Shadowed(X + 21.f, Y, Label, 18.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+		Y -= 32.f;
+	}
 	const float More = Kit ? Kit->BuildFactor() - 1.f : 0.f;
 	if (FMath::Abs(More) >= 0.005f)
 	{
@@ -748,19 +799,45 @@ void UGloamHud::DrawLamp(FGloamGui& G, const AGloamWizard& Wizard, const UGloamH
 		G.Poly(Glass, Colour);
 		G.PopClip();
 	};
-	if (LagHealth > Health) { Fill(LagHealth, WithAlpha(Worse, 0.75f)); }
-	Fill(Health, bLow ? FMath::Lerp(Amber, Coral, 0.6f * G.Pulse()) : FLinearColor(0.80f, 0.40f, 0.12f));
-	Fill(FMath::Max(0.f, Health - 0.015f), WithAlpha(Amber, 0.25f));
-	for (int32 i = 1; i < 4; ++i)
+	if (G.HasPicture(TEXT("T_Hud_LampFrame")) && G.HasPicture(TEXT("T_Hud_LampOil")))
 	{
-		const float Y = Low - (Low - Top) * 0.25f * i;
-		G.Line(FVector2f(X - 40.f, Y), FVector2f(X - 24.f, Y), WithAlpha(Night, 0.8f), 2.f);
+		// Each native vector layer covers the same 128 x 232 design units.
+		// Clipping only the oil leaves the metalwork and glass uninterrupted.
+		const auto Bounds=Box(X-64.f,Top-56.f,128.f,232.f);
+		if (LagHealth>Health) { Fill(LagHealth,WithAlpha(Worse,.82f)); }
+		if (Health>0.f)
+		{
+			const float Surface=FMath::Lerp(Low,Top,Health);
+			const float ClockSec=static_cast<float>(FMath::Fmod(G.Time,300.0));
+			G.PushClip(FSlateRect(X-48.f,Surface,X+48.f,Low+2.f));
+			G.Picture(TEXT("T_Hud_LampOil"),FString(),Bounds,Amber);
+			if (bLow) { G.Poly(Glass,FLinearColor(.96f,.024f,.014f,.42f+.24f*G.Pulse())); }
+			if (Health<.985f)
+			{
+				const float Half=FMath::Min(40.f,FMath::Min(25.f+.40f*(Surface-Top),30.f+.425f*(Low-Surface)));
+				G.Line(FVector2f(X-Half,Surface+1.f),FVector2f(X+Half,Surface+1.f),WithAlpha(Ink,.68f),2.f);
+			}
+			for (int32 I=0;I<9;++I)
+			{
+				const float T=FMath::Frac(ClockSec*(.17f+(I%3)*.043f)+I*.387f);
+				const float Y=Low-4.f-T*(Low-Top-6.f);
+				if (Y<=Surface+2.f) { continue; }
+				const float Drift=19.f*FMath::Sin(I*5.15f)+3.4f*FMath::Sin(T*9.f+I*2.58f);
+				G.Disc(FVector2f(X+Drift,Y),1.f+.42f*(I%3),FLinearColor(1.f,.93f,.62f,.63f*FMath::Sin(UE_PI*T)));
+			}
+			G.PopClip();
+		}
+		G.Picture(TEXT("T_Hud_LampFrame"),FString(),Bounds,Brass);
 	}
-	G.Path(Glass, Brass, 3.f, true);
-	const FVector2f Cap[] = { FVector2f(X - 12.f, Top - 24.f), FVector2f(X + 12.f, Top - 24.f), FVector2f(X + 34.f, Top), FVector2f(X - 34.f, Top) };
-	G.Poly(Cap, Brass);
-	G.Arc(FVector2f(X, Top - 34.f), 11.f, 0.f, 360.f, Brass, 3.f);
-	G.Rect(FSlateRect(X - 37.f, Low, X + 37.f, Low + 12.f), Brass);
+	else
+	{
+		// Plain paint remains available on platforms that cannot draw the atlas.
+		if (LagHealth>Health) { Fill(LagHealth,WithAlpha(Worse,.75f)); }
+		Fill(Health,bLow?Coral:Amber);
+		G.Path(Glass,Brass,3.f,true);
+		G.Rect(Box(X-32.f,Top-8.f,64.f,9.f),Brass);
+		G.Rect(Box(X-32.f,Low,64.f,9.f),Brass);
+	}
 
 	const float Ward = Wizard.GetWard();
 	if (Ward > 0.f && WardPeak > 0.f)
@@ -781,7 +858,8 @@ void UGloamHud::DrawLamp(FGloamGui& G, const AGloamWizard& Wizard, const UGloamH
 	const float MaxMana = FMath::Max(1.f, Wizard.GetMaxMana());
 	const float Mana = FMath::Clamp(Wizard.GetMana() / MaxMana, 0.f, 1.f);
 	const FVector2f Bend(X - 24.f, (Low + Top) * 0.5f);
-	G.Band(Bend, 92.f, 104.f, 48.f, 84.f, FLinearColor(0.008f, 0.010f, 0.016f, 0.88f));
+	G.Band(Bend,91.f,105.f,48.f,84.f,FLinearColor(0.008f,0.010f,0.016f,0.95f));
+	G.Arc(Bend,91.f,48.f,84.f,BrassDim,1.f);
 	const bool bHigh = Hero.Sheet().Has(EGloamKeystone::HighWater) && MaxMana > GloamHudLocal::HighWaterMark;
 	const bool bAbove = bHigh && Wizard.GetMana() > GloamHudLocal::HighWaterMark;
 	G.Band(Bend, 94.f, 102.f, 132.f - 84.f * Mana, 84.f * Mana, bAbove ? FMath::Lerp(Gauge, FLinearColor(1.f, 0.9f, 0.7f), 0.5f * G.Pulse()) : Gauge);
@@ -791,8 +869,23 @@ void UGloamHud::DrawLamp(FGloamGui& G, const AGloamWizard& Wizard, const UGloamH
 		G.Line(Around(Bend, 89.f, Mark), Around(Bend, 109.f, Mark), bAbove ? Amber : Ink, 3.f);
 	}
 	G.Arc(Bend, 105.f, 48.f, 84.f, Brass, 1.5f);
+	if (Mana>.01f)
+	{
+		G.Band(Bend,99.f,101.f,132.f-84.f*Mana,84.f*Mana,WithAlpha(Ink,.24f));
+		G.Disc(Around(Bend,98.f,132.f-84.f*Mana),2.1f,Ink);
+	}
+	for (float Mark : {48.f,132.f})
+	{
+		const FVector2f Point=Around(Bend,98.f,Mark);
+		G.Disc(Point,6.f,Night);
+		G.Arc(Point,5.f,0.f,360.f,Brass,1.5f);
+		G.Disc(Point,2.7f,Mana>0.f?Gauge:BrassDim);
+	}
 
-	G.Shadowed(X, (Low + Top) * 0.5f - 6.f, Short(Wizard.GetHealth()), 21.f, FLinearColor(0.95f, 0.92f, 0.86f), EGloamAlign::Centre, EGloamFace::Bold);
+	const float Centre=(Low+Top)*.5f;
+	const auto Label=Box(X-44.f,Centre-17.f,88.f,34.f);
+	G.Plate(Label,FLinearColor(.009f,.012f,.016f,.91f),bLow?Coral:BrassDim,6.f,CutAll,1.f);
+	G.Fit(Grow(Label,-2.f),Short(Wizard.GetHealth()),21.f,bLow?FLinearColor(1.f,.69f,.58f):Ink,EGloamAlign::Centre,EGloamFace::Bold);
 	const float Side = X + 92.f;
 	const FString Amount = FString::Printf(TEXT("%s %s"), *Short(Wizard.GetMana()), *GloamClassText::Gauge(Hero.HeroClass()));
 	const FString Drink = AGloamController::ButtonLabel(EGloamInput::Tonic, G.bPad).ToString();
@@ -819,6 +912,12 @@ void UGloamHud::DrawLamp(FGloamGui& G, const AGloamWizard& Wizard, const UGloamH
 		const TArray<FVector2f> Vial = { FVector2f(Vx - 4.f, Vy), FVector2f(Vx + 4.f, Vy), FVector2f(Vx + 4.f, Vy + 9.f), FVector2f(Vx + 10.f, Vy + 18.f),
 			FVector2f(Vx + 10.f, Vy + 38.f), FVector2f(Vx - 10.f, Vy + 38.f), FVector2f(Vx - 10.f, Vy + 18.f), FVector2f(Vx - 4.f, Vy + 9.f) };
 		const bool bFull = i < Wizard.GetTonics();
+		const FName Bottle=bFull?FName(TEXT("T_Hud_TonicReady")):FName(TEXT("T_Hud_TonicEmpty"));
+		if (G.HasPicture(Bottle))
+		{
+			G.Picture(Bottle,FString(),Box(Vx-13.5f,Vy-4.f,27.f,45.f),Brass);
+			continue;
+		}
 		if (bFull) { G.Rect(FSlateRect(Vx - 9.f, Vy + 17.f, Vx + 9.f, Vy + 37.f), Amber); }
 		G.Path(Vial, bFull ? Brass : BrassDim, 2.f, true);
 	}
@@ -867,7 +966,7 @@ void UGloamHud::DrawXp(FGloamGui& G, const UGloamHero& Hero) const
 {
 	using namespace GloamStyle;
 	const float X = G.Wide * 0.5f;
-	const float Y = G.High - 50.f;
+	const float Y = G.High - GloamInteractionLayout::XpAboveBase;
 	const float Half = 270.f;
 	const float Share = FMath::Clamp(Hero.XpFraction(), 0.f, 1.f);
 	G.Rect(FSlateRect(X - Half, Y - 3.f, X + Half, Y + 3.f), FLinearColor(0.f, 0.f, 0.f, 0.7f));
@@ -880,8 +979,10 @@ void UGloamHud::DrawXp(FGloamGui& G, const UGloamHero& Hero) const
 	}
 	const FString Level = FString::FromInt(Hero.Data().Level);
 	const float Wing = FMath::Max(30.f, G.Measure(Level, 20.f, EGloamFace::Bold).X * 0.5f + 18.f);
-	G.Plate(FSlateRect(X - Wing, Y - 21.f, X + Wing, Y + 21.f), Night, Brass, 14.f);
-	G.Fit(FSlateRect(X - Wing, Y - 21.f, X + Wing, Y + 21.f), Level, 20.f, Amber, EGloamAlign::Centre, EGloamFace::Bold);
+	constexpr float HalfLevel = GloamInteractionLayout::XpHalfHeight;
+	const FSlateRect LevelPlate(X - Wing, Y - HalfLevel, X + Wing, Y + HalfLevel);
+	G.Plate(LevelPlate, Night, Brass, 14.f);
+	G.Fit(LevelPlate, Level, 20.f, Amber, EGloamAlign::Centre, EGloamFace::Bold);
 }
 
 void UGloamHud::DrawPlate(FGloamGui& G, const FSlateRect& R, float Cooling, float SecondsLeft, bool bShort, const FString& Label,
@@ -895,7 +996,8 @@ void UGloamHud::DrawPlate(FGloamGui& G, const FSlateRect& R, float Cooling, floa
 		if (SecondsLeft > 0.95f)
 		{
 			const FVector2f Mid = MidOf(R);
-			G.Shadowed(Mid.X, Mid.Y - 18.f, FString::FromInt(FMath::CeilToInt32(SecondsLeft)), 22.f, Ink, EGloamAlign::Centre, EGloamFace::Bold);
+			G.Disc(Mid - FVector2f(0.f, 2.f), 17.5f, FLinearColor(.002f,.004f,.006f,.86f));
+			G.Fit(Grow(R, -15.f), FString::FromInt(FMath::CeilToInt32(SecondsLeft)), 21.f, Ink, EGloamAlign::Centre, EGloamFace::Bold);
 		}
 	}
 	const float Long = G.BadgeWidth(Label, 13.f);
@@ -908,7 +1010,7 @@ void UGloamHud::DrawSpell(FGloamGui& G, const FVector2f& Middle, EGloamInput Inp
 	using namespace GloamStyle;
 	const FSlateRect R(Middle.X - 36.f * Open, Middle.Y - 36.f, Middle.X + 36.f * Open, Middle.Y + 36.f);
 	const bool bHas = Spell != EGloamSpell::None;
-	G.Plate(R, FLinearColor(0.010f, 0.013f, 0.017f, 0.85f), bHas ? Rim : BrassDim, 12.f * Open, CutTL | CutBR, 2.f);
+	GloamHudLocal::Bezel(G, R, bHas ? Rim : BrassDim, Open, bHas ? 1.f : .38f);
 	if (bHas) { G.SpellPicture(Spell, FSlateRect(R.Left + 5.f * Open, R.Top + 5.f, R.Right - 5.f * Open, R.Bottom - 5.f)); }
 	if (Open < 1.f)
 	{
@@ -918,6 +1020,17 @@ void UGloamHud::DrawSpell(FGloamGui& G, const FVector2f& Middle, EGloamInput Inp
 	}
 	DrawPlate(G, R, bHas ? Wizard.CooldownFraction(Spell) : 0.f, bHas ? Wizard.CooldownLeft(Spell) : 0.f,
 		bHas && !Wizard.CanAfford(Spell), AGloamController::ButtonLabel(Input, G.bPad).ToString(), GloamRules::Class(Wizard.HeroClass()).GaugeColour);
+	if (bHas)
+	{
+		const bool bReady = Wizard.CanAfford(Spell) && Wizard.CooldownLeft(Spell) <= 0.f;
+		const auto* Caster = Wizard.GetCaster();
+		const FLinearColor Stone = GloamElementColour(Caster ? Caster->ElementOf(Spell) : GloamRules::Spell(Spell).Element);
+		const FVector2f P(R.Left + 8.5f, R.Top + 8.5f);
+		G.Disc(P, 5.f, Night);
+		G.Disc(P, 4.f, bReady ? Amber : BrassDim);
+		G.Disc(P, 3.25f, bReady ? Stone : Stone * FLinearColor(.28f,.28f,.28f,1.f));
+		if (bReady) { G.Disc(P - FVector2f(.9f,1.1f), 1.15f, WithAlpha(Ink,.9f)); }
+	}
 	GloamHandPlates::PathMark(G, Hero, Spell, R);
 }
 
@@ -940,12 +1053,23 @@ void UGloamHud::DrawSpells(FGloamGui& G, const AGloamWizard& Wizard, const UGloa
 	Hand.DrawBehind(G, Hero, Wizard, FVector2f(X, Y - 176.f));
 
 	const FSlateRect Slip(X + Reach - 36.f, Y - 36.f, X + Reach + 36.f, Y + 36.f);
-	G.Plate(Slip, FLinearColor(0.010f, 0.013f, 0.017f, 0.85f), Brass, 12.f, CutTL | CutBR, 2.f);
+	GloamHudLocal::Bezel(G, Slip, Brass);
 	G.SlipPicture(Grow(Slip, -5.f));
 	DrawPlate(G, Slip, Wizard.DodgeFraction(), 0.f, false, AGloamController::ButtonLabel(EGloamInput::Dodge, G.bPad).ToString());
 
 	const FSlateRect Use(X - 36.f, Y + Reach - 36.f, X + 36.f, Y + Reach + 36.f);
-	G.Plate(Use, FLinearColor(0.010f, 0.013f, 0.017f, 0.85f), bCanUse ? Amber : BrassDim, 12.f, CutTL | CutBR, 2.f);
+	if (!bCanUse && Wizard.GetCaster() && Wizard.GetCaster()->InFight() && GloamFamiliar::Active(Hero.Data()) != GloamFamiliar::Rest)
+	{
+		if (const auto* Pet = Wizard.FindComponentByClass<UGloamFamiliar>())
+		{
+			GloamHudLocal::Bezel(G, Use, Pet->Cooldown() > 0.f ? BrassDim : Amber);
+			G.Picture(GloamFamiliar::Icon(Hero.Data()), GloamFamiliar::CallName(Hero.Data()), Grow(Use,-5.f), Brass);
+			DrawPlate(G, Use, Pet->Fraction(), Pet->Cooldown(), false, FString(TEXT("Hold ")) + AGloamController::ButtonLabel(EGloamInput::Interact, G.bPad).ToString());
+			if (Pet->SignalProgress() > 0.f) { G.Arc(MidOf(Use),39.f,0.f,360.f*Pet->SignalProgress(),Teal,4.f); }
+			return;
+		}
+	}
+	GloamHudLocal::Bezel(G, Use, bCanUse ? Amber : BrassDim, 1.f, bCanUse ? 1.f : .38f);
 	G.Fit(Grow(Use, -4.f), TEXT("Use"), 18.f, bCanUse ? Amber : InkDim, EGloamAlign::Centre, EGloamFace::Bold);
 	DrawPlate(G, Use, 0.f, 0.f, false, AGloamController::ButtonLabel(EGloamInput::Interact, G.bPad).ToString());
 }
@@ -990,6 +1114,9 @@ void UGloamHud::DrawFloor(FGloamGui& G, const AGloamGameMode& Mode, const AGloam
 	const float Edge = G.Wide - 48.f;
 	float Y = 36.f;
 	const bool bAtHome = Info.IsMooring();
+	// Keep the objective legible where a bright attack or snow crosses the text.
+	G.TopShade(FSlateRect(Edge - 470.f, -2.f, G.Wide + 2.f, bAtHome ? 200.f : 352.f),
+		FLinearColor(.003f,.007f,.011f,.78f));
 	G.Shadowed(Edge, Y, Info.bPractice ? FString(TEXT("THE PRACTICE RAFT")) : bAtHome ? FString(TEXT("THE MOORING")) : FString::Printf(TEXT("FLOOR %d"), Info.Floor), 26.f, Brass, EGloamAlign::Right, EGloamFace::Bold, 80);
 	Y += 42.f;
 	if (!bAtHome)
@@ -1114,21 +1241,33 @@ void UGloamHud::DrawBoss(FGloamGui& G, const AGloamFoe* Boss) const
 	if (A <= 0.f) { return; }
 	const float Open = Boss ? 1.f - FMath::Square(1.f - FMath::Clamp(BossAge / 0.8f, 0.f, 1.f)) : 1.f;
 	const float X = G.Wide * 0.5f;
-	const float Half = FMath::Min(380.f, G.Wide * 0.5f - 430.f) * Open;
+	const float Half = GloamBossTitle::HalfRoom(G.Wide) * Open;
 	if (Half < 20.f) { return; }
 	const float Now = Boss ? FMath::Clamp(Boss->HealthFraction(), 0.f, 1.f) : 0.f;
 	G.Alpha = A;
 	const AGloamBoss* Moody = ::Cast<AGloamBoss>(Boss);           // its mood in this fight, between the name and the bar
-	const FString Mood = Moody ? Moody->MoodLine().ToString() : FString();
+	const AGloamGateBoss* Keeper = ::Cast<AGloamGateBoss>(Boss);
+	const FText Tell = Keeper ? Keeper->CombatRead() : FText::GetEmpty();
+	FString Mood = !Tell.IsEmpty() ? Tell.ToString() : Moody ? Moody->MoodLine().ToString() : FString();
+	if (Mood.IsEmpty() && Boss && Boss->IsEntering() && Banners.Num() && Banners[0].bEntrance && Banners[0].Entrance.Get() == Boss)
+	{
+		Mood = Banners[0].Under;    // including "The way back is shut" on a fight without a mood
+	}
 	const float Down = Mood.IsEmpty() ? 0.f : 20.f;               // room for that line
 	const FSlateRect Bar(X - Half, 86.f + Down, X + Half, 106.f + Down);
-	G.Shadowed(X, 26.f, BossName, 25.f, Now > 0.f ? Ink : InkDim, EGloamAlign::Centre, EGloamFace::Bold, 60);
-	if (!Mood.IsEmpty()) { G.Shadowed(X, 62.f, Mood, 16.f, Amber, EGloamAlign::Centre); }
+	const float Intro = Moody ? GloamBossTitle::Emphasis(Moody->EntranceShare()) : 0.f;
+	const float ShadeHalf = GloamBossTitle::HalfRoom(G.Wide) + 136.f;
+	G.TopShade(FSlateRect(X - ShadeHalf, -2.f, X + ShadeHalf, 142.f + Down),
+		FLinearColor(.003f, .008f, .013f, .72f), FGloamPainter::EShade::Title);
+	const float TitleSize = 25.f + 6.f * Intro;
+	const float TitleY = FMath::Min(26.f, (Mood.IsEmpty() ? 75.f : 61.f) - G.LineHigh(TitleSize));
+	G.Shadowed(X, TitleY, BossName, TitleSize, Now > 0.f ? FMath::Lerp(Ink, Amber, Intro) : InkDim, EGloamAlign::Centre, EGloamFace::Bold, 60);
+	if (!Mood.IsEmpty()) { G.Shadowed(X, 62.f, Mood, 16.f, Keeper && Keeper->IsOpenToCounter() ? Teal : Amber, EGloamAlign::Centre); }
 
 	G.Plate(Grow(Bar, 6.f), FLinearColor(0.004f, 0.005f, 0.006f, 0.88f), Brass, 9.f, CutAll, 2.5f);
 	const float Wide = Half * 2.f;
 	G.Rect(FSlateRect(Bar.Left, Bar.Top, Bar.Left + Wide * FMath::Clamp(LagBoss, 0.f, 1.f), Bar.Bottom), WithAlpha(Ink, 0.45f));
-	const bool bSecond = Now < 0.5f;                           // the fight changes at half
+	const bool bSecond = Moody && Moody->GetStage() > 0;
 	G.Fade(FSlateRect(Bar.Left, Bar.Top, Bar.Left + Wide * Now, Bar.Bottom), bSecond ? FLinearColor(0.92f, 0.30f, 0.10f) : FLinearColor(0.72f, 0.20f, 0.13f),
 		bSecond ? FLinearColor(0.50f, 0.10f, 0.05f) : FLinearColor(0.40f, 0.09f, 0.06f));
 	G.Rect(FSlateRect(Bar.Left, Bar.Top + 2.f, Bar.Left + Wide * Now, Bar.Top + 5.f), FLinearColor(1.f, 0.75f, 0.6f, 0.20f));
@@ -1140,7 +1279,14 @@ void UGloamHud::DrawBoss(FGloamGui& G, const AGloamFoe* Boss) const
 		G.Path(TArray<FVector2f>(Shape, UE_ARRAY_COUNT(Shape)), Brass, 2.f, true);
 	};
 	const float Middle = (Bar.Top + Bar.Bottom) * 0.5f;
-	Gem(FVector2f(X, Middle), 13.f, bSecond ? Night : Amber);  // goes out when the second half begins
+	if (Moody && Half > 84.f)
+	{
+		// Early rage moves both thresholds. A sealed boss still shows a lit gem until the actual turn.
+		for (int32 Phase = 1; Phase <= 2; ++Phase)
+		{
+			Gem(FVector2f(Bar.Left + Wide * Moody->TurnsAt(Phase), Middle), 11.f, Moody->GetStage() >= Phase ? Night : Amber);
+		}
+	}
 	Gem(FVector2f(Bar.Left - 14.f, Middle), 15.f, Night);
 	Gem(FVector2f(Bar.Right + 14.f, Middle), 15.f, Night);
 
@@ -1170,13 +1316,15 @@ void UGloamHud::DrawPrompt(FGloamGui& G, const FString& Verb) const
 {
 	using namespace GloamStyle;
 	const FString Name = AGloamController::ButtonLabel(EGloamInput::Interact, G.bPad).ToString();
-	const float Words = FMath::Min(560.f, G.Measure(Verb, 21.f).X + 2.f);
-	const float Total = G.BadgeWidth(Name, 17.f) + 14.f + Words;
+	using namespace GloamInteractionLayout;
+	const float BadgeLong = G.BadgeWidth(Name, BadgeSize);
+	const float Words = FMath::Min(TextRoom(G.Wide, BadgeLong), G.Measure(Verb, VerbSize).X + 2.f);
+	const float Total = BadgeLong + 14.f + Words;
 	const float X = (G.Wide - Total) * 0.5f;
-	const float Y = G.High - 170.f;
-	G.Plate(FSlateRect(X - 18.f, Y - 30.f, X + Total + 20.f, Y + 30.f), FLinearColor(0.006f, 0.008f, 0.010f, 0.82f), BrassDim, 12.f, CutTL | CutBR);
-	const float Used = G.Badge(X, Y, Name, 17.f, true);
-	G.Fit(FSlateRect(X + Used + 14.f, Y - 24.f, X + Used + 16.f + Words, Y + 24.f), Verb, 21.f, Ink);
+	const float Y = G.High - PromptAboveBase;
+	G.Plate(FSlateRect(X - 18.f, Y - HalfHeight, X + Total + 20.f, Y + HalfHeight), FLinearColor(0.006f, 0.008f, 0.010f, 0.82f), BrassDim, 12.f, CutTL | CutBR);
+	const float Used = G.Badge(X, Y, Name, BadgeSize, true);
+	G.Fit(FSlateRect(X + Used + 14.f, Y - HalfHeight, X + Used + 16.f + Words, Y + HalfHeight), Verb, VerbSize, Ink);
 }
 
 void UGloamHud::DrawBanner(FGloamGui& G) const
@@ -1184,32 +1332,43 @@ void UGloamHud::DrawBanner(FGloamGui& G) const
 	using namespace GloamStyle;
 	if (Banners.Num() == 0) { return; }
 	const FGloamBannerText& One = Banners[0];
+	// Leave the centre of the arena clear during the entrance. Keep the
+	// slot in the queue so later floor or level messages still wait.
+	if (GloamBossTitle::AtBar(G.Wide, One.bEntrance, BossNow.IsValid() && One.Entrance.Get() == BossNow.Get(), !BossName.IsEmpty())) { return; }
 	const float In = FMath::Clamp(One.Age / 0.35f, 0.f, 1.f);
 	const float Leave = FMath::Clamp((One.Life - One.Age) / 0.6f, 0.f, 1.f);
 	const float A = FMath::Min(In, Leave);
 	const float X = G.Wide * 0.5f;
-	const float Y = G.High * 0.22f;
-	const float Half = 430.f * (0.6f + 0.4f * In);
-	const FLinearColor Dark(0.f, 0.f, 0.f, 0.62f * A);
+	const bool bBar = BossNow.IsValid() || (!BossName.IsEmpty() && BossGone < 1.6f);
+	const bool bOmens = OmenNews.Num() > 0 && OmenAge < GloamHudLocal::OmenLife && !BossNow.IsValid();
+	const bool bOpening = GloamBossTitle::AbovePlay(G.Wide, One.bEntrance, bBar, bOmens);
+	const float Y = bOpening ? GloamBossTitle::OpeningTop : G.High * 0.22f;
+	const float Room = bOpening ? GloamBossTitle::OpeningHalf(G.Wide) : 430.f;
+	const float TextHalf = Room - 28.f;
+	const float Half = Room * (0.6f + 0.4f * In);
+	const FLinearColor Dark(0.f, 0.f, 0.f, 0.68f * A);
 	const FLinearColor Clear(0.f, 0.f, 0.f, 0.f);
-	const TArray<FString> Under = One.Under.IsEmpty() ? TArray<FString>() : G.Wrap(One.Under, 20.f, 800.f);
-	// A long name of a floor takes two lines: it is never cut off.
-	const bool bLong = G.Measure(One.Title, 40.f, EGloamFace::Bold).X > 1000.f;
-	const TArray<FString> Head = bLong ? G.Wrap(One.Title, 30.f, 800.f, EGloamFace::Bold) : TArray<FString>({ One.Title });
-	const float Deep = Under.Num() == 0 ? 92.f : 104.f + 28.f * Under.Num();
+	const float Width = TextHalf * 2.f - 4.f;
+	const TArray<FString> Under = One.Under.IsEmpty() ? TArray<FString>() : G.Wrap(One.Under, 20.f, Width);
+	const bool bLong = G.Measure(One.Title, 40.f, EGloamFace::Bold).X > Width * 1.25f;
+	const TArray<FString> Head = bLong ? G.Wrap(One.Title, 30.f, Width, EGloamFace::Bold) : TArray<FString>({ One.Title });
+	const float Height = Under.Num() == 0 ? 92.f : 104.f + 28.f * Under.Num();
+	const float Deep = bOpening ? FMath::Min(Height, GloamBossTitle::OpeningHeight) : Height;
+	const float HeadStep = bLong ? 72.f / FMath::Max(1, Head.Num()) : 70.f;
+	const float UnderStep = FMath::Min(28.f, (Deep - 92.f) / FMath::Max(1, Under.Num()));
 	G.FadeAcross(FSlateRect(X - Half, Y, X, Y + Deep), Clear, Dark);
 	G.FadeAcross(FSlateRect(X, Y, X + Half, Y + Deep), Dark, Clear);
 	G.FadeAcross(FSlateRect(X - Half, Y, X, Y + 2.f), WithAlpha(Brass, 0.f), WithAlpha(Brass, A));
 	G.FadeAcross(FSlateRect(X, Y, X + Half, Y + 2.f), WithAlpha(Brass, A), WithAlpha(Brass, 0.f));
 	for (int32 Line = 0; Line < Head.Num(); ++Line)
 	{
-		const float LineY = bLong ? Y + 10.f + 36.f * Line : Y + 12.f;
-		G.Fit(FSlateRect(X - 402.f, LineY, X + 402.f, LineY + (bLong ? 36.f : 70.f)), Head[Line], bLong ? 30.f : 40.f, WithAlpha(Amber, A), EGloamAlign::Centre, EGloamFace::Bold);
+		const float LineY = bLong ? Y + 10.f + HeadStep * Line : Y + 12.f;
+		G.Fit(FSlateRect(X - TextHalf, LineY, X + TextHalf, LineY + HeadStep), Head[Line], bLong ? 30.f : 40.f, WithAlpha(Amber, A), EGloamAlign::Centre, EGloamFace::Bold);
 	}
 	for (int32 Line = 0; Line < Under.Num(); ++Line)
 	{
-		const float LineY = Y + 82.f + 28.f * Line;
-		G.Fit(FSlateRect(X - 402.f, LineY, X + 402.f, LineY + 40.f), Under[Line], 20.f, WithAlpha(Ink, A), EGloamAlign::Centre);
+		const float LineY = Y + 82.f + UnderStep * Line;
+		G.Fit(FSlateRect(X - TextHalf, LineY, X + TextHalf, LineY + UnderStep + 8.f), Under[Line], 20.f, WithAlpha(Ink, A), EGloamAlign::Centre);
 	}
 }
 

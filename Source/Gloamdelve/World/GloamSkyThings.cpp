@@ -12,7 +12,7 @@
 #include "Rules/GloamQuality.h"
 #include "World/GloamAir.h"
 #include "World/GloamFloorState.h"
-#include "World/GloamGroundSkin.h"
+#include "World/GloamArchitecture.h"
 #include "World/GloamLayout.h"
 #include "World/GloamSky.h"
 #include "Camera/PlayerCameraManager.h"
@@ -172,7 +172,7 @@ void AGloamSky::MakeRocks(const FBox2D& Box)
 {
 	const FGloamFloorInfo& Info = Mode->GetFloorInfo();
 	UGloamAssets* Assets = UGloamAssets::Get(this);
-	const FName Name = Info.Biome == EGloamBiome::DrownedHalls ? FName(TEXT("SM_Pillar")) : FName(*FString::Printf(TEXT("SM_%s_Pillar"), GloamGroundSkins::SetOf(Info.Biome)));
+	const FName Name = GloamArchitecture::PartFor(Info.Biome, TEXT("Pillar"));
 	const FGloamMesh Stone = Assets->Find(Name);
 	UInstancedStaticMeshComponent* Set = MakeSet(Stone.Mesh, Stone.Material);
 	if (!Set) { return; }

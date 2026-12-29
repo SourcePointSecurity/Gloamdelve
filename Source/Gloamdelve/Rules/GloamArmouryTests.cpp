@@ -1,5 +1,6 @@
 // Tests of the great armoury: tables, the sums behind each blow, weight, finds, and what grows with a hero.
 #include "Rules/GloamArmoury.h"
+#include "Rules/GloamWeaponMatch.h"
 #include "Rules/GloamArsenal.h"
 
 #include "Misc/AutomationTest.h"
@@ -34,7 +35,7 @@ namespace GloamArmouryTestsLocal
 		Hero.Worn.Add(Slot != EGloamSlot::None || !Base ? Slot : Base->Slot, Item);
 	}
 
-	EGloamHeroClass OneClass(uint32 Mask)
+	EGloamHeroClass OneClass(uint64 Mask)
 	{
 		for (int32 Index = 0; Index < GloamCount<EGloamHeroClass>(); ++Index)
 		{
@@ -54,15 +55,75 @@ namespace GloamArmouryTestsLocal
 
 // ---------------------------------------------------------------- Tables
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamArmouryMatchTest, "Gloamdelve.Armoury.Match", GloamArmouryTestsLocal::Flags)
+bool FGloamArmouryMatchTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamArmoury;
+	using namespace GloamWeaponMatch;
+	const auto Empty = FGloamHit();
+	TestEqual(TEXT("a fresh hit has no weapon"), Empty.BasicHurt, EGloamHurt::Count);
+	TestEqual(TEXT("an empty slot has no weapon"), Profile(NAME_None), EGloamHurt::Count);
+	TestTrue(TEXT("no invented bonus for an empty slot"), Guide(EGloamHurt::Count).IsEmpty());
+	TestEqual(TEXT("unknown foe is neutral"), HideOf(EGloamFoeKind::Count), EGloamHide::None);
+	int32 Count = 0;
+	int32 Weapons = 0;
+	int32 Good = 0, Bad = 0, Even = 0;
+	for (const FGloamItemBase& Base : GloamRules::ItemBases())
+	{
+		FGloamHit Hit;
+		Hit.BasicHurt = Profile(Base.Id);
+		if (Base.Slot != EGloamSlot::Weapon)
+		{
+			if (Hit.BasicHurt != EGloamHurt::Count) { AddError(TEXT("non-weapon got a profile")); return false; }
+			continue;
+		}
+		++Weapons;
+		const FString Tip = Guide(Hit.BasicHurt);
+		if (Tip.IsEmpty() || !Tip.Contains(TEXT("+15%")) || !Tip.Contains(TEXT("-10%")))
+		{
+			AddError(FString(TEXT("incomplete guide for ")) + Base.Id.ToString()); return false;
+		}
+		for (const FGloamFoeHide& Foe : Hides())
+		{
+			++Count;
+			const float Factor = Scale(Hit, true, true, 0, HideOf(Foe.Foe));
+			const bool bFavour = (Hit.BasicHurt == EGloamHurt::Point && Foe.Hide == EGloamHide::Wrapped)
+				|| (Hit.BasicHurt == EGloamHurt::Weight && Foe.Hide == EGloamHide::Hard)
+				|| (Hit.BasicHurt == EGloamHurt::Edge && Foe.Hide == EGloamHide::Soft);
+			const bool bPoor = (Hit.BasicHurt == EGloamHurt::Point && Foe.Hide == EGloamHide::Soft)
+				|| (Hit.BasicHurt == EGloamHurt::Weight && Foe.Hide == EGloamHide::Wrapped)
+				|| (Hit.BasicHurt == EGloamHurt::Edge && Foe.Hide == EGloamHide::Hard);
+			if (bFavour) { ++Good; }
+			else if (bPoor) { ++Bad; }
+			else { ++Even; }
+			FGloamHit Tick = Hit;
+			Tick.bStatus = false;
+			if (HideOf(Foe.Foe) != Foe.Hide || Foe.Hide == EGloamHide::None || Factor != (bFavour ? 1.15f : bPoor ? .9f : 1.f)
+				|| Scale(Hit, false, true, 0, Foe.Hide) != 1.f || Scale(Tick, true, true, 0, Foe.Hide) != 1.f
+				|| Scale(Hit, true, false, 0, Foe.Hide) != 1.f || Scale(Hit, true, true, 1, Foe.Hide) != 1.f
+				|| Scale(Empty, true, true, 0, Foe.Hide) != 1.f)
+			{
+				AddError(FString(TEXT("bad match or secondary effect for ")) + Base.Id.ToString()); return false;
+			}
+		}
+	}
+	TestEqual(TEXT("weapon coverage"), Weapons, 535);
+	TestEqual(TEXT("all foes"), Hides().Num(), GloamCount<EGloamFoeKind>());
+	TestEqual(TEXT("all combinations"), Count, 535 * 193);
+	TestTrue(TEXT("all three outcomes exercised"), Good > 0 && Bad > 0 && Even > 0);
+	AddInfo(FString::Printf(TEXT("%d matches: %d favorable, %d adverse, %d neutral. Each has five control cases."), Count, Good, Bad, Even));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamArmouryTablesTest, "Gloamdelve.Armoury.Tables", GloamArmouryTestsLocal::Flags)
 bool FGloamArmouryTablesTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamArmoury;
 
-	constexpr bool bTen = GloamCount<EGloamHeroClass>() >= 7;         // the two classes of round ten are in the game
-	TestEqual(TEXT("kinds"), Kinds().Num(), bTen ? 71 : 65);
-	TestEqual(TEXT("named things"), Named().Num(), 120);
-	TestEqual(TEXT("sets"), SetRows().Num(), 20);
+	TestEqual(TEXT("kinds"), Kinds().Num(), 535);
+	TestEqual(TEXT("distinct off-hands"), Offhands().Num(), 250);
+	TestEqual(TEXT("named things"), Named().Num(), 836);
+	TestEqual(TEXT("sets"), SetRows().Num(), 225);
 	TestEqual(TEXT("pearls"), Pearls().Num(), 12);
 	TestEqual(TEXT("engravings"), Engravings().Num(), 12);
 	TestEqual(TEXT("choices of mastery"), MasteryRows().Num(), Families().Num() * 7);
@@ -134,6 +195,57 @@ bool FGloamArmouryTablesTest::RunTest(const FString& Parameters)
 	}
 	TestTrue(TEXT("names nobody knows"), !Kind(TEXT("NoSuchThing")) && !Family(FName()) && !FindNamed(TEXT("NoSuchThing")));
 	TestTrue(TEXT("sets without a power stay off the old list"), GloamRules::SetPowerName(EGloamSetPower::None).IsEmpty());
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamInstrumentTest, "Gloamdelve.Armoury.Instruments", GloamArmouryTestsLocal::Flags)
+bool FGloamInstrumentTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamArmoury;
+	using namespace GloamArmouryTestsLocal;
+	const TCHAR* Ids[] = {TEXT("FogChime"), TEXT("EmberCage"), TEXT("MoonTarge"), TEXT("BeaconVane"), TEXT("Hailglass"), TEXT("ReefHarp")};
+	int32 Owners[UE_ARRAY_COUNT(Ids)]{};
+	FRandomStream Stream(476003);
+	for (int32 H = 0; H < GloamCount<EGloamHeroClass>(); ++H)
+	{
+		const auto Who = static_cast<EGloamHeroClass>(H);
+		TSet<FName> Eligible;
+		for (int32 I = 0; I < UE_ARRAY_COUNT(Ids); ++I)
+		{
+			const FName Name(Ids[I]);
+			const auto* Base = GloamRules::FindBase(Name);
+			const auto* Row = Offhand(Name);
+			if (!TestNotNull(*Name.ToString(), Base) || !TestNotNull(*Name.ToString(), Row) || !Base->ForClass(Who)) { continue; }
+			++Owners[I];
+			Eligible.Add(Name);
+			TestEqual(TEXT("armoury and item agree"), Row->ClassMask, Base->ClassMask);
+			TestTrue(TEXT("independent shape"), Base->HeldMesh.ToString() == TEXT("SM_Held") + Name.ToString());
+			TestTrue(TEXT("two bonuses and description"), Row->Act.Num() == 2 && !Row->Blurb.IsEmpty());
+			auto Hero = HeroOf(Who);
+			Wear(Hero, Thing(Ids[I]));
+			const auto Works = WorksOf(Hero);
+			const auto Sheet = GloamRules::BuildSheet(Hero, {});
+			for (const auto& Part : Row->Act)
+			{
+				const auto Stat = static_cast<EGloamStat>(FMath::RoundToInt(Part.B));
+				TestTrue(TEXT("the sheet applies the bonus"), Sheet.Totals[GloamIndex(Stat)] >= Part.A - .0001f);
+				TestTrue(TEXT("equipped conditional bonuses are live"), Works.Lines.ContainsByPredicate([&](const FGloamAffix& Line)
+				{
+					return Line.Stat == Stat && FMath::IsNearlyEqual(Line.Value, Part.A);
+				}));
+			}
+		}
+		TestEqual(TEXT("two instruments for each calling"), Eligible.Num(), 2);
+		for (int32 N = 0; N < 512 && Eligible.Num(); ++N)
+		{
+			const auto Drop = PickBase(Stream, EGloamRarity::Plain, EGloamSlot::Offhand, Who, FGloamFindPlace());
+			Eligible.Remove(Drop.Base);
+			const auto* Base = GloamRules::FindBase(Drop.Base);
+			TestTrue(TEXT("no unwanted off-hand"), Base && Base->ForClass(Who));
+		}
+		TestEqual(TEXT("both reachable by an actual drop"), Eligible.Num(), 0);
+	}
+	for (int32 I = 0; I < UE_ARRAY_COUNT(Ids); ++I) { TestEqual(Ids[I], Owners[I], I == 0 ? 60 : 12); }
 	return true;
 }
 
@@ -351,7 +463,7 @@ bool FGloamArmouryNamesTest::RunTest(const FString& Parameters)
 
 	// Four at most, and what comes off makes room.
 	FGloamHeroSave Hero = HeroOf(EGloamHeroClass::Bellwarden);
-	const uint32 Mine = GloamRulesInner::ClassBit(Hero.HeroClass);
+	const uint64 Mine = GloamRulesInner::ClassBit(Hero.HeroClass);
 	TArray<FName> On;
 	for (const FGloamNamedRow& Row : Named())
 	{
@@ -545,7 +657,7 @@ bool FGloamArmourySetsTest::RunTest(const FString& Parameters)
 			for (const FGloamWorks::FOne& One : Works.All) { Mine += One.Source == Row.Id ? 1 : 0; }
 			const int32 Wanted = (On >= 2 ? Row.TwoWork.Num() : 0) + (On >= 4 ? Row.Four.Num() : 0) + (On >= 6 ? Row.Six.Num() : 0);
 			TestEqual(Row.Id.ToString() + TEXT(" works step by step"), Mine, Wanted);
-			TestTrue(TEXT("the old mask stays empty"), GloamRules::BuildSheet(Hero, {}).SetMask == 0u);
+			TestTrue(TEXT("the old mask stays empty"), GloamRules::BuildSheet(Hero, {}).SetPowers.IsEmpty());
 		}
 	}
 

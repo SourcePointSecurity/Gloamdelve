@@ -1,0 +1,992 @@
+# Ocean bosses 73-96. Temporary hero -GloamAuto=4 -GloamSeed=1234.
+# Expect 96 BOSS CHECK OK, 24 FOE CHECK OK, no errors and all 24 signatures.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+# ChalkMaze
+Gloam.BossMood Armoured
+Gloam.Boss FossilRam
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck FossilRam enter
+Gloam.BossMove RamGate
+wait 0.8
+shot sea_73_FossilRam_entrance
+wait 2.55
+shot sea_73_RamGate
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck FossilRam 1
+Gloam.BossMove HornSweep
+wait 5.75
+shot sea_73_HornSweep
+wait 2.6
+Gloam.Swarm ChalkCrawler 2 180
+wait 0.32
+Gloam.FoeCheck ChalkCrawler
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck FossilRam 2
+shot sea_73_ChalkCrawler
+Gloam.BossMove WhiteMaze
+wait 5.75
+shot sea_73_WhiteMaze
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck FossilRam down
+report
+calm
+# MoonPool
+Gloam.BossMood Lights
+Gloam.Boss UmbraOracle
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck UmbraOracle enter
+Gloam.BossMove BlackHalo
+wait 0.8
+shot sea_74_UmbraOracle_entrance
+wait 2.55
+shot sea_74_BlackHalo
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck UmbraOracle 1
+Gloam.BossMove LunarPull
+wait 5.75
+shot sea_74_LunarPull
+wait 2.6
+Gloam.Swarm ShadowFry 2 360
+wait 0.32
+Gloam.FoeCheck ShadowFry
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck UmbraOracle 2
+shot sea_74_ShadowFry
+Gloam.BossMove CrescentRoad
+wait 5.75
+shot sea_74_CrescentRoad
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck UmbraOracle down
+report
+calm
+# PumiceReach
+Gloam.BossMood Mirrored
+Gloam.Boss CinderIsle
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck CinderIsle enter
+Gloam.BossMove IslandDrift
+wait 0.8
+shot sea_75_CinderIsle_entrance
+wait 2.55
+shot sea_75_IslandDrift
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck CinderIsle 1
+Gloam.BossMove PumiceRoll
+wait 5.75
+shot sea_75_PumiceRoll
+wait 2.6
+Gloam.Swarm RaftLouse 2 540
+wait 0.32
+Gloam.FoeCheck RaftLouse
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck CinderIsle 2
+shot sea_75_RaftLouse
+Gloam.BossMove SinkHole
+wait 5.75
+shot sea_75_SinkHole
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck CinderIsle down
+report
+calm
+# DyeWorks
+Gloam.BossMood EarlyRage
+Gloam.Boss IndigoSpinner
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck IndigoSpinner enter
+Gloam.BossMove DyeThread
+wait 0.8
+shot sea_76_IndigoSpinner_entrance
+wait 2.55
+shot sea_76_DyeThread
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck IndigoSpinner 1
+Gloam.BossMove BlueStain
+wait 5.75
+shot sea_76_BlueStain
+wait 2.6
+Gloam.Swarm DyeLeech 2 720
+wait 0.32
+Gloam.FoeCheck DyeLeech
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck IndigoSpinner 2
+shot sea_76_DyeLeech
+Gloam.BossMove WeftKnife
+wait 5.75
+shot sea_76_WeftKnife
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck IndigoSpinner down
+report
+calm
+# SwordGarden
+Gloam.BossMood Summoning
+Gloam.Boss BladeHeron
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck BladeHeron enter
+Gloam.BossMove ReedFencing
+wait 0.8
+shot sea_77_BladeHeron_entrance
+wait 2.55
+shot sea_77_ReedFencing
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck BladeHeron 1
+Gloam.BossMove CraneStep
+wait 5.75
+shot sea_77_CraneStep
+wait 2.6
+Gloam.Swarm SedgeMantis 2 180
+wait 0.32
+Gloam.FoeCheck SedgeMantis
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck BladeHeron 2
+shot sea_77_SedgeMantis
+Gloam.BossMove ScissorGarden
+wait 5.75
+shot sea_77_ScissorGarden
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck BladeHeron down
+report
+calm
+# Icebreaker
+Gloam.BossMood Smoulder
+Gloam.Boss FloeBreaker
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck FloeBreaker enter
+Gloam.BossMove BowWave
+wait 0.8
+shot sea_78_FloeBreaker_entrance
+wait 2.55
+shot sea_78_BowWave
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck FloeBreaker 1
+Gloam.BossMove IceFracture
+wait 5.75
+shot sea_78_IceFracture
+wait 2.6
+Gloam.Swarm IceOtter 2 360
+wait 0.32
+Gloam.FoeCheck IceOtter
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck FloeBreaker 2
+shot sea_78_IceOtter
+Gloam.BossMove FrozenCargo
+wait 5.75
+shot sea_78_FrozenCargo
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck FloeBreaker down
+report
+calm
+# ConchHall
+Gloam.BossMood Pairs
+Gloam.Boss SpiralSinger
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck SpiralSinger enter
+Gloam.BossMove EchoChamber
+wait 0.8
+shot sea_79_SpiralSinger_entrance
+wait 2.55
+shot sea_79_EchoChamber
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck SpiralSinger 1
+Gloam.BossMove SonicShell
+wait 5.75
+shot sea_79_SonicShell
+wait 2.6
+Gloam.Swarm TrumpetSnail 2 540
+wait 0.32
+Gloam.FoeCheck TrumpetSnail
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck SpiralSinger 2
+shot sea_79_TrumpetSnail
+Gloam.BossMove WhisperWall
+wait 5.75
+shot sea_79_WhisperWall
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck SpiralSinger down
+report
+calm
+# SharkTeeth
+Gloam.BossMood Restless
+Gloam.Boss SawtoothKing
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck SawtoothKing enter
+Gloam.BossMove FrenzyRun
+wait 0.8
+shot sea_80_SawtoothKing_entrance
+wait 2.55
+shot sea_80_FrenzyRun
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck SawtoothKing 1
+Gloam.BossMove JawClamp
+wait 5.75
+shot sea_80_JawClamp
+wait 2.6
+Gloam.Swarm RazorFin 2 720
+wait 0.32
+Gloam.FoeCheck RazorFin
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck SawtoothKing 2
+shot sea_80_RazorFin
+Gloam.BossMove FeedingGround
+wait 5.75
+shot sea_80_FeedingGround
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck SawtoothKing down
+report
+calm
+# OysterBanks
+Gloam.BossMood Armoured
+Gloam.Boss CageMother
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck CageMother enter
+Gloam.BossMove IronBasket
+wait 0.8
+shot sea_81_CageMother_entrance
+wait 2.55
+shot sea_81_IronBasket
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck CageMother 1
+Gloam.BossMove WhitePearls
+wait 5.75
+shot sea_81_WhitePearls
+wait 2.6
+Gloam.Swarm OysterKnight 2 180
+wait 0.32
+Gloam.FoeCheck OysterKnight
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck CageMother 2
+shot sea_81_OysterKnight
+Gloam.BossMove DredgingHook
+wait 5.75
+shot sea_81_DredgingHook
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck CageMother down
+report
+calm
+# ThunderHead
+Gloam.BossMood Lights
+Gloam.Boss LightningStag
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck LightningStag enter
+Gloam.BossMove SkyBranch
+wait 0.8
+shot sea_82_LightningStag_entrance
+wait 2.55
+shot sea_82_SkyBranch
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck LightningStag 1
+Gloam.BossMove ForkFlash
+wait 5.75
+shot sea_82_ForkFlash
+wait 2.6
+Gloam.Swarm RodKnight 2 360
+wait 0.32
+Gloam.FoeCheck RodKnight
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck LightningStag 2
+shot sea_82_RodKnight
+Gloam.BossMove ChargedGround
+wait 5.75
+shot sea_82_ChargedGround
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck LightningStag down
+report
+calm
+# GlassComet
+Gloam.BossMood Mirrored
+Gloam.Boss EmeraldMeteor
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck EmeraldMeteor enter
+Gloam.BossMove StarCrash
+wait 0.8
+shot sea_83_EmeraldMeteor_entrance
+wait 2.55
+shot sea_83_StarCrash
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck EmeraldMeteor 1
+Gloam.BossMove GreenTail
+wait 5.75
+shot sea_83_GreenTail
+wait 2.6
+Gloam.Swarm MeteorWisp 2 540
+wait 0.32
+Gloam.FoeCheck MeteorWisp
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck EmeraldMeteor 2
+shot sea_83_MeteorWisp
+Gloam.BossMove MeteorRain
+wait 5.75
+shot sea_83_MeteorRain
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck EmeraldMeteor down
+report
+calm
+# WorldAnchor
+Gloam.BossMood EarlyRage
+Gloam.Boss WorldChain
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck WorldChain enter
+Gloam.BossMove WorldSink
+wait 0.8
+shot sea_84_WorldChain_entrance
+wait 2.55
+shot sea_84_WorldSink
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck WorldChain 1
+Gloam.BossMove BrokenChain
+wait 5.75
+shot sea_84_BrokenChain
+wait 2.6
+Gloam.Swarm AnchorKeeper 2 720
+wait 0.32
+Gloam.FoeCheck AnchorKeeper
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck WorldChain 2
+shot sea_84_AnchorKeeper
+Gloam.BossMove DeepestDark
+wait 5.75
+shot sea_84_DeepestDark
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck WorldChain down
+report
+calm
+# AshQuay
+Gloam.BossMood Summoning
+Gloam.Boss SootHound
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck SootHound enter
+Gloam.BossMove SootTrail
+wait 0.8
+shot sea_85_SootHound_entrance
+wait 2.55
+shot sea_85_SootTrail
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck SootHound 1
+Gloam.BossMove SmogLeap
+wait 5.75
+shot sea_85_SmogLeap
+wait 2.6
+Gloam.Swarm AshProwler 2 180
+wait 0.32
+Gloam.FoeCheck AshProwler
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck SootHound 2
+shot sea_85_AshProwler
+Gloam.BossMove CharcoalBite
+wait 5.75
+shot sea_85_CharcoalBite
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck SootHound down
+report
+calm
+# BlackOrchard
+Gloam.BossMood Smoulder
+Gloam.Boss ThornBride
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck ThornBride enter
+Gloam.BossMove WeddingCircle
+wait 0.8
+shot sea_86_ThornBride_entrance
+wait 2.55
+shot sea_86_WeddingCircle
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck ThornBride 1
+Gloam.BossMove BriarVeil
+wait 5.75
+shot sea_86_BriarVeil
+wait 2.6
+Gloam.Swarm RotBud 2 360
+wait 0.32
+Gloam.FoeCheck RotBud
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck ThornBride 2
+shot sea_86_RotBud
+Gloam.BossMove WiltedBouquet
+wait 5.75
+shot sea_86_WiltedBouquet
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck ThornBride down
+report
+calm
+# CoralGrave
+Gloam.BossMood Pairs
+Gloam.Boss OssifiedWhaler
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck OssifiedWhaler enter
+Gloam.BossMove DeadWater
+wait 0.8
+shot sea_87_OssifiedWhaler_entrance
+wait 2.55
+shot sea_87_DeadWater
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck OssifiedWhaler 1
+Gloam.BossMove RibBoat
+wait 5.75
+shot sea_87_RibBoat
+wait 2.6
+Gloam.Swarm GraveDiver 2 540
+wait 0.32
+Gloam.FoeCheck GraveDiver
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck OssifiedWhaler 2
+shot sea_87_GraveDiver
+Gloam.BossMove WidowGong
+wait 5.75
+shot sea_87_WidowGong
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck OssifiedWhaler down
+report
+calm
+# StarPrison
+Gloam.BossMood Restless
+Gloam.Boss WardenOfGlass
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck WardenOfGlass enter
+Gloam.BossMove GlassBars
+wait 0.8
+shot sea_88_WardenOfGlass_entrance
+wait 2.55
+shot sea_88_GlassBars
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck WardenOfGlass 1
+Gloam.BossMove LightCell
+wait 5.75
+shot sea_88_LightCell
+wait 2.6
+Gloam.Swarm PrismJailer 2 720
+wait 0.32
+Gloam.FoeCheck PrismJailer
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck WardenOfGlass 2
+shot sea_88_PrismJailer
+Gloam.BossMove LastWindow
+wait 5.75
+shot sea_88_LastWindow
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck WardenOfGlass down
+report
+calm
+# CrowsNest
+Gloam.BossMood Armoured
+Gloam.Boss Sailmaker
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck Sailmaker enter
+Gloam.BossMove CanvasRip
+wait 0.8
+shot sea_89_Sailmaker_entrance
+wait 2.55
+shot sea_89_CanvasRip
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck Sailmaker 1
+Gloam.BossMove RiggingKnife
+wait 5.75
+shot sea_89_RiggingKnife
+wait 2.6
+Gloam.Swarm CordWasp 2 180
+wait 0.32
+Gloam.FoeCheck CordWasp
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck Sailmaker 2
+shot sea_89_CordWasp
+Gloam.BossMove LastGust
+wait 5.75
+shot sea_89_LastGust
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck Sailmaker down
+report
+calm
+# SunkenThrone
+Gloam.BossMood Lights
+Gloam.Boss DrownedHeir
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck DrownedHeir enter
+Gloam.BossMove FrostDecree
+wait 0.8
+shot sea_90_DrownedHeir_entrance
+wait 2.55
+shot sea_90_FrostDecree
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck DrownedHeir 1
+Gloam.BossMove SilentCourt
+wait 5.75
+shot sea_90_SilentCourt
+wait 2.6
+Gloam.Swarm FrostPage 2 360
+wait 0.32
+Gloam.FoeCheck FrostPage
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck DrownedHeir 2
+shot sea_90_FrostPage
+Gloam.BossMove IceCoronet
+wait 5.75
+shot sea_90_IceCoronet
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck DrownedHeir down
+report
+calm
+# WhaleRoad
+Gloam.BossMood Mirrored
+Gloam.Boss BoneNavigator
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck BoneNavigator enter
+Gloam.BossMove BluePassage
+wait 0.8
+shot sea_91_BoneNavigator_entrance
+wait 2.55
+shot sea_91_BluePassage
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck BoneNavigator 1
+Gloam.BossMove PoleStar
+wait 5.75
+shot sea_91_PoleStar
+wait 2.6
+Gloam.Swarm BluePilot 2 540
+wait 0.32
+Gloam.FoeCheck BluePilot
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck BoneNavigator 2
+shot sea_91_BluePilot
+Gloam.BossMove IceSounding
+wait 5.75
+shot sea_91_IceSounding
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck BoneNavigator down
+report
+calm
+# CompassCourt
+Gloam.BossMood EarlyRage
+Gloam.Boss WestViper
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck WestViper enter
+Gloam.BossMove CompassCoil
+wait 0.8
+shot sea_92_WestViper_entrance
+wait 2.55
+shot sea_92_CompassCoil
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck WestViper 1
+Gloam.BossMove Sidewinder
+wait 5.75
+shot sea_92_Sidewinder
+wait 2.6
+Gloam.Swarm RibbonAdder 2 720
+wait 0.32
+Gloam.FoeCheck RibbonAdder
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck WestViper 2
+shot sea_92_RibbonAdder
+Gloam.BossMove ThunderFangs
+wait 5.75
+shot sea_92_ThunderFangs
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck WestViper down
+report
+calm
+# ReefHunt
+Gloam.BossMood Summoning
+Gloam.Boss WhiteNarwhal
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck WhiteNarwhal enter
+Gloam.BossMove IvoryRush
+wait 0.8
+shot sea_93_WhiteNarwhal_entrance
+wait 2.55
+shot sea_93_IvoryRush
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck WhiteNarwhal 1
+Gloam.BossMove FrostWake
+wait 5.75
+shot sea_93_FrostWake
+wait 2.6
+Gloam.Swarm SpearFry 2 180
+wait 0.32
+Gloam.FoeCheck SpearFry
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck WhiteNarwhal 2
+shot sea_93_SpearFry
+Gloam.BossMove TuskDrill
+wait 5.75
+shot sea_93_TuskDrill
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck WhiteNarwhal down
+report
+calm
+# MoonPool
+Gloam.BossMood Smoulder
+Gloam.Boss StarCradle
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck StarCradle enter
+Gloam.BossMove FirstLight
+wait 0.8
+shot sea_94_StarCradle_entrance
+wait 2.55
+shot sea_94_FirstLight
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck StarCradle 1
+Gloam.BossMove OrbitNest
+wait 5.75
+shot sea_94_OrbitNest
+wait 2.6
+Gloam.Swarm OrbitWisp 2 360
+wait 0.32
+Gloam.FoeCheck OrbitWisp
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck StarCradle 2
+shot sea_94_OrbitWisp
+Gloam.BossMove CradleSong
+wait 5.75
+shot sea_94_CradleSong
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck StarCradle down
+report
+calm
+# SwordGarden
+Gloam.BossMood Pairs
+Gloam.Boss PetalRonin
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck PetalRonin enter
+Gloam.BossMove StoneDraw
+wait 0.8
+shot sea_95_PetalRonin_entrance
+wait 2.55
+shot sea_95_StoneDraw
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck PetalRonin 1
+Gloam.BossMove SilentCut
+wait 5.75
+shot sea_95_SilentCut
+wait 2.6
+Gloam.Swarm StoneDueller 2 540
+wait 0.32
+Gloam.FoeCheck StoneDueller
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck PetalRonin 2
+shot sea_95_StoneDueller
+Gloam.BossMove LastPetal
+wait 5.75
+shot sea_95_LastPetal
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck PetalRonin down
+report
+calm
+# WorldAnchor
+Gloam.BossMood Restless
+Gloam.Boss SunBelow
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+Gloam.BossCheck SunBelow enter
+Gloam.BossMove FirstDawn
+wait 0.8
+shot sea_96_SunBelow_entrance
+wait 2.55
+shot sea_96_FirstDawn
+wait 1.55
+Gloam.BossStage 1
+wait 1.5
+Gloam.BossCheck SunBelow 1
+Gloam.BossMove SunWheel
+wait 5.75
+shot sea_96_SunWheel
+wait 2.6
+Gloam.Swarm AnchorSeraph 2 720
+wait 0.32
+Gloam.FoeCheck AnchorSeraph
+Gloam.Awake
+Gloam.BossStage 2
+wait 1.25
+Gloam.BossCheck SunBelow 2
+shot sea_96_AnchorSeraph
+Gloam.BossMove WorldsEnd
+wait 5.75
+shot sea_96_WorldsEnd
+wait 2.6
+wait 1.1
+Gloam.KillAll
+wait 0.75
+Gloam.KillAll
+wait 0.5
+Gloam.BossCheck SunBelow down
+report
+calm
+Gloam.BossMood None
+Gloam.Boss

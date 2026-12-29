@@ -83,7 +83,9 @@ private:
 
 	// Null values are kept too: they mean "looked for once, not there".
 	UPROPERTY() TMap<FName, TObjectPtr<UStaticMesh>> Meshes;
-	UPROPERTY() TMap<FName, TObjectPtr<UTexture2D>> Icons;
+	// Each local player's Slate brushes own their recently used icons. Keep
+	// only weak links here so a tour of the whole roster can be collected.
+	TMap<FName, TWeakObjectPtr<UTexture2D>> Icons;
 	UPROPERTY() TMap<EGloamMat, TObjectPtr<UMaterialInterface>> OwnMaterials;
 	UPROPERTY() TMap<EGloamMat, TObjectPtr<UMaterialInterface>> FloorMaterials;
 	UPROPERTY() TMap<EGloamMat, TObjectPtr<UMaterialInterface>> StandIns;

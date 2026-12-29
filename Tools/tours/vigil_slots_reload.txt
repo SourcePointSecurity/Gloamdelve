@@ -1,0 +1,9 @@
+# Read-only verification in the same dedicated directory as vigil_slots, using a second launch.
+wait 4
+slottrial reload
+shot slots10_restart
+Gloam.Screen HeroSelect
+wait 0.5
+tap Gamepad_LeftShoulder
+wait 0.4
+shot slots11_reloaded

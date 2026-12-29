@@ -24,7 +24,7 @@
 #include "GloamFloorBuilder.h"
 #include "GloamFolkOfMooring.h"
 #include "GloamGround.h"
-#include "GloamGroundSkin.h"
+#include "World/GloamArchitecture.h"
 #include "GloamHarbourRafts.h"
 #include "GloamHazards.h"
 #include "GloamMooring.h"
@@ -81,6 +81,8 @@
 #include "Foes/GloamBosses.h"
 #include "Foes/GloamMawFolk.h"
 #include "Foes/GloamPack.h"
+#include "Foes/GloamRoomPlan.h"
+#include "Foes/GloamOuterFoes.h"
 #include "Foes/GloamTraits.h"
 #include "Hero/GloamFlow4.h"
 #include "Hero/GloamLens.h"
@@ -116,8 +118,6 @@
 namespace GloamGameModeLocal
 {
 	constexpr float CellSize = GloamConst::CellSize;
-	constexpr float SafeStart = 1400.f;         // no foe nearer to the start than this
-	constexpr int32 MostFoes = 110;             // sleeping foes on one floor
 	constexpr int32 MostStanding = 130;         // hard limit including summons and event waves
 	constexpr double SpawnSlice = 0.012;        // seconds of foe spawning in one tick
 	constexpr double BuildSlice = 0.012;
@@ -157,7 +157,6 @@ namespace GloamGameModeLocal
 		}
 	}
 
-	bool IsSupport(EGloamFoeKind Kind) { return Kind == EGloamFoeKind::ChimeTender || Kind == EGloamFoeKind::TideCantor || Kind == EGloamFoeKind::WickPriest || Kind == EGloamFoeKind::PearlDigger; }
 	bool IsOld(EGloamFoeKind Kind) { return GloamIndex(Kind) < GloamIndex(EGloamFoeKind::OldMeridian); }
 
 	bool IsPlain(EGloamFoeKind Kind) { return !GloamRules::Foe(Kind).bBoss && GloamRules::Foe(Kind).SpawnWeight > 0.f; }
@@ -1296,38 +1295,161 @@ AGloamFoe* AGloamGameMode::SpawnAs(const FGloamFoeSpawn& Wanted, TSubclassOf<AGl
 	return Foe;
 }
 
-bool AGloamGameMode::PickKind(FRandomStream& Rng, int32 Floor, float MaxCost, bool bAllowSupport, EKin Kin, EGloamFoeKind& Out) const
+bool GloamRoomPlan::IsSupport(EGloamFoeKind Kind)
 {
-	const uint32 Here = 1u << static_cast<uint32>(Info.Biome);
-	auto Allowed = [Floor, MaxCost, bAllowSupport, Kin, Here](EGloamFoeKind Kind)
+	using K = EGloamFoeKind;
+	using namespace GloamOuterFoes;
+	if (!IsSeaFoe(Kind))
 	{
-		const FGloamFoeInfo& Row = GloamRules::Foe(Kind);
-		if (!GloamGameModeLocal::IsPlain(Kind) || Row.MinFloor > Floor || Row.PackCost > MaxCost || (Row.BiomeMask & Here) == 0) { return false; }
-		if (!bAllowSupport && GloamGameModeLocal::IsSupport(Kind)) { return false; }
-		switch (Kin)
+		return Kind == K::ChimeTender || Kind == K::TideCantor || Kind == K::WickPriest || Kind == K::PearlDigger
+			|| Kind == K::GiltDecoy || Kind == K::RimeAcolyte || Kind == K::ChoirMask;
+	}
+	const int32 First = BaleenFlight + 2 * (GloamIndex(Kind) - GloamIndex(K::BonePilot));
+	return RallyCooldown(*Pattern(First)) > 0.f || RallyCooldown(*Pattern(First + 1)) > 0.f;
+}
+
+// Limit large knockback charges to a pair. Small darting fish and insects
+// with a light sting can still gather in a shoal.
+bool GloamRoomPlan::IsHeavy(EGloamFoeKind Kind)
+{
+	using K = EGloamFoeKind;
+	using namespace GloamOuterFoes;
+	if (!IsSeaFoe(Kind))
+	{
+		return Kind == K::StarOwl || Kind == K::RustBoar || Kind == K::ShieldBailiff || Kind == K::BombRunner
+			|| Kind == K::Shutterback || Kind == K::BoneLancer || Kind == K::VineSaw
+			|| Kind == K::DepthCharge || Kind == K::PearlGuard;
+	}
+	const int32 First = BaleenFlight + 2 * (GloamIndex(Kind) - GloamIndex(K::BonePilot));
+	for (int32 Attack = First; Attack < First + 2; ++Attack)
+	{
+		const FPattern& Form = *Pattern(Attack);
+		if ((Form.Shape == EMark::Rush || Form.Shape == EMark::Jump) && Form.Push >= 250.f) { return true; }
+	}
+	return false;
+}
+
+namespace GloamGameModeLocal
+{
+	// Keep the rolled position when it has space. A second monster landing on
+	// top of an earlier one obscures both silhouettes, particularly a small
+	// healer behind a shield. Try the other corners of the same group without
+	// spending another random number or stepping into a different room.
+	void SpaceMember(const FGloamFloorInfo& Info, const TArray<FIntPoint>& Near, TArray<FGloamFoeSpawn>& Waiting)
+	{
+		FGloamFoeSpawn& Newcomer = Waiting.Last();
+		const auto Radius = [](const FGloamFoeSpawn& One)
 		{
-		case EKin::Old:    return GloamGameModeLocal::IsOld(Kind);
-		case EKin::New:    return !GloamGameModeLocal::IsOld(Kind);
-		case EKin::Animal: return Row.bAnimal;
-		default:           return true;
+			return GloamRules::Foe(One.Kind).CapsuleRadius * (One.Traits.IsEmpty() ? 1.f : 1.2f);
+		};
+		const float Own = Radius(Newcomer);
+		const auto Clear = [&](const FVector& Candidate, float Space)
+		{
+			for (int32 Index = Waiting.Num() - 2; Index >= 0; --Index)
+			{
+				const FGloamFoeSpawn& Other = Waiting[Index];
+				const double Dist = FVector::DistSquared2D(Candidate, Other.Location);
+				if (Dist < 260. * 260. && Dist < FMath::Square(Own + Radius(Other) + Space)) { return false; }
+			}
+			return true;
+		};
+		if (Clear(Newcomer.Location, 48.f)) { return; }
+		const FIntPoint Original = Info.WorldToCell(Newcomer.Location);
+		const int32 First = FMath::Max(0, Near.IndexOfByKey(Original));
+		const float Shift = FMath::Min(112.f, 0.5f * GloamConst::CellSize - Own - 10.f);
+		// Prefer a clear silhouette. In a crowded corner, protect at
+		// least the physical footprint before asking the navmesh to fit it.
+		for (const float Space : { 48.f, 4.f })
+		{
+			for (int32 Slot = 0; Slot < 5; ++Slot)
+			{
+				const FVector Offset = Slot == 0 ? FVector::ZeroVector :
+					FVector(((Slot - 1) & 1) ? Shift : -Shift, ((Slot - 1) & 2) ? Shift : -Shift, 0.f);
+				for (int32 K = 0; K < Near.Num(); ++K)
+				{
+					const FVector Candidate = Info.CellToWorld(Near[(First + K) % Near.Num()]) + Offset;
+					if (Clear(Candidate, Space)) { Newcomer.Location = Candidate; return; }
+				}
+			}
 		}
-	};
-	float Sum = 0.f;
-	for (int32 Index = 0; Index < GloamCount<EGloamFoeKind>(); ++Index)
-	{
-		const EGloamFoeKind Kind = static_cast<EGloamFoeKind>(Index);
-		if (Allowed(Kind)) { Sum += GloamRules::Foe(Kind).SpawnWeight * GloamOmens::FoeTaste(Info.Seed, Kind) * GloamHatches::FoeTaste(Info, Kind) * GloamSky::FoeTaste(Info, Kind); Out = Kind; }
 	}
-	if (Sum <= 0.f) { return false; }
-	float Roll = Rng.FRand() * Sum;
-	for (int32 Index = 0; Index < GloamCount<EGloamFoeKind>(); ++Index)
+
+	enum class ERoomKin : uint8 { Any, Old, New, Animal };
+
+	template<typename EKin>
+	bool PickKind(const FGloamFloorInfo& Info, FRandomStream& Rng, int32 Floor, float MaxCost, bool bAllowSupport, EKin Kin, EGloamFoeKind& Out)
 	{
-		const EGloamFoeKind Kind = static_cast<EGloamFoeKind>(Index);
-		if (!Allowed(Kind)) { continue; }
-		Roll -= GloamRules::Foe(Kind).SpawnWeight * GloamOmens::FoeTaste(Info.Seed, Kind) * GloamHatches::FoeTaste(Info, Kind) * GloamSky::FoeTaste(Info, Kind);
-		if (Roll <= 0.f) { Out = Kind; break; }
+		const FGloamBiomeMask Here = FGloamBiomeMask::Bit(Info.Biome);
+		auto Allowed = [Floor, MaxCost, bAllowSupport, Kin, Here](EGloamFoeKind Kind)
+		{
+			const FGloamFoeInfo& Row = GloamRules::Foe(Kind);
+			if (!GloamGameModeLocal::IsPlain(Kind) || Row.MinFloor > Floor || Row.PackCost > MaxCost || (Row.BiomeMask & Here) == 0) { return false; }
+			if (!bAllowSupport && GloamRoomPlan::IsSupport(Kind)) { return false; }
+			switch (Kin)
+			{
+			case EKin::Old:    return GloamGameModeLocal::IsOld(Kind);
+			case EKin::New:    return !GloamGameModeLocal::IsOld(Kind);
+			case EKin::Animal: return Row.bAnimal;
+			default:           return true;
+			}
+		};
+		float Sum = 0.f;
+		for (int32 Index = 0; Index < GloamCount<EGloamFoeKind>(); ++Index)
+		{
+			const EGloamFoeKind Kind = static_cast<EGloamFoeKind>(Index);
+			if (Allowed(Kind)) { Sum += GloamRules::Foe(Kind).SpawnWeight * GloamOmens::FoeTaste(Info.Seed, Kind) * GloamHatches::FoeTaste(Info, Kind) * GloamSky::FoeTaste(Info, Kind); Out = Kind; }
+		}
+		if (Sum <= 0.f) { return false; }
+		float Roll = Rng.FRand() * Sum;
+		for (int32 Index = 0; Index < GloamCount<EGloamFoeKind>(); ++Index)
+		{
+			const EGloamFoeKind Kind = static_cast<EGloamFoeKind>(Index);
+			if (!Allowed(Kind)) { continue; }
+			Roll -= GloamRules::Foe(Kind).SpawnWeight * GloamOmens::FoeTaste(Info.Seed, Kind) * GloamHatches::FoeTaste(Info, Kind) * GloamSky::FoeTaste(Info, Kind);
+			if (Roll <= 0.f) { Out = Kind; break; }
+		}
+		return true;
 	}
-	return true;
+
+	TArray<EGloamTrait> RollTraits(FRandomStream& Rng, int32 Count, bool bForBoss)
+	{
+		TArray<EGloamTrait> All;
+		for (int32 Index = 0; Index < GloamCount<EGloamTrait>(); ++Index)
+		{
+			const EGloamTrait Trait = static_cast<EGloamTrait>(Index);
+			// A boss does not split, hide, hang on a chain or go off like a barrel.
+			if (!bForBoss || UGloamTraits::MaySuitBoss(Trait)) { All.Add(Trait); }
+		}
+		TArray<EGloamTrait> Out;
+		while (Out.Num() < Count && All.Num() > 0)
+		{
+			const int32 Index = Rng.RandRange(0, All.Num() - 1);
+			Out.Add(All[Index]);
+			All.RemoveAt(Index);
+		}
+		return Out;
+	}
+
+	int32 QueueChampions(const FGloamFloorInfo& Info, TArray<FGloamFoeSpawn>& Waiting, FRandomStream& Rng, const TArray<FIntPoint>& Home)
+	{
+		FGloamFoeSpawn One;
+		One.Floor = Info.Floor;
+		if (Home.Num() == 0 || !PickKind(Info, Rng, Info.Floor, 1.7f, false, ERoomKin::Any, One.Kind)) { return 0; }
+		// The same gifts for all three, so that the fight is one riddle and not three. Twins of three would be nine.
+		const int32 Count = FMath::Max(1, GloamRules::EliteTraitCount(Info.Floor)) + GloamOmens::MoreTraits(Info);
+		One.Traits = RollTraits(Rng, Count + 1, false);
+		One.Traits.Remove(EGloamTrait::Twinned);
+		if (One.Traits.Num() > Count) { One.Traits.SetNum(Count); }
+		One.HealthScale = 0.8f;
+		const FVector Middle = Info.CellToWorld(Home[Rng.RandRange(0, Home.Num() - 1)]);
+		for (int32 Index = 0; Index < 3; ++Index)
+		{
+			One.Location = Middle + FRotator(0.0, 120.0 * Index + 30.0, 0.0).Vector() * 130.0;
+			if (!Info.IsOpen(Info.WorldToCell(One.Location))) { One.Location = Middle; }
+			Waiting.Add(One);
+		}
+		return 3;
+	}
 }
 
 EGloamFoeKind AGloamGameMode::PickBoss(int32 Floor)
@@ -1337,28 +1459,42 @@ EGloamFoeKind AGloamGameMode::PickBoss(int32 Floor)
 	return Hero ? GloamOmens::BossOf(Hero->Data(), Floor) : GloamOmens::BossOf(Floor, 0);
 }
 
+bool AGloamGameMode::PickKind(FRandomStream& Rng, int32 Floor, float MaxCost, bool bAllowSupport, EKin Kin, EGloamFoeKind& Out) const
+{
+	return GloamGameModeLocal::PickKind(Info, Rng, Floor, MaxCost, bAllowSupport, Kin, Out);
+}
+
 TArray<EGloamTrait> AGloamGameMode::RollTraits(FRandomStream& Rng, int32 Count, bool bForBoss) const
 {
-	TArray<EGloamTrait> All;
-	for (int32 Index = 0; Index < GloamCount<EGloamTrait>(); ++Index)
-	{
-		const EGloamTrait Trait = static_cast<EGloamTrait>(Index);
-		// A boss does not split, hide, hang on a chain or go off like a barrel.
-		if (!bForBoss || UGloamTraits::MaySuitBoss(Trait)) { All.Add(Trait); }
-	}
-	TArray<EGloamTrait> Out;
-	while (Out.Num() < Count && All.Num() > 0)
-	{
-		const int32 Index = Rng.RandRange(0, All.Num() - 1);
-		Out.Add(All[Index]);
-		All.RemoveAt(Index);
-	}
-	return Out;
+	return GloamGameModeLocal::RollTraits(Rng, Count, bForBoss);
+}
+
+int32 AGloamGameMode::QueueChampions(FRandomStream& Rng, const TArray<FIntPoint>& Home)
+{
+	return GloamGameModeLocal::QueueChampions(Info, Waiting, Rng, Home);
 }
 
 void AGloamGameMode::QueueFoes()
 {
 	if (FGloamExtrasHand::QueueSide(*this)) { return; }
+	GloamRoomPlan::Queue(Info, Layout, Waiting,
+		[this](int32 Room) { return FGloamExtrasHand::IsQuiet(*this, Room); },
+		[this](float FullBudget, float& Budget, GloamRoomPlan::FHomes& Homes)
+		{
+			Budget -= UGloamPacks::Plan(Info, Homes, Waiting);      // trial: groups with a leader; 0 and no change while Gloam.Trial.Packs is off
+			UGloamPowers::Begin(*this);
+			Budget -= UGloamPowers::Plan(*this, FullBudget, Homes, Waiting);      // two powers at war: they choose their rooms first
+			Budget -= UGloamWild::Plan(*this, FullBudget, Homes, Waiting);        // animals that live here, with dice of their own
+		});
+	// Border substitutions belong to the live floor and access its active plan.
+	if (!Info.bBossFloor && !Waiting.IsEmpty()) { GloamBorders::LendFoes(Layout, Info, Waiting); }
+}
+
+void GloamRoomPlan::Queue(const FGloamFloorInfo& Info, const FGloamLayout& Layout, TArray<FGloamFoeSpawn>& Waiting,
+	TFunctionRef<bool(int32)> Quiet, TFunctionRef<void(float, float&, FHomes&)> Reserve, TArray<int32>* PackStarts)
+{
+	using namespace GloamGameModeLocal;
+	if (PackStarts) { PackStarts->Reset(); }
 	Waiting.Empty();
 	if (Info.Below.Journey == EGloamJourney::Barge) { return; }         // they climb on board while it rides: World/GloamBarge
 	FRandomStream Rng(static_cast<int32>(HashCombine(static_cast<uint32>(Info.Seed), 0xF0u)));
@@ -1379,12 +1515,12 @@ void AGloamGameMode::QueueFoes()
 	TArray<TArray<FIntPoint>> Homes;
 	for (int32 Room = 0; Room < Layout.Rooms.Num(); ++Room)
 	{
-		if (Room == Layout.StartRoom || FGloamExtrasHand::IsQuiet(*this, Room)) { continue; }
+		if (Room == Layout.StartRoom || Quiet(Room)) { continue; }
 		TArray<FIntPoint> Cells;
 		for (const FIntPoint& Cell : Layout.Rooms[Room].Cells)
 		{
 			// Half a cell more than the rule, because foes stand anywhere inside a cell.
-			if (FVector::Dist2D(Info.CellToWorld(Cell), Start) >= GloamGameModeLocal::SafeStart + GloamConst::CellSize * 0.75f && !Layout.Levels.IsMouth(Cell, 2)) { Cells.Add(Cell); }
+			if (Info.IsOpen(Cell) && FVector::Dist2D(Info.CellToWorld(Cell), Start) >= SafeStart + GloamConst::CellSize * 0.75f && !Layout.Levels.IsMouth(Cell, 2)) { Cells.Add(Cell); }
 		}
 		if (Cells.Num() < 3) { continue; }
 		for (int32 Times = GloamLevels::TimesOf(GloamLevels::Air(Layout.Levels.AirAt(Layout.Rooms[Room].Centre)).PackShare, Rng); Times > 0; --Times) { Homes.Add(Cells); }
@@ -1401,15 +1537,13 @@ void AGloamGameMode::QueueFoes()
 	if (bChampions && Floor >= GloamGameModeLocal::ChampionsFrom && GloamRoads::MayHaveChampions(Info))
 	{
 		// They are the last in line, so that no pack is put on top of them.
-		QueueChampions(Rng, Homes.Pop());
+		QueueChampions(Info, Waiting, Rng, Homes.Pop());
 		Budget -= FullBudget * 0.12f;
 		if (Homes.Num() == 0) { return; }
 	}
-	Budget -= UGloamPacks::Plan(Info, Homes, Waiting);      // trial: groups with a leader; 0 and no change while Gloam.Trial.Packs is off
-	UGloamPowers::Begin(*this);
-	Budget -= UGloamPowers::Plan(*this, FullBudget, Homes, Waiting);      // two powers at war: they choose their rooms first
-	Budget -= UGloamWild::Plan(*this, FullBudget, Homes, Waiting);        // animals that live here, with dice of their own
-	for (int32 Pack = 0; Budget >= 0.5f && Waiting.Num() < GloamGameModeLocal::MostFoes && Pack < 60; ++Pack)
+	Reserve(FullBudget, Budget, Homes);
+	if (Homes.IsEmpty()) { return; }
+	for (int32 Pack = 0; Budget >= 0.5f && Waiting.Num() < MostFoes && Pack < 60; ++Pack)
 	{
 		const TArray<FIntPoint>& Home = Homes[Pack % Homes.Num()];
 		const FIntPoint Heart = Home[Rng.RandRange(0, Home.Num() - 1)];
@@ -1421,10 +1555,10 @@ void AGloamGameMode::QueueFoes()
 
 		// The foes of version one may be everywhere, but from floor 4 they are no more than half of what is met.
 		const bool bOldFull = Floor >= 4 && OldSpent >= FullBudget * 0.42f;
-		const EKin Kin = Floor < 4 ? EKin::Any : (bOldFull || Rng.FRand() < 0.55f ? EKin::New : EKin::Old);
+		const ERoomKin Kin = Floor < 4 ? ERoomKin::Any : (bOldFull || Rng.FRand() < 0.55f ? ERoomKin::New : ERoomKin::Old);
 		EGloamFoeKind Kinds[2] = { EGloamFoeKind::Siltling, EGloamFoeKind::Siltling };
-		if (!PickKind(Rng, Floor, 100.f, false, Kin, Kinds[0]) && !PickKind(Rng, Floor, 100.f, false, EKin::Any, Kinds[0])) { break; }
-		if (!PickKind(Rng, Floor, 100.f, true, Kin, Kinds[1]) && !PickKind(Rng, Floor, 100.f, true, EKin::Any, Kinds[1])) { break; }
+		if (!PickKind(Info, Rng, Floor, 100.f, false, Kin, Kinds[0]) && !PickKind(Info, Rng, Floor, 100.f, false, ERoomKin::Any, Kinds[0])) { break; }
+		if (!PickKind(Info, Rng, Floor, 100.f, true, Kin, Kinds[1]) && !PickKind(Info, Rng, Floor, 100.f, true, ERoomKin::Any, Kinds[1])) { break; }
 		int32 Size = Rng.RandRange(3, 7);
 		int32 Least = 3;
 		float PackBudget = FMath::Min(Budget, Rng.FRandRange(4.f, 7.f));
@@ -1440,15 +1574,16 @@ void AGloamGameMode::QueueFoes()
 		if (Kinds[0] != EGloamFoeKind::Dreamcalf && Kinds[0] != EGloamFoeKind::WaxDancer) { Size = GloamPasts::PackSize(Info.Way.Past, Size, Least); }     // in pairs, or in few and larger groups
 		const bool bElite = EliteTraits > 0 && Rng.FRand() < EliteChance;
 		const float Mixed = Kinds[0] == EGloamFoeKind::WaxDancer ? 0.f : (Kinds[0] == EGloamFoeKind::CinderMoth || Kinds[0] == EGloamFoeKind::MirrorEelet ? 0.15f : 0.4f);
+		if (PackStarts) { PackStarts->Add(Waiting.Num()); }
 		float Spent = 0.f;
 		int32 Supports = 0;
 		int32 Heavies = 0;                                  // three of a kind that charges, dives or runs with a bomb are no fight but a queue
 		bool bChained = false;
-		for (int32 Member = 0; Member < Size; ++Member)
+		for (int32 Member = 0; Member < Size && Waiting.Num() < MostFoes; ++Member)
 		{
 			EGloamFoeKind Kind = Kinds[Member > 0 && Rng.FRand() < Mixed ? 1 : 0];
-			if (GloamGameModeLocal::IsSupport(Kind) && ++Supports > 1) { Kind = Kinds[0]; }
-			const bool bHeavy = Kind == EGloamFoeKind::StarOwl || Kind == EGloamFoeKind::RustBoar || Kind == EGloamFoeKind::ShieldBailiff || Kind == EGloamFoeKind::BombRunner || Kind == EGloamFoeKind::Shutterback;
+			if (GloamRoomPlan::IsSupport(Kind) && ++Supports > 1) { Kind = Kinds[0]; }
+			const bool bHeavy = IsHeavy(Kind);
 			if (bHeavy && ++Heavies > 2) { break; }
 			const float Cost = GloamRules::Foe(Kind).PackCost;
 			// A few at least, however dear they are; after that the budget decides.
@@ -1460,33 +1595,12 @@ void AGloamGameMode::QueueFoes()
 			// A chain needs two ends.
 			else if (bChained && Member == 1) { Spawn.Traits = { EGloamTrait::Chained }; }
 			Spawn.Location = Info.CellToWorld(Near[Rng.RandRange(0, Near.Num() - 1)]) + FVector(Rng.FRandRange(-140.f, 140.f), Rng.FRandRange(-140.f, 140.f), 0.0);
+			SpaceMember(Info, Near, Waiting);
 			Spent += Cost;
 			if (GloamGameModeLocal::IsOld(Kind)) { OldSpent += Cost; }
 		}
 		Budget -= Spent;
 	}
-	GloamBorders::LendFoes(Layout, Info, Waiting);          // where the region above still grows, its own foes live
-}
-
-int32 AGloamGameMode::QueueChampions(FRandomStream& Rng, const TArray<FIntPoint>& Home)
-{
-	FGloamFoeSpawn One;
-	One.Floor = Info.Floor;
-	if (Home.Num() == 0 || !PickKind(Rng, Info.Floor, 1.7f, false, EKin::Any, One.Kind)) { return 0; }
-	// The same gifts for all three, so that the fight is one riddle and not three. Twins of three would be nine.
-	const int32 Count = FMath::Max(1, GloamRules::EliteTraitCount(Info.Floor)) + GloamOmens::MoreTraits(Info);
-	One.Traits = RollTraits(Rng, Count + 1, false);
-	One.Traits.Remove(EGloamTrait::Twinned);
-	if (One.Traits.Num() > Count) { One.Traits.SetNum(Count); }
-	One.HealthScale = 0.8f;
-	const FVector Middle = Info.CellToWorld(Home[Rng.RandRange(0, Home.Num() - 1)]);
-	for (int32 Index = 0; Index < 3; ++Index)
-	{
-		One.Location = Middle + FRotator(0.0, 120.0 * Index + 30.0, 0.0).Vector() * 130.0;
-		if (!Info.IsOpen(Info.WorldToCell(One.Location))) { One.Location = Middle; }
-		Waiting.Add(One);
-	}
-	return 3;
 }
 
 int32 AGloamGameMode::SpawnPack(const FVector& Around, float Nearest, float Furthest, float Budget, bool bAwake, bool bAnimals, bool bNoRewards)
@@ -1721,7 +1835,14 @@ void AGloamGameMode::TickBoss(const AGloamWizard* Wizard)
 		if (!Foe->IsAwake()) { Foe->Wake(); }
 		const AGloamBoss* Moody = ::Cast<AGloamBoss>(Foe);          // its mood in this fight, see Foes/GloamBossMoods.h
 		const FText Mood = Moody ? Moody->MoodLine() : FText::GetEmpty();
-		if (UGloamUi* Ui = UGloamUi::Get(this)) { Ui->Banner(Foe->GetFoeName(), Mood.IsEmpty() ? LOCTEXT("BossUnder", "The way back is shut") : Mood); }
+		if (UGloamUi* Ui = UGloamUi::Get(this))
+		{
+			Ui->Banner(Foe->GetFoeName(), Mood.IsEmpty() ? LOCTEXT("BossUnder", "The way back is shut") : Mood);
+			if (!Info.bPractice && !Foe->GetSpawn().bNoRewards)
+			{
+				Ui->Toast(LOCTEXT("TwinStarsOffer", "Twin Stars    Skip tonics and brews for a chance at a matching pair."), FLinearColor(.44f, .82f, 1.f));
+			}
+		}
 		if (UGloamFx* Fx = UGloamFx::Get(this))
 		{
 			Fx->Cue(EGloamCue::BossWake, Foe->GetActorLocation());
@@ -1984,9 +2105,10 @@ bool AGloamGameMode::GetInteractPrompt(const AGloamWizard* Wizard, FText& OutVer
 {
 	if (!bReady || bHeroDown) { return false; }
 	const AGloamUsable* Thing = NearestUsable(Wizard);
-	if (GloamGameModeLocal::CrateBefore(Breakables, Wizard, Thing) != INDEX_NONE)
+	const int32 Crate = GloamGameModeLocal::CrateBefore(Breakables, Wizard, Thing);
+	if (Crate != INDEX_NONE)
 	{
-		OutVerb = LOCTEXT("VerbCrate", "Open the crate");
+		OutVerb = Breakables->CrateVerb(Crate);
 		return true;
 	}
 	if (!Thing) { return false; }
@@ -2088,7 +2210,7 @@ void AGloamGameMode::OpenNook(int32 Index)
 		return;
 	}
 	const FVector Middle = Wall + FVector(0.0, 0.0, 130.0);
-	const FName WallMesh = Info.Biome == EGloamBiome::DrownedHalls ? FName(TEXT("SM_WallSlate")) : FName(*FString::Printf(TEXT("SM_%s_Wall"), GloamGroundSkins::SetOf(Info.Biome)));
+	const FName WallMesh = GloamArchitecture::PartFor(Info.Biome, TEXT("Wall"));
 	const bool bPieces = GloamDebris::Shatter(this, WallMesh, FTransform(Out.Rotation(), Wall), Out, 1.4f);
 	if (Breakables && !bPieces)
 	{
@@ -2359,7 +2481,9 @@ void AGloamGameMode::FinishBounty()
 	Hero->CountBounty();
 	const AGloamWizard* Wizard = AGloamWizard::Find(this);
 	const FVector At = Wizard ? Wizard->GetActorLocation() : Info.CellToWorld(Info.Start);
-	if (UGloamUi* Ui = UGloamUi::Get(this)) { Ui->Banner(LOCTEXT("BountyDone", "Bounty done"), GloamRules::BountyLine(Bounty)); }
+	// The full completed goal remains in the objective list. Keep the
+	// notification at the side, away from attacks still on their way.
+	if (UGloamUi* Ui = UGloamUi::Get(this)) { Ui->Toast(GloamRules::BountyLine(Bounty), GloamGameModeLocal::Amber); }
 	if (UGloamFx* Fx = UGloamFx::Get(this))
 	{
 		Fx->Cue(EGloamCue::BountyDone, At);
@@ -2713,6 +2837,43 @@ struct FGloamWorldCommands
 		AGloamGameMode* Mode = AGloamGameMode::Get(World);
 		const AGloamWizard* Wizard = AGloamWizard::Find(World);
 		if (!Mode || !Wizard || !Mode->bReady || !Mode->Breakables) { return; }
+		if (Args.Num() > 0 && Args[0].Equals(TEXT("tide"), ESearchCase::IgnoreCase))
+		{
+			const int32 Seal = Mode->Breakables->TideCrate();
+			if (Seal == INDEX_NONE)
+			{
+				UE_LOG(LogGloam, Display, TEXT("TIDESEAL absent or spent floor %d seed %d"), Mode->Info.Floor, Mode->Info.Seed);
+				return;
+			}
+			const FVector At = Mode->Breakables->SpotOf(Seal);
+			if (Args.Num() > 1 && Args[1].Equals(TEXT("smash"), ESearchCase::IgnoreCase))
+			{
+				Mode->Breakables->SmashCircle(At, 1.f);
+				return;
+			}
+			// Search all sides. A crate may sit against a wall or just behind a
+			// second crate. Verify the actual interaction priority at the landing.
+			AGloamWizard* Player = AGloamWizard::Find(World);
+			if (!Player) { return; }
+			for (int32 Try = 0; Try < 16; ++Try)
+			{
+				const double Angle = 2.0 * UE_DOUBLE_PI * Try / 16;
+				FVector Spot = At + FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0) * 133.0;
+				double Far = 0.0;
+				if (!Mode->Flow.IsFree(Spot, 46.f) || !Mode->IsWalkable(Spot) ||
+					Mode->Breakables->FindShut(Spot, 185.f, Far) != Seal) { continue; }
+				Spot.Z += Player->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 4.0;
+				if (!Player->TeleportTo(Spot, Player->GetActorRotation(), false, true) ||
+					GloamGameModeLocal::CrateBefore(Mode->Breakables, Player, Mode->NearestUsable(Player)) != Seal) { continue; }
+				FText Verb;
+				Mode->GetInteractPrompt(Player, Verb);
+				UE_LOG(LogGloam, Display, TEXT("TIDESEAL ready floor %d seed %d crate %d verb %s"), Mode->Info.Floor, Mode->Info.Seed, Seal, *Verb.ToString());
+				if (Args.Num() > 1 && Args[1].Equals(TEXT("open"), ESearchCase::IgnoreCase)) { Mode->Interact(Player); }
+				return;
+			}
+			UE_LOG(LogGloam, Warning, TEXT("TIDESEAL no approach to crate %d floor %d seed %d"), Seal, Mode->Info.Floor, Mode->Info.Seed);
+			return;
+		}
 		const int32 Crate = Mode->Breakables->NearestLeft(Wizard->GetActorLocation());
 		if (Crate == INDEX_NONE) { UE_LOG(LogGloam, Display, TEXT("No shut crate is left on this floor")); return; }
 		MoveHero(Mode, Mode->Breakables->SpotOf(Crate));
@@ -2890,7 +3051,7 @@ namespace GloamGameModeLocal
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FGloamWorldCommands::RunSecrets));
 	FAutoConsoleCommandWithWorldAndArgs ShrineCommand(TEXT("Gloam.Shrine"), TEXT("Put a shrine in front of the hero"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FGloamWorldCommands::RunShrine));
-	FAutoConsoleCommandWithWorldAndArgs CrateCommand(TEXT("Gloam.Crate"), TEXT("Go to the nearest shut crate: Gloam.Crate, or Gloam.Crate open"),
+	FAutoConsoleCommandWithWorldAndArgs CrateCommand(TEXT("Gloam.Crate"), TEXT("Go to a shut crate. Gloam.Crate [open] or Gloam.Crate tide [open|smash]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FGloamWorldCommands::RunCrate));
 	FAutoConsoleCommandWithWorldAndArgs LookCommand(TEXT("Gloam.Look"), TEXT("Try other light: Gloam.Look <fill> <key> <lamps> <exposure>"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&FGloamWorldCommands::RunLook));

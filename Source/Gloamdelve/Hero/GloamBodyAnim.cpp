@@ -4,11 +4,14 @@
 #include "Animation/AnimInstanceProxy.h"
 #include "Animation/AnimNodeBase.h"
 #include "Animation/AnimSequence.h"
+#include "Animation/Skeleton.h"
 #include "Animation/AnimationPoseData.h"
 #include "BonePose.h"
 #include "World/GloamSunkRules.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/PackageName.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 // ---------------------------------------------------------------- Which clip for which act
 
@@ -262,6 +265,76 @@ namespace GloamBodyAnimLocal
 		{ TEXT("MM_Idle"),        1.f,   1.f,   1.f }
 	};
 	static_assert(UE_ARRAY_COUNT(HandsRows) == static_cast<int32>(EGloamHands::Count), "one row for each way to use the hands");
+
+	// Personal stances and attacks are rigged for a particular weapon grip. A hero
+	// changing to a spear or harpoon should inherit the matching weapon animations.
+	struct FVigilMotion
+	{
+		FName Body;
+		EHold Hands;
+		const TCHAR* Stance;
+		FGloamActRow Attacks[3];
+	};
+
+	TConstArrayView<FVigilMotion> HeroMotions()
+	{
+		static const FVigilMotion Motions[] =
+		{
+#include "Hero/GloamVigilMotion.inl"
+#include "Hero/GloamAuroraMotion.inl"
+		};
+		return MakeArrayView(Motions);
+	}
+
+	// A borrowed skill, combo step or alternate grip can ask for an act
+	// outside a hero's three signature moves. Keep the act and combat
+	// flags, but use a gesture that clears the currently equipped weapon.
+	// The underlying rows still serve NPCs and partially loaded actors.
+	TConstArrayView<FGloamActRow> HeroBindings(FName Body)
+	{
+		static const FGloamActRow Bindings[] =
+		{
+#include "Hero/GloamHeroRegrip.inl"
+		};
+		for (const FVigilMotion& Motion : HeroMotions())
+		{
+			if (Motion.Body == Body) { return MakeArrayView(Bindings); }
+		}
+		return {};
+	}
+
+	// Preserve current blend weight when shortening a fade already in progress.
+	void FadeLayer(FGloamBodyLayer& Layer, float Duration)
+	{
+		if (!Layer.bLeaving)
+		{
+			Layer.bLeaving = true;
+			Layer.LeaveWhole = Duration;
+			Layer.Leaving = Duration;
+		}
+		else if (Layer.Leaving > Duration)
+		{
+			Layer.LeaveWhole *= Duration / Layer.Leaving;
+			Layer.Leaving = Duration;
+		}
+	}
+
+	void FadeIdle(FGloamBodyDrive& State, float Duration)
+	{
+		for (FGloamBodyLayer& Layer : State.Layers)
+		{
+			if (Layer.bIdle) { FadeLayer(Layer, Duration); }
+		}
+	}
+
+	const FVigilMotion* MotionFor(EHold Hands, FName Body)
+	{
+		for (const FVigilMotion& Motion : HeroMotions())
+		{
+			if (Motion.Body == Body && Motion.Hands == Hands) { return &Motion; }
+		}
+		return nullptr;
+	}
 
 	// Clockwise from ahead. Strides: how many the clip holds. Left: the stride share at which the left foot lands.
 	struct FWay { const TCHAR* Ending; float WalkStrides; float WalkLeft; float WalkReach; float JogStrides; float JogLeft; float JogReach; };
@@ -1007,7 +1080,7 @@ const UAnimSequence* UGloamBodyAnim::Find(const TCHAR* Name)
 	return Found;
 }
 
-void UGloamBodyAnim::Needs(EGloamHands Which, TArray<FString>& Packages)
+void UGloamBodyAnim::Needs(EGloamHands Which, FName BodyName, TArray<FString>& Packages)
 {
 	using namespace GloamBodyAnimLocal;
 	const auto Want = [&Packages](const FString& Clip)
@@ -1018,22 +1091,30 @@ void UGloamBodyAnim::Needs(EGloamHands Which, TArray<FString>& Packages)
 	const EGloamHands Now = Which < EGloamHands::Count ? Which : EGloamHands::Free;
 	Want(TEXT("MM_Idle"));
 	Want(HandsRows[static_cast<int32>(Now)].Stance);
+	if (const FVigilMotion* Motion = MotionFor(Now, BodyName))
+	{
+		Want(Motion->Stance);
+		for (const FGloamActRow& Entry : Motion->Attacks) { Want(Entry.Clip); }
+	}
 	for (const FWay& Way : Ways)
 	{
 		Want(FString(TEXT("MF_Unarmed_Walk_")) + Way.Ending);
 		Want(FString(TEXT("MF_Unarmed_Jog_")) + Way.Ending);
 	}
+	for (const FGloamActRow& Entry : HeroBindings(BodyName)) { if (Entry.Hands == Now) { Want(Entry.Clip); } }
 	for (const FGloamActRow& Entry : Rows) { if (Entry.Hands == Now || Entry.Hands == EGloamHands::Count) { Want(Entry.Clip); } }
 }
 
-bool UGloamBodyAnim::SetHands(EGloamHands Now)
+bool UGloamBodyAnim::SetHands(EGloamHands Now, FName BodyName)
 {
 	using namespace GloamBodyAnimLocal;
 	if (Now >= EGloamHands::Count) { Now = EGloamHands::Free; }
-	if (Hands == Now && Drive.Stance) { return true; }
+	if (Hands == Now && StyleMesh == BodyName && Drive.Stance) { return true; }
 	const UAnimSequence* Idle = Find(TEXT("MM_Idle"));
 	const FHandsRow& Row = HandsRows[static_cast<int32>(Now)];
-	const UAnimSequence* Wanted = Find(Row.Stance);
+	const FVigilMotion* Motion = MotionFor(Now, BodyName);
+	const UAnimSequence* Wanted = Motion ? Find(Motion->Stance) : nullptr;
+	if (!Wanted) { Wanted = Find(Row.Stance); }
 	Drive.Stance = Wanted ? Wanted : Idle;
 	for (int32 i = 0; i < 8; ++i)
 	{
@@ -1046,12 +1127,25 @@ bool UGloamBodyAnim::SetHands(EGloamHands Now)
 		if (!Drive.Walk[i]) { Drive.Walk[i] = Drive.Walk[0]; }
 		if (!Drive.Jog[i]) { Drive.Jog[i] = Drive.Jog[0]; }
 	}
+	// A hand raised in a key or staff fidget must return to the handle
+	// when a two-handed weapon replaces it. Keep real attacks intact.
+	if (Hands != Now || StyleMesh != BodyName)
+	{
+		FadeIdle(Drive, .12f);
+		RestTime = 0.f;
+	}
 	Hands = Now;
+	StyleMesh = BodyName;
 	Drive.SwaySpine = Row.Spine;
 	Drive.SwayLeft = Row.Left;
 	Drive.SwayRight = Row.Right;
 
-	// Load what these hands may be asked for now, not in the middle of a fight.
+	// Preload each act before combat.
+	if (Motion)
+	{
+		for (const FGloamActRow& Entry : Motion->Attacks) { Find(Entry.Clip); }
+	}
+	for (const FGloamActRow& Entry : HeroBindings(BodyName)) { if (Entry.Hands == Now) { Find(Entry.Clip); } }
 	for (const FGloamActRow& Entry : Rows) { if (Entry.Hands == Now || Entry.Hands == EGloamHands::Count) { Find(Entry.Clip); } }
 	return true;
 }
@@ -1075,39 +1169,48 @@ EGloamAct UGloamBodyAnim::Doing() const
 	return EGloamAct::None;
 }
 
-bool UGloamBodyAnim::IsDrawing() const
+float UGloamBodyAnim::DrawFraction() const
 {
-	return Hands == EGloamHands::Bow && Drive.Layers.ContainsByPredicate([](const FGloamBodyLayer& Layer)
+	if (Hands != EGloamHands::Bow) { return -1.f; }
+	for (const FGloamBodyLayer& Layer : Drive.Layers)
 	{
 		const bool bDraws = Layer.Act == EGloamAct::Shoot || Layer.Act == EGloamAct::Volley || Layer.Act == EGloamAct::CastUp
 			|| Layer.Act == EGloamAct::CastOne || Layer.Act == EGloamAct::CastBoth || Layer.Act == EGloamAct::Thrust;
-		return bDraws && !Layer.bLeaving && Layer.Age < Layer.Seconds * Layer.Strike && Layer.Row->Hands == EGloamHands::Bow;
-	});
+		if (!bDraws || Layer.bLeaving || Layer.Age >= Layer.Seconds * Layer.Strike || !Layer.Clip || Layer.Row->Hands != EGloamHands::Bow)
+		{
+			continue;
+		}
+		// Match the authored moment of full draw regardless of attack speed.
+		const float Peak = FMath::Max(.001f, Layer.Clip->GetPlayLength() * Layer.Row->Wind);
+		return Layer.Weight * FMath::SmoothStep(.50f, .90f, Layer.ClipTime / Peak);
+	}
+	return -1.f;
 }
 
 void UGloamBodyAnim::Leave(float Seconds)
 {
 	const float Long = FMath::Max(Seconds, 0.01f);
-	for (FGloamBodyLayer& Layer : Drive.Layers)
-	{
-		if (!Layer.bLeaving)
-		{
-			Layer.bLeaving = true;
-			Layer.LeaveWhole = Long;
-			Layer.Leaving = Long;
-		}
-		else if (Layer.Leaving > Long)                       // already going, but now in more of a hurry
-		{
-			Layer.LeaveWhole *= Long / Layer.Leaving;
-			Layer.Leaving = Long;
-		}
-	}
+	for (FGloamBodyLayer& Layer : Drive.Layers) { GloamBodyAnimLocal::FadeLayer(Layer, Long); }
 }
 
 bool UGloamBodyAnim::Start(EGloamAct What, float Seconds, float Strike)
 {
 	using namespace GloamBodyAnimLocal;
 	TArray<const FGloamActRow*, TInlineAllocator<4>> Fits;
+	if (const FVigilMotion* Motion = MotionFor(Hands, StyleMesh))
+	{
+		for (const FGloamActRow& Entry : Motion->Attacks)
+		{
+			if (Entry.Act == What && Find(Entry.Clip)) { Fits.Add(&Entry); }
+		}
+	}
+	if (Fits.IsEmpty())
+	{
+		for (const FGloamActRow& Entry : HeroBindings(StyleMesh))
+		{
+			if (Entry.Hands == Hands && Entry.Act == What && Find(Entry.Clip)) { Fits.Add(&Entry); }
+		}
+	}
 	for (int32 Pass = 0; Pass < 2 && Fits.IsEmpty(); ++Pass)
 	{
 		const EGloamHands Wanted = Pass == 0 ? Hands : EGloamHands::Count;
@@ -1125,6 +1228,14 @@ bool UGloamBodyAnim::Start(EGloamAct What, float Seconds, float Strike)
 	Fresh.Row = Row;
 	Fresh.Clip = Find(Row->Clip);
 	Fresh.Act = What;
+#if !UE_BUILD_SHIPPING
+	if (FParse::Param(FCommandLine::Get(), TEXT("GloamTraceFitting")) && !HeroBindings(StyleMesh).IsEmpty())
+	{
+		UE_LOG(LogGloam, Display, TEXT("STUDIO ACT hero %s hands %d act %s clip %s"),
+			*StyleMesh.ToString(), static_cast<int32>(Hands),
+			*StaticEnum<EGloamAct>()->GetNameStringByValue(static_cast<int64>(What)), Row->Clip);
+	}
+#endif
 	if (What == EGloamAct::Fall) { LastFall = Row; }
 	else if (What == EGloamAct::Rise && LastFall) { Fresh.Clip = Find(LastFall->Clip); }       // gets up from the side it lies on
 	Fresh.Seconds = FMath::Max(Seconds, 0.05f);
@@ -1252,13 +1363,7 @@ void UGloamBodyAnim::StepIdle(float DeltaTime, float Going)
 	if (Going > 15.f || Drive.bStill || Drive.Layers.ContainsByPredicate([](const FGloamBodyLayer& Layer) { return !Layer.bIdle; }))
 	{
 		RestTime = 0.f;
-		if (Going > 15.f)
-		{
-			for (FGloamBodyLayer& Layer : Drive.Layers)
-			{
-				if (Layer.bIdle && !Layer.bLeaving) { Layer.bLeaving = true; Layer.LeaveWhole = 0.15f; Layer.Leaving = 0.15f; }
-			}
-		}
+		if (Going > 15.f) { GloamBodyAnimLocal::FadeIdle(Drive, .15f); }
 		return;
 	}
 	RestTime += DeltaTime;
@@ -1385,6 +1490,20 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamBodyActsTest, "Gloamdelve.Bodies.Acts",
 bool FGloamBodyActsTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamBodyAnimLocal;
+	{
+		FGloamBodyDrive State;
+		State.Layers.SetNum(3);
+		State.Layers[0].bIdle = true;
+		State.Layers[1].bIdle = true;
+		State.Layers[1].bLeaving = true;
+		State.Layers[1].LeaveWhole = .30f;
+		State.Layers[1].Leaving = .15f;
+		State.Layers[2].Act = EGloamAct::SwingA;
+		FadeIdle(State, .12f);
+		TestTrue(TEXT("Grip change fades the old idle"), State.Layers[0].bLeaving && State.Layers[0].Leaving == .12f);
+		TestTrue(TEXT("Grip change preserves the outgoing weight"), FMath::IsNearlyEqual(State.Layers[1].Leaving / State.Layers[1].LeaveWhole, .5f));
+		TestFalse(TEXT("Grip change leaves the swing intact"), State.Layers[2].bLeaving);
+	}
 	const UEnum* Names = StaticEnum<EGloamAct>();
 	for (int32 What = static_cast<int32>(EGloamAct::None) + 1; What < static_cast<int32>(EGloamAct::Count); ++What)
 	{
@@ -1399,6 +1518,133 @@ bool FGloamBodyActsTest::RunTest(const FString& Parameters)
 		}
 	}
 	TSet<FString> Ours;
+	TSet<FName> Bodies;
+	for (const FVigilMotion& Motion : HeroMotions())
+	{
+		Bodies.Add(Motion.Body);
+		Ours.Add(Motion.Stance);
+		TestTrue(TEXT("Motion matches hero and grip"), MotionFor(Motion.Hands, Motion.Body) == &Motion);
+		TestNull(TEXT("No two-handed attack with empty hands"), MotionFor(EGloamHands::Free, Motion.Body));
+		TArray<FString> Preload;
+		UGloamBodyAnim::Needs(Motion.Hands, Motion.Body, Preload);
+		TestTrue(TEXT("Hero stance preloads"), Preload.Contains(GloamClipPackage(Motion.Stance)));
+		TSet<EGloamAct> Acts;
+		for (const FGloamActRow& Entry : Motion.Attacks)
+		{
+			Ours.Add(Entry.Clip);
+			Acts.Add(Entry.Act);
+			TestTrue(TEXT("Attack suits the grip"), Entry.Hands == Motion.Hands);
+			TestTrue(TEXT("Hero attack preloads"), Preload.Contains(GloamClipPackage(Entry.Clip)));
+			TestTrue(TEXT("Wind leads impact"), Entry.Wind > 0.f && Entry.Wind < Entry.Blow && Entry.Blow < 1.f);
+		}
+		TestEqual(TEXT("Three personal combat actions"), Acts.Num(), 3);
+	}
+	TestEqual(TEXT("One personal profile for every hero"), Bodies.Num(), GloamCount<EGloamHeroClass>());
+	TestEqual(TEXT("Distinct stances and attacks"), Ours.Num(), 4 * GloamCount<EGloamHeroClass>());
+	TestTrue(TEXT("The alternate hero fits are never applied to a townsperson"), HeroBindings(FName(TEXT("SK_Wenna"))).IsEmpty());
+	TestTrue(TEXT("An unassigned body uses the original rows"), HeroBindings(NAME_None).IsEmpty());
+	TSet<FString> NewClips;
+	TSet<EGloamHands> FittedHands;
+	const FName Borrower(TEXT("SK_Clockwright"));
+	bool bMaulBuild = false;
+	bool bGunShoot = false;
+	for (const FGloamActRow& Entry : HeroBindings(Borrower))
+	{
+		FittedHands.Add(Entry.Hands);
+		TestTrue(TEXT("Fitted gesture has a wind-up and impact"), Entry.Wind >= 0.f && Entry.Wind < Entry.Blow && Entry.Blow < 1.f);
+		const FGloamActRow* Original = nullptr;
+		for (const FGloamActRow& Candidate : Rows)
+		{
+			if (Candidate.Act != Entry.Act) { continue; }
+			if (Candidate.Hands == Entry.Hands) { Original = &Candidate; break; }
+			if (Candidate.Hands == EGloamHands::Count) { Original = &Candidate; }
+		}
+		TestTrue(TEXT("Weapon changes preserve loop, spin, movement and body flags"), Original && Original->Flags == Entry.Flags);
+		if (FString(Entry.Clip).StartsWith(TEXT("A_Grip_"))) { NewClips.Add(Entry.Clip); }
+		Ours.Add(Entry.Clip);
+		bMaulBuild |= Entry.Hands == EHold::Maul && Entry.Act == EDo::Build && FCString::Strcmp(Entry.Clip, TEXT("A_Grip_Maul_Slam")) == 0;
+		bGunShoot |= Entry.Hands == EHold::Gun && Entry.Act == EDo::Shoot && FCString::Strcmp(Entry.Clip, TEXT("A_Grip_Gun_Shoot")) == 0;
+	}
+	TestTrue(TEXT("A builder wielding a maul uses the hammer grip"), bMaulBuild);
+	TestTrue(TEXT("A firearm keeps the stock clear and the barrel aimed"), bGunShoot);
+	TestEqual(TEXT("Seven fitted grip families"), FittedHands.Num(), 7);
+	TestEqual(TEXT("All fitted combat clips are reachable"), NewClips.Num(), 27);
+
+	// Interchange may recreate the temporary FBX skeleton from the first
+	// key on animation-only imports. Prove the resulting animation uses
+	// the actual shared skeleton and still reproduces the authored poses.
+	struct FGripProof
+	{
+		const TCHAR* Clip;
+		int32 LastFrame;
+		float Lengths[5][4];
+	};
+	static constexpr FGripProof Checks[] =
+	{
+#include "Hero/GloamGripProof.inl"
+	};
+	const USkeleton* SharedSkeleton = LoadObject<USkeleton>(nullptr, TEXT("/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"));
+	if (!TestNotNull(TEXT("The common character skeleton is available"), SharedSkeleton)) { return false; }
+	const FReferenceSkeleton& Reference = SharedSkeleton->GetReferenceSkeleton();
+	const FName Landmarks[] = { TEXT("hand_l"), TEXT("hand_r"), TEXT("head"), TEXT("foot_l"), TEXT("foot_r") };
+	int32 Indices[UE_ARRAY_COUNT(Landmarks)];
+	for (int32 J = 0; J < 5; ++J)
+	{
+		Indices[J] = Reference.FindBoneIndex(Landmarks[J]);
+		if (!TestTrue(TEXT("The shared skeleton contains the measured bones"), Indices[J] != INDEX_NONE)) { return false; }
+	}
+	double WorstGap = 0.;
+	TSet<FString> Verified;
+	for (const FGripProof& Check : Checks)
+	{
+		const FString Path = FString::Printf(TEXT("/Game/Bodies/Clips/%s.%s"), Check.Clip, Check.Clip);
+		const UAnimSequence* Sequence = LoadObject<UAnimSequence>(nullptr, *Path);
+		if (!TestNotNull(Check.Clip, Sequence)) { continue; }
+		if (!TestTrue(FString::Printf(TEXT("%s uses the existing skeleton"), Check.Clip), Sequence->GetSkeleton() == SharedSkeleton)) { continue; }
+		Verified.Add(Check.Clip);
+		TestTrue(FString::Printf(TEXT("%s keeps the 60 Hz duration"), Check.Clip),
+			FMath::Abs(Sequence->GetPlayLength() - Check.LastFrame / 60.f) < .001f);
+		for (int32 Sample = 0; Sample < 5; ++Sample)
+		{
+			const int32 Frame = Check.LastFrame * Sample / 4;
+			const FAnimExtractContext Moment(Frame / 60., false, {}, false);
+			FVector Points[UE_ARRAY_COUNT(Landmarks)];
+			for (int32 J = 0; J < 5; ++J)
+			{
+				FTransform Pose = FTransform::Identity;
+				for (int32 Bone = Indices[J]; Bone != INDEX_NONE; Bone = Reference.GetParentIndex(Bone))
+				{
+					FTransform Local = Reference.GetRefBonePose()[Bone];
+					Sequence->GetBoneTransform(Local, FSkeletonPoseBoneIndex(Bone), Moment, false);
+					Pose = Pose * Local;
+				}
+				Points[J] = Pose.GetTranslation();
+			}
+			const double Measured[] = { FVector::Dist(Points[0], Points[1]), FVector::Dist(Points[0], Points[2]),
+				FVector::Dist(Points[1], Points[2]), FVector::Dist(Points[3], Points[4]) };
+			for (int32 J = 0; J < 4; ++J)
+			{
+				// The dimensions are invariant under the FBX axis conversion.
+				const double Gap = FMath::Abs(Measured[J] - Check.Lengths[Sample][J]);
+				WorstGap = FMath::Max(WorstGap, Gap);
+				TestTrue(FString::Printf(TEXT("%s frame %d span %d matches Blender within 1 cm (gap %.3f)"),
+					Check.Clip, Frame, J, Gap), FMath::IsFinite(Gap) && Gap < 1.);
+			}
+		}
+	}
+	TestEqual(TEXT("A pose reference for each fitted clip"), Verified.Num(), NewClips.Num());
+	for (const FString& Name : NewClips) { TestTrue(Name + TEXT(" was sampled"), Verified.Contains(Name)); }
+	AddInfo(FString::Printf(TEXT("Compared %d fitted animations to Blender, worst span difference %.4f cm"), Verified.Num(), WorstGap));
+	for (const EGloamHands Grip : FittedHands)
+	{
+		TArray<FString> Preload;
+		UGloamBodyAnim::Needs(Grip, Borrower, Preload);
+		for (const FGloamActRow& Entry : HeroBindings(Borrower))
+		{
+			if (Entry.Hands != Grip) { continue; }
+			TestTrue(TEXT("Changing weapon preloads its fitted actions"), Preload.Contains(GloamClipPackage(Entry.Clip)));
+		}
+	}
 	for (const FGloamActRow& Row : Rows)
 	{
 		TestTrue(FString::Printf(TEXT("%s winds up before it strikes"), Row.Clip), Row.Wind >= 0.f && Row.Wind < Row.Blow && Row.Blow < 1.f);

@@ -103,7 +103,11 @@ namespace GloamCraftLocal
 			Out.Add(Own, Mine);
 		}
 		int32 Missing = Need - Mine;
-		const auto IsDeep = [](EGloamPart Part) { return Part == EGloamPart::TownSpring || Part == EGloamPart::SleeperPearl || Part == EGloamPart::StairSalt || Part == EGloamPart::Heartroot; };
+		const auto IsDeep = [](EGloamPart Part)
+		{
+			const EGloamBiome Region = GloamParts::BiomeOf(Part);
+			return Region >= EGloamBiome::Town && Region < EGloamBiome::Count;
+		};
 		const GloamParts::EGroup Group = GloamParts::GroupOf(Own);
 		for (const bool bDeep : { false, true })
 		{
@@ -181,6 +185,67 @@ namespace GloamCraftLocal
 			{ EGloamPart::SleeperPearl,  { S::HealthOnKill, S::Luck, S::Health, S::Vigor } },
 			{ EGloamPart::StairSalt,     { S::MoveSpeed, S::CritDamage, S::Armour, S::Vigor } },
 			{ EGloamPart::Heartroot,     { S::Health, S::ManaRegen, S::CooldownCut, S::Clarity } },
+			{ EGloamPart::QuayCinder,     { S::EmberPower, S::CritChance, S::MoveSpeed, S::Reflex } },
+			{ EGloamPart::CourtOpal,      { S::CritDamage, S::Mana, S::Health, S::Clarity } },
+			{ EGloamPart::ThornSeed,      { S::HealthOnKill, S::MoveSpeed, S::Health, S::Vigor } },
+			{ EGloamPart::FerryFare,      { S::BrinePower, S::DodgeRecharge, S::Luck, S::Reflex } },
+			{ EGloamPart::AbbeyClapper,   { S::ForcePower, S::Armour, S::Health, S::Vigor } },
+			{ EGloamPart::MoonCoin,       { S::Luck, S::CritChance, S::MoveSpeed, S::Insight } },
+			{ EGloamPart::GraveCoral,     { S::BrinePower, S::HealthOnKill, S::DodgeRecharge, S::Vigor } },
+			{ EGloamPart::StormSilk,      { S::VoltPower, S::CastSpeed, S::CritChance, S::Reflex } },
+			{ EGloamPart::WhiteLeaf,      { S::CooldownCut, S::ManaRegen, S::Mana, S::Clarity } },
+			{ EGloamPart::RoyalWax,       { S::HealthOnKill, S::Armour, S::ManaRegen, S::Vigor } },
+			{ EGloamPart::StarChain,      { S::VoltPower, S::CooldownCut, S::Armour, S::Insight } },
+			{ EGloamPart::MillChar,       { S::EmberPower, S::CastSpeed, S::CritDamage, S::Insight } },
+			{ EGloamPart::FenReed,        { S::ManaRegen, S::MoveSpeed, S::HealthOnKill, S::Clarity } },
+			{ EGloamPart::GiantRib,       { S::ForcePower, S::CritDamage, S::Health, S::Vigor } },
+			{ EGloamPart::EchoStone,      { S::CooldownCut, S::CastSpeed, S::Health, S::Insight } },
+			{ EGloamPart::NeedleIce,      { S::CritChance, S::BrinePower, S::CooldownCut, S::Reflex } },
+			{ EGloamPart::BlackPitch,     { S::EmberPower, S::HealthOnKill, S::Luck, S::Vigor } },
+			{ EGloamPart::HourHand,       { S::DodgeRecharge, S::CooldownCut, S::CastSpeed, S::Reflex } },
+			{ EGloamPart::DawnGlass,      { S::SpellPower, S::Luck, S::Mana, S::Clarity } },
+			{ EGloamPart::DeltaInk,       { S::BrinePower, S::ManaRegen, S::CooldownCut, S::Insight } },
+			{ EGloamPart::MineOpal,       { S::Luck, S::CritDamage, S::CastSpeed, S::Insight } },
+			{ EGloamPart::CrowQuill,      { S::MoveSpeed, S::VoltPower, S::DodgeRecharge, S::Reflex } },
+			{ EGloamPart::MossCog,        { S::HealthOnKill, S::Health, S::Armour, S::Vigor } },
+			{ EGloamPart::RimeIncense,    { S::BrinePower, S::Mana, S::Health, S::Clarity } },
+			{ EGloamPart::ThroneLace,     { S::ForcePower, S::CooldownCut, S::CritChance, S::Reflex } },
+			{ EGloamPart::BaleenComb, { S::BrinePower, S::ForcePower, S::Health, S::Vigor } },
+			{ EGloamPart::ReedCopper, { S::VoltPower, S::MoveSpeed, S::HealthOnKill, S::Reflex } },
+			{ EGloamPart::GlassKeel, { S::DodgeRecharge, S::CritChance, S::Mana, S::Clarity } },
+			{ EGloamPart::FireGlaze, { S::EmberPower, S::Armour, S::CooldownCut, S::Vigor } },
+			{ EGloamPart::ScarletPollen, { S::HealthOnKill, S::BrinePower, S::SpellPower, S::Insight } },
+			{ EGloamPart::LodestoneNeedle, { S::CritChance, S::VoltPower, S::ForcePower, S::Reflex } },
+			{ EGloamPart::SilkBell, { S::DodgeRecharge, S::CastSpeed, S::CooldownCut, S::Clarity } },
+			{ EGloamPart::PrayerWick, { S::EmberPower, S::ManaRegen, S::Health, S::Insight } },
+			{ EGloamPart::DockHook, { S::Armour, S::ForcePower, S::CritDamage, S::Vigor } },
+			{ EGloamPart::EelFilament, { S::VoltPower, S::CastSpeed, S::DodgeRecharge, S::Reflex } },
+			{ EGloamPart::LilyPearl, { S::BrinePower, S::ManaRegen, S::HealthOnKill, S::Clarity } },
+			{ EGloamPart::ShadowHand, { S::CritDamage, S::EmberPower, S::MoveSpeed, S::Insight } },
+			{ EGloamPart::FoamStone, { S::Health, S::ManaRegen, S::Armour, S::Vigor } },
+			{ EGloamPart::GullBead, { S::MoveSpeed, S::Luck, S::DodgeRecharge, S::Reflex } },
+			{ EGloamPart::SulphurBloom, { S::EmberPower, S::CritChance, S::SpellPower, S::Clarity } },
+			{ EGloamPart::SpindleBark, { S::ForcePower, S::Armour, S::HealthOnKill, S::Vigor } },
+			{ EGloamPart::RubySplinter, { S::CritDamage, S::CritChance, S::EmberPower, S::Reflex } },
+			{ EGloamPart::FoldedSail, { S::DodgeRecharge, S::Luck, S::Mana, S::Insight } },
+			{ EGloamPart::CisternChain, { S::BrinePower, S::Health, S::Armour, S::Clarity } },
+			{ EGloamPart::CoralGlass, { S::EmberPower, S::BrinePower, S::CritDamage, S::Vigor } },
+			{ EGloamPart::TornBarb, { S::ForcePower, S::CritChance, S::HealthOnKill, S::Reflex } },
+			{ EGloamPart::FurlingPin, { S::MoveSpeed, S::CastSpeed, S::DodgeRecharge, S::Insight } },
+			{ EGloamPart::HollowSpine, { S::CritChance, S::HealthOnKill, S::CooldownCut, S::Vigor } },
+			{ EGloamPart::ResinDrop, { S::Luck, S::CooldownCut, S::EmberPower, S::Clarity } },
+			{ EGloamPart::ChalkFossil, { S::Armour, S::SpellPower, S::Luck, S::Insight } },
+			{ EGloamPart::EclipseRing, { S::ManaRegen, S::DodgeRecharge, S::SpellPower, S::Clarity } },
+			{ EGloamPart::FloatStone, { S::HealthOnKill, S::MoveSpeed, S::ForcePower, S::Vigor } },
+			{ EGloamPart::IndigoPearl, { S::SpellPower, S::Mana, S::BrinePower, S::Insight } },
+			{ EGloamPart::SteelGrass, { S::CritDamage, S::ForcePower, S::DodgeRecharge, S::Reflex } },
+			{ EGloamPart::FrostRivet, { S::BrinePower, S::Armour, S::CooldownCut, S::Vigor } },
+			{ EGloamPart::ShellTrumpet, { S::CastSpeed, S::ManaRegen, S::BrinePower, S::Clarity } },
+			{ EGloamPart::SerratedTooth, { S::CritChance, S::CritDamage, S::HealthOnKill, S::Vigor } },
+			{ EGloamPart::OysterLock, { S::Luck, S::Armour, S::Health, S::Insight } },
+			{ EGloamPart::StormWire, { S::VoltPower, S::CritDamage, S::CastSpeed, S::Reflex } },
+			{ EGloamPart::CometTail, { S::SpellPower, S::EmberPower, S::ManaRegen, S::Insight } },
+			{ EGloamPart::AnchorSeal, { S::ForcePower, S::Health, S::DodgeRecharge, S::Clarity } },
 		};
 		for (const FRegionRow& Row : Rows)
 		{
@@ -242,14 +307,14 @@ TArray<FGloamAffix> GloamCraft::Lines(const FGloamItem& Item)
 	return Grown;
 }
 
-uint64 GloamCraft::PowerBits(const FGloamItem& Item)
+FGloamPowerMask GloamCraft::PowerBits(const FGloamItem& Item)
 {
-	uint64 Bits = 0;
+	FGloamPowerMask Bits;
 	for (const EGloamPower Power : { Item.Power, Item.LentPower })
 	{
 		if (Power > EGloamPower::None && Power < EGloamPower::Count && PowerShare(Item, Power) > 0.f)
 		{
-			Bits |= 1ull << static_cast<uint32>(Power);
+			Bits.Add(Power);
 		}
 	}
 	return Bits;
@@ -534,8 +599,8 @@ TArray<EGloamPower> GloamCraft::PowerChoices(const FGloamHeroSave& Hero, const F
 	{
 		return Open;
 	}
-	const uint32 Mine = GloamRulesInner::ClassBit(Hero.HeroClass);
-	const uint32 Wearers = (Base->ClassMask & Mine) != 0 ? Mine : Base->ClassMask;       // made ready for another hero
+	const uint64 Mine = GloamRulesInner::ClassBit(Hero.HeroClass);
+	const uint64 Wearers = (Base->ClassMask & Mine) != 0 ? Mine : Base->ClassMask;       // made ready for another hero
 	for (int32 Index = 1; Index < GloamCount<EGloamPower>(); ++Index)
 	{
 		const GloamRulesInner::FPowerRow& Row = GloamRulesInner::Power(static_cast<EGloamPower>(Index));

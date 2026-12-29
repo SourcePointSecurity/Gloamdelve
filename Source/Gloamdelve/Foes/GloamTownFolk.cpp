@@ -725,7 +725,7 @@ void AGloamShutterback::TickSlates(float DeltaTime)
 			if (Fx) { Fx->Cue(EGloamCue::KnifeThrow, Roof, 0.6f); }
 		}
 		if (!One.Mark.IsOn()) { continue; }
-		const bool bLands = One.Mark.Step(DeltaTime);
+		const bool bLands = One.Mark.Step(DeltaTime, this);
 		if (!bLands)
 		{
 			const float Share = 1.f - One.Mark.Left / SlateWarning;

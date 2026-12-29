@@ -3,6 +3,9 @@
 #include "GloamAssets.h"
 #include "GloamBody.h"
 #include "GloamBrain.h"
+#include "GloamStrikeTravel.h"
+#include "GloamWarningClock.h"
+#include "GloamNacreLane.h"
 #include "GloamFoeShot.h"
 #include "GloamFoeTools.h"
 #include "GloamFx.h"
@@ -69,7 +72,7 @@ namespace GloamGreatBossesLocal
 	static_assert(Leaves(OutOfCircle(HammerRadius), SecondHammer), "Second hammer: 225 of 375");
 	static_assert(Leaves(BeamHalfWidth + 12.f, PostWarm), "Beams between the posts: 38 of 550");
 	// Her body is 340 wide on the way; the first leg starts at the end of the wind-up.
-	static_assert(ChargeWarning / Hurry >= Needs(OutOfRush(170.f, 8.f)), "Charge: 210 to walk: 0.92 of 0.93");
+	static_assert(ChargeWarning / Hurry >= Needs(OutOfRush(170.f, GloamNacreLane::ContactGap)), "Charge: 210 to walk: 0.92 of 0.93");
 	static_assert(ClawWarning >= Needs(OutOfCircle(ClawRadius)), "Claws: 210 to walk: 0.92, under every trait; 165 forwards or back where the two marks meet");
 	static_assert(PearlFuse >= Needs(OutOfCircle(PearlRadius)), "Pearls: 180 to walk: 0.86");
 	static_assert(Leaves(OutOfCircle(PullRadius), (PullWarning + PullSeconds) / Hurry, PullSpeed), "Undertow: 480 of 730 against the pull");
@@ -494,6 +497,10 @@ void AGloamLampwright::TickPosts(float DeltaTime)
 	if (PostRise > 0.f)
 	{
 		PostRise -= DeltaTime;
+		if (Fx)
+		{
+			for (const int32 Handle : PostWarnings) { Fx->SyncWarning(Handle, PostRise); }
+		}
 		const float Up = FMath::Clamp((PostWarm - PostRise) / 0.35f, 0.05f, 1.f);
 		for (UStaticMeshComponent* Post : Posts)
 		{
@@ -738,7 +745,7 @@ bool AGloamMotherNacre::PickOwn(float Distance, bool bClear, FGloamFoeMove& Out)
 	{
 	case Charge:
 		Out.Windup = ChargeWarning;
-		Out.Strike = 5.f;                       // ends when the track does
+		Out.Strike = Unhurried(GloamNacreLane::StrikeLimit, GloamNacreLane::StrikeLimit); // travel sets the duration, not haste
 		Out.Recover = 1.3f;                     // dizzy: the time to strike back
 		Out.Cooldown = 1.1f;
 		return true;
@@ -773,8 +780,12 @@ void AGloamMotherNacre::PlanCharge()
 	Track.Reset();
 	TrackAt = 1;
 	const UWorld* World = GetWorld();
-	const float Side = GetSimpleCollisionRadius() + 14.f;
-	const FVector Up(0.0, 0.0, 90.0);
+	// Sweep the shell itself. A narrow probe with a fixed extra
+	// setback overshoots oblique walls, especially at a second corner.
+	// Lift the sphere just above the floor so it can glide along it.
+	const float Radius = GetSimpleCollisionRadius();
+	const FVector Up(0., 0., Radius + 5.f);
+	const FCollisionShape Shell = FCollisionShape::MakeSphere(Radius);
 	FVector From = Feet();
 	FVector Along = FacingTo(AimPoint);
 	Track.Add(From);
@@ -783,15 +794,17 @@ void AGloamMotherNacre::PlanCharge()
 		FHitResult Wall;
 		const FCollisionQueryParams Params(SCENE_QUERY_STAT(GloamNacreTrack), false);
 		const bool bWall = World->SweepSingleByObjectType(Wall, From + Up, From + Up + Along * ChargeLeg, FQuat::Identity,
-			FCollisionObjectQueryParams(ECC_WorldStatic), FCollisionShape::MakeSphere(FMath::Min(Side, 85.f)), Params);
-		const float Free = bWall && !Wall.bStartPenetrating ? Wall.Distance - FMath::Max(Side - 85.f, 0.f) : (bWall ? 0.f : ChargeLeg);
-		if (Free < 60.f && i == 0)
+			FCollisionObjectQueryParams(ECC_WorldStatic), Shell, Params);
+		const float Free = !bWall ? ChargeLeg : (Wall.bStartPenetrating ? 0.f : Wall.Distance - 14.f);
+		if (Free < 60.f)
 		{
-			// Against a wall already: turn away from it first.
+			// At a wall already, turn away once. At a tight corner
+			// stop rather than adding another hit on a zero-length lane.
+			if (i != 0) { break; }
 			Along = -Along;
 			continue;
 		}
-		const FVector To = From + Along * FMath::Max(Free, 0.f);
+		const FVector To = From + Along * Free;
 		Track.Add(FVector(To.X, To.Y, 0.0));
 		if (!bWall) { break; }
 		const FVector Off = Wall.ImpactNormal.GetSafeNormal2D();
@@ -800,6 +813,26 @@ void AGloamMotherNacre::PlanCharge()
 		// A flat bounce would send her straight back over the same ground: open the angle a little.
 		if ((Along | Off) > 0.97) { Along = Along.RotateAngleAxis(Dice.RandHelper(2) == 0 ? 24.f : -24.f, FVector::UpVector); }
 		From = Track.Last();
+	}
+}
+
+void AGloamMotherNacre::SyncChargeWarnings()
+{
+	using namespace GloamGreatBossesLocal;
+	if (ChargeWarnings.Num() < 2) { return; }
+	UGloamFx* Fx = UGloamFx::Get(this);
+	if (!Fx) { return; }
+	const float Speed = ChargeSpeed * (GetStage() >= 2 ? FastCharge : 1.f);
+	const FVector Here = Feet();
+	// First lane expired at launch. Each subsequent lane expires
+	// precisely at its bounce, including collisions short of a corner.
+	for (int32 I = 1; I < ChargeWarnings.Num(); ++I)
+	{
+		int32& Handle = ChargeWarnings[I];
+		if (!Handle) { continue; }
+		const float Time = GloamWarningClock::TimeToLeg(Track, TrackAt, I + 1, Here, Speed);
+		Fx->SyncWarning(Handle, Time);
+		if (Time <= 0.f) { Handle = 0; }
 	}
 }
 
@@ -813,9 +846,18 @@ void AGloamMotherNacre::WindupBegan(const FGloamFoeMove& Move)
 	switch (Move.Id)
 	{
 	case Charge:
+	{
 		PlanCharge();
-		for (int32 i = 1; i < Track.Num(); ++i) { WarnLine(Track[i - 1], Track[i], GetSimpleCollisionRadius() * 1.9f, Move.Windup + (i - 1) * 0.5f); }
+		const float Speed = ChargeSpeed * (GetStage() >= 2 ? FastCharge : 1.f);
+		for (int32 I = 1; I < Track.Num(); ++I)
+		{
+			const float Travel = GloamWarningClock::TimeToLeg(Track, 1, I, Track[0], Speed);
+			const float Half = GloamNacreLane::HalfWidth(GetSimpleCollisionRadius());
+			const FVector Cap = GloamNacreLane::Cap(Track[I - 1], Track[I], Half);
+			WarnLine(Track[I - 1] - Cap, Track[I] + Cap, Half * 2.f, Move.Windup + Travel);
+		}
 		break;
+	}
 	case Claws:
 	{
 		const FVector Ahead = FacingTo(AimPoint);
@@ -844,6 +886,8 @@ void AGloamMotherNacre::StrikeBegan(const FGloamFoeMove& Move)
 		bCharging = true;
 		ChargeRest = 0.f;
 		TrackAt = 1;
+		if (AGloamBrain* Brain = GetBrain()) { Brain->TimeOwnWarnings(ChargeWarnings); }
+		SyncChargeWarnings();
 		GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
 		if (Fx) { Fx->Cue(EGloamCue::FoeStrike, GetActorLocation(), 0.5f); }
 		break;
@@ -933,31 +977,44 @@ void AGloamMotherNacre::StrikeTick(const FGloamFoeMove& Move, float Elapsed, flo
 		if (Brain) { Brain->EndStrike(); }
 		return;
 	}
+	// The brain advances by the full actor delta, including hitches.
+	// Keep each sweep short enough to test for contact, and continue
+	// from the next leg when there is time left after a turn. Guard and
+	// damage cooldowns run only once per frame, even on a tight rebound.
 	ChargeRest -= DeltaTime;
-	const FVector To = Track[TrackAt] - Feet();
-	const double Left = To.Size2D();
-	const float Stride = ChargeSpeed * (GetStage() >= 2 ? FastCharge : 1.f) * FMath::Min(DeltaTime, 0.05f);
-	const bool bFree = Glide(this, To.GetSafeNormal2D() * FMath::Min(static_cast<double>(Stride), Left), false);
-	Rolled += Stride / 1.45f / UE_PI * 180.f / 100.f;
-	SetActorRotation(FRotator(0.f, static_cast<float>(FacingTo(Track[TrackAt]).Rotation().Yaw), 0.f));
+	const float Speed = ChargeSpeed * (GetStage() >= 2 ? FastCharge : 1.f);
+	float Budget = FMath::Min(DeltaTime, GloamNacreLane::StrikeLimit);
+	FVector Along = FVector::ZeroVector;
+	while (Budget > 0.f && Track.IsValidIndex(TrackAt))
+	{
+		const FVector To = Track[TrackAt] - Feet();
+		const double Left = To.Size2D();
+		const float Stride = Speed * GloamStrikeTravel::TakeStep(Budget, Speed);
+		Along = To.GetSafeNormal2D();
+		const bool bFree = Glide(this, Along * FMath::Min(static_cast<double>(Stride), Left), false);
+		Rolled += FMath::Min(Stride, static_cast<float>(Left)) / 1.45f / UE_PI * 180.f / 100.f;
+		SetActorRotation(FRotator(0.f, static_cast<float>(FacingTo(Track[TrackAt]).Rotation().Yaw), 0.f));
+		if (Hero && ChargeRest <= 0.f && GapTo(Hero) < GloamNacreLane::ContactGap)
+		{
+			ChargeRest = 0.9f;
+			StrikeOne(Hero, MakeHit(1.2f, EGloamElement::Force, 720.f));
+			if (!bCharging) { return; } // a counter or fall ended the move during contact
+		}
+		if (Left > Stride + static_cast<double>(GloamNacreLane::TurnTolerance) && bFree) { continue; }
+		++TrackAt;
+		if (Fx)
+		{
+			const FVector At = Feet() + To.GetSafeNormal2D() * GetSimpleCollisionRadius();
+			Fx->Motes(EGloamMote::Chip, At + FVector(0.0, 0.0, 90.0), -To.GetSafeNormal2D() + FVector::UpVector, 26, 420.f, 0.8f, 1.5f);
+			Fx->Ring(Feet(), 260.f, 0.3f, EGloamElement::Force);
+			Fx->Cue(EGloamCue::FoeStrike, At, 0.55f);
+		}
+	}
+	SyncChargeWarnings();
 	if (Fx && FMath::Fmod(Elapsed, 0.08f) < DeltaTime)
 	{
-		Fx->Motes(EGloamMote::Dust, Feet() + FVector(0.0, 0.0, 10.0), FVector::UpVector - To.GetSafeNormal2D(), 7, 220.f, 0.8f, 1.7f);
-		Fx->Motes(EGloamMote::Chip, Feet() + FVector(0.0, 0.0, 10.0), FVector::UpVector - To.GetSafeNormal2D(), 3, 320.f, 0.7f);
-	}
-	if (Hero && ChargeRest <= 0.f && GapTo(Hero) < 8.f)
-	{
-		ChargeRest = 0.9f;
-		StrikeOne(Hero, MakeHit(1.2f, EGloamElement::Force, 720.f));
-	}
-	if (Left > Stride + 4.0 && bFree) { return; }
-	++TrackAt;
-	if (Fx)
-	{
-		const FVector At = Feet() + To.GetSafeNormal2D() * GetSimpleCollisionRadius();
-		Fx->Motes(EGloamMote::Chip, At + FVector(0.0, 0.0, 90.0), -To.GetSafeNormal2D() + FVector::UpVector, 26, 420.f, 0.8f, 1.5f);
-		Fx->Ring(Feet(), 260.f, 0.3f, EGloamElement::Force);
-		Fx->Cue(EGloamCue::FoeStrike, At, 0.55f);
+		Fx->Motes(EGloamMote::Dust, Feet() + FVector(0.0, 0.0, 10.0), FVector::UpVector - Along, 7, 220.f, 0.8f, 1.7f);
+		Fx->Motes(EGloamMote::Chip, Feet() + FVector(0.0, 0.0, 10.0), FVector::UpVector - Along, 3, 320.f, 0.7f);
 	}
 	if (!Track.IsValidIndex(TrackAt) && Brain) { Brain->EndStrike(); }
 }
@@ -969,6 +1026,7 @@ void AGloamMotherNacre::MoveEnded(const FGloamFoeMove& Move, bool bCut)
 	if (Move.Id == Charge)
 	{
 		bCharging = false;
+		ChargeWarnings.Reset();
 		if (IsUp()) { GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block); }
 		if (!bCut) { Puppet->Play(EGloamPose::Stagger, 1.2f); }
 	}

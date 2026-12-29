@@ -1,0 +1,144 @@
+# Temporary hero with -GloamFittingTest -GloamTraceCasts and an isolated -UserDir.
+ready 120
+Gloam.God
+Gloam.Peace 1
+DisableAllScreenMessages
+calm
+Gloam.KillAll
+wait 0.25
+Gloam.PlayAs Wizard 65
+wait .5
+Gloam.Swarm BrassUsher 7 170 460
+wait .4
+Gloam.FittingCheck rally0
+wait .45
+tap Gamepad_FaceButton_Bottom
+wait .19
+report
+shot command_Pip_ready
+down Gamepad_FaceButton_Bottom
+wait .39
+shot command_Pip_fire
+wait .38
+up Gamepad_FaceButton_Bottom
+wait .1
+down Gamepad_FaceButton_Bottom
+wait .47
+up Gamepad_FaceButton_Bottom
+wait .26
+calm
+Gloam.KillAll
+wait 0.25
+Gloam.PlayAs Wizard 65
+wait .5
+Gloam.Swarm BrassUsher 7 170 460
+wait .4
+Gloam.FittingCheck rally1
+wait .45
+tap Gamepad_FaceButton_Bottom
+wait .19
+report
+down Gamepad_FaceButton_Bottom
+wait .39
+shot command_Bracken_fire
+wait .38
+up Gamepad_FaceButton_Bottom
+wait .1
+down Gamepad_FaceButton_Bottom
+wait .47
+up Gamepad_FaceButton_Bottom
+wait .26
+calm
+Gloam.KillAll
+wait 0.25
+Gloam.PlayAs Wizard 65
+wait .5
+Gloam.Swarm BrassUsher 7 170 460
+wait .4
+Gloam.FittingCheck rally2
+wait .45
+tap Gamepad_FaceButton_Bottom
+wait .19
+report
+down Gamepad_FaceButton_Bottom
+wait .39
+shot command_Cinder_fire
+wait .38
+up Gamepad_FaceButton_Bottom
+wait .1
+down Gamepad_FaceButton_Bottom
+wait .47
+up Gamepad_FaceButton_Bottom
+wait .26
+calm
+Gloam.KillAll
+wait 0.25
+Gloam.PlayAs Wizard 65
+wait .5
+Gloam.Swarm BrassUsher 7 170 460
+wait .4
+Gloam.FittingCheck rally3
+wait .45
+tap Gamepad_FaceButton_Bottom
+wait .19
+report
+shot command_Rill_ready
+down Gamepad_FaceButton_Bottom
+wait .39
+shot command_Rill_fire
+wait .38
+up Gamepad_FaceButton_Bottom
+wait .1
+down Gamepad_FaceButton_Bottom
+wait .47
+up Gamepad_FaceButton_Bottom
+wait .26
+shot command_Rill_spent
+calm
+Gloam.KillAll
+wait 0.25
+Gloam.PlayAs Wizard 65
+wait .5
+Gloam.Swarm BrassUsher 7 170 460
+wait .4
+Gloam.FittingCheck rally4
+wait .45
+tap Gamepad_FaceButton_Bottom
+wait .19
+report
+down Gamepad_FaceButton_Bottom
+wait .39
+shot command_Vesper_fire
+wait .38
+up Gamepad_FaceButton_Bottom
+wait .1
+down Gamepad_FaceButton_Bottom
+wait .47
+up Gamepad_FaceButton_Bottom
+wait .26
+calm
+Gloam.KillAll
+wait 0.25
+Gloam.PlayAs Wizard 65
+wait .5
+Gloam.Swarm BrassUsher 7 170 460
+wait .4
+Gloam.FittingCheck rally5
+wait .45
+tap Gamepad_FaceButton_Bottom
+wait .19
+report
+down Gamepad_FaceButton_Bottom
+wait .39
+shot command_Rest_fire
+wait .38
+up Gamepad_FaceButton_Bottom
+wait .1
+down Gamepad_FaceButton_Bottom
+wait .47
+up Gamepad_FaceButton_Bottom
+wait .26
+calm
+Gloam.KillAll
+wait .4
+report

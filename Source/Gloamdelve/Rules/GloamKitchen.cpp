@@ -1,4 +1,5 @@
 #include "GloamKitchen.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamTypes.h"
 #include "Math/RandomStream.h"
@@ -7,12 +8,12 @@
 
 namespace GloamKitchenLocal
 {
-	constexpr uint32 Everywhere = ~0u;
+	constexpr FGloamBiomeMask Everywhere = FGloamBiomeMask::Full();
 	// The two regions of round five, by their numbers: these rules are also built beside the types of round four.
 	constexpr uint32 Salt = 1u << 9;
 	constexpr uint32 Rootwell = 1u << 10;
-	constexpr uint32 In(EGloamBiome A) { return 1u << static_cast<uint32>(A); }
-	template <typename... T> constexpr uint32 In(EGloamBiome A, T... More) { return In(A) | In(More...); }
+	constexpr FGloamBiomeMask In(EGloamBiome A) { return FGloamBiomeMask::Bit(A); }
+	template <typename... T> constexpr FGloamBiomeMask In(EGloamBiome A, T... More) { return In(A) | In(More...); }
 
 	FName PairOf(FName A, FName B)
 	{
@@ -101,7 +102,7 @@ TArray<FName> GloamKitchen::Found(ESort Sort, int32 Biome, int32 Seed, int32 Cou
 	{
 		if (One.Sort != Sort) { continue; }
 		if (One.Regions == GloamKitchenLocal::Everywhere) { Any.Add(One.Id); }
-		else if ((One.Regions >> static_cast<uint32>(FMath::Clamp(Biome, 0, 31)) & 1u) != 0) { Own.Add(One.Id); }
+		else if ((One.Regions & GloamAtlas::Mask(static_cast<EGloamBiome>(FMath::Clamp(Biome, 0, GloamCount<EGloamBiome>() - 1)))) != 0) { Own.Add(One.Id); }
 	}
 	FRandomStream Rng(static_cast<int32>(HashCombine(static_cast<uint32>(Seed), 0x6E2Bu)));
 	while (Out.Num() < Count && Own.Num() + Any.Num() > 0)

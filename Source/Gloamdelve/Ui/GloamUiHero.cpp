@@ -145,7 +145,7 @@ namespace GloamUiHeroLocal
 			FString Words;
 			for (const GloamPathCards::FWorth& One : GloamPathCards::Worth(Row.Spell, Row.Path, Rank))
 			{
-				Words += FString::Printf(TEXT("  [%s] %s"), *One.Name, *GloamPathCards::ShareWords(One.Share));
+				Words += FString::Printf(TEXT("  [%s] %s"), *One.Name, *One.Words());
 			}
 			UE_LOG(LogGloam, Display, TEXT("%s, %s:%s"), *GloamRules::Spell(Row.Spell).Name.ToString(), *Row.Name.ToString(), *Words);
 		}

@@ -63,7 +63,7 @@ struct FGloamRecipeRow
 	bool bLoud = false;
 	int32 Least = 0;              // cells; middles only from here on
 	bool bMiddle = false;         // something stands or happens in the middle
-	uint32 Regions = 0xFFFFFFFFu; // one bit per EGloamBiome
+	FGloamBiomeMask Regions = FGloamBiomeMask::Full(); // one bit per EGloamBiome
 	int32 From = 1;               // floor
 	int32 Side = 0;               // cells the room must measure each way
 	bool bMachine = false;        // only on floors that have a machine of F1

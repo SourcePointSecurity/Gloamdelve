@@ -10,7 +10,9 @@
 #include "Gloamdelve.h"
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
+#include "Misc/CommandLine.h"
 #include "Rules/GloamErrands.h"
+#include "Rules/GloamDiscoveries.h"
 
 namespace GloamLensScreensLocal
 {
@@ -300,6 +302,12 @@ namespace GloamLensScreensLocal
 			if (!GloamRules::LensFits(Lens.Kind, Spell)) { Deny(FString::Printf(TEXT("%s would do nothing for %s."), *GloamRules::Lens(Lens.Kind).Name.ToString(), *Name)); return; }
 			if (!MaySet(*Who, Spell, Place % 2, Lens.Kind)) { Deny(Name + TEXT(" already has one of that kind.")); return; }
 			if (!Who->SetLens(Spell, Place % 2, Tray.IndexAt(Id))) { Deny(); return; }
+#if !UE_BUILD_SHIPPING
+			if (FParse::Param(FCommandLine::Get(), TEXT("GloamTraceElements")))
+			{
+				UE_LOG(LogGloam, Display, TEXT("PALETTE set %s on %s slot %d"), *GloamRules::Lens(Lens.Kind).Name.ToString(), *Name, Place%2);
+			}
+#endif
 			Cue(EGloamCue::LensSet);
 			Flash = 1.f;
 			SetFocus(PlaceBase + Place);
@@ -492,6 +500,7 @@ namespace GloamLensScreensLocal
 			if (!Who) { G.Prompts({ { EGloamKey::Back, TEXT("Back") } }); return; }
 			const int32 Owned = Who->Data().Filings;
 			Purse(G, 1872.f, 62.f, Owned);
+			const auto* Goal = GloamDiscoveries::Pinned(Who->Data());
 			Tray.Refresh(*Who);
 
 			for (int32 i = 0; i < KindCount; ++i)
@@ -499,17 +508,22 @@ namespace GloamLensScreensLocal
 				const FGloamLensInfo& Row = GloamRules::Lens(KindAt(i));
 				const int32 Price = GloamErrands::GrindPrice(Who->Data(), KindAt(i), 1);
 				const int32 Id = KindBase + i;
-				const FSlateRect R = Box(48.f + (i % KindColumns) * 354.f, 128.f + (i / KindColumns) * 172.f, 342.f, 160.f);
+				const FSlateRect R = Box(48.f + (i % KindColumns) * 354.f, 128.f + (i / KindColumns) * 124.f, 342.f, 114.f);
 				G.Hot(Id, R, HoldSeconds);
 				const bool bLit = G.Is(Id);
 				G.Plate(R, bLit ? Lit : Raised, bLit ? Brass : BrassDim, 16.f, CutTL | CutBR);
 				FGloamLens Lens;
 				Lens.Kind = KindAt(i);
-				LensPicture(G, Lens, Box(R.Left + 14.f, R.Top + 20.f, 120.f, 120.f));
-				G.Fit(FSlateRect(R.Left + 150.f, R.Top + 26.f, R.Right - 14.f, R.Top + 66.f), Row.Name.ToString(), 23.f, bLit ? Amber : Ink, EGloamAlign::Left, EGloamFace::Bold);
-				G.Fit(FSlateRect(R.Left + 150.f, R.Top + 68.f, R.Right - 14.f, R.Top + 100.f), FString::Printf(TEXT("%s filings"), *Short(Price)), 19.f, Owned >= Price ? Brass : Worse);
+				LensPicture(G, Lens, Box(R.Left + 13.f, R.Top + 12.f, 90.f, 90.f));
+				G.Fit(FSlateRect(R.Left + 120.f, R.Top + 7.f, R.Right - 14.f, R.Top + 43.f), Row.Name.ToString(), 23.f, bLit ? Amber : Row.Element != EGloamElement::Count ? Row.Colour : Ink, EGloamAlign::Left, EGloamFace::Bold);
+				G.Fit(FSlateRect(R.Left + 120.f, R.Top + 43.f, R.Right - 14.f, R.Top + 72.f), FString::Printf(TEXT("%s filings"), *Short(Price)), 19.f, Owned >= Price ? Brass : Worse);
 				const int32 Loose = CountKind(*Who, KindAt(i));
-				if (Loose > 0) { G.Fit(FSlateRect(R.Left + 150.f, R.Top + 100.f, R.Right - 14.f, R.Top + 130.f), FString::Printf(TEXT("%d loose"), Loose), 18.f, InkDim); }
+				if (Goal && (Row.Element == Goal->A || Row.Element == Goal->B))
+				{
+					G.Fit(FSlateRect(R.Left + 217.f, R.Top + 72.f, R.Right - 14.f, R.Top + 100.f),
+						TEXT("Pinned"), 18.f, Amber, EGloamAlign::Right, EGloamFace::Bold);
+				}
+				if (Loose > 0) { G.Fit(FSlateRect(R.Left + 120.f, R.Top + 72.f, R.Right - 14.f, R.Top + 100.f), FString::Printf(TEXT("%d loose"), Loose), 18.f, InkDim); }
 				if (bLit)
 				{
 					if (G.HoldDone > 0.f) { G.Rect(FSlateRect(R.Left + 4.f, R.Bottom - 11.f, R.Left + 4.f + (R.Right - R.Left - 8.f) * G.HoldDone, R.Bottom - 4.f), Amber); }
@@ -560,6 +574,12 @@ namespace GloamLensScreensLocal
 				if (Who->Data().Lenses.Num() >= GloamErrands::TrayRoom(Who->Data())) { Deny(TEXT("The tray is full. Join a pair or break one.")); return; }
 				if (Who->Data().Filings < Price) { Deny(FString::Printf(TEXT("It costs %s."), *GloamWords::Filings(Price))); return; }
 				if (!Who->GrindLens(KindAt(Id - KindBase))) { Deny(); return; }
+#if !UE_BUILD_SHIPPING
+				if (FParse::Param(FCommandLine::Get(), TEXT("GloamTraceElements")))
+				{
+					UE_LOG(LogGloam, Display, TEXT("PALETTE bought %s for %d now %d"), *GloamRules::Lens(KindAt(Id-KindBase)).Name.ToString(), Price, Who->Data().Filings);
+				}
+#endif
 				Cue(EGloamCue::LensSet);
 				Say(FString::Printf(TEXT("%s is in your tray"), *GloamRules::Lens(KindAt(Id - KindBase)).Name.ToString()), GloamRules::Lens(KindAt(Id - KindBase)).Colour);
 			}
@@ -600,6 +620,7 @@ namespace GloamLensScreensLocal
 		enum : int32 { JoinAllId = 10, KindBase = 100 };
 		static constexpr int32 KindCount = static_cast<int32>(EGloamLens::Count) - 1;       // without None
 		static constexpr int32 KindColumns = 3;
+		static_assert(KindCount <= KindColumns * 7, "The lens wheel needs space for another row.");
 		static constexpr float HoldSeconds = 0.35f;
 		static constexpr float TrayX = 1138.f;
 		static constexpr float TrayY = 160.f;

@@ -205,29 +205,37 @@ namespace GloamBuildsPageLocal
 			}
 			const float Left = Half + 20.f;
 			G.Fit(FSlateRect(Left, R.Top + 20.f, Right, R.Top + 56.f), TEXT("Spent"), 22.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
-			Y = R.Top + 66.f;
-			for (int32 Index = 0; Index < GloamCount<EGloamAttribute>(); ++Index)
+			constexpr int32 Attributes = GloamCount<EGloamAttribute>();
+			constexpr int32 PerColumn = (Attributes + 1) / 2;
+			const float Width = (Right - Left - 24.f) * 0.5f;
+			for (int32 Index = 0; Index < Attributes; ++Index)
 			{
 				const EGloamAttribute Which = static_cast<EGloamAttribute>(Index);
 				const int32 Then = Build->Attributes.FindRef(Which);
 				const int32 Now = Data.Attributes.FindRef(Which);
-				G.Fit(FSlateRect(Left, Y, Right - 170.f, Y + 32.f), GloamRules::AttributeName(Which).ToString(), 20.f, Ink);
-				G.Fit(FSlateRect(Right - 170.f, Y, Right, Y + 32.f), Then == Now ? FString::FromInt(Then) : FString::Printf(TEXT("%d, now %d"), Then, Now), 20.f, Then == Now ? InkDim : Amber, EGloamAlign::Right);
-				Y += 34.f;
+				const float L = Left + (Index / PerColumn) * (Width + 24.f);
+				const float Top = R.Top + 63.f + (Index % PerColumn) * 35.f;
+				G.Fit(Box(L, Top, Width * 0.48f, 32.f), GloamRules::AttributeName(Which).ToString(), 18.f, Ink);
+				G.Fit(Box(L + Width * 0.5f, Top, Width * 0.5f, 32.f), Then == Now ? FString::FromInt(Then) :
+					FString::Printf(TEXT("%d, now %d"), Then, Now), 18.f, Then == Now ? InkDim : Amber, EGloamAlign::Right);
+				G.Rect(Box(L, Top + 33.f, Width, 1.f), BrassDim);
 			}
-			Y += 14.f;
-			// Skills with ranks, the highest first, with their paths.
+			Y = R.Top + 63.f + PerColumn * 35.f;
+			// A dual calling may have all eight native skills and three borrowed ones.
 			TArray<TPair<EGloamSpell, int32>> Ranks;
 			for (const TPair<EGloamSpell, int32>& Pair : Build->SpellRanks) { if (Pair.Value > 0) { Ranks.Add(Pair); } }
 			Ranks.StableSort([](const TPair<EGloamSpell, int32>& A, const TPair<EGloamSpell, int32>& B) { return A.Value > B.Value; });
-			for (int32 Index = 0; Index < Ranks.Num() && Index < 9; ++Index)
+			G.Fit(FSlateRect(Left, Y + 2.f, Right, Y + 37.f), TEXT("Skills and paths"), 19.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
+			Y += 40.f;
+			const float Step = FMath::Min(42.f, (R.Bottom - 91.f - Y) / FMath::Max(1, Ranks.Num()));
+			for (const TPair<EGloamSpell, int32>& Rank : Ranks)
 			{
-				const FSlateRect Art = Box(Left, Y + 1.f, 36.f, 36.f);
-				G.SpellPicture(Ranks[Index].Key, Art);
-				const int32 Path = Build->Paths.FindRef(Ranks[Index].Key);
-				G.Fit(FSlateRect(Left + 46.f, Y, Right - 130.f, Y + 38.f), GloamRules::Spell(Ranks[Index].Key).Name.ToString(), 19.f, Ink);
-				G.Fit(FSlateRect(Right - 130.f, Y, Right, Y + 38.f), Path > 0 ? FString::Printf(TEXT("%d, path %d"), Ranks[Index].Value, Path) : FString::FromInt(Ranks[Index].Value), 19.f, InkDim, EGloamAlign::Right);
-				Y += 42.f;
+				const FSlateRect Art = Box(Left, Y + 1.f, Step - 3.f, Step - 3.f);
+				G.SpellPicture(Rank.Key, Art);
+				const int32 Path = Build->Paths.FindRef(Rank.Key);
+				G.Fit(FSlateRect(Left + 46.f, Y, Right - 130.f, Y + Step), GloamRules::Spell(Rank.Key).Name.ToString(), 19.f, Ink);
+				G.Fit(FSlateRect(Right - 130.f, Y, Right, Y + Step), Path > 0 ? FString::Printf(TEXT("%d, path %d"), Rank.Value, Path) : FString::FromInt(Rank.Value), 19.f, InkDim, EGloamAlign::Right);
+				Y += Step;
 			}
 			const GloamBuilds::FReport& Report = Hooks[Place].Report;
 			FString Notes;

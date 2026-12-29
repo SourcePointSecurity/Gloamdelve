@@ -107,8 +107,10 @@ bool FGloamBelowFactsTest::RunTest(const FString& Parameters)
 		GloamBelow::FAsk Ask;
 		Ask.Floor = 1 + Index % 60;
 		Ask.Seed = GloamDice::FloorNumber(static_cast<uint32>(Index / GloamDice::Hands), Index % GloamDice::Hands);
-		Ask.Biome = static_cast<EGloamBiome>(Index % GloamCount<EGloamBiome>());
-		Ask.Before = static_cast<EGloamBiome>((Index / 11) % GloamCount<EGloamBiome>());
+		// Rotate regions independently of floors. This keeps the sample independent of
+		// any common divisors between the number of regions and the depth range.
+		Ask.Biome = static_cast<EGloamBiome>((Index / 60) % GloamCount<EGloamBiome>());
+		Ask.Before = static_cast<EGloamBiome>((Index / 7) % GloamCount<EGloamBiome>());
 		Ask.Harbour = EGloamWeather::Rain;
 		Ask.Levels = 1 + Index % 3;
 		Ask.bMachine = Index % 4 == 0;

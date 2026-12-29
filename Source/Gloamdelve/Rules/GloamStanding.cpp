@@ -167,6 +167,15 @@ GloamPowerRules::EWay GloamStanding::WayOf(EGloamSpell Skill)
 	case EGloamSpell::ReelSnare:
 	case EGloamSpell::PinningHarpoon:
 	case EGloamSpell::HookAndPull:
+	case EGloamSpell::Undertow:
+	case EGloamSpell::RimeLattice:
+	case EGloamSpell::AnvilDrop:
+	case EGloamSpell::BramblePatch:
+	case EGloamSpell::RootKnot:
+	case EGloamSpell::CanopyFall:
+	case EGloamSpell::Thunderclap:
+	case EGloamSpell::BoneChime:
+	case EGloamSpell::FuneralPyre:
 	case EGloamSpell::MagnetCrank:     return EWay::Holding;
 	default:                           break;
 	}

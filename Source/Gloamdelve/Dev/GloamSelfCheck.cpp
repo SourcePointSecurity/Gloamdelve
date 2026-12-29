@@ -11,6 +11,8 @@
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
+#include "Framework/Application/SlateApplication.h"
+#include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
 #include "HAL/FileManager.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMemory.h"
@@ -34,13 +36,16 @@ namespace GloamSelfCheckLocal
 	constexpr double Watch = 10.0;                  // seconds of frames
 
 	// First start: title, hero, harbor, floor, back. Second start: the same hero, the same floor, then a broken file.
-	enum class EStep : uint8 { Title, Harbor, HarborWait, Floor, FloorWait, Frames, Leave, Listed, Broken, Quit };
+	enum class EStep : uint8 { Title, Harbor, HarborWait, Floor, FloorWait, Frames, Leave, Listed, Broken, Quit, Controls };
 
 	struct FRun
 	{
 		EStep Step = EStep::Title;
 		bool bSecond = false;
 		bool bEnded = false;
+		double At = 0.;
+		int32 Index = 0;
+		int32 Phase = 0;
 		int32 Bad = 0;
 		double Since = 0.0;                         // when this step began
 		double Stood = 0.0;                         // in this step, when the floor was there first; the cover lifts after that
@@ -103,6 +108,66 @@ namespace GloamSelfCheckLocal
 		TArray<FString> Words;
 		Text.ParseIntoArrayWS(Words);
 		Judge(Words.Num() > 0 && FGuid::Parse(Words[0], Run->Hero), TEXT("the first start left its note"));
+	}
+
+	// Optional release-only test in the marked disposable user folder. Send real
+	// engine-level button events and check the screen after each transition.
+	// No direct calls to menu handlers and no dependency on a physical controller.
+	void PadStep(UGloamUi& Ui, double In)
+	{
+		using Screen = EGloamScreen;
+		struct FPress { FName Key; Screen Expected; const TCHAR* Shot; };
+		static const FPress Route[] = {
+			{ TEXT("Gamepad_Special_Right"), Screen::Pause, TEXT("bindings") },
+			{ TEXT("Gamepad_RightShoulder"), Screen::Pause, TEXT("reactions") },
+			{ TEXT("Gamepad_FaceButton_Right"), Screen::Pause, nullptr },
+			{ TEXT("Gamepad_LeftShoulder"), Screen::FieldBook, TEXT("field") },
+			{ TEXT("Gamepad_LeftTrigger"), Screen::FieldBook, TEXT("filtered") },
+			{ TEXT("Gamepad_FaceButton_Right"), Screen::Pause, nullptr },
+			{ TEXT("Gamepad_FaceButton_Right"), Screen::None, nullptr },
+			{ TEXT("Gamepad_Special_Left"), Screen::Satchel, TEXT("satchel") },
+			{ TEXT("Gamepad_RightShoulder"), Screen::Spells, TEXT("skills") },
+			{ TEXT("Gamepad_FaceButton_Right"), Screen::None, nullptr },
+			{ TEXT("Gamepad_DPad_Right"), Screen::Attributes, TEXT("attributes") },
+			{ TEXT("Gamepad_FaceButton_Right"), Screen::None, nullptr },
+		};
+		if (!FSlateApplication::IsInitialized())
+		{
+			Judge(false, TEXT("Slate is required for the input test"));
+			End();
+			return;
+		}
+		if (In < Run->At + .15) { return; }
+		const FPress& Press = Route[Run->Index];
+		const IPlatformInputDeviceMapper& Mapper = IPlatformInputDeviceMapper::Get();
+		FSlateApplication& Slate = FSlateApplication::Get();
+		if (Run->Phase == 0)
+		{
+			Slate.SetHandleDeviceInputWhenApplicationNotActive(true);
+			Slate.OnControllerButtonPressed(Press.Key, Mapper.GetPrimaryPlatformUser(), Mapper.GetDefaultInputDevice(), false);
+			Run->At = In;
+			++Run->Phase;
+		}
+		else if (Run->Phase == 1)
+		{
+			Slate.OnControllerButtonReleased(Press.Key, Mapper.GetPrimaryPlatformUser(), Mapper.GetDefaultInputDevice(), false);
+			++Run->Phase;
+		}
+		else if (In >= Run->At + .52)
+		{
+			const bool bMatch = Ui.GetScreen() == Press.Expected;
+			if (!Judge(bMatch, FString::Printf(TEXT("Pad %02d %s expected %d, got %d"), Run->Index + 1,
+				*Press.Key.ToString(), int32(Press.Expected), int32(Ui.GetScreen()))))
+			{
+				Picture(TEXT("unexpected"));
+				End();
+				return;
+			}
+			if (Press.Shot) { Picture(Press.Shot); }
+			Run->At = In + (Press.Shot ? .28 : 0.);
+			Run->Phase = 0;
+			if (++Run->Index == UE_ARRAY_COUNT(Route)) { Go(EStep::Leave); }
+		}
 	}
 
 	bool Step(float Delta)
@@ -187,7 +252,11 @@ namespace GloamSelfCheckLocal
 			Judge(Run->Sum / Run->Frames < 0.1, FString::Printf(TEXT("%.0f pictures a second, the longest took %.0f ms"), Run->Frames / Run->Sum, Run->Worst * 1000.0));
 			Say(TEXT("     picture: ") + GloamQuality::StateLine());
 			if (Judge(Game->GetHero() != nullptr, TEXT("the hero is still there")) && !Run->bSecond) { Game->GetHero()->AddFilings(Coins); }
-			Go(EStep::Leave);
+			Go(FParse::Param(FCommandLine::Get(), TEXT("GloamCheckPad")) ? EStep::Controls : EStep::Leave);
+			break;
+
+		case EStep::Controls:
+			PadStep(*Ui, In);
 			break;
 
 		case EStep::Leave:
@@ -239,6 +308,16 @@ void GloamSelfCheck::Begin()
 {
 	using namespace GloamSelfCheckLocal;
 	if (Run || !MayRun(FCommandLine::Get(), FPaths::ProjectUserDir())) { return; }
+	// A bounded unattended check can exercise the release on shared machines
+	// without changing the player's own frame limit or saving a preference.
+	int32 Cap = 0;
+	if (FParse::Value(FCommandLine::Get(), TEXT("-GloamCheckCap="), Cap) && Cap >= 30 && Cap <= 144)
+	{
+		if (IConsoleVariable* Limit = IConsoleManager::Get().FindConsoleVariable(TEXT("t.MaxFPS")))
+		{
+			Limit->Set(static_cast<float>(Cap), ECVF_SetByCode);
+		}
+	}
 	Run = new FRun;                                 // lives as long as the program
 	Run->Began = Run->Since = FPlatformTime::Seconds();
 	// Nobody sits in front of it, so it must not wait for its window to come to the front.

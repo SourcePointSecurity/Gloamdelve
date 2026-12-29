@@ -1,6 +1,7 @@
 // Automation tests for package 1. They need no world and no renderer:
 //   -ExecCmds="Automation RunTests StartsWith:Gloamdelve.Rules; Quit" -nullrhi
 #include "Misc/AutomationTest.h"
+#include "Rules/GloamReach.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -271,7 +272,15 @@ bool FGloamTablesTest::RunTest(const FString& Parameters)
 		TestTrue(Base.Id.ToString() + TEXT(" held mesh"), bHeld != Base.HeldMesh.IsNone());
 		TestTrue(Base.Id.ToString() + TEXT(" stats"), Base.Stats.Num() > 0 && !Base.Name.IsEmpty());
 	}
-	TestEqual(TEXT("164 different bases"), Ids.Num(), 164);     // 47, 49 of round four in GloamArsenal.cpp, and those of round eleven in GloamArmouryRows.cpp
+	TestEqual(TEXT("All gear bases are unique"), Ids.Num(), GloamRules::ItemBases().Num());
+	// Check the catalogue size separately so a duplicate can never hide an extra item.
+	const TCHAR* Instruments[] = {TEXT("FogChime"), TEXT("EmberCage"), TEXT("MoonTarge"), TEXT("BeaconVane"), TEXT("Hailglass"), TEXT("ReefHarp")};
+	for (const TCHAR* Id : Instruments)
+	{
+		const auto* Base = GloamRules::FindBase(FName(Id));
+		TestTrue(FString(Id) + TEXT(" has its own offhand"), Base && Base->Slot == EGloamSlot::Offhand && !Base->HeldMesh.IsNone());
+	}
+	TestEqual(TEXT("Original equipment, class kits and six new instruments"), Ids.Num(), 214 + GloamReach::Total * 30 + static_cast<int32>(UE_ARRAY_COUNT(Instruments)));
 	for (int32 Index = 0; Index < GloamCount<EGloamFolk>(); ++Index)
 	{
 		HasText(TEXT("folk"), Index, GloamRules::FolkName(static_cast<EGloamFolk>(Index)));
@@ -300,7 +309,8 @@ bool FGloamRollsTest::RunTest(const FString& Parameters)
 	TSet<EGloamStat> Stats;
 	TSet<EGloamPower> Powers;
 	TSet<FName> Bases;
-	for (int32 Index = 0; Index < 10000; ++Index)
+	constexpr int32 Batches = 10;
+	for (int32 Index = 0; Index < 10000 * Batches; ++Index)
 	{
 		const int32 Level = 1 + Index % 80;
 		const EGloamRarity Rarity = static_cast<EGloamRarity>(Index % GloamCount<EGloamRarity>());
@@ -324,8 +334,8 @@ bool FGloamRollsTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("every stat but weapon damage appears"), Stats.Num(), GloamCount<EGloamStat>() - 1);
 	TestEqual(TEXT("every power appears, and none"), Powers.Num(), GloamCount<EGloamPower>());
 	TestEqual(TEXT("every base appears"), Bases.Num(), GloamRules::ItemBases().Num());
-	TestTrue(TEXT("values spread over their range"), LowLines > 6000 && LowLines < 19000);
-	TestTrue(TEXT("spell ranks are rare"), WithRanks > 100 && WithRanks < 2200);
+	TestTrue(TEXT("values spread over their range"), LowLines > 6000 * Batches && LowLines < 19000 * Batches);
+	TestTrue(TEXT("spell ranks are rare"), WithRanks > 100 * Batches && WithRanks < 2200 * Batches);
 
 	for (int32 Index = 1; Index < GloamCount<EGloamSlot>(); ++Index)
 	{
@@ -582,7 +592,7 @@ bool FGloamProgressTest::RunTest(const FString& Parameters)
 	UGloamHero* Hero = NewHero();
 	TestEqual(TEXT("starting attribute"), Hero->Data().Attributes.FindRef(EGloamAttribute::Reflex), 5);
 	TestEqual(TEXT("starting dart"), Hero->RankOf(EGloamSpell::LampDart), 1);
-	TestTrue(TEXT("starting button"), Hero->SpellOn(0) == EGloamSpell::GlassLance && Hero->SpellOn(1) == EGloamSpell::None);
+	TestTrue(TEXT("starting button"), Hero->SpellOn(0) == EGloamSpell::GlassLance && Hero->SpellOn(1) == EGloamSpell::TidalRing);
 	TestEqual(TEXT("starting health"), Hero->Sheet().MaxHealth, 108.f);
 
 	int32 Told = 0;
@@ -597,7 +607,7 @@ bool FGloamProgressTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("spend"), Hero->SpendAttribute(EGloamAttribute::Vigor));
 	TestFalse(TEXT("locked spell"), Hero->SpendSpellPoint(EGloamSpell::Lodestar));
 	TestTrue(TEXT("learn"), Hero->SpendSpellPoint(EGloamSpell::TidalRing));
-	TestTrue(TEXT("a new spell takes the next button"), Hero->SpellOn(1) == EGloamSpell::TidalRing);
+	TestTrue(TEXT("raising a spell preserves its button"), Hero->SpellOn(1) == EGloamSpell::TidalRing);
 	TestTrue(TEXT("buttons swap"), Hero->SetButton(0, EGloamSpell::TidalRing) && Hero->SpellOn(1) == EGloamSpell::GlassLance);
 	TestFalse(TEXT("the basic spell has no button"), Hero->SetButton(0, EGloamSpell::LampDart));
 	TestFalse(TEXT("unlearned spells have no button"), Hero->SetButton(0, EGloamSpell::Lodestar));
@@ -767,7 +777,7 @@ bool FGloamClassesTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamRulesTestsLocal;
 
-	const int32 Unlocks[GloamConst::ClassSpellCount] = { 1, 1, 2, 4, 6, 8, 11, 14 };
+	const int32 Unlocks[GloamConst::ClassSpellCount] = { 1, 1, 1, 1, 1, 1, 11, 14 };
 	TSet<EGloamSpell> Taken;
 	for (int32 Index = 0; Index < GloamCount<EGloamHeroClass>(); ++Index)
 	{
@@ -808,8 +818,20 @@ bool FGloamClassesTest::RunTest(const FString& Parameters)
 
 		// A new hero of the class.
 		UGloamHero* Hero = NewHero(1, Who);
-		TestTrue(At + TEXT("knows two skills"), Hero->RankOf(Info.Spells[0]) == 1 && Hero->RankOf(Info.Spells[1]) == 1 && Hero->Data().SpellRanks.Num() == 2);
-		TestTrue(At + TEXT("first button"), Hero->SpellOn(0) == Info.Spells[1] && Hero->SpellOn(1) == EGloamSpell::None);
+		TestEqual(At + TEXT("all combat inputs have a training rank"), Hero->Data().SpellRanks.Num(), GloamConst::SpellButtons + 1);
+		for (int32 Slot = 0; Slot < GloamConst::SpellButtons; ++Slot)
+		{
+			TestTrue(At + TEXT("starting assignment"), Hero->SpellOn(Slot) == Info.Spells[Slot + 1] && Hero->RankOf(Hero->SpellOn(Slot)) == 1);
+		}
+		FGloamHeroSave Legacy = Hero->Data();
+		Legacy.Buttons = { Info.Spells[5], Info.Spells[5], Info.Spells[0] };
+		Legacy.SpellRanks.Remove(Info.Spells[3]);
+		Hero->LoadFrom(Legacy);
+		TestTrue(At + TEXT("repair keeps custom bindings"), Hero->SpellOn(0) == Info.Spells[5]);
+		for (int32 Slot = 1; Slot <= GloamConst::SpellButtons; ++Slot)
+		{
+			TestTrue(At + TEXT("a repaired bar includes each starter"), Hero->Data().Buttons.Contains(Info.Spells[Slot]));
+		}
 		TestFalse(At + TEXT("the basic attack has no button"), Hero->SetButton(1, Info.Spells[0]));
 		TestEqual(At + TEXT("health"), Hero->Sheet().MaxHealth, Info.BaseHealth + Info.HealthPerLevel + 20.f, 0.01f);
 		TestEqual(At + TEXT("gauge"), Hero->Sheet().MaxMana, 100.f, 0.01f);
@@ -849,7 +871,7 @@ bool FGloamClassGearTest::RunTest(const FString& Parameters)
 		UGloamHero* Hero = NewHero(5, Who);
 		int32 Faults = 0;
 		TSet<FName> Bases;
-		for (int32 Roll = 0; Roll < 8000; ++Roll)
+		for (int32 Roll = 0; Roll < 42000; ++Roll)
 		{
 			const EGloamSlot Slot = static_cast<EGloamSlot>(Roll % GloamCount<EGloamSlot>());
 			const FGloamItem Item = GloamRules::RollItem(Rng, 1 + Roll % 70, static_cast<EGloamRarity>(Rng.RandHelper(GloamCount<EGloamRarity>())), Slot, Who);
@@ -884,6 +906,12 @@ bool FGloamClassGearTest::RunTest(const FString& Parameters)
 			const bool bFits = GloamRules::FindBase(Weapon.Base)->ForClass(Who);
 			TestTrue(At + TEXT("preview"), bFits || !bBetter);
 			TestEqual(At + TEXT("equip"), Hero->EquipFromPack(Cell), bFits);
+			// A full roster outgrew one 40-slot backpack. After a swap its old
+			// weapon is in the sampled cell, so free that cell between owners.
+			if (Hero->Data().Pack.IsValidIndex(Cell) && Hero->Data().Pack[Cell].IsValid())
+			{
+				TestTrue(At + TEXT("release previous weapon"),Hero->TakeFromPack(Cell).IsValid());
+			}
 		}
 
 		// Gear of another class on the body, as in a file that was tampered with: it moves to the pack.
@@ -934,7 +962,7 @@ bool FGloamMasteriesTest::RunTest(const FString& Parameters)
 
 	constexpr int32 PerBranch = GloamConst::MasteryTiers + 1;
 	TSet<FName> Ids;
-	uint32 Stones = 0;
+	TSet<EGloamKeystone> Stones;
 	for (int32 Index = 0; Index < GloamCount<EGloamHeroClass>(); ++Index)
 	{
 		const EGloamHeroClass Who = static_cast<EGloamHeroClass>(Index);
@@ -958,7 +986,7 @@ bool FGloamMasteriesTest::RunTest(const FString& Parameters)
 			Ids.Add(Node.Id);
 			if (bKey)
 			{
-				Stones |= 1u << GloamIndex(Node.Keystone);
+				Stones.Add(Node.Keystone);
 			}
 		}
 
@@ -995,7 +1023,7 @@ bool FGloamMasteriesTest::RunTest(const FString& Parameters)
 		Hero->LoadFrom(Full);
 		TestTrue(At + TEXT("a full board survives loading"), Hero->Data().Masteries.Num() == Nodes.Num() && Hero->Data().MasteryPoints == 199 - Spent);
 		Hero->AddFilings(20 * 200);
-		TestTrue(At + TEXT("refund"), Hero->RefundAll() && Hero->Data().MasteryPoints == 199 && Hero->Data().Masteries.Num() == 0 && Hero->Sheet().KeystoneMask == 0);
+		TestTrue(At + TEXT("refund"), Hero->RefundAll() && Hero->Data().MasteryPoints == 199 && Hero->Data().Masteries.Num() == 0 && Hero->Sheet().KeystoneMask.IsEmpty());
 
 		// Nodes that hang loose, of another class, or paid with points the hero never had.
 		FGloamHeroSave Bad = Hero->Data();
@@ -1016,7 +1044,7 @@ bool FGloamMasteriesTest::RunTest(const FString& Parameters)
 		}
 	}
 	TestEqual(TEXT("node ids are unique"), Ids.Num(), GloamCount<EGloamHeroClass>() * GloamConst::MasteryBranches * PerBranch);
-	TestTrue(TEXT("every keystone has its node"), Stones == (1u << GloamCount<EGloamKeystone>()) - 2u);
+	TestTrue(TEXT("every keystone has its node"), Stones.Num() == GloamCount<EGloamKeystone>() - 1 && !Stones.Contains(EGloamKeystone::None));
 	TestTrue(TEXT("unknown node"), GloamRules::FindMastery(TEXT("NoSuchNode")) == nullptr && GloamRules::FindMastery(NAME_None) == nullptr);
 
 	// Shares: the Bellwarden's hull and the Harrier's pack.
@@ -1080,8 +1108,24 @@ bool FGloamVersionOneTest::RunTest(const FString& Parameters)
 	UGloamHero* Hero = NewObject<UGloamHero>(GetTransientPackage());
 	Hero->LoadFrom(Read->Hero);
 	const FGloamHeroSave& Now = Hero->Data();
-	TestTrue(TEXT("spells kept"), Now.SpellRanks.OrderIndependentCompareEqual(Data.SpellRanks) && Now.Buttons == Data.Buttons);
-	TestTrue(TEXT("attributes kept"), Now.Attributes.OrderIndependentCompareEqual(Data.Attributes));
+	for (const auto& Learned : Data.SpellRanks)
+	{
+		TestEqual(TEXT("Every paid rank is preserved"),Now.SpellRanks.FindRef(Learned.Key),Learned.Value);
+	}
+	TestEqual(TEXT("The old bar keeps its length"), Now.Buttons.Num(), Data.Buttons.Num());
+	for (int32 i = 0; i < Data.Buttons.Num() && i < Now.Buttons.Num(); ++i)
+	{
+		if (Data.Buttons[i] != EGloamSpell::None) { TestEqual(TEXT("Assigned buttons stay assigned"), Now.Buttons[i], Data.Buttons[i]); }
+		else { TestTrue(TEXT("Unused buttons get a learned skill"), Now.Buttons[i] != EGloamSpell::None && Now.SpellRanks.FindRef(Now.Buttons[i]) > 0); }
+	}
+	TestEqual(TEXT("Only the three missing class starters are added"),Now.SpellRanks.Num(),Data.SpellRanks.Num()+3);
+	TestEqual(TEXT("Old skill points spent on the starter abilities are returned"),Now.SpellPoints,1);
+	for (int32 I=0; I<GloamCount<EGloamAttribute>(); ++I)
+	{
+		const auto Key=static_cast<EGloamAttribute>(I);
+		TestEqual(TEXT("Every legacy attribute survives and new attributes start at base"),Now.Attributes.FindRef(Key),
+			Data.Attributes.Contains(Key)?Data.Attributes.FindRef(Key):GloamAttributeBase(Key));
+	}
 	TestTrue(TEXT("gear kept"), Now.Worn.Num() == 3 && Hero->FreeCells() == GloamConst::PackSize);
 	TestTrue(TEXT("place kept"), Now.CurrentFloor == 9 && Now.DeepestFloor == 11 && Now.Level == 12);
 	TestEqual(TEXT("health as before"), Hero->Sheet().MaxHealth, 80.f + 96.f + 60.f, 0.01f);
@@ -1193,7 +1237,7 @@ bool FGloamFloorRulesTest::RunTest(const FString& Parameters)
 	TSet<int32> Ways;
 	for (int32 Seed = -100; Seed <= 100; ++Seed)
 	{
-		uint32 Round = 0;
+		FGloamBiomeMask Round = 0;
 		int32 Way = 0;
 		for (int32 Block = 0; Block < 60; ++Block)
 		{
@@ -1205,10 +1249,10 @@ bool FGloamFloorRulesTest::RunTest(const FString& Parameters)
 			Wrong += Block < 3 && (Biome == EGloamBiome::StarVault || Biome == EGloamBiome::InkArchive) ? 1 : 0;
 			if (Block < Biomes) { Way = Way * 10 + GloamIndex(Biome); }
 			Wrong += Block > 0 && Biome == GloamRules::BiomeFor(First - 1, Seed) ? 1 : 0;
-			Round |= 1u << GloamIndex(Biome);
+			Round |= FGloamBiomeMask::Bit(Biome);
 			if (Block % Biomes == Biomes - 1)
 			{
-				Wrong += Round != (1u << Biomes) - 1u ? 1 : 0;       // all of them in every round
+				Wrong += Round != FGloamBiomeMask::FirstN(Biomes) ? 1 : 0;       // all of them in every round
 				Round = 0;
 			}
 			if (Block >= Biomes && Block < 2 * Biomes) { Orders.Add(Block * 10 + GloamIndex(Biome)); }
@@ -1229,7 +1273,7 @@ bool FGloamFloorRulesTest::RunTest(const FString& Parameters)
 		for (int32 Kind = 0; Kind < GloamCount<EGloamFoeKind>(); ++Kind)
 		{
 			const FGloamFoeInfo& Info = GloamRules::Foe(static_cast<EGloamFoeKind>(Kind));
-			if (Info.SpawnWeight > 0.f && (Info.BiomeMask & (1u << Index)) != 0)
+			if (Info.SpawnWeight > 0.f && (Info.BiomeMask & FGloamBiomeMask::Bit(Index)) != 0)
 			{
 				++Kinds;
 				Animals += Info.bAnimal ? 1 : 0;
@@ -1433,14 +1477,15 @@ bool FGloamSetsTest::RunTest(const FString& Parameters)
 		return Item;
 	};
 	TestEqual(TEXT("one set for each power"), GloamRules::Sets().Num() - GloamArmoury::SetRows().Num(), GloamCount<EGloamSetPower>() - 1);
-	uint32 Powers = 0;
+	TSet<EGloamSetPower> Powers;
 	TSet<FString> Names;
 	uint32 SlotsOf[GloamCount<EGloamHeroClass>()] = {};
 	for (const FGloamSetInfo& Set : GloamRules::Sets())
 	{
 		if (Set.Power == EGloamSetPower::None) { continue; }
 		const FString At = Set.Id.ToString() + TEXT(": ");
-		Powers |= 1u << GloamIndex(Set.Power);
+		TestTrue(At + TEXT("a unique power"), !Powers.Contains(Set.Power));
+		Powers.Add(Set.Power);
 		TestTrue(At + TEXT("text"), !Set.Name.IsEmpty() && !Set.Blurb.IsEmpty() && GloamRules::SetPowerName(Set.Power).EqualTo(Set.Name));
 		TestTrue(At + TEXT("found"), GloamRules::FindSet(Set.Id) == &Set && Set.Two.Num() >= 1 && Set.ClassMask != 0);
 		if (!TestEqual(At + TEXT("four pieces"), Set.Pieces.Num(), 4)) { return false; }
@@ -1458,7 +1503,7 @@ bool FGloamSetsTest::RunTest(const FString& Parameters)
 			Slots |= GloamRulesInner::SlotBit(Base->Slot);
 			for (int32 Who = 0; Who < GloamCount<EGloamHeroClass>(); ++Who)
 			{
-				const uint32 Bit = 1u << Who;
+				const uint64 Bit = 1ull << Who;
 				TestTrue(At + TEXT("whoever the set is for can wear it"), (Set.ClassMask & Bit) == 0 || (Base->ClassMask & Bit) != 0);
 				SlotsOf[Who] |= (Set.ClassMask & Base->ClassMask & Bit) != 0 ? GloamRulesInner::SlotBit(Base->Slot) : 0u;
 			}
@@ -1469,7 +1514,7 @@ bool FGloamSetsTest::RunTest(const FString& Parameters)
 		FGloamHeroSave Hero;
 		for (int32 Who = 0; Who < GloamCount<EGloamHeroClass>(); ++Who)
 		{
-			if ((Set.ClassMask & (1u << Who)) != 0) { Hero.HeroClass = static_cast<EGloamHeroClass>(Who); }
+			if ((Set.ClassMask & (1ull << Who)) != 0) { Hero.HeroClass = static_cast<EGloamHeroClass>(Who); }
 		}
 		for (int32 Index = 0; Index < 4; ++Index)
 		{
@@ -1488,13 +1533,13 @@ bool FGloamSetsTest::RunTest(const FString& Parameters)
 				TestEqual(At + TEXT("what two pieces give"), Sheet.Totals[GloamIndex(Line.Stat)] - Bare.Totals[GloamIndex(Line.Stat)], Due, 0.001f);
 			}
 		}
-		if (Set.ClassMask != ~0u)
+		if (Set.ClassMask != ~0ull)
 		{
 			Hero.HeroClass = static_cast<EGloamHeroClass>((GloamIndex(Hero.HeroClass) + 1) % GloamCount<EGloamHeroClass>());
-			TestTrue(At + TEXT("nothing for another class"), GloamRules::PiecesWorn(Hero, Set.Id) == 0 && GloamRules::BuildSheet(Hero, {}).SetMask == 0);
+			TestTrue(At + TEXT("nothing for another class"), GloamRules::PiecesWorn(Hero, Set.Id) == 0 && GloamRules::BuildSheet(Hero, {}).SetPowers.IsEmpty());
 		}
 	}
-	TestTrue(TEXT("every set power has its set"), Powers == (1u << GloamCount<EGloamSetPower>()) - 2u);
+	TestTrue(TEXT("every set power has its set"), Powers.Num() == GloamCount<EGloamSetPower>() - 1);
 	uint32 AllSlots = 0;
 	for (int32 Index = 1; Index < GloamCount<EGloamSlot>(); ++Index) { AllSlots |= GloamRulesInner::SlotBit(static_cast<EGloamSlot>(Index)); }
 	for (const uint32 Slots : SlotsOf) { TestTrue(TEXT("every class has a piece for every slot"), Slots == AllSlots); }
@@ -1515,7 +1560,7 @@ bool FGloamSetsTest::RunTest(const FString& Parameters)
 	FRandomStream Rng(17);
 	TestTrue(TEXT("too early"), GloamRules::RollItem(Rng, 9, EGloamRarity::Matched).Rarity == EGloamRarity::Gilded);
 	TSet<FName> Found;
-	for (int32 Index = 0; Index < 600; ++Index)
+	for (int32 Index = 0; Index < GloamRules::Sets().Num()*24; ++Index)
 	{
 		const FGloamItem Item = GloamRules::RollItem(Rng, 10, EGloamRarity::Matched);
 		Found.Add(Item.Set);
@@ -1876,6 +1921,45 @@ namespace GloamBalanceLocal
 		const bool bFive = Rank >= 5;
 		const bool bTen = Rank >= 10;
 		const bool bCrowd = Foes > 1.5f;
+		if (GloamReach::Is(Spell))
+		{
+			// Expected contacts in the same 300 cm arena as the manual sheets.
+			// Ground skills assume targets leave the hazard partway through.
+			using F=GloamReach::EForm;
+			const F Form=GloamReach::Technique(Spell).Form;
+			const float Disc=InDisc(Foes,N.Radius,.71f);
+			const float Pass=InLine(Foes,N.Range,N.Radius);
+			const float Contact=FMath::Clamp(1.f+(Foes-1.f)*.42f,1.f,Foes);
+			const float Hits=static_cast<float>(N.Count);
+			switch (Form)
+			{
+			case F::Ray: return { Pass,0.f };
+			case F::Needle: return { bCrowd?1.52f:1.f,0.f };
+			case F::Spark: case F::Arrow: return { 1.f,0.f };
+			case F::Sweep: return { (InDisc(Foes,N.Range,.46f)*3.f+InDisc(Foes,240.f,.6f)*.45f)/3.f,0.f };
+			case F::Twin: return { InDisc(Foes,N.Range,.44f)*1.33f,0.f };
+			case F::Shell: case F::Mantle: case F::Veil: case F::Parry: return {};
+			case F::Fan: return { Hits*(bCrowd?.68f:.28f),.22f };
+			case F::Bolts: case F::Volley: case F::Hunt: case F::Nest: return { Hits*.87f,.23f };
+			case F::Ricochet: return { bCrowd?Hits*.88f:1.f,.22f };
+			case F::Chain: return { FMath::Min(Hits,Foes)*1.08f,.24f };
+			case F::SweepRay: return { Hits*(bCrowd?.69f:.33f),.31f };
+			case F::Scissor: case F::Cross: case F::Jaw: return { Contact*1.56f,.23f };
+			case F::Line: case F::Piercer: case F::Hook: case F::Lunge: case F::Dash: return { Pass,.21f };
+			case F::Fork: return { bCrowd?2.75f:1.3f,.21f };
+			case F::Cone: return { Contact,.24f };
+			case F::Flood: case F::Wake: case F::Avalanche: return { Contact*Hits*.455f,.28f };
+			case F::Field: case F::Vortex: case F::Cyclone: case F::Maelstrom: return { Disc*N.Seconds*.81f,.28f };
+			case F::Turret: return { N.Seconds*1.25f,.32f };
+			case F::Star: case F::Barrage: case F::Quake: case F::Rain: case F::Meridian: return { Contact*Hits*.55f,.33f };
+			case F::Execution: return { Hits+2.f,.29f };
+			case F::Tether: case F::Stake: case F::Lattice: return { Contact*Hits*.8f,.28f };
+			case F::Blossom: case F::Garden: case F::Haven: return { Disc*Hits*.63f,.28f };
+			case F::Cascade: return { Disc*Hits*.79f,.25f };
+			case F::Orbit: case F::Orrery: case F::Hurricane: return { Contact*Hits*.7f,.28f };
+			default: return { Disc,.22f };
+			}
+		}
 		switch (Spell)
 		{
 		case EGloamSpell::LampDart:       return { 1.f + (bCrowd && bFive ? 0.4f : 0.f) + (bCrowd && bTen ? 0.4f : 0.f), 0.f };
@@ -1918,6 +2002,53 @@ namespace GloamBalanceLocal
 		case EGloamSpell::WalkingEngine:  return { N.Seconds / 1.4f * 0.6f * (!bFive ? 1.f : bCrowd ? 1.5f : 1.2f), 0.4f };
 		case EGloamSpell::MagnetCrank:    return { 4.f * InDisc(Foes, N.Radius) + (bTen ? 1.75f * Foes : 0.f), 0.35f };
 		case EGloamSpell::GreatOrrery:    return { N.Seconds * (bCrowd ? 1.6f : 1.f) * (bFive ? 1.35f : 1.f), 0.3f };
+
+		// The Vigil. As with Still Pool, moving foes leave persistent fields. A bell,
+		// anvil, wake fire or clap finds some foes already carrying its matching ailment.
+		case EGloamSpell::SaltNeedle:
+		case EGloamSpell::BriarArrow:     return { 1.f + (bFive && bCrowd ? 0.4f : 0.f), 0.f };
+		case EGloamSpell::BoreWave:       return { InLine(Foes, N.Range, N.Radius) * (bTen ? 1.62f : 1.f), 0.23f };
+		case EGloamSpell::SoundingBell:   return { InDisc(Foes, N.Radius) * 1.45f * (bTen ? 1.5f : 1.f), 0.28f };
+		case EGloamSpell::Undertow:       return { InDisc(Foes, N.Radius) * 3.f * 0.68f, 0.27f };
+		case EGloamSpell::FoamMantle:     return { InDisc(Foes, N.Radius) * 0.63f, 0.2f };
+		case EGloamSpell::RimeLattice:    return { InDisc(Foes, N.Radius) * (bTen ? 1.4f : 1.f), 0.27f };
+		case EGloamSpell::Moonwell:       return { InDisc(Foes, N.Radius) * N.Seconds / 0.6f * 0.45f, 0.26f };
+		case EGloamSpell::DrowningSky:    return { (N.Count + (bTen ? 1.f : 0.f)) * InDisc(Foes, N.Radius * 0.51f) * 0.83f, 0.3f };
+
+		case EGloamSpell::ForgeBlow:      return { InDisc(Foes, N.Range, 0.44f), 0.f };
+		case EGloamSpell::Crucible:       return { InDisc(Foes, N.Radius) * N.Seconds * 2.f * 0.48f, 0.27f };
+		case EGloamSpell::CinderFan:      return { (bCrowd ? 0.6f * N.Count : 1.45f) * (bTen ? 1.22f : 1.f), 0.22f };
+		case EGloamSpell::AnvilDrop:      return { InDisc(Foes, N.Radius) * (bFive ? 0.95f : 0.82f) * 1.25f * (bTen ? 1.18f : 1.f), 0.32f };
+		case EGloamSpell::IronApron:      return { InDisc(Foes, N.Radius) * (bTen ? 1.45f : 0.86f), 0.2f };
+		case EGloamSpell::Quench:         return { InDisc(Foes, N.Radius) * 1.42f, 0.24f };
+		case EGloamSpell::FurnaceMarch:   return { InDisc(Foes, N.Radius) * N.Seconds * 2.f * 0.53f, 0.27f };
+		case EGloamSpell::WhiteHeat:      return { InDisc(Foes, N.Radius) * 0.8f * (bTen ? 1.36f : 1.f), 0.35f };
+
+		case EGloamSpell::BramblePatch:   return { InDisc(Foes, N.Radius) * N.Seconds * 2.f * 0.44f, 0.24f };
+		case EGloamSpell::SeedBurst:      return { InDisc(Foes, N.Radius) * (bCrowd ? 1.48f : 1.f), 0.23f };
+		case EGloamSpell::SporeFlight:    return { static_cast<float>(N.Count), 0.21f };
+		case EGloamSpell::Barkskin:       return { InDisc(Foes, N.Radius) * 1.45f, 0.2f };
+		case EGloamSpell::RootKnot:       return { InLine(Foes, N.Range, N.Radius) * (bTen ? 1.25f : 1.f), 0.28f };
+		case EGloamSpell::WildOrchard:    return { N.Seconds * 2.f * 0.8f, 0.28f };
+		case EGloamSpell::CanopyFall:     return { InDisc(Foes, N.Radius) * 1.25f * (bTen ? 1.5f : 1.f) * 0.85f, 0.35f };
+
+		case EGloamSpell::ArcKnife:       return { InDisc(Foes, N.Range, 0.47f) + (bTen && bCrowd ? 0.33f : 0.f), 0.f };
+		case EGloamSpell::ForkedSky:      return { FMath::Min(Foes, static_cast<float>(N.Count)), 0.21f };
+		case EGloamSpell::Cloudburst:     return { InDisc(Foes, N.Radius) * (bTen ? 2.4f : 1.9f), 0.2f };
+		case EGloamSpell::FlashLine:      return { InLine(Foes, N.Range, N.Radius) * (bTen ? 1.85f : 1.f), 0.31f };
+		case EGloamSpell::StaticVeil:     return { InDisc(Foes, N.Radius) * 0.75f, 0.17f };
+		case EGloamSpell::Thunderclap:    return { InDisc(Foes, N.Radius) * 1.3f, 0.23f };
+		case EGloamSpell::BallLightning:  return { InDisc(Foes, N.Radius) * (N.Seconds * 2.f + (bTen ? 3.f : 0.f)) * 0.38f, 0.27f };
+		case EGloamSpell::SkyBreak:       return { N.Count + (bTen ? 2.f : 0.f), 0.28f };
+
+		case EGloamSpell::SoulThread:     return { 1.f + (bFive && bCrowd ? 0.47f : 0.f), 0.f };
+		case EGloamSpell::WakeFlame:      return { InDisc(Foes, N.Radius) * 1.3f, 0.24f };
+		case EGloamSpell::BoneChime:      return { InDisc(Foes, N.Radius) * 0.9f, 0.3f };
+		case EGloamSpell::PaleRiders:     return { N.Count * (bCrowd ? 1.2f : 0.6f), 0.27f };
+		case EGloamSpell::Shroud:         return { InDisc(Foes, N.Radius) * 0.7f, 0.18f };
+		case EGloamSpell::MourningPool:   return { InDisc(Foes, N.Radius) * N.Seconds * 2.f * 0.47f, 0.24f };
+		case EGloamSpell::LastRites:      return { 1.3f * 1.37f, 0.29f };       // half already hurt, three to four souls
+		case EGloamSpell::FuneralPyre:    return { InDisc(Foes, N.Radius) * 0.87f * 1.33f * (bFive ? 1.5f : 1.f), 0.33f };
 		default:                          return {};       // Lens Ward and Smoke Lamp do no harm; Gutter Out and Overwind help the others
 		}
 	}
@@ -1926,10 +2057,13 @@ namespace GloamBalanceLocal
 	float DamageRate(EGloamHeroClass Who, int32 Floor, int32 Level, float Foes)
 	{
 		const FGloamClassInfo& Info = GloamRules::Class(Who);
-		const bool bWarden = Who == EGloamHeroClass::Bellwarden;
-		const bool bWick = Who == EGloamHeroClass::Wickblade;
+		const bool bWarden = GloamReach::Parent(Who) == EGloamHeroClass::Bellwarden;
+		const bool bWick = GloamReach::Parent(Who) == EGloamHeroClass::Wickblade;
+		const bool bSmith = Who == EGloamHeroClass::Ashsmith;
+		const bool bRunner = Who == EGloamHeroClass::Stormrunner;
 
-		// Points go evenly to everything that hurts; half the attribute points go to Insight and a fifth to Clarity.
+		// Keep the design comparison's two-skill opening rotation and expand it with level.
+		// This also covers a player who spends the first few fights trying out just one button.
 		int32 Ranks[GloamConst::ClassSpellCount] = { 1, 1 };
 		for (int32 Point = 1; Point < Level; ++Point)
 		{
@@ -1939,6 +2073,7 @@ namespace GloamBalanceLocal
 				const bool bUse = GloamRules::Spell(Info.Spells[Index]).UnlockLevel <= Level && UseOf(Info.Spells[Index], 1, Foes).Hits > 0.f;
 				if (bUse && (Lowest == INDEX_NONE || Ranks[Index] < Ranks[Lowest])) { Lowest = Index; }
 			}
+			if (Lowest == INDEX_NONE) { return 0.f; }          // missing class data must fail the test without writing out of bounds
 			++Ranks[Lowest];
 		}
 		const FGloamItem Weapon = GloamRulesInner::PlainItem(Info.StartWeapon, FMath::Max(1, Floor - 1));
@@ -1968,6 +2103,11 @@ namespace GloamBalanceLocal
 				const FGloamSpellNumbers N = GloamRules::SpellNumbers(Spell, Ranks[Index]);
 				FPlan& Plan = Plans.AddDefaulted_GetRef();
 				Plan.Damage = GloamRules::SpellDamage(Sheet, Spell, Ranks[Index]) * Use.Hits;
+				// Every third Tide spell calls a free ring. Two thirds of the crowd are in its reach.
+				if (Who == EGloamHeroClass::Tidecaller)
+				{
+					Plan.Damage += Sheet.WeaponDamage * Sheet.ElementScale[GloamIndex(EGloamElement::Brine)] * 0.96f / 3.f * Foes * 0.66f;
+				}
 				Plan.Cost = N.Mana * (Spell == EGloamSpell::Riptide ? Use.Busy : 1.f);
 				Plan.Every = N.Cooldown + Use.Busy;
 				Plan.Busy = Use.Busy;
@@ -1979,6 +2119,7 @@ namespace GloamBalanceLocal
 		// Skills are used 80% as often as their cooldown allows, or less when the gauge does not pay for it.
 		const FGloamSpellNumbers Basic = GloamRules::SpellNumbers(Info.Spells[0], Ranks[0]);
 		const float FoesPerBlow = bWarden ? FMath::Min(3.f, (2.f * InDisc(Foes, Basic.Range, 0.5f) + InDisc(Foes, Basic.Radius, 1.5f)) / 3.f)
+			: bSmith || bRunner ? UseOf(Info.Spells[0], Ranks[0], Foes).Hits
 			: bWick ? FMath::Min(3.f, InDisc(Foes, Basic.Range, 0.5f)) : 1.f;
 		float Share = 1.f;
 		float Total = 0.f;
@@ -1998,7 +2139,7 @@ namespace GloamBalanceLocal
 			}
 			const float Blows = FMath::Max(Fight - Busy, 0.f) / Basic.Cooldown;
 			Total += Blows * GloamRules::SpellDamage(Sheet, Info.Spells[0], Ranks[0]) * UseOf(Info.Spells[0], Ranks[0], Foes).Hits;
-			const float Income = Blows * -Basic.Mana * FoesPerBlow
+			const float Income = Blows * -Basic.Mana * FoesPerBlow + (bRunner ? 8.f * Fight * 0.5f : 0.f)  // on the move half the time
 				+ (bWick ? 8.f * Changes : 0.5f * Sheet.MaxMana + Fight * (bWarden ? 2.f : Sheet.ManaPerSecond));
 			if (Spent <= Income && Busy <= 0.75f * Fight)
 			{
@@ -2009,7 +2150,8 @@ namespace GloamBalanceLocal
 		// A melee hero spends a quarter of a fight walking from foe to foe, less with one big one; the hound bites 0.5 every 0.9 s.
 		// The Wickblade is quicker on foot, and holds about 50 Flow: +20% damage.
 		const bool bCrowd = Foes > 1.5f;
-		float PerSecond = Total / Fight * (bWarden ? (bCrowd ? 0.74f : 0.85f) : bWick ? 1.2f * (bCrowd ? 0.80f : 0.88f) : 0.92f);
+		float PerSecond = Total / Fight * (bWarden || bSmith ? (bCrowd ? 0.74f : 0.85f) :
+			bWick || bRunner ? (bWick ? 1.2f : 1.f) * (bCrowd ? 0.80f : 0.88f) : 0.92f);
 		if (Who == EGloamHeroClass::Harrier)
 		{
 			PerSecond += Sheet.WeaponDamage * Sheet.ElementScale[GloamIndex(EGloamElement::Force)] * 0.5f / 0.9f * 0.8f;
@@ -2049,7 +2191,9 @@ namespace GloamBalanceLocal
 		Data.Worn.Add(EGloamSlot::Chest, GloamRulesInner::PlainItem(TEXT("UshersCoat"), FMath::Max(1, Floor - 1)));
 		Data.Worn.Add(EGloamSlot::Helmet, GloamRulesInner::PlainItem(TEXT("DiversCowl"), FMath::Max(1, Floor - 1)));
 		// The ones with short arms stand in the middle of it; the Harrier and the Clockwright stop now and then to shoot or build.
-		const float Exposed = Who == EGloamHeroClass::Bellwarden ? 1.35f : Who == EGloamHeroClass::Wickblade ? 1.15f : Who == EGloamHeroClass::Wizard ? 1.f : 1.1f;
+		const float Exposed = GloamReach::Parent(Who) == EGloamHeroClass::Bellwarden || Who == EGloamHeroClass::Ashsmith ? 1.35f :
+			GloamReach::Parent(Who) == EGloamHeroClass::Wickblade || Who == EGloamHeroClass::Stormrunner ? 1.15f :
+			GloamReach::Parent(Who) == EGloamHeroClass::Wizard || Who == EGloamHeroClass::Tidecaller || Who == EGloamHeroClass::Gravebinder ? 1.f : 1.1f;
 		return GloamRules::BuildSheet(Data, {}).Toughness / Exposed;
 	}
 }

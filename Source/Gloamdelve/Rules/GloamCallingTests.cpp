@@ -56,11 +56,69 @@ namespace GloamCallingTestsLocal
 	}
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamCallingPlannerTest, "Gloamdelve.Calling.Planner", GloamCallingTestsLocal::Flags)
+bool FGloamCallingPlannerTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamCallingTestsLocal;
+	// The offline planner supports all seven loanable skills in any of the three places.
+	// Try the same orders with the actual save transaction at exactly the minimum hero level.
+	int32 Allowed = 0, Excess = 0, Duplicates = 0;
+	TArray<ESpell> Picks;
+	Picks.SetNum(3);
+	for (const auto& Pair : GloamCalling::Pairs())
+	{
+		FGloamHeroSave Data = NewSave(GloamCalling::FirstLevel, Pair.First);
+		const auto Skills = GloamCalling::Lends(Pair.Second);
+		if (Skills.Num() != 7) { AddError(TEXT("A calling did not offer seven skills")); return false; }
+		for (int32 X = 0; X < 7; ++X)
+		for (int32 Y = 0; Y < 7; ++Y)
+		for (int32 RB = 0; RB < 7; ++RB)
+		{
+			Picks[0] = Skills[X];
+			Picks[1] = Skills[Y];
+			Picks[2] = Skills[RB];
+			const bool bDuplicate = X == Y || X == RB || Y == RB;
+			const bool bTooMany = (X >= 5) + (Y >= 5) + (RB >= 5) > 1;
+			const bool bExpected = !bDuplicate && !bTooMany;
+			const bool bAccepted = GloamCalling::Choose(Data, Pair.Second, Picks);
+			if (bExpected != bAccepted || Data.Filings || Data.SpellPoints)
+			{
+				AddError(FString::Printf(TEXT("Unexpected initial choice or price at %s X%d Y%d RB%d"),
+					*Pair.Name.ToString(), X, Y, RB));
+				return false;
+			}
+			if (!bAccepted)
+			{
+				if (Data.Calling != EClass::Count || Data.SecondButtons.Num() || Data.SpellRanks.Num())
+				{ AddError(TEXT("Rejected call modified the hero")); return false; }
+				if (bDuplicate) { ++Duplicates; } else { ++Excess; }
+				continue;
+			}
+			if (Data.Calling != Pair.Second || Data.SecondButtons != Picks || Data.SpellRanks.Num() != 3 ||
+				Data.SpellRanks.FindRef(Picks[0]) != 1 || Data.SpellRanks.FindRef(Picks[1]) != 1 || Data.SpellRanks.FindRef(Picks[2]) != 1 ||
+				!GloamCalling::SetSecond(Data, 0, Picks[2]) || Data.SecondButtons[0] != Picks[2] ||
+				Data.SecondButtons[1] != Picks[1] || Data.SecondButtons[2] != Picks[0])
+			{ AddError(TEXT("A controller assignment or exchange disagreed with the chosen skills")); return false; }
+			++Allowed;
+			Data.Calling = EClass::Count;
+			Data.SecondButtons.Reset();
+			Data.SpellRanks.Reset();
+		}
+	}
+	const int32 TotalPairs = GloamCount<EClass>() * (GloamCount<EClass>() - 1);
+	TestEqual(TEXT("Orders supported by the guide"), Allowed, TotalPairs * 180);
+	TestEqual(TEXT("Two great skills refused"), Excess, TotalPairs * 30);
+	TestEqual(TEXT("Repeated buttons refused"), Duplicates, TotalPairs * 133);
+	AddInfo(FString::Printf(TEXT("Calling transactions %d accepted and exchanged, %d with two great skills and %d repetitions rejected"),
+		Allowed, Excess, Duplicates));
+	return !HasAnyErrors();
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamCallingTableTest, "Gloamdelve.Calling.Table", GloamCallingTestsLocal::Flags)
 bool FGloamCallingTableTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamCallingTestsLocal;
-	TestEqual(TEXT("twenty pairs"), GloamCalling::Pairs().Num(), 20);
+	TestEqual(TEXT("every ordered pair"), GloamCalling::Pairs().Num(), GloamCount<EClass>() * (GloamCount<EClass>() - 1));
 	TSet<FString> Names;
 	TSet<FName> Icons;
 	for (int32 First = 0; First < GloamCount<EClass>(); ++First)

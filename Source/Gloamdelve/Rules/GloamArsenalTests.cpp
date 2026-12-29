@@ -1,6 +1,7 @@
 // Automation tests for the arsenal of round four. They need no world, no map and no content:
 //   -ExecCmds="Automation RunTests StartsWith:Gloamdelve.Arsenal; Quit" -nullrhi
 #include "Misc/AutomationTest.h"
+#include "Rules/GloamReach.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -103,7 +104,7 @@ bool FGloamArsenalMaskTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamArsenalTestsLocal;
 
-	TestTrue(TEXT("there are more than 32, and they fit"), GloamCount<EGloamPower>() > 32 && GloamCount<EGloamPower>() <= 64);
+	TestTrue(TEXT("powers cross the old 64-bit boundary and fit"), GloamCount<EGloamPower>() > 64 && GloamCount<EGloamPower>() <= 64 * FGloamPowerMask::WordCount);
 	for (int32 Index = 1; Index < GloamCount<EGloamPower>(); ++Index)
 	{
 		const EGloamPower Which = static_cast<EGloamPower>(Index);
@@ -262,16 +263,18 @@ bool FGloamArsenalLinesTest::RunTest(const FString& Parameters)
 	}
 	TestEqual(TEXT("items that loading would change"), Old, 0);
 
-	const EGloamSetPower Fresh[] = { EGloamSetPower::LongReckoning, EGloamSetPower::IronTide, EGloamSetPower::MarshWalker, EGloamSetPower::MothsGarb, EGloamSetPower::NightShift };
-	uint32 Served = 0;
+	TArray<EGloamSetPower> Fresh = { EGloamSetPower::LongReckoning, EGloamSetPower::IronTide, EGloamSetPower::MarshWalker, EGloamSetPower::MothsGarb, EGloamSetPower::NightShift,
+		EGloamSetPower::MoonSound, EGloamSetPower::ColdAnvil, EGloamSetPower::SeedBank, EGloamSetPower::SwiftCircuit, EGloamSetPower::PaleTithe };
+	for (const auto& C:GloamReach::Crews()) { Fresh.Add(GloamReach::Oath(C.Hero)); }
+	uint64 Served = 0;
 	for (const EGloamSetPower Power : Fresh)
 	{
 		const FGloamSetInfo* Set = GloamRules::Sets().FindByPredicate([Power](const FGloamSetInfo& Each) { return Each.Power == Power; });
 		if (!TestTrue(TEXT("a set for the power"), Set != nullptr)) { continue; }
-		TestTrue(Set->Id.ToString() + TEXT(": four pieces for one class"), Set->Pieces.Num() == 4 && FMath::CountBits(Set->ClassMask) == 1);
+		TestTrue(Set->Id.ToString() + TEXT(": four pieces for one class"), Set->Pieces.Num() == 4 && FMath::CountBits64(Set->ClassMask) == 1);
 		Served |= Set->ClassMask;
 	}
-	TestTrue(TEXT("one new set for each class"), Served == (1u << GloamCount<EGloamHeroClass>()) - 1u);
+	TestTrue(TEXT("one new set for each class"), Served == (1ull << GloamCount<EGloamHeroClass>()) - 1u);
 	return true;
 }
 
@@ -282,7 +285,7 @@ bool FGloamArsenalDropsTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamArsenalTestsLocal;
 
-	constexpr int32 Tries = 20000;
+	const int32 Tries = 100 * GloamRules::ItemBases().Num();
 	TSet<FName> Fresh;
 	for (const FGloamItemBase& Base : NewBases()) { Fresh.Add(Base.Id); }
 	FRandomStream Rng(20262);
@@ -333,7 +336,23 @@ bool FGloamArsenalDropsTest::RunTest(const FString& Parameters)
 		TestTrue(FString::Printf(TEXT("floor %d: stronger than above"), Floor), Worth > LastWorth);
 		TestEqual(FString::Printf(TEXT("floor %d: every base drops"), Floor), Bases.Num(), GloamRules::ItemBases().Num());
 		TestTrue(FString::Printf(TEXT("floor %d: no base is a rarity by itself"), Floor), Rarest * 20 > Commonest);
-		TestTrue(FString::Printf(TEXT("floor %d: new and old are mixed"), Floor), New > Tries / 5 && New < Tries * 2 / 3);
+		// The 49 legacy arsenal pieces now occupy a much smaller share of the catalogue.
+		// Check their incidence against the actual proportions of their slots.
+		double Expected=0.0;
+		for (int32 S=1;S<GloamCount<EGloamSlot>();++S)
+		{
+			const EGloamSlot Slot=static_cast<EGloamSlot>(S);
+			if (Slot==EGloamSlot::RingRight) { continue; }
+			const double Share=Slot==EGloamSlot::RingLeft || Slot==EGloamSlot::Weapon?.15:Slot==EGloamSlot::Amulet || Slot==EGloamSlot::Offhand?.09:.13;
+			int32 Stocks=0, Matches=0;
+			for (const auto& Base:GloamRules::ItemBases())
+			{
+				if (GloamRulesInner::SlotBit(Base.Slot)!=GloamRulesInner::SlotBit(Slot)) { continue; }
+				++Stocks; Matches+=Fresh.Contains(Base.Id)?1:0;
+			}
+			Expected+=Share*Matches/FMath::Max(1,Stocks);
+		}
+		TestTrue(FString::Printf(TEXT("floor %d: new and old are mixed by slot"), Floor), New>Tries*Expected*.75 && New<Tries*Expected*1.25);
 		LastRank = Rank;
 		LastWorth = Worth;
 	}

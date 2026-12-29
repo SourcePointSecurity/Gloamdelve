@@ -199,7 +199,7 @@ bool FGloamSaltLandTest::RunTest(const FString& Parameters)
 	for (int32 Index = 0; Index < GloamCount<EGloamFoeKind>(); ++Index)
 	{
 		const FGloamFoeInfo& Foe = GloamRules::Foe(static_cast<EGloamFoeKind>(Index));
-		Kinds += !Foe.bBoss && (Foe.BiomeMask & (1u << GloamIndex(EGloamBiome::Salt))) != 0 ? 1 : 0;
+		Kinds += !Foe.bBoss && (Foe.BiomeMask & (1ull << GloamIndex(EGloamBiome::Salt))) != 0 ? 1 : 0;
 	}
 	TestTrue(TEXT("Seven kinds of foes at least"), Kinds >= 7);
 	TestTrue(TEXT("Its crafting part"), GloamParts::OfRegion(EGloamBiome::Salt) == EGloamPart::StairSalt);

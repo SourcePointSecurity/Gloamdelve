@@ -10,7 +10,7 @@
 #   -Convert: no playing, only step 2's second half, for a recording that is there already.
 param([int] $Limit = 1500, [switch] $Convert)
 $root = Split-Path $PSScriptRoot -Parent
-$editor = "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+$editor = "$HOME\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 $keys = "$root\Saved\Cooked\Windows\Gloamdelve\Metadata\PipelineCaches"
 $made = "$root\Dist\Windows\Gloamdelve\Saved\CollectedPSOs"
 $out = "$root\Build\Windows\PipelineCaches\Gloamdelve_PCD3D_SM6.spc"

@@ -1,4 +1,9 @@
 #include "Hero/GloamDeviceWatcher.h"
+#include "GameFramework/InputSettings.h"
+#include "GameFramework/InputDeviceSubsystem.h"
+#include "Framework/Application/SlateApplication.h"
+#include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
+#include "GenericPlatform/InputDeviceRegistry.h"
 
 #include "GloamTypes.h"
 #include "HAL/PlatformTime.h"
@@ -19,6 +24,24 @@ namespace GloamWatcherLocal
 			|| Key == EKeys::Gamepad_RightStick_Up || Key == EKeys::Gamepad_RightStick_Down
 			|| Key == EKeys::Gamepad_RightStick_Left || Key == EKeys::Gamepad_RightStick_Right;
 	}
+}
+
+bool FGloamDeviceWatcher::HasConnectedPad()
+{
+	if (FSlateApplication::IsInitialized() && FSlateApplication::Get().IsGamepadAttached()) { return true; }
+	// The offscreen Windows platform window cannot answer Slate's attachment query.
+	// Only accept a connected hardware device, never a synthetic menu button.
+	TArray<FInputDeviceId> Devices;
+	if (!IPlatformInputDeviceMapper::Get().GetAllConnectedInputDevices(Devices)) { return false; }
+	const UInputDeviceSubsystem* Input = UInputDeviceSubsystem::Get();
+	for (FInputDeviceId Device : Devices)
+	{
+		if (Input && Input->GetInputDeviceHardwareIdentifier(Device).PrimaryDeviceType == EHardwareDevicePrimaryType::Gamepad) { return true; }
+		const auto Registered = FInputDeviceRegistry::FindDescriptor(Device);
+		if (Registered && Registered->InputDeviceName == TEXT("XInputInterface") &&
+			Registered->HardwareDeviceIdentifier == TEXT("XInputController")) { return true; }
+	}
+	return false;
 }
 
 FVector2D GloamStick::Shape(const FVector2D& Raw, float DeadZone)

@@ -1,5 +1,6 @@
 #include "Rules/GloamChart.h"
 #include "Rules/GloamLife.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamRules.h"
 #include "Math/RandomStream.h"
@@ -116,6 +117,13 @@ namespace GloamChartLocal
 
 	void SetWalked(FGloamHeroSave& Hero, int32 Stretch, EGloamRoad Road)
 	{
+		if (Hero.Below.AtlasFrom > 0 && Stretch >= GloamChart::RegionsFrom && Stretch <= GloamChart::TopStretch)
+		{
+			TArray<uint8>& Route = Hero.Below.AtlasRoute;
+			if (Route.Num() < Stretch) { Route.SetNumZeroed(Stretch); }
+			Route[Stretch - 1] = 0;
+			Route[Stretch - 1] = static_cast<uint8>(GloamIndex(GloamChart::BiomeOf(Hero, GloamChart::LastFloorOf(Stretch), Road)) + 1);
+		}
 		TArray<EGloamRoad>& Walked = Hero.Chart.Walked;
 		int32 From = FMath::Max(0, Note(Hero, WalkedFrom));
 		int32 Index = Stretch - 1 - From;
@@ -166,7 +174,7 @@ namespace GloamChartLocal
 	{
 		FRandomStream Rng(Mix(HeroSeed, Stretch, 0x52656769u));
 		const bool bFirst = Stretch == GloamChart::RegionsFrom;
-		const int32 Kinds = Lands > 0 && Stretch >= Lands && !bFirst ? static_cast<int32>(EGloamBiome::Count) : OldKinds;
+		const int32 Kinds = Lands > 0 && Stretch >= Lands && !bFirst ? GloamAtlas::OldRegions : OldKinds;
 		// Who came too late for floors 16 to 35 finds both on the first roads that may hold them.
 		const bool bWelcome = Kinds > OldKinds && Lands > GloamChart::RegionsFrom - 2 && Stretch == FMath::Max(Lands, GloamChart::RegionsFrom + 1);
 		TArray<EGloamBiome, TInlineAllocator<16>> Bag;
@@ -186,6 +194,79 @@ namespace GloamChartLocal
 			Out[static_cast<int32>(First[A]) - 1] = bFirst ? EGloamBiome::Town : EGloamBiome::Salt;
 			Out[static_cast<int32>(First[B]) - 1] = bFirst ? EGloamBiome::Maw : EGloamBiome::Rootwell;
 		}
+	}
+
+	// A road chooses among the lands still missing from this circuit, never from those already passed.
+	// Near the end several roads may arrive at the same port. Their conditions, seeds and rewards still differ.
+	EGloamBiome DrawLand(int32 HeroSeed, int32 At, EGloamRoad Road, FGloamBiomeMask Seen, EGloamBiome Before, int32 AtlasFrom)
+	{
+		constexpr int32 Count = GloamCount<EGloamBiome>();
+		FRandomStream Dice(Mix(HeroSeed, At, 0x41544c53u));
+		if (At == GloamChart::RegionsFrom)
+		{
+			// Keep the two promises printed on old charts. The third road introduces a new land immediately.
+			const TArray<EGloamRoad> First = Lay(HeroSeed, At, LeftOut(HeroSeed, At));
+			const int32 A = Dice.RandHelper(PlainRoads - 1);
+			const int32 B = (A + 1 + Dice.RandHelper(PlainRoads - 2)) % (PlainRoads - 1);
+			if (Road == First[A]) { return EGloamBiome::Town; }
+			if (Road == First[B]) { return EGloamBiome::Maw; }
+		}
+
+		int32 Choices[Count];
+		int32 Left = 0;
+		// Older saves get their first new destination as soon as the last existing promise is honoured.
+		const int32 Begin = At == AtlasFrom ? GloamAtlas::OldRegions : 0;
+		for (int32 Index = Begin; Index < Count; ++Index)
+		{
+			if ((Seen & FGloamBiomeMask::Bit(Index)) == 0u && Index != GloamIndex(Before)) { Choices[Left++] = Index; }
+		}
+		if (Left == 0) { return GloamRules::BiomeFor(GloamChart::LastFloorOf(At), HeroSeed); }
+		// Only the first five elements of the shuffle can ever be selected.
+		const int32 Pick = (GloamIndex(Road) - 1) % Left;
+		for (int32 Index = 0; Index <= Pick; ++Index) { Swap(Choices[Index], Choices[Index + Dice.RandHelper(Left - Index)]); }
+		return static_cast<EGloamBiome>(Choices[Pick]);
+	}
+
+	EGloamBiome Pin(const FGloamHeroSave& Hero, int32 At)
+	{
+		const TArray<uint8>& Route = Hero.Below.AtlasRoute;
+		const int32 Id = Route.IsValidIndex(At - 1) ? Route[At - 1] : 0;
+		return Id > 0 && Id <= GloamCount<EGloamBiome>() ? static_cast<EGloamBiome>(Id - 1) : EGloamBiome::Count;
+	}
+
+	// Shared by the chart preview, the actual floor, and the boss roll. The optional last road
+	// is a preview only. A crossing replaces the current pin, never any that came before it.
+	EGloamBiome WalkAtlas(const FGloamHeroSave& Hero, int32 End, EGloamRoad LastRoad, TArray<EGloamBiome>* History)
+	{
+		const int32 Lands = LandsStretch(Hero);
+		EGloamBiome Before = EGloamBiome::Count;
+		FGloamBiomeMask Seen = 0u;
+		for (int32 At = 1; At <= End; ++At)
+		{
+			const int32 Last = GloamChart::LastFloorOf(At);
+			const EGloamRoad Chosen = GloamChart::RoadAt(Hero, Last);
+			const EGloamRoad Taken = At == End && IsRoad(LastRoad) ? LastRoad : Chosen;
+			EGloamBiome Here = Taken == Chosen ? Pin(Hero, At) : EGloamBiome::Count;
+			if (Here == EGloamBiome::Count)
+			{
+				if (At >= GloamChart::RegionsFrom && At >= Hero.Below.AtlasFrom)
+				{
+					Here = DrawLand(Hero.HeroSeed, At, IsRoad(Taken) ? Taken : EGloamRoad::Still, Seen, Before, Hero.Below.AtlasFrom);
+				}
+				else if (At >= GloamChart::RegionsFrom && IsRoad(Taken))
+				{
+					EGloamBiome Now[AllRoads];
+					Regions(Hero.HeroSeed, At, Lands, Before, Now);
+					Here = Now[GloamIndex(Taken) - 1];
+				}
+				else { Here = PlainAt(Hero, At); }
+			}
+			if (History) { History->Add(Here); }
+			Before = Here;
+			Seen |= GloamAtlas::Seal(Here);
+			if (Seen == GloamAtlas::All) { Seen = 0u; }
+		}
+		return Before;
 	}
 
 	constexpr int32 MostDice = 999983;                  // of a prize
@@ -425,6 +506,12 @@ EGloamBiome GloamChart::BiomeOf(const FGloamHeroSave& Hero, int32 Floor, EGloamR
 {
 	using namespace GloamChartLocal;
 	const int32 Stretch = Sane(StretchOf(Floor));
+	if (Hero.Below.AtlasFrom > 0 && Stretch >= RegionsFrom)
+	{
+		const EGloamBiome Locked = Pin(Hero, Stretch);
+		if (Locked != EGloamBiome::Count && (!IsRoad(Road) || Road == RoadAt(Hero, LastFloorOf(Stretch)))) { return Locked; }
+		return WalkAtlas(Hero, Stretch, Road, nullptr);
+	}
 	if (Stretch < RegionsFrom || !IsRoad(Road))
 	{
 		// Without the lands exactly the old order, also past the last stretch that is counted.
@@ -461,6 +548,11 @@ TArray<EGloamBiome> GloamChart::BossRegions(const FGloamHeroSave& Hero, int32 St
 	const int32 End = Sane(Stretch);
 	TArray<EGloamBiome> Out;
 	Out.Reserve(End);
+	if (Hero.Below.AtlasFrom > 0 && End >= RegionsFrom)
+	{
+		WalkAtlas(Hero, End, LastRoad, &Out);
+		return Out;
+	}
 	EGloamBiome Before = EGloamBiome::Count;
 	for (int32 At = 1; At <= End; ++At)
 	{
@@ -506,6 +598,29 @@ GloamChart::FReward GloamChart::BossFelled(FGloamHeroSave& Hero, int32 Floor, EG
 	FReward Out;
 	const int32 Stretch = StretchOf(Floor);
 	if (StepOf(Floor) != Floors) { return Out; }
+
+	// The atlas rewards the region itself, including the opening halls before the first road.
+	// A replay, crossing or direct descent to the boss cannot earn a second seal for that location.
+	if (Hero.Below.AtlasFrom > 0 && Floor > 0 && GloamRules::Foe(Boss).bBoss)
+	{
+		const EGloamBiome Region = BiomeAt(Hero, Floor);
+		FGloamBiomeMask Seals = Hero.Below.Seals();
+		if (Region < EGloamBiome::Count && !GloamAtlas::Cleared(Seals, Region))
+		{
+			Seals |= GloamAtlas::Seal(Region);
+			Hero.Below.SetSeals(Seals);
+			Out.AtlasSeals = GloamAtlas::ClearedCount(Seals);
+			if (Out.AtlasSeals % GloamAtlas::SealsPerChest == 0)
+			{
+				Out.AtlasStock = Seals == GloamAtlas::All ? 3 : 1;
+				for (int32 Id = 0; Id < GloamCount<EGloamBiome>(); ++Id)
+				{
+					const EGloamBiome Land = static_cast<EGloamBiome>(Id);
+					if (GloamAtlas::Cleared(Seals, Land)) { GloamParts::Add(Hero, GloamParts::OfRegion(Land), Out.AtlasStock); }
+				}
+			}
+		}
+	}
 
 	// Who came down by the bell straight to the landing has not walked the road.
 	const bool bWalked = (Note(Hero, SeenSteps) & (1 << (Floors - 2))) != 0;

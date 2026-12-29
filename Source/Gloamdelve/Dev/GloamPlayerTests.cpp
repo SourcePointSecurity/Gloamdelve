@@ -31,6 +31,32 @@ bool FGloamPlayerPlanTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamPlayerFrontierTest, "Gloamdelve.Player.Frontier", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+
+bool FGloamPlayerFrontierTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamPlayerRules;
+	// Floor 2, seed 1234: the route between cells (18,29) and (16,34)
+	// doubles back, crossing the cost boundary every few seconds.
+	for (const bool bCurrentFirst : {false, true})
+	{
+		FFrontierChoice Choice;
+		if (!bCurrentFirst) { TestTrue(TEXT("Take a provisional cell"), Choice.Offer(2400.0, false)); }
+		TestTrue(TEXT("Keep the current cell through a detour"), Choice.Offer(3500.0, true));
+		TestFalse(TEXT("A later nearer cell cannot redirect the route"), Choice.Offer(2200.0, false));
+		TestFalse(TEXT("A nearby task may interrupt it"), Choice.Beats(3000.0));
+		TestFalse(TEXT("A task wins a tie"), Choice.Beats(3500.0));
+		TestTrue(TEXT("A distant task waits"), Choice.Beats(4200.0));
+	}
+	FFrontierChoice Fresh;
+	TestFalse(TEXT("No cells offered leaves room for the hatch"), Fresh.Beats(TNumericLimits<double>::Max()));
+	TestTrue(TEXT("A seen or shunned goal is no longer offered"), Fresh.Offer(4200.0, false));
+	TestTrue(TEXT("Nearest eligible cell wins"), Fresh.Offer(2300.0, false));
+	TestFalse(TEXT("Stable order at equal cost"), Fresh.Offer(2300.0, false));
+	TestFalse(TEXT("Ignore more distant cells"), Fresh.Offer(3400.0, false));
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamPlayerStuckTest, "Gloamdelve.Player.Stuck", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 
 bool FGloamPlayerStuckTest::RunTest(const FString& Parameters)
@@ -123,6 +149,44 @@ bool FGloamPlayerPagesTest::RunTest(const FString& Parameters)
 	int32 Steps = 0;
 	TestTrue(TEXT("Nothing leads to a box that is not there"), WayTo(Hots, Hots[0].Box, 100, 999, Steps) == EGloamKey::None);
 	TestTrue(TEXT("Nothing has to be pressed on the spot"), WayTo(Hots, Hots[0].Box, 100, 100, Steps) == EGloamKey::None && Steps == 0);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamPlayerSightTest, "Gloamdelve.Player.Sight", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+
+bool FGloamPlayerSightTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamPlayerHead;
+	constexpr float Frame = 1.f / 30.f;
+	FHead Head;
+	Head.Begin(GloamPlayerRules::ESkill::Sharp, 1234);
+	FView View;
+	FFoe& Foe = View.Foes.AddDefaulted_GetRef();
+	Foe.Id = 27;
+	Foe.At = FVector2D(450.0, 0.0);
+	View.Round = FVector2D(0.0, -1.0);
+	View.ChangeLine = ChangeLineFor(Foe.Id, View.Keeps, 1.f);
+	FHands Hands = Head.Think(View, Frame);
+	TestTrue(TEXT("A ranged hero usually backs away while firing"), Hands.Move.X < -0.9 && Hands.Held == 1u);
+
+	View.ChangeLine = ChangeLineFor(Foe.Id, View.Keeps, ChangeLineAfter);
+	Hands = Head.Think(View, Frame);
+	TestTrue(TEXT("After missing, round the corner without lowering RT"), Hands.Move.Y < -0.9 && Hands.Aim.X > 0.99 && Hands.Held == 1u);
+	Foe.bClear = false;
+	Hands = Head.Think(View, Frame);
+	TestTrue(TEXT("No firing while out of sight"), Hands.Move.Y < -0.9 && Hands.Held == 0u);
+	Foe.bClear = true;
+	Foe.At = FVector2D(200.0, 0.0);
+	Hands = Head.Think(View, Frame);
+	TestTrue(TEXT("Circle within reach until a hit lands"), FMath::Abs(Hands.Move.X) < 0.05 && FMath::Abs(Hands.Move.Y) > 0.6 && Hands.Held == 1u);
+	View.ChangeLine = ChangeLineFor(Foe.Id, View.Keeps, 0.f);
+	TestTrue(TEXT("A hit restores normal distance"), Head.Think(View, Frame).Move.X < -0.9);
+	View.ChangeLine = ChangeLineFor(Foe.Id, View.Keeps, 6.f);
+	Foe.Id = 28;
+	Foe.At = FVector2D(-1300.0, 0.0);
+	TestTrue(TEXT("Never follow the old waypoint for a new target"), Head.Think(View, Frame).Move.X < -0.9);
+	TestTrue(TEXT("Melee stance is unchanged"), ChangeLineFor(Foe.Id, 50.f, 22.f) == 0u);
+	TestTrue(TEXT("No foe, no recovery"), ChangeLineFor(0u, View.Keeps, 22.f) == 0u);
 	return true;
 }
 

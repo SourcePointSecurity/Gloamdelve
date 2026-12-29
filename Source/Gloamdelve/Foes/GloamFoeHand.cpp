@@ -216,10 +216,14 @@ void FGloamOwnMark::Line(const AGloamFoe& Foe, const FVector& From, const FVecto
 	if (UGloamFx* Fx = UGloamFx::Get(&Foe)) { Handle = GloamGuard::OwnMark(Foe, Fx->WarnLine(From, To, Width, Seconds)); }
 }
 
-bool FGloamOwnMark::Step(float DeltaTime)
+bool FGloamOwnMark::Step(float DeltaTime, const UObject* WorldContext)
 {
 	if (Left <= 0.f) { return false; }
 	Left -= DeltaTime;
+	if (Handle)
+	{
+		if (UGloamFx* Fx = UGloamFx::Get(WorldContext)) { Fx->SyncWarning(Handle, Left); }
+	}
 	if (Left > 0.f) { return false; }
 	Left = 0.f;
 	Handle = 0;                                 // it has faded by itself

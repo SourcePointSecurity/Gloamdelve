@@ -282,6 +282,9 @@ void GloamTitleScene::Open(AGloamGameMode& Mode)
 	{
 		for (const FGloamHeroSummary& One : Game->ListHeroes()) { if (!One.bDamaged) { State.Who = One; State.bWho = true; break; } }
 	}
+	// A new game has nobody to preview. Keep the illustrated observatory and
+	// avoid streaming the entire harbor on first launch.
+	if (!State.bWho) { Drop(); return; }
 	TArray<FSoftObjectPath> Paths;
 	const auto Ask = [&Paths](const FString& Package) { if (FPackageName::DoesPackageExist(Package)) { Paths.Add(FSoftObjectPath(PathOf(Package))); return true; } return false; };
 	for (const TCHAR* Name : Needed)

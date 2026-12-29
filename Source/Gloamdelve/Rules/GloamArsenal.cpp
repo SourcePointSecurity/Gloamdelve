@@ -1,6 +1,9 @@
 // Rows and rules of the arsenal. The numbers were weighed with Merit below: every weapon is among the best somewhere and
 // none is the best everywhere; GloamArsenalTests.cpp holds them to that.
 #include "Rules/GloamArsenal.h"
+#include "Rules/GloamReach.h"
+#include "Rules/GloamReachGear.h"
+#include "Rules/GloamVigil.h"
 #include "Rules/GloamArmouryLooks.h"
 #include "Rules/GloamFamilies.h"
 
@@ -136,6 +139,8 @@ namespace GloamArsenalLocal
 			{ FWeapon& W = R.Add_GetRef(Kind(TEXT("SparkWelder"), H::Clockwright, 0.44f, 0.5f, 0.35f, K::Near)); W.Pierce = 1; W.Size = 0.7f; W.Push = 0.3f; }
 			{ FWeapon& W = R.Add_GetRef(Kind(TEXT("SprungSlinger"), H::Clockwright, 0.92f, 1.f, 0.85f, K::Ricochet)); W.Size = 1.1f; }
 			R.Add(Kind(TEXT("ForemansBaton"), H::Clockwright, 0.8f, 0.9f, 0.9f, K::Foreman));
+			GloamVigil::AddWeapons(R);
+			GloamReachGear::AddWeapons(R);
 			return R;
 		}();
 		return Rows;
@@ -158,8 +163,10 @@ namespace GloamArsenalLocal
 
 	FStyle StyleOf(EGloamHeroClass Who)
 	{
-		switch (Who)
+		switch (GloamReach::Parent(Who))
 		{
+		case EGloamHeroClass::Ashsmith:    return { 210.f, true, 125.f, 1, 1.f };
+		case EGloamHeroClass::Stormrunner: return { 175.f, true, 110.f, 1, 1.f };
 		case EGloamHeroClass::Bellwarden:  return { 200.f, true, 120.f, 3, 1.6f };
 		case EGloamHeroClass::Harrier:     return { 1500.f, false, 0.f, 1, 1.f };
 		case EGloamHeroClass::Wickblade:   return { 170.f, true, 110.f, 4, 1.6f / 0.7f };
@@ -441,7 +448,7 @@ void GloamArsenal::AddBases(TArray<FGloamItemBase>& Rows)
 			Line.Value = Stat.Value;
 		}
 		Row.HeldMesh = Held ? FName(Held) : NAME_None;
-		Row.ClassMask = Who < EGloamHeroClass::Count ? GloamRulesInner::ClassBit(Who) : ~0u;
+		Row.ClassMask = Who < EGloamHeroClass::Count ? GloamRulesInner::ClassBit(Who) : ~0ull;
 	};
 	constexpr EGloamHeroClass Wizard = EGloamHeroClass::Wizard;
 	constexpr EGloamHeroClass Bellwarden = EGloamHeroClass::Bellwarden;
@@ -451,6 +458,8 @@ void GloamArsenal::AddBases(TArray<FGloamItemBase>& Rows)
 	constexpr EGloamSlot Hand = EGloamSlot::Weapon;
 	constexpr EGloamSlot Off = EGloamSlot::Offhand;
 
+	GloamVigil::AddBases(Rows);
+	GloamReachGear::AddBases(Rows);
 	// ---- Weapons. What each does to the basic attack stands in Weapons() above.
 	Put(TEXT("HarbourCrook"), Hand, LOCTEXT("HarbourCrook", "Harbor Crook"), { P(S::WeaponDamage, 12.f) }, TEXT("SM_HeldLampstaff"), Wizard);
 	Put(TEXT("PrismFan"), Hand, LOCTEXT("PrismFan", "Prism Fan"), { P(S::WeaponDamage, 11.f) }, TEXT("SM_HeldTuningFork"), Wizard);
@@ -541,7 +550,7 @@ void GloamArsenal::AddAffixes(TArray<GloamRulesInner::FAffixRow>& Rows)
 	Put(S::VersusClose, 0.07f, 0.14f, 0.0007f, OnWeapon | OnHelmet | OnGloves, TEXT("Elbowing"), LOCTEXT("StatVersusClose", "Damage to Foes within 2.5 m"));
 	Put(S::VersusAiling, 0.05f, 0.09f, 0.0005f, OnOffhand | OnGloves | OnRings, TEXT("Meddling"), LOCTEXT("StatVersusAiling", "Damage per Ailment on the Foe"));
 	Put(S::LowHealth, 0.12f, 0.24f, 0.0010f, OnChest | OnAmulet, TEXT("Cornered"), LOCTEXT("StatLowHealth", "Damage while below 40% Health"));
-	Put(S::StillGuard, 0.05f, 0.09f, 0.0003f, OnChest | OnBoots | OnHelmet, TEXT("Steadfast"), LOCTEXT("StatStillGuard", "Harm taken while standing still"));
+	Put(S::StillGuard, 0.05f, 0.09f, 0.0003f, OnChest | OnBoots | OnHelmet, TEXT("Immovable"), LOCTEXT("StatStillGuard", "Harm taken while standing still"));
 	Put(S::Weave, 0.14f, 0.26f, 0.0010f, OnGloves | OnRings | OnOffhand, TEXT("Weaving"), LOCTEXT("StatWeave", "Skill Damage after 3 basic Hits"));
 }
 

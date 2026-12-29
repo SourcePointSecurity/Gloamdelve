@@ -129,7 +129,7 @@ bool FGloamBookGoalsTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamFieldBookTestsLocal;
 	using GloamFieldBook::EReward;
-	TestEqual(TEXT("28 goals"), GloamFieldBook::Goals().Num(), GloamFieldBook::GoalCount);
+	TestEqual(TEXT("all Field Book goals"), GloamFieldBook::Goals().Num(), GloamFieldBook::GoalCount);
 	TSet<int32> Rewards;
 	TMap<EGloamHeroClass, int32> ForWhom;
 	for (const GloamFieldBook::FGoal& Goal : GloamFieldBook::Goals())
@@ -137,8 +137,8 @@ bool FGloamBookGoalsTest::RunTest(const FString& Parameters)
 		const FString Name = Goal.Id.ToString() + TEXT(": ");
 		const int32 Most = Goal.Reward == EReward::Dye ? GloamFieldBook::DyeCount : Goal.Reward == EReward::Lamp ? GloamFieldBook::LampCount : GloamFieldBook::FrameCount;
 		TestTrue(Name + TEXT("a reward that exists"), Goal.Which >= 1 && Goal.Which <= Most && !GloamFieldBook::RewardName(Goal.Reward, Goal.Which).IsEmpty());
-		TestFalse(Name + TEXT("a reward of its own"), Rewards.Contains(static_cast<int32>(Goal.Reward) * 100 + Goal.Which));
-		Rewards.Add(static_cast<int32>(Goal.Reward) * 100 + Goal.Which);
+		TestFalse(Name + TEXT("a reward of its own"), Rewards.Contains(static_cast<int32>(Goal.Reward) * 1000 + Goal.Which));
+		Rewards.Add(static_cast<int32>(Goal.Reward) * 1000 + Goal.Which);
 		TestTrue(Name + TEXT("words"), !Goal.Name.IsEmpty() && !Goal.How.IsEmpty() && Goal.How.ToString().Len() <= 200 && Goal.Need >= 1);
 		ForWhom.FindOrAdd(Goal.Class)++;
 

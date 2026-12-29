@@ -1,0 +1,4243 @@
+ready 120
+Gloam.Peace 1
+Gloam.God
+Gloam.Mana
+wait .4
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Tidecaller 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Tidecaller_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Ashsmith 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Ashsmith_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Thornkeeper 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Thornkeeper_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Stormrunner 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Stormrunner_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Gravebinder 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Gravebinder_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Sunweaver 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Sunweaver_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Anchorite 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Anchorite_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Falconer 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Falconer_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Rimeblade 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Rimeblade_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Glasswright 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Glasswright_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Mistseer 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Mistseer_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Wreckdiver 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Wreckdiver_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Dunestalker 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Dunestalker_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Mothdancer 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Mothdancer_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Sparkmason 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Sparkmason_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Starcaller 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Starcaller_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Saltknight 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Saltknight_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Marshwarden 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Marshwarden_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Emberfox 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Emberfox_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Brewkeeper 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Brewkeeper_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Hymnist 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Hymnist_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Ironclad 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Ironclad_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Moonhunter 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Moonhunter_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Revenant 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Revenant_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Runesmith 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Runesmith_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Cloudbinder 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Cloudbinder_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Tuskguard 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Tuskguard_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Kitewarden 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Kitewarden_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Thornveil 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Thornveil_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Sandwright 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Sandwright_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Dreamteller 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Dreamteller_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Pearlguard 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Pearlguard_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Flintlock 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Flintlock_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Oathbreaker 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Oathbreaker_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Swarmkeeper 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Swarmkeeper_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Cometseer 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Cometseer_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Basaltborn 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Basaltborn_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Fenrider 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Fenrider_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Mirage 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Mirage_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Wirewalker 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Wirewalker_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Orchidist 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Orchidist_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Galeheart 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Galeheart_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Stagcaller 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Stagcaller_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Cuttleblade 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Cuttleblade_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Starforger 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Starforger_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Tollkeeper 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Tollkeeper_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Glacierborn 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Glacierborn_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Spindrifter 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Spindrifter_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Scorchwing 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Scorchwing_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Gravetinker 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Gravetinker_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Aurorist 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Aurorist_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Goldhand 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Goldhand_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Nightjar 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Nightjar_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Stormscar 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Stormscar_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .23
+Gloam.PlayAs Coralwright 1
+wait .55
+Gloam.Learn 8 1
+wait .3
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 0
+wait .38
+report
+Gloam.Trial.CheckFit 0
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_RightTrigger
+wait .32
+up Gamepad_RightTrigger
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .18
+Gloam.Trial.CheckFit 0
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 1
+wait .38
+report
+Gloam.Trial.CheckFit 1
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 1
+shot paired_Coralwright_1
+wait .75
+calm
+calm
+Gloam.KillAll
+wait .2
+Gloam.Trial.Link 2
+wait .38
+report
+Gloam.Trial.CheckFit 2
+axis Gamepad_RightY -1
+Gloam.Swarm BrassUsher 6 145
+wait .3
+down Gamepad_FaceButton_Left
+wait .32
+up Gamepad_FaceButton_Left
+wait .56
+Gloam.Swarm BrassUsher 4 145
+wait .22
+down Gamepad_FaceButton_Top
+wait .32
+up Gamepad_FaceButton_Top
+wait .18
+Gloam.Trial.CheckFit 2
+wait .75
+calm
+Gloam.KillAll
+report
+wait .6

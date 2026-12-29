@@ -1,4 +1,5 @@
 // Item sets: which four pieces belong together, what two of them give and what all four do. Docs/DESIGN_V3.md section 4.
+#include "Rules/GloamReach.h"
 #include "GloamRules.h"
 
 #include "Rules/GloamArmoury.h"
@@ -27,7 +28,7 @@ namespace GloamSetsLocal
 			FBook B;
 			using S = EGloamStat;
 			using P = TPair<EGloamStat, float>;
-			const auto Put = [&B](const TCHAR* Id, EGloamSetPower Power, uint32 ClassMask, const FText& Name, const FText& Blurb,
+			const auto Put = [&B](const TCHAR* Id, EGloamSetPower Power, uint64 ClassMask, const FText& Name, const FText& Blurb,
 				std::initializer_list<P> Two, std::initializer_list<FPiece> Pieces)
 			{
 				FGloamSetInfo& Row = B.Sets.AddDefaulted_GetRef();
@@ -49,7 +50,7 @@ namespace GloamSetsLocal
 					Names.Add(Piece.Name);
 				}
 			};
-			constexpr uint32 Everybody = ~0u;
+			constexpr uint64 Everybody = ~0ull;
 			const auto Only = [](EGloamHeroClass Who) { return GloamRulesInner::ClassBit(Who); };
 
 			// The sets for everybody leave the hands free, the class sets fill them. Each class set goes with at least one of the
@@ -122,6 +123,42 @@ namespace GloamSetsLocal
 				{ P(S::CooldownCut, 0.04f), P(S::Health, 12.f) },
 				{ { TEXT("ForemansBaton"), LOCTEXT("ShiftWeapon", "Night Shift Baton") }, { TEXT("MagnetBoard"), LOCTEXT("ShiftOffhand", "Night Shift Board") },
 				{ TEXT("SignalCoat"), LOCTEXT("ShiftChest", "Night Shift Coat") }, { TEXT("SplicingGloves"), LOCTEXT("ShiftGloves", "Night Shift Gloves") } });
+			Put(TEXT("MoonSound"), EGloamSetPower::MoonSound, Only(EGloamHeroClass::Tidecaller), LOCTEXT("MoonSound", "Sound of the Moon"),
+				LOCTEXT("MoonSoundBlurb", "Striking Sounding Bell takes 3 seconds off the wait for Moonwell and Drowning Sky."),
+				{ P(S::BrinePower, 0.1f), P(S::ManaRegen, 0.14f) },
+				{ { TEXT("BreakwaterRod"), LOCTEXT("MoonSoundRod", "The Long Echo") }, { TEXT("MoonShell"), LOCTEXT("MoonSoundGlass", "Speaker of Pearls") },
+				{ TEXT("ShoalCrown"), LOCTEXT("MoonSoundHead", "Moonlit Diadem") }, { TEXT("HawserRing"), LOCTEXT("MoonSoundBand", "Low Water Mark") } });
+			Put(TEXT("ColdAnvil"), EGloamSetPower::ColdAnvil, Only(EGloamHeroClass::Ashsmith), LOCTEXT("ColdAnvil", "The Cold Anvil"),
+				LOCTEXT("ColdAnvilBlurb", "Quench makes Anvil Drop ready immediately and restores 12 Heat."),
+				{ P(S::EmberPower, 0.1f), P(S::Armour, 8.f) },
+				{ { TEXT("CinderRam"), LOCTEXT("ColdAnvilRam", "Last Rivet") }, { TEXT("SlagShield"), LOCTEXT("ColdAnvilPlate", "Anvil Door") },
+				{ TEXT("KilnPlate"), LOCTEXT("ColdAnvilCoat", "The Greavesmith's Debt") }, { TEXT("KilnFists"), LOCTEXT("ColdAnvilHand", "Smothering Fists") } });
+			Put(TEXT("SeedBank"), EGloamSetPower::SeedBank, Only(EGloamHeroClass::Thornkeeper), LOCTEXT("SeedBank", "The Seed Vault"),
+				LOCTEXT("SeedBankBlurb", "Seed Burst grants a ward worth 10% of maximum health for 3 seconds."),
+				{ P(S::CritChance, 0.035f), P(S::ForcePower, 0.1f) },
+				{ { TEXT("RoseRecurve"), LOCTEXT("SeedBankBow", "Hedgerow Keeper") }, { TEXT("ThornSheaf"), LOCTEXT("SeedBankSheaf", "Sower's Basket") },
+				{ TEXT("GroveHood"), LOCTEXT("SeedBankHood", "The Closed Bud") }, { TEXT("GroveShoes"), LOCTEXT("SeedBankShoes", "Path of Spring") } });
+			Put(TEXT("SwiftCircuit"), EGloamSetPower::SwiftCircuit, Only(EGloamHeroClass::Stormrunner), LOCTEXT("SwiftCircuit", "A Circuit in the Sky"),
+				LOCTEXT("SwiftCircuitBlurb", "Thunderclap readies Flash Line. Flash Line takes 3 seconds off the wait for Static Veil."),
+				{ P(S::VoltPower, 0.1f), P(S::MoveSpeed, 0.05f) },
+				{ { TEXT("SurgeFangs"), LOCTEXT("SwiftCircuitBlades", "Lightning Forks") }, { TEXT("SparkSpool"), LOCTEXT("SwiftCircuitGuard", "Gossamer Wire") },
+				{ TEXT("RelayCuffs"), LOCTEXT("SwiftCircuitHand", "Blue Fire") }, { TEXT("RelayBoots"), LOCTEXT("SwiftCircuitSoles", "Skywalkers") } });
+			Put(TEXT("PaleTithe"), EGloamSetPower::PaleTithe, Only(EGloamHeroClass::Gravebinder), LOCTEXT("PaleTithe", "The Pale Tithe"),
+				LOCTEXT("PaleTitheBlurb", "Last Rites and Funeral Pyre each grant a 14% ward for 5 seconds and refresh Bone Chime."),
+				{ P(S::SpellPower, 0.075f), P(S::Health, 10.f) },
+				{ { TEXT("BoneSpire"), LOCTEXT("PaleTitheStaff", "Last Witness") }, { TEXT("VeilBell"), LOCTEXT("PaleTitheBell", "Door of Bone") },
+				{ TEXT("WakeShroud"), LOCTEXT("PaleTitheCoat", "Pallbearer's Coat") }, { TEXT("CordedVial"), LOCTEXT("PaleTitheChain", "A Widow's Tears") } });
+			for (const auto& C : GloamReach::Crews())
+			{
+				const auto Piece = [&C](int32 J)
+				{
+					return FPiece{C.Gear[J],FText::FromString(FString(TEXT("Sworn ")) + FName::NameToDisplayString(C.Gear[J],false))};
+				};
+				Put(*(FString(C.Name)+TEXT("Oath")), GloamReach::Oath(C.Hero), Only(C.Hero),
+					FText::FromString(FString(C.Name) + TEXT("'s Oath")),
+					FText::FromString(TEXT("Each special ability grants a ward for 12% of your health and restores 10 gauge.")),
+					{ P(C.Power,.085f),P(C.Other,.085f) },{Piece(8),Piece(12),Piece(22),Piece(28)});
+			}
 			GloamArmoury::AddSets(B.Sets, B.PieceNames);
 			return B;
 		}();
@@ -173,7 +210,7 @@ const FText& GloamRulesInner::PieceName(FName Set, FName Base)
 	return Names && Names->IsValidIndex(Piece) ? (*Names)[Piece] : FText::GetEmpty();
 }
 
-void GloamRulesInner::RollMatched(FRandomStream& Rng, FGloamItem& Item, uint32 ClassMask, EGloamSlot Slot)
+void GloamRulesInner::RollMatched(FRandomStream& Rng, FGloamItem& Item, uint64 ClassMask, EGloamSlot Slot)
 {
 	struct FChoice
 	{

@@ -16,14 +16,28 @@ namespace GloamPracticeCore
 	inline constexpr float FairSeconds = 5.f;           // shorter runs are shown, but never compared
 	inline constexpr float BestSpan = 5.f;
 	inline constexpr int BestParts = 20;                // the span in quarters of a second
-	inline constexpr int MostSkills = 128;              // by the number of EGloamSpell; 0: fire, companions, things of the room
+	inline constexpr int MostSkills = 512;              // by the number of EGloamSpell; 0: fire, companions, things of the room
 	inline constexpr int KeptRuns = 6;
 	inline constexpr int Builds = 3;                    // A, B, C
+
+	enum class EState : uint8_t { Plain, Wet, Oiled, Cold, Count };
+	struct FTargets
+	{
+		int Floor = 1;
+		int Crowd = 8;
+		EState State = EState::Plain;
+		bool bStrikes = true;
+		bool Same(const FTargets& B) const
+		{
+			return Floor == B.Floor && Crowd == B.Crowd && State == B.State && bStrikes == B.bStrikes;
+		}
+	};
 
 	struct FRun
 	{
 		int Number = 0;                                 // 1, 2, 3 ... of this visit; 0: there is none
 		int Build = 0;
+		FTargets Targets;
 		double Began = 0.0;
 		double Last = 0.0;
 		int Beats = 0;
@@ -55,6 +69,7 @@ namespace GloamPracticeCore
 		void Clear();                                   // everything, also what was kept
 		void SetBuild(int Which);                       // ends the run: it belongs to the build it began with
 		int Build() const { return BuildNow; }
+		void SetTargets(FTargets Next);                // keep history, compare only on this setup
 
 		// Now: seconds of play, never the clock on the wall, so that a pause costs nothing.
 		void Struck(double Now, int Skill, float Amount, float Wasted, bool bCrit, bool bOwnBlow);  // bOwnBlow false: a tick of fire, no hit
@@ -81,6 +96,7 @@ namespace GloamPracticeCore
 		int Count = 0;
 		int Number = 0;
 		int BuildNow = 0;
+		FTargets Targets;
 		bool bRunning = false;
 		double Parts[BestParts] = {};                   // damage of the last quarters of a second
 		int64_t PartNow = 0;
@@ -89,7 +105,6 @@ namespace GloamPracticeCore
 
 	// ---- What stands on the raft, in cm around its middle. +X and +Y lie away from the camera.
 	enum class EDummy : uint8_t { Crowd, Large, Striker, Count };
-	enum class EState : uint8_t { Plain, Wet, Oiled, Cold, Count };
 
 	struct FSpot { float X = 0.f; float Y = 0.f; };
 	inline constexpr int CrowdSizes[] = { 4, 8, 12 };
@@ -101,9 +116,15 @@ namespace GloamPracticeCore
 	inline constexpr float ThrustHalf = 70.f;
 	inline constexpr float RingRadius = 230.f;
 	inline constexpr float StrikeFar = 1000.f;          // it leaves whoever stands further away alone
-	inline constexpr int GrownLevel = 40;               // to try what the hero has not reached yet
+	inline constexpr int GrownLevel = 150;              // all native skill ranks available
+	inline constexpr int NextLesson(int Level)
+	{
+		constexpr int Stops[] = { 40, 80, 120, GrownLevel };
+		for (int Stop : Stops) { if (Level < Stop) { return Stop; } }
+		return Level;
+	}
 	inline constexpr int LeastFloor = 1;
-	inline constexpr int MostFloor = 200;
+	inline constexpr int MostFloor = 360;              // one whole circuit, including the final keeper
 
 	inline constexpr FSpot OilSpots[] = { { -180.f, 1273.f }, { -560.f, 1150.f }, { 880.f, 1120.f }, { 1120.f, 880.f } };     // two in the crowd, two at the large one
 

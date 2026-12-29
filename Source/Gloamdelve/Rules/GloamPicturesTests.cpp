@@ -89,9 +89,9 @@ bool FGloamPicturesFigureTest::RunTest(const FString& Parameters)
 		const FString Name = GloamHeroParts::EnumIcon(TEXT("T_Figure_"), static_cast<EGloamHeroClass>(i)).ToString();
 		UTexture2D* Picture = LoadObject<UTexture2D>(nullptr, *(GloamPicturesTestsLocal::PathOf(Name) + TEXT(".") + Name));
 		if (!TestNotNull(Name, Picture)) { continue; }
-		TestTrue(Name + TEXT(" is 600 x 940"), Picture->GetImportedSize() == FIntPoint(600, 940));
-		TestTrue(Name + TEXT(" has no smaller copies and never streams"), Picture->MipGenSettings == TMGS_NoMipmaps && Picture->NeverStream);
-		TestTrue(Name + TEXT(" belongs to the pages"), Picture->LODGroup == TEXTUREGROUP_UI && Picture->CompressionSettings == TC_EditorIcon && Picture->SRGB);
+		TestTrue(Name + TEXT(" is 1080 x 1692"), Picture->GetImportedSize() == FIntPoint(1080,1692));
+		TestTrue(Name + TEXT(" has filtered mipmaps resident"), Picture->MipGenSettings==TMGS_SimpleAverage && Picture->NeverStream && Picture->Filter==TF_Trilinear);
+		TestTrue(Name + TEXT(" retains its painted detail and colour"), Picture->LODGroup==TEXTUREGROUP_UI && Picture->CompressionSettings==TC_BC7 && Picture->SRGB && Picture->LODBias==0 && Picture->MaxTextureSize==0);
 		Seen.Add(Picture->Source.GetId().ToString());
 	}
 	TestEqual(TEXT("a figure of its own for each class"), Seen.Num(), GloamCount<EGloamHeroClass>());
@@ -110,10 +110,29 @@ bool FGloamPicturesTalkTest::RunTest(const FString& Parameters)
 		const UTexture2D* Picture = LoadObject<UTexture2D>(nullptr, *(PathOf(Name) + TEXT(".") + Name));
 		if (!TestNotNull(Name, Picture)) { continue; }
 		const FIntPoint Size = Picture->GetImportedSize();
-		TestTrue(Name + TEXT(" is 300 x 400"), Size == FIntPoint(300, 400));
-		TestTrue(Name + TEXT(" has no smaller copies"), Picture->MipGenSettings == TMGS_NoMipmaps);
-		TestTrue(Name + TEXT(" belongs to the pages"), Picture->LODGroup == TEXTUREGROUP_UI && Picture->CompressionSettings == TC_EditorIcon && Picture->SRGB);
+		TestTrue(Name + TEXT(" is 1152 x 1536"), Size==FIntPoint(1152,1536));
+		TestTrue(Name + TEXT(" has filtered mipmaps resident"), Picture->MipGenSettings==TMGS_SimpleAverage && Picture->NeverStream && Picture->Filter==TF_Trilinear);
+		TestTrue(Name + TEXT(" retains its painted detail and colour"), Picture->LODGroup==TEXTUREGROUP_UI && Picture->CompressionSettings==TC_BC7 && Picture->SRGB && Picture->LODBias==0 && Picture->MaxTextureSize==0);
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamPicturesGlassTest, "Gloamdelve.Pictures.Vitals", EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamPicturesGlassTest::RunTest(const FString& Parameters)
+{
+	TSet<FString> Seen;
+	for (const FString& Label : {FString(TEXT("LampOil")),FString(TEXT("LampFrame")),FString(TEXT("TonicReady")),FString(TEXT("TonicEmpty")),FString(TEXT("Bezel"))})
+	{
+		const FString Name=TEXT("T_Hud_")+Label;
+		const auto* Picture=LoadObject<UTexture2D>(nullptr,*(GloamPicturesTestsLocal::PathOf(Name)+TEXT(".")+Name));
+		if (!TestNotNull(Name,Picture)) { continue; }
+		const FIntPoint Expected(1152, Label.StartsWith(TEXT("Lamp")) ? 2088 : Label.StartsWith(TEXT("Tonic")) ? 1920 : 1152);
+		TestTrue(Name+TEXT(" aligns all layers"),Picture->GetImportedSize()==Expected);
+		TestTrue(Name+TEXT(" trilinear, mipmapped and full resolution"),Picture->Filter==TF_Trilinear && Picture->MipGenSettings==TMGS_SimpleAverage && Picture->NeverStream && Picture->LODBias==0 && Picture->MaxTextureSize==0);
+		TestTrue(Name+TEXT(" retains the original alpha"),Picture->SRGB && Picture->CompressionSettings==TC_BC7 && Picture->LODGroup==TEXTUREGROUP_UI && !Picture->CompressionNoAlpha);
+		Seen.Add(Picture->Source.GetId().ToString());
+	}
+	TestEqual(TEXT("distinct empty, lit, frame, oil and bezel"),Seen.Num(),5);
 	return true;
 }
 

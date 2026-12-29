@@ -8,7 +8,6 @@
 #include "Rules/GloamFindPlace.h"
 
 enum class EGloamMove : uint8 { Cut, Jab, Lunge, Spot, Slam, Ring, Pull, Shot, Fan, Cone, Toss, Load, Count };
-enum class EGloamHurt : uint8 { Edge, Point, Weight, Count };
 enum class EGloamHide : uint8 { None, Hard, Soft, Wrapped, Count };
 enum class EGloamHeft : uint8 { Light, Middle, Heavy, Count };
 
@@ -40,7 +39,7 @@ struct FGloamFamilyRow
 {
 	FName Id;
 	FText Name;
-	uint32 ClassMask = 0;
+	uint64 ClassMask = 0;
 	FName Hands;                                    // stance
 	FName StandIn;                                  // stance of today until its own clips are there
 	FName Borrow;                                   // base whose model and picture stand in for its new kinds
@@ -79,7 +78,7 @@ struct FGloamOffhandRow
 	FName Sort;
 	FText Name;
 	int32 From = 11;
-	uint32 ClassMask = 0;
+	uint64 ClassMask = 0;
 	TArray<FGloamAffix> Stats;                      // of new ones only
 	FName Mesh;
 	TArray<FGloamArmWork> Act;                         // empty for those of round four: their trait stands in GloamArsenal
@@ -171,7 +170,7 @@ struct FGloamSetRow
 {
 	FName Id;                                       // never rename: saved in FGloamItem::Set
 	FText Name;
-	uint32 ClassMask = 0;
+	uint64 ClassMask = 0;
 	TArray<FName> Pieces;                           // four or six
 	TArray<FText> PieceNames;
 	TArray<FGloamAffix> Two;                        // lines of two pieces
@@ -343,7 +342,7 @@ namespace GloamArmoury
 	const FGloamPearlRow* Pearl(FName Id);
 	const FGloamEngravingRow* Engraving(FName Id);
 	const FGloamGradeRow& Grade(EGloamRarity Rarity);
-	uint32 ClassesOf(const FGloamKindRow& Kind);    // of its family; those of round four stay with their one class
+	uint64 ClassesOf(const FGloamKindRow& Kind);    // of its family; those of round four stay with their one class
 
 	// ---- For the tables of the game. Call behind GloamArsenal::AddBases, and at the end of the sets.
 	void AddBases(TArray<FGloamItemBase>& Rows);    // widens the classes of older weapons and off-hands, and adds the new ones

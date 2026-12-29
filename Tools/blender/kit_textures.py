@@ -700,7 +700,7 @@ def soil():
     cushion = np.sqrt(np.clip(1 - (n1 * 1.25) ** 2, 0, 1)) * (.55 + .45 * tag)
     tuft = np.sqrt(np.clip(1 - (m1 * 1.3) ** 2, 0, 1)) * (.5 + .5 * small)
     broad = even(flow("so5", 2.6, 2))
-    h = blur((broad * 1.3 + cushion * 2.6 + tuft * 1.0 + flow("so6", .9, 40) * .05).astype(F), 1.6)
+    h = blur((broad * 1.3 + cushion * 2.6 + tuft * 1.0 + flow("so6", .9, 40) * .05).astype(F), 1.6 * max(1, N / BASE))
     high = (h - np.percentile(h, 1)) / (np.percentile(h, 99) - np.percentile(h, 1))
     dry = even(flow("so7", 2.0, 3) + (tag - .5) * 1.6)
     return np.concatenate([slope(h, size)[..., :2] * .5 + .5, np.stack([even((high - .5) * 3.4), dry], -1)], -1)
@@ -712,7 +712,7 @@ def grain():
     size = 60
     swell, rough = flow("gr1", 3.6, 3), flow("gr2", 2.6, 10)
     facet = cells("gr3", 7, .95, bend=(flow("gr4", 2.8, 3) * 16, flow("gr5", 2.8, 3) * 16))[2]
-    h = blur((swell * 1.3 + rough * .20 + blur(facet, 7) * 1.3).astype(F), 1.5)
+    h = blur((swell * 1.3 + rough * .20 + blur(facet, 7 * max(1, N / BASE)) * 1.3).astype(F), 1.5 * max(1, N / BASE))
     return np.concatenate([slope(h, size)[..., :2] * .5 + .5, np.stack([even((h - h.mean()) / h.std()), even(swell)], -1)], -1)
 
 
@@ -723,6 +723,7 @@ def marks():
     Rows: cracks, stains, symbols, traces. R stain (darker), G cut (a deep line), B paint or growth, A shine.
     Every mark ends well before the edge of its square."""
     m = N // 4
+    softness = max(1, N / BASE)  # stain width stays fixed in the world
     v, u = np.mgrid[0:m, 0:m].astype(F)
     x, y = (u + .5) / m * 2 - 1, (v + .5) / m * 2 - 1
     far = np.sqrt(x * x + y * y)
@@ -785,7 +786,7 @@ def marks():
     web = np.maximum(web, stroke([(.34 * math.cos(a) * (1 + .16 * math.sin(3 * a)), .34 * math.sin(a) * (1 + .2 * math.cos(2 * a))) for a in np.linspace(.4, 4.4, 14)], .007))
     pair = np.maximum(cracks(4, [(-.7, .35, -.15)], 1.5, 2), cracks(5, [(-.5, -.35, .2)], 1.2, 1)) * .85
     for c in (blow, split, web, pair):
-        tiles.append((blur(c, 5) * .9 * fade, c * fade, blank, blank))
+        tiles.append((blur(c, 5 * softness) * .9 * fade, c * fade, blank, blank))
 
     # Stains: a dried pool with its rim, a splash, something dragged away, soot.
     edge = .60 + .10 * fuzz("b", 2.4, 1.2)
@@ -841,7 +842,7 @@ def marks():
             q = -.66 + g * .46 + i * .075
             tally = np.maximum(tally, stroke([(q + r.normal() * .01, -.20 + r.normal() * .02), (q + .02 + r.normal() * .01, .20 + r.normal() * .02)], .009))
         tally = np.maximum(tally, stroke([(-.70 + g * .46, .13), (-.38 + g * .46, -.13)], .009))
-    tiles.append((blur(tally, 3) * .4, tally * .8, blank, blank))
+    tiles.append((blur(tally, 3 * softness) * .4, tally * .8, blank, blank))
     boots = blank
     for i in range(4):
         cx, cy, lean = -.60 + .40 * i, (.13 if i % 2 else -.13), .10 * (1 if i % 2 else -1)
@@ -861,7 +862,7 @@ def marks():
             for s in (-1, 1):
                 w = .20 * q * (1 - t * .8)
                 needles = np.maximum(needles, stroke([(tip[0] * t, tip[1] * t), (tip[0] * t + w * math.cos(a + s * .9), tip[1] * t + w * math.sin(a + s * .9))], .006) * .8)
-    needles = np.clip(needles + blur(needles, 4) * .8, 0, 1)
+    needles = np.clip(needles + blur(needles, 4 * softness) * .8, 0, 1)
     tiles.append((blank, blank, needles * fade, needles * .3 * fade))
 
     rows = [np.concatenate([np.stack(np.broadcast_arrays(*t), -1) for t in tiles[i:i + 4]], 1) for i in range(0, 16, 4)]
@@ -929,7 +930,7 @@ def main():
         print(f"TEXTURE {name:<10} {info}", flush=True)
         with open(path, "w", encoding="utf-8") as handle:       # after each, so that a long run can be stopped and taken up again
             json.dump(facts, handle, indent=1, sort_keys=True)
-    if N > BASE:                                                 # what all surfaces share needs no second size
+    if N > BASE:                                                 # atlas_surfaces_hd.py writes the shared game-wide 2K maps
         print("TEXTURES done")
         return
     for make in (soil, grain):

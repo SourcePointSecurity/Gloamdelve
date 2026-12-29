@@ -1,4 +1,5 @@
 #include "Rules/GloamFish.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Foes/GloamWildRules.h"
 #include "GloamRules.h"
@@ -15,7 +16,7 @@ namespace GloamFishLocal
 	// Parts of the dice of EWho::Fish.
 	enum EPart : int32 { PartDeck = 1, PartOwn = 2, PartCatch = 3, PartOdd = 4 };
 
-	template <typename... T> uint32 Lives(T... Regions) { return ((1u << static_cast<uint32>(Regions)) | ...); }
+	template <typename... T> FGloamBiomeMask Lives(T... Regions) { return ((FGloamBiomeMask::Bit(Regions)) | ...); }
 	template <typename... T> uint32 Hours(T... Watches) { return ((1u << static_cast<uint32>(Watches)) | ...); }
 	uint32 To(EDraw What) { return 1u << static_cast<uint32>(What); }
 	constexpr uint32 Always = 0xFFu;
@@ -53,7 +54,7 @@ const TArray<GloamFish::FKind>& GloamFish::Kinds()
 	{
 		// Everywhere, or nearly.
 		{ TEXT("LanternSprat"), LOCTEXT("LanternSprat", "Lantern Sprat"), LOCTEXT("LanternSpratW", "A spark with fins. Shoals of them light the bilge."),
-			~0u, Always, Always, 9.f, 0.05f, 0.3f, 0.03f, To(EDraw::Shine), TEXT("Herring"), FLinearColor(1.f, 0.72f, 0.3f), 0.6f },
+			FGloamBiomeMask::Full(), Always, Always, 9.f, 0.05f, 0.3f, 0.03f, To(EDraw::Shine), TEXT("Herring"), FLinearColor(1.f, 0.72f, 0.3f), 0.6f },
 		{ TEXT("TinHerring"), LOCTEXT("TinHerring", "Tin Herring"), LOCTEXT("TinHerringW", "Rattles when shaken. Nobody knows what is in it."),
 			Lives(B::DrownedHalls, B::BoilerDeeps, B::Town) | Sea, Always, Always, 9.f, 0.1f, 0.7f, 0.1f, To(EDraw::Shine), TEXT("Herring"), FLinearColor(0.66f, 0.72f, 0.76f), 0.8f },
 		{ TEXT("SiltLoach"), LOCTEXT("SiltLoach", "Silt Loach"), LOCTEXT("SiltLoachW", "Lives in the mud and thinks the world is brown."),
@@ -123,7 +124,7 @@ const GloamFish::FKind* GloamFish::Find(FName Id) { return Id.IsNone() ? nullptr
 
 // ---------------------------------------------------------------- What bites
 
-uint32 GloamFish::RegionBit(const FPlace& Place) { return Place.bHarbour ? Sea : 1u << static_cast<uint32>(Place.Biome); }
+FGloamBiomeMask GloamFish::RegionBit(const FPlace& Place) { return Place.bHarbour ? Sea : GloamAtlas::Mask(Place.Biome); }
 
 int32 GloamFish::SeedOfHarbour(int32 HeroSeed, int32 FloorVisits) { return static_cast<int32>(GloamDice::Stir(HashCombine(static_cast<uint32>(HeroSeed), GloamDice::Stir(static_cast<uint32>(FloorVisits) + 0x5EAu)))); }
 
@@ -372,11 +373,11 @@ FText GloamFish::WeightWords(float Weight)
 
 FText GloamFish::PlaceWords(const FKind& Kind)
 {
-	if (Kind.Regions == ~0u) { return LOCTEXT("Everywhere", "Wherever there is water"); }
+	if (Kind.Regions == FGloamBiomeMask::Full()) { return LOCTEXT("Everywhere", "Wherever there is water"); }
 	TArray<FText> Words;
 	for (int32 Index = 0; Index < GloamCount<EGloamBiome>(); ++Index)
 	{
-		if ((Kind.Regions & (1u << Index)) != 0) { Words.Add(GloamRules::BiomeName(static_cast<EGloamBiome>(Index))); }
+		if ((Kind.Regions & FGloamBiomeMask::Bit(Index)) != 0) { Words.Add(GloamRules::BiomeName(static_cast<EGloamBiome>(Index))); }
 	}
 	if ((Kind.Regions & Sea) != 0) { Words.Add(LOCTEXT("Sea", "The harbor")); }
 	return FText::Join(LOCTEXT("Comma", ", "), Words);

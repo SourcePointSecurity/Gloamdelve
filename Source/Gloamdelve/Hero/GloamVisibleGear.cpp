@@ -4,6 +4,7 @@
 #include "Gloamdelve.h"
 #include "GloamHero.h"
 #include "GloamRules.h"
+#include "Rules/GloamReach.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
@@ -125,6 +126,90 @@ namespace GloamVisibleGearLocal
 		{ FLinearColor(0.028f, 0.110f, 0.092f), FLinearColor(0.360f, 0.310f, 0.220f) },   // Clockwright
 	};
 	// FIT TABLE ENDS
+
+	// The dyes on equipped armour echo the two shades woven into each body atlas.
+	const FLivery CoastLiveries[] = {
+		{ FLinearColor(0.462f, 0.415f, 0.299f), FLinearColor(0.667f, 0.316f, 0.052f) },  // Sunweaver
+		{ FLinearColor(0.021f, 0.031f, 0.033f), FLinearColor(0.140f, 0.225f, 0.186f) },  // Anchorite
+		{ FLinearColor(0.155f, 0.041f, 0.015f), FLinearColor(0.646f, 0.400f, 0.143f) },  // Falconer
+		{ FLinearColor(0.039f, 0.166f, 0.235f), FLinearColor(0.443f, 0.653f, 0.777f) },  // Rimeblade
+		{ FLinearColor(0.381f, 0.112f, 0.139f), FLinearColor(0.456f, 0.505f, 0.450f) },  // Glasswright
+		{ FLinearColor(0.030f, 0.097f, 0.090f), FLinearColor(0.337f, 0.329f, 0.171f) },  // Mistseer
+		{ FLinearColor(0.041f, 0.075f, 0.076f), FLinearColor(0.424f, 0.163f, 0.064f) },  // Wreckdiver
+		{ FLinearColor(0.242f, 0.107f, 0.033f), FLinearColor(0.548f, 0.342f, 0.144f) },  // Dunestalker
+		{ FLinearColor(0.110f, 0.020f, 0.154f), FLinearColor(0.644f, 0.517f, 0.310f) },  // Mothdancer
+		{ FLinearColor(0.016f, 0.044f, 0.214f), FLinearColor(0.532f, 0.210f, 0.040f) },  // Sparkmason
+		{ FLinearColor(0.012f, 0.018f, 0.056f), FLinearColor(0.297f, 0.364f, 0.499f) },  // Starcaller
+		{ FLinearColor(0.432f, 0.384f, 0.279f), FLinearColor(0.459f, 0.292f, 0.167f) },  // Saltknight
+		{ FLinearColor(0.048f, 0.084f, 0.018f), FLinearColor(0.364f, 0.234f, 0.054f) },  // Marshwarden
+		{ FLinearColor(0.330f, 0.035f, 0.012f), FLinearColor(0.383f, 0.259f, 0.128f) },  // Emberfox
+		{ FLinearColor(0.023f, 0.141f, 0.085f), FLinearColor(0.358f, 0.213f, 0.163f) },  // Brewkeeper
+		{ FLinearColor(0.179f, 0.014f, 0.039f), FLinearColor(0.539f, 0.263f, 0.078f) },  // Hymnist
+		{ FLinearColor(0.020f, 0.023f, 0.030f), FLinearColor(0.178f, 0.159f, 0.163f) },  // Ironclad
+		{ FLinearColor(0.046f, 0.030f, 0.137f), FLinearColor(0.386f, 0.453f, 0.620f) },  // Moonhunter
+		{ FLinearColor(0.017f, 0.013f, 0.019f), FLinearColor(0.262f, 0.257f, 0.177f) },  // Revenant
+		{ FLinearColor(0.017f, 0.044f, 0.162f), FLinearColor(0.399f, 0.198f, 0.061f) },  // Runesmith
+		{ FLinearColor(0.253f, 0.458f, 0.446f), FLinearColor(0.361f, 0.409f, 0.455f) },  // Cloudbinder
+		{ FLinearColor(0.200f, 0.016f, 0.014f), FLinearColor(0.641f, 0.444f, 0.228f) },  // Tuskguard
+		{ FLinearColor(0.016f, 0.073f, 0.388f), FLinearColor(0.657f, 0.207f, 0.063f) },  // Kitewarden
+		{ FLinearColor(0.010f, 0.080f, 0.037f), FLinearColor(0.505f, 0.157f, 0.041f) },  // Thornveil
+		{ FLinearColor(0.324f, 0.150f, 0.031f), FLinearColor(0.401f, 0.271f, 0.097f) },  // Sandwright
+		{ FLinearColor(0.032f, 0.025f, 0.144f), FLinearColor(0.478f, 0.374f, 0.655f) },  // Dreamteller
+		{ FLinearColor(0.408f, 0.422f, 0.419f), FLinearColor(0.472f, 0.340f, 0.410f) },  // Pearlguard
+		{ FLinearColor(0.028f, 0.034f, 0.036f), FLinearColor(0.357f, 0.262f, 0.279f) },  // Flintlock
+		{ FLinearColor(0.223f, 0.023f, 0.010f), FLinearColor(0.268f, 0.156f, 0.061f) },  // Oathbreaker
+		{ FLinearColor(0.464f, 0.191f, 0.015f), FLinearColor(0.397f, 0.257f, 0.073f) },  // Swarmkeeper
+		{ FLinearColor(0.007f, 0.122f, 0.153f), FLinearColor(0.399f, 0.572f, 0.667f) },  // Cometseer
+		{ FLinearColor(0.015f, 0.016f, 0.020f), FLinearColor(0.146f, 0.130f, 0.116f) },  // Basaltborn
+		{ FLinearColor(0.032f, 0.118f, 0.041f), FLinearColor(0.498f, 0.390f, 0.095f) },  // Fenrider
+		{ FLinearColor(0.324f, 0.008f, 0.071f), FLinearColor(0.764f, 0.415f, 0.074f) },  // Mirage
+		{ FLinearColor(0.016f, 0.186f, 0.168f), FLinearColor(0.332f, 0.130f, 0.039f) },  // Wirewalker
+		{ FLinearColor(0.329f, 0.011f, 0.116f), FLinearColor(0.400f, 0.319f, 0.075f) },  // Orchidist
+		{ FLinearColor(0.044f, 0.193f, 0.354f), FLinearColor(0.531f, 0.605f, 0.653f) },  // Galeheart
+		{ FLinearColor(0.015f, 0.071f, 0.027f), FLinearColor(0.364f, 0.145f, 0.050f) },  // Stagcaller
+		{ FLinearColor(0.029f, 0.120f, 0.126f), FLinearColor(0.404f, 0.320f, 0.405f) },  // Cuttleblade
+		{ FLinearColor(0.009f, 0.013f, 0.021f), FLinearColor(0.337f, 0.369f, 0.477f) },  // Starforger
+		{ FLinearColor(0.249f, 0.025f, 0.012f), FLinearColor(0.372f, 0.291f, 0.089f) },  // Tollkeeper
+		{ FLinearColor(0.295f, 0.412f, 0.492f), FLinearColor(0.522f, 0.589f, 0.610f) },  // Glacierborn
+		{ FLinearColor(0.078f, 0.148f, 0.214f), FLinearColor(0.479f, 0.537f, 0.561f) },  // Spindrifter
+		{ FLinearColor(0.095f, 0.007f, 0.080f), FLinearColor(0.685f, 0.169f, 0.036f) },  // Scorchwing
+		{ FLinearColor(0.035f, 0.020f, 0.056f), FLinearColor(0.472f, 0.413f, 0.333f) },  // Gravetinker
+		{ FLinearColor(0.046f, 0.211f, 0.286f), FLinearColor(0.280f, 0.527f, 0.384f) },  // Aurorist
+		{ FLinearColor(0.093f, 0.013f, 0.143f), FLinearColor(0.550f, 0.290f, 0.040f) },  // Goldhand
+		{ FLinearColor(0.009f, 0.012f, 0.018f), FLinearColor(0.300f, 0.378f, 0.460f) },  // Nightjar
+		{ FLinearColor(0.052f, 0.067f, 0.095f), FLinearColor(0.220f, 0.274f, 0.358f) },  // Stormscar
+		{ FLinearColor(0.036f, 0.199f, 0.188f), FLinearColor(0.686f, 0.323f, 0.202f) },  // Coralwright
+	};
+	static_assert(UE_ARRAY_COUNT(CoastLiveries) == GloamReach::Total, "Every Reach hero has armour colours.");
+
+	// The new bodies use the same underlying cuts as the original clothes.
+	int32 FitIndex(EGloamHeroClass Class)
+	{
+		if (GloamReach::Is(Class)) { return GloamIndex(GloamReach::Parent(Class)); }
+		switch (Class)
+		{
+		case EGloamHeroClass::Tidecaller:
+		case EGloamHeroClass::Gravebinder: return GloamIndex(EGloamHeroClass::Wizard);
+		case EGloamHeroClass::Ashsmith:    return GloamIndex(EGloamHeroClass::Bellwarden);
+		case EGloamHeroClass::Thornkeeper: return GloamIndex(EGloamHeroClass::Harrier);
+		case EGloamHeroClass::Stormrunner: return GloamIndex(EGloamHeroClass::Wickblade);
+		default: return FMath::Clamp<int32>(GloamIndex(Class), 0, UE_ARRAY_COUNT(Fits) - 1);
+		}
+	}
+
+	FLivery LiveryOf(EGloamHeroClass Class)
+	{
+		if (GloamReach::Is(Class)) { return CoastLiveries[GloamReach::Index(Class)]; }
+		switch (Class)
+		{
+		case EGloamHeroClass::Tidecaller: return { FLinearColor(0.012f, 0.119f, 0.151f), FLinearColor(0.37f, 0.58f, 0.55f) };
+		case EGloamHeroClass::Ashsmith: return { FLinearColor(0.21f, 0.041f, 0.012f), FLinearColor(0.55f, 0.28f, 0.095f) };
+		case EGloamHeroClass::Thornkeeper: return { FLinearColor(0.021f, 0.13f, 0.044f), FLinearColor(0.41f, 0.48f, 0.19f) };
+		case EGloamHeroClass::Stormrunner: return { FLinearColor(0.019f, 0.046f, 0.16f), FLinearColor(0.24f, 0.42f, 0.63f) };
+		case EGloamHeroClass::Gravebinder: return { FLinearColor(0.082f, 0.03f, 0.123f), FLinearColor(0.50f, 0.41f, 0.62f) };
+		default: return Liveries[FitIndex(Class)];
+		}
+	}
 
 	// ---- which pieces go with which base
 
@@ -267,6 +352,33 @@ namespace GloamVisibleGearLocal
 	}
 
 	const EGloamSlot SeenSlots[] = { EGloamSlot::Helmet, EGloamSlot::Chest, EGloamSlot::Gloves, EGloamSlot::Boots, EGloamSlot::Amulet };
+
+	// One filigree piece sculpted for every armor base. Cuffs and
+	// pauldrons follow both limbs, using the same bone transforms as the shell.
+	// Lookup keys are the item bases, so a found suit retains its identity
+	// through rarity upgrades, transplants, stance changes and old saves.
+	const TMap<FName,FName>& Fittings()
+	{
+		static const TMap<FName,FName> All=[]()
+		{
+			TMap<FName,FName> Out;
+			for (const FGloamItemBase& Base : GloamRules::ItemBases())
+			{
+				const TCHAR* Seat = nullptr;
+				switch (Base.Slot)
+				{
+				case EGloamSlot::Helmet: Seat = TEXT("Head"); break;
+				case EGloamSlot::Chest: Seat = TEXT("Shoulder"); break;
+				case EGloamSlot::Gloves: Seat = TEXT("Glove"); break;
+				case EGloamSlot::Boots: Seat = TEXT("Boot"); break;
+				default: continue;
+				}
+				Out.Add(Base.Id, FName(*FString::Printf(TEXT("SM_Gear%sCrest_%s"), Seat, *Base.Id.ToString())));
+			}
+			return Out;
+		}();
+		return All;
+	}
 }
 
 UGloamVisibleGear::UGloamVisibleGear()
@@ -348,6 +460,7 @@ void UGloamVisibleGear::PiecesOf(const FGloamItem& Item, EGloamSlot Slot, bool b
 	}
 	const FBaseRow* Row = RowOf(Item.Base, Slot);
 	if (!Row) { return; }
+	if (const FName* Decoration=Fittings().Find(Item.Base)) { Out.Add(*Decoration); }
 	const int32 Weight = static_cast<int32>(Row->Weight);
 	switch (Slot)
 	{
@@ -405,7 +518,7 @@ void UGloamVisibleGear::Refresh()
 			for (int32 i = 0; i < PlaceCount; ++i)
 			{
 				if (!Text.StartsWith(PlaceNames[i], ESearchCase::CaseSensitive)) { continue; }
-				if (static_cast<EGloamGearPlace>(i) == EGloamGearPlace::Boot && Who->HeroClass() == EGloamHeroClass::Wizard) { break; }   // under the long robe, where only corners would poke through
+				if (static_cast<EGloamGearPlace>(i) == EGloamGearPlace::Boot && FitIndex(Who->HeroClass()) == 0) { break; }   // under the long robe, where only corners would poke through
 				Add(Name, static_cast<EGloamGearPlace>(i), false, Item.Rarity);
 				if (Seats[i].bPair) { Add(Name, static_cast<EGloamGearPlace>(i), true, Item.Rarity); }
 				break;
@@ -449,7 +562,8 @@ void UGloamVisibleGear::Add(FName Piece, EGloamGearPlace Place, bool bRight, EGl
 	if (!Figure || !Owner) { return; }
 	const bool bRich = GloamQuality::Level() != GloamQuality::Small;
 	const FName Rich(*(Piece.ToString() + TEXT("_HD")));
-	UStaticMesh* Mesh = Shape(bRich ? Rich : Piece);
+	const bool bHasVariant=!Piece.ToString().Contains(TEXT("Crest_"));
+	UStaticMesh* Mesh = Shape(bRich && bHasVariant ? Rich : Piece);
 	if (!Mesh) { Mesh = Shape(bRich ? Piece : Rich); }
 	if (!Mesh)
 	{
@@ -488,7 +602,7 @@ void UGloamVisibleGear::Dye(UStaticMeshComponent* Part, EGloamRarity Rarity)
 		else if (Name.StartsWith(TEXT("Heart_"))) { if (UMaterialInterface* Gem = Skin(TEXT("MI_Heart_") + Grade)) { Part->SetMaterial(i, Gem); } }
 		else if (Name == TEXT("Cloth") || Name == TEXT("Linen"))
 		{
-			const FLivery& Colours = Liveries[FMath::Min<int32>(static_cast<int32>(Who->HeroClass()), UE_ARRAY_COUNT(Liveries) - 1)];
+			const FLivery Colours = LiveryOf(Who->HeroClass());
 			if (UMaterialInstanceDynamic* Dyed = Part->CreateDynamicMaterialInstance(i))
 			{
 				Dyed->SetVectorParameterValue(TEXT("Tint"), Name == TEXT("Cloth") ? Colours.Cloth : Colours.Linen);
@@ -505,7 +619,7 @@ void UGloamVisibleGear::Move(FGloamGearPart& Row, float DeltaTime)
 	const USkeletalMesh* Mesh = Figure ? Figure->GetSkeletalMeshAsset() : nullptr;
 	if (!Mesh || !Who || !Row.Part) { return; }
 	const FSeat& Seat = Seats[static_cast<int32>(Row.Place)];
-	const FFit& Fit = Fits[FMath::Min<int32>(static_cast<int32>(Who->HeroClass()), UE_ARRAY_COUNT(Fits) - 1)][static_cast<int32>(Row.Place)];
+	const FFit& Fit = Fits[FitIndex(Who->HeroClass())][static_cast<int32>(Row.Place)];
 	const double Side = Row.bRight ? -1.0 : 1.0;
 	const FName Bone = SideName(Seat.Bone, Row.bRight);
 	const FTransform Rest = RestOf(Mesh, Bone);
@@ -570,6 +684,13 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamVisibleGearTest, "Gloamdelve.Hero.Visible
 bool FGloamVisibleGearTest::RunTest(const FString& Parameters)
 {
 	using namespace GloamVisibleGearLocal;
+	for (const GloamReach::FCrew& Crew : GloamReach::Crews())
+	{
+		const int32 Cut = FitIndex(Crew.Hero);
+		TestTrue(TEXT("Armour is cut for a supported body"), Cut >= 0 && Cut < int32(UE_ARRAY_COUNT(Fits)));
+		const FLivery Colours = LiveryOf(Crew.Hero);
+		TestTrue(TEXT("Equipped armour carries two dyes"), !Colours.Cloth.Equals(Colours.Linen));
+	}
 	// Every base of the four slots gives pieces, an unknown one too, and the same item always the same.
 	for (const FBaseRow& Row : BaseRows()) { TestNotNull(*FString::Printf(TEXT("Base %s"), Row.Base), GloamRules::FindBase(FName(Row.Base))); }
 	FGloamItem Item;
@@ -591,7 +712,21 @@ bool FGloamVisibleGearTest::RunTest(const FString& Parameters)
 		UGloamVisibleGear::PiecesOf(Item, EGloamSlot::Chest, false, First);
 		Seen.Append(First);
 	}
-	TestEqual(TEXT("All pieces of the heavy coat turn up"), Seen.Num(), 4 + 4 + 2 + 4);
+	TestEqual(TEXT("All pieces of the heavy coat turn up"), Seen.Num(), 4 + 4 + 2 + 4 + 1);
+	TestEqual(TEXT("Guild and harbour armor castings"),Fittings().Num(),667);
+	TSet<FName> Designs;
+	for (const auto& Pair : Fittings())
+	{
+		Designs.Add(Pair.Value);
+		TestTrue(*Pair.Value.ToString(), FPackageName::DoesPackageExist(TEXT("/Game/Meshes/") + Pair.Value.ToString()));
+		const FGloamItemBase* Base=GloamRules::FindBase(Pair.Key);
+		if (!TestNotNull(*Pair.Key.ToString(),Base)) { continue; }
+		Item.Base=Pair.Key;
+		First.Reset();
+		UGloamVisibleGear::PiecesOf(Item,Base->Slot,false,First);
+		TestTrue(TEXT("Guild fitting follows its armor"),First.Contains(Pair.Value));
+	}
+	TestEqual(TEXT("Unique designs"),Designs.Num(),667);
 	return true;
 }
 

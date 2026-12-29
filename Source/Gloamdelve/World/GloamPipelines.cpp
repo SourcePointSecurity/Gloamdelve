@@ -13,6 +13,7 @@
 #include "Materials/Material.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/App.h"
+#include "NaniteSceneProxy.h"
 #include "PipelineStateCache.h"
 #include "UObject/UObjectIterator.h"
 #if WITH_EDITOR
@@ -98,7 +99,20 @@ void FGloamPrimer::Ask(UWorld& World, UObject& Thing)
 		// The way the floor builder does it. The order is given when the shape is set, so the skin comes first.
 		UInstancedStaticMeshComponent* Part = NewObject<UInstancedStaticMeshComponent>(Owner, NAME_None, RF_Transient);
 		Part->SetMobility(EComponentMobility::Static);
-		if (Skin) { Part->SetMaterial(0, Skin); }
+		if (Skin)
+		{
+			// A loose material borrows an arbitrary mesh only to prime its PSOs.
+			// Air and water effects need the ordinary instanced path even when
+			// the last shape loaded happened to be a Nanite wall.
+			const UMaterial* Base = Skin->GetMaterial();
+			if (!Base || !Base->GetUsageByFlag(MATUSAGE_Nanite)
+				|| !Nanite::IsSupportedBlendMode(Skin->GetBlendMode())
+				|| !Nanite::IsSupportedShadingModel(Base->GetShadingModels()))
+			{
+				Part->SetForceDisableNanite(true);
+			}
+			Part->SetMaterial(0, Skin);
+		}
 		Part->SetStaticMesh(Mesh);
 		Parts.Emplace(Part);
 	};

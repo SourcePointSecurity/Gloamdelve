@@ -5,6 +5,7 @@
 #include "GloamBrain.h"
 #include "GloamFoeShot.h"
 #include "GloamFoeTools.h"
+#include "Foes/GloamWarningClock.h"
 #include "GloamFx.h"
 #include "GloamGameMode.h"
 #include "GloamPuppet.h"
@@ -13,6 +14,10 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
+#if !UE_BUILD_SHIPPING
+#include "Gloamdelve.h"
+#include "HAL/IConsoleManager.h"
+#endif
 
 namespace GloamFolk3Local
 {
@@ -383,6 +388,7 @@ void AGloamBombRunner::Light(float Seconds)
 {
 	bLit = true;
 	FuseLeft = Seconds;
+	LitFrame = GFrameCounter;
 	Granted = 0.f;
 	Mark();
 	if (UGloamFx* Fx = UGloamFx::Get(this)) { Fx->Cue(EGloamCue::HazardWarn, GetActorLocation(), 1.1f); }
@@ -421,18 +427,40 @@ void AGloamBombRunner::AwakeTick(float DeltaTime)
 		if (UGloamFx* Fx = UGloamFx::Get(this)) { Fx->Motes(EGloamMote::Spark, GetActorLocation() + GetActorForwardVector() * 40.0 + FVector(0.0, 0.0, 40.0), FVector::UpVector, bLit ? 4 : 1, 170.f, 0.7f, 0.8f); }
 	}
 	if (!bLit) { return; }
-	if (FVector::DistSquared2D(Feet(), MarkAt) > FMath::Square(30.0))
+#if !UE_BUILD_SHIPPING
+	// Sample before consuming this actor tick. During the isolated barrel
+	// trial there is only one such mark. No instrumentation in shipping.
+	if (GetSpawn().bNoRewards)
 	{
-		// Knocked away. The mark goes with the barrel, and there is time to see where it went.
-		if (FuseLeft < LeastFuse && Granted < 0.6f)
+		const auto* Trace = IConsoleManager::Get().FindConsoleVariable(TEXT("Gloam.PackTrace"));
+		if (Trace && Trace->GetInt() != 0)
 		{
-			Granted += LeastFuse - FuseLeft;
-			FuseLeft = LeastFuse;
+			float MarkLeft = -1.f;
+			if (const UGloamFx* Fx = UGloamFx::Get(this))
+			{
+				Fx->EachWarning([&](const FVector& From, const FVector&, float Half, bool bLine, float, float Left)
+				{
+					if (!bLine && FMath::IsNearlyEqual(Half, BurstRadius) && FVector::DistSquared2D(MarkAt, From) < 1.)
+					{
+						MarkLeft = Left;
+					}
+				});
+			}
+			UE_LOG(LogGloam, Display, TEXT("PACK FUSE %u %.4f %.5f %.5f %.5f %.2f"),
+				static_cast<uint32>(GetUniqueID()), GetWorld()->GetTimeSeconds(), FuseLeft, MarkLeft, DeltaTime, CustomTimeDilation);
 		}
-		Mark();
 	}
-	FuseLeft -= DeltaTime;
-	if (FuseLeft <= 0.f) { Burst(); }
+#endif
+	const bool bPushed = FVector::DistSquared2D(Feet(), MarkAt) > FMath::Square(30.0);
+	if (GloamWarningClock::AdvanceBarrel(LitFrame, GFrameCounter, DeltaTime, bPushed, LeastFuse, FuseLeft, Granted))
+	{
+		Burst();
+	}
+	else if (bPushed) { Mark(); }
+	else if (bWarned)
+	{
+		if (UGloamFx* Fx = UGloamFx::Get(this)) { Fx->SyncWarning(Warning, FuseLeft); }
+	}
 }
 
 void AGloamBombRunner::Burst()
@@ -442,7 +470,13 @@ void AGloamBombRunner::Burst()
 	const FVector At = bFallen ? DroppedAt : Feet();
 	bSpent = true;
 	bLit = false;
-	bWarned = false;                            // it has run out by itself
+	// A guard slow can end between actor and subsystem ticks. Regardless
+	// of their order there must never be a live circle after detonation.
+	if (bWarned)
+	{
+		if (UGloamFx* Fx = UGloamFx::Get(this)) { Fx->CancelWarning(Warning); }
+		bWarned = false;
+	}
 	if (Dropped) { Dropped->SetVisibility(false); }
 	if (UGloamFx* Fx = UGloamFx::Get(this))
 	{

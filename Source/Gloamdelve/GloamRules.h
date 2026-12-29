@@ -20,6 +20,28 @@ namespace GloamRules
 	int32 FoeBudget(int32 Floor);
 	int32 EliteTraitCount(int32 Floor);              // 0 on floor 1, which means no elites there
 
+	// RT plus the five configurable buttons are training ranks. Only ranks above them cost points.
+	inline int32 TrainingRank(const FGloamClassInfo& Who, EGloamSpell Spell)
+	{
+		if (Spell == EGloamSpell::None) { return 0; }
+		for (int32 Slot = 0; Slot <= GloamConst::SpellButtons; ++Slot)
+		{
+			if (Who.Spells[Slot] == Spell) { return 1; }
+		}
+		return 0;
+	}
+
+	// Keep a player's assignments and fill only holes, including on pre-expansion saves.
+	inline void FillBar(const FGloamClassInfo& Who, TArray<EGloamSpell>& Buttons)
+	{
+		for (int32 Slot = 1; Slot <= GloamConst::SpellButtons; ++Slot)
+		{
+			const int32 Free = Buttons.Find(EGloamSpell::None);
+			if (Free == INDEX_NONE) { break; }
+			if (!Buttons.Contains(Who.Spells[Slot])) { Buttons[Free] = Who.Spells[Slot]; }
+		}
+	}
+
 	// Tables. Unknown ids return a static empty row, never crash.
 	const FGloamFoeInfo& Foe(EGloamFoeKind Kind);
 	const FGloamSpellInfo& Spell(EGloamSpell Which);
@@ -34,6 +56,7 @@ namespace GloamRules
 
 	// Lenses (Rules/GloamLenses.cpp).
 	const FGloamLensInfo& Lens(EGloamLens Kind);
+	EGloamLens LensForElement(EGloamElement Element);
 	float LensAmount(const FGloamLens& Lens);                          // First + Step for each quality above 1
 	FText LensBlurb(const FGloamLens& Lens);
 	bool LensFits(EGloamLens Kind, EGloamSpell Which);                 // false when it could do nothing for that skill at rank 1
@@ -125,7 +148,7 @@ namespace GloamRulesInner
 	{
 		EGloamPower Power = EGloamPower::None;
 		uint32 Slots = 0;
-		uint32 ClassMask = ~0u;                       // who can use it, one bit per EGloamHeroClass
+		uint64 ClassMask = ~0ull;                       // who can use it, one bit per EGloamHeroClass
 		FText Name;
 		FText Blurb;
 	};
@@ -139,7 +162,8 @@ namespace GloamRulesInner
 		float Companion = 0.f;
 	};
 
-	constexpr uint32 ClassBit(EGloamHeroClass Who) { return 1u << static_cast<uint32>(Who); }
+	static_assert(GloamCount<EGloamHeroClass>() <= 64, "Widen hero masks before adding more heroes");
+	constexpr uint64 ClassBit(EGloamHeroClass Who) { return 1ull << static_cast<uint32>(Who); }
 
 	constexpr uint32 SlotBit(EGloamSlot Slot)
 	{
@@ -157,7 +181,7 @@ namespace GloamRulesInner
 	bool RepairItem(FGloamItem& Item);                                       // false when it cannot be kept at all
 	void SortItems(TArray<FGloamItem>& Items);                               // best first, empty cells last
 	const FText& PieceName(FName Set, FName Base);                           // empty when that base is no piece of the set
-	void RollMatched(FRandomStream& Rng, FGloamItem& Item, uint32 ClassMask, EGloamSlot Slot);   // sets Set and Base; an empty base when no set has a piece there
+	void RollMatched(FRandomStream& Rng, FGloamItem& Item, uint64 ClassMask, EGloamSlot Slot);   // sets Set and Base; an empty base when no set has a piece there
 	bool RerollOne(FRandomStream& Rng, FGloamItem& Item, int32 Line, EGloamHeroClass ForClass);  // one line gets a new stat and value; the others stay
 	float BasicBlow(EGloamSpell Basic);                                      // average blow of a combo as a multiple of its listed damage
 	// Replaces the lines and the name. With a class, lines that do nothing for it are left out.

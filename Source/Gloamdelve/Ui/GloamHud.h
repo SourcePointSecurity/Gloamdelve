@@ -7,6 +7,7 @@
 #include "Ui/GloamFloorMapHud.h"
 #include "Ui/GloamHandPlates.h"
 #include "Ui/GloamTalkWait.h"
+#include "Foes/GloamImpactBudget.h"
 #include "GloamHud.generated.h"
 
 class AGloamFoe;
@@ -21,6 +22,7 @@ struct FGloamFloatNumber
 	FString Words;
 	FLinearColor Colour = FLinearColor::White;
 	float Size = 20.f;
+	FString Reaction;
 	float Drift = 0.f;
 	float Life = 0.8f;
 	float Age = 0.f;                    // game time, so it stops while paused
@@ -57,7 +59,7 @@ class UGloamHud : public UUserWidget
 
 public:
 	void Step(float DeltaTime, bool bPaused);
-	void AddNumber(const FVector& At, float Amount, bool bCrit, EGloamElement Element, bool bOnHero);
+	void AddNumber(const FVector& At, float Amount, bool bCrit, EGloamElement Element, bool bOnHero, const TCHAR* Reaction = nullptr);
 	void AddBanner(const FText& Title, const FText& Under);
 	void Forget();                      // a new floor or the title: drops numbers and banners
 	bool bMapOpen = false;              // switched with a press
@@ -113,7 +115,7 @@ private:
 	float StreakPop = 0.f;
 	FGloamLevelNews News;
 	float LastHealth = 1.f;
-	float HurtFlash = 0.f;
+	FGloamDamageEdge DamageEdge;
 
 	TWeakObjectPtr<const AGloamFoe> BossNow;
 	FString BossName;                   // kept, so the bar can empty and fade after the fall

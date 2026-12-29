@@ -1,0 +1,39 @@
+# A separate test session to photograph an eel before and after burrowing.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.KillAll
+wait 0.7
+Gloam.KillAll
+wait 0.7
+Gloam.PackTrace 1
+Gloam.Swarm GutterEel 1 720 116 120
+wait 0.12
+Gloam.FoeCheck GutterEel
+portrait GutterEel
+wait 0.6
+shot close_EelFirst
+portrait end
+wait 0.85
+shot eel_stir
+wait 1.0
+shot eel_burst
+wait 0.4
+Gloam.FoeCheck GutterEel
+portrait GutterEel
+wait 0.58
+shot close_EelSecond
+portrait end
+wait 2.2
+shot eel_wake
+wait 1.4
+Gloam.FoeCheck GutterEel
+portrait GutterEel
+wait 0.58
+shot close_EelThird
+portrait end
+wait 0.5
+Gloam.PackTrace 0
+report
+calm

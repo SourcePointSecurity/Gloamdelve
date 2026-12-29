@@ -252,6 +252,10 @@ void AGloamBoss::AwakeTick(float DeltaTime)
 			continue;
 		}
 		Fuse.Fuse -= DeltaTime;
+		if (Fuse.bWarned)
+		{
+			if (UGloamFx* Fx = UGloamFx::Get(this)) { Fx->SyncWarning(Fuse.Warning, Fuse.Fuse); }
+		}
 		if (Fuse.Fuse <= 0.f)
 		{
 			Landed.Add(Fuse);

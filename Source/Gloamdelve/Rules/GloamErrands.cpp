@@ -9,6 +9,10 @@
 #include "Rules/GloamParts.h"
 #include "Rules/GloamPaths.h"
 
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
+
 #define LOCTEXT_NAMESPACE "GloamErrandRules"
 
 namespace GloamErrandsLocal
@@ -130,11 +134,22 @@ namespace GloamErrandsLocal
 		return Out;
 	}
 
+	// Keep existing upgrade rolls where the old hundredths key fits. Deep health and
+	// armour rolls can exceed even int64 in hundredths, so hash those floats directly.
+	uint32 AffixKey(float Value)
+	{
+		const float Hundredths = Value * 100.f;
+		// SSE RoundToInt32 doubles its input. From 2^23 on a float is already integral.
+		if (FMath::Abs(Hundredths) < (1 << 23)) { return GetTypeHash(FMath::RoundToInt32(Hundredths)); }
+		return FMath::Abs(static_cast<double>(Hundredths)) <= MAX_int32
+			? GetTypeHash(static_cast<int32>(Hundredths)) : GetTypeHash(Value);
+	}
+
 	// Knows a thing by what it is. Its id is another one each time the shelves are filled.
 	uint32 PrintOf(const FGloamItem& Item)
 	{
 		uint32 Out = HashCombine(FCrc::StrCrc32(*Item.Base.ToString()), GetTypeHash(Item.ItemLevel));
-		for (const FGloamAffix& Line : Item.Affixes) { Out = HashCombine(Out, HashCombine(GetTypeHash(GloamIndex(Line.Stat)), GetTypeHash(FMath::RoundToInt32(Line.Value * 100.f)))); }
+		for (const FGloamAffix& Line : Item.Affixes) { Out = HashCombine(Out, HashCombine(GetTypeHash(GloamIndex(Line.Stat)), AffixKey(Line.Value))); }
 		return Out;
 	}
 
@@ -901,7 +916,7 @@ float GloamErrands::JoinSkips(const FGloamHeroSave& Hero) { return GloamErrandsL
 int32 GloamErrands::GrindPrice(const FGloamHeroSave& Hero, EGloamLens Kind, int32 Quality)
 {
 	const int32 Plain = GloamRules::GrindPrice(Quality);
-	const bool bColoured = Kind == EGloamLens::Ember || Kind == EGloamLens::Brine || Kind == EGloamLens::Volt;
+	const bool bColoured = GloamRules::Lens(Kind).Element != EGloamElement::Count;
 	return bColoured && GloamErrandsLocal::Has(Hero, GloamErrandsLocal::Pell1, 2) ? FMath::Max(1, Plain / 2) : Plain;
 }
 
@@ -1189,3 +1204,21 @@ void GloamErrands::Lasting(const FGloamHeroSave& Hero, float& InOutDamage, float
 }
 
 #undef LOCTEXT_NAMESPACE
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamErrandsDeepStockTest, "Gloamdelve.Errands.DeepStock",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamErrandsDeepStockTest::RunTest(const FString&)
+{
+	using GloamErrandsLocal::AffixKey;
+	TestEqual(TEXT("Ordinary rolls keep their old key"), AffixKey(123.25f), GetTypeHash(12325));
+	TestEqual(TEXT("A large key still within int32 stays exact"), AffixKey(15000000.f), GetTypeHash(1500000000));
+	for (const int32 Level : { 360, 900 })
+	{
+		const float Scale = GloamRules::ItemDefence(Level);
+		TestTrue(TEXT("Even minimum health exceeds the old hundredths range"), 8.0 * Scale * 100.0 > MAX_int32);
+		TestTrue(TEXT("Different deep health rolls keep different keys"), AffixKey(8.f * Scale) != AffixKey(16.f * Scale));
+	}
+	return true;
+}
+#endif

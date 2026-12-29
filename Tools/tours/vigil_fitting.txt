@@ -1,0 +1,236 @@
+# Tools/vigil_fitting.py validates the recorded studio session.
+# Run -GloamFittingTest -GloamTracePreview -GloamAuto=4 -GloamSeed=1234 in QA_*
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.Catalogue
+Gloam.FittingCheck prepare
+wait .5
+tap Gamepad_Special_Left
+wait .45
+shot room_satchel
+report
+Gloam.FittingCheck before
+tap Gamepad_RightThumbstick
+wait 1.1
+shot room_1_trial
+tap Gamepad_FaceButton_Bottom
+wait .55
+shot room_1_worn
+tap Gamepad_FaceButton_Bottom
+wait .36
+tap Gamepad_FaceButton_Left
+wait .95
+shot room_1_cast
+tap Gamepad_RightShoulder
+wait .89
+axis Gamepad_RightX .81
+axis Gamepad_RightY .6
+wait .44
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .3
+shot room_1_rotate
+tap Gamepad_FaceButton_Right
+wait .3
+Gloam.FittingCheck after
+report
+tap Gamepad_DPad_Right
+wait .22
+Gloam.FittingCheck before
+tap Gamepad_RightThumbstick
+wait 1.1
+shot room_2_trial
+tap Gamepad_FaceButton_Bottom
+wait .55
+shot room_2_worn
+tap Gamepad_FaceButton_Bottom
+wait .36
+tap Gamepad_FaceButton_Left
+wait .95
+shot room_2_cast
+tap Gamepad_RightShoulder
+wait .89
+axis Gamepad_RightX .81
+axis Gamepad_RightY .6
+wait .44
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .3
+shot room_2_rotate
+tap Gamepad_FaceButton_Right
+wait .3
+Gloam.FittingCheck after
+report
+tap Gamepad_DPad_Right
+wait .22
+Gloam.FittingCheck before
+tap Gamepad_RightThumbstick
+wait 1.1
+shot room_3_trial
+tap Gamepad_FaceButton_Bottom
+wait .55
+shot room_3_worn
+tap Gamepad_FaceButton_Bottom
+wait .36
+tap Gamepad_FaceButton_Left
+wait .95
+shot room_3_cast
+tap Gamepad_RightShoulder
+wait .89
+axis Gamepad_RightX .81
+axis Gamepad_RightY .6
+wait .44
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .3
+shot room_3_rotate
+tap Gamepad_FaceButton_Right
+wait .3
+Gloam.FittingCheck after
+report
+tap Gamepad_DPad_Right
+wait .22
+Gloam.FittingCheck before
+tap Gamepad_RightThumbstick
+wait 1.1
+shot room_4_trial
+tap Gamepad_FaceButton_Bottom
+wait .55
+shot room_4_worn
+tap Gamepad_FaceButton_Bottom
+wait .36
+tap Gamepad_FaceButton_Left
+wait .95
+shot room_4_cast
+tap Gamepad_RightShoulder
+wait .89
+axis Gamepad_RightX .81
+axis Gamepad_RightY .6
+wait .44
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .3
+shot room_4_rotate
+tap Gamepad_FaceButton_Right
+wait .3
+Gloam.FittingCheck after
+report
+tap Gamepad_DPad_Right
+wait .22
+Gloam.FittingCheck before
+tap Gamepad_RightThumbstick
+wait 1.1
+shot room_5_trial
+tap Gamepad_FaceButton_Bottom
+wait .55
+shot room_5_worn
+tap Gamepad_FaceButton_Bottom
+wait .36
+tap Gamepad_FaceButton_Left
+wait .95
+shot room_5_cast
+tap Gamepad_RightShoulder
+wait .89
+axis Gamepad_RightX .81
+axis Gamepad_RightY .6
+wait .44
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .3
+shot room_5_rotate
+tap Gamepad_FaceButton_Right
+wait .3
+Gloam.FittingCheck after
+report
+tap Gamepad_DPad_Right
+wait .22
+Gloam.FittingCheck before
+tap Gamepad_RightThumbstick
+wait 1.1
+shot room_6_trial
+tap Gamepad_FaceButton_Bottom
+wait .55
+shot room_6_worn
+tap Gamepad_FaceButton_Bottom
+wait .36
+tap Gamepad_FaceButton_Left
+wait .95
+shot room_6_cast
+tap Gamepad_RightShoulder
+wait .89
+axis Gamepad_RightX .81
+axis Gamepad_RightY .6
+wait .44
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .3
+shot room_6_rotate
+tap Gamepad_FaceButton_Right
+wait .3
+Gloam.FittingCheck after
+report
+tap Gamepad_DPad_Right
+wait .22
+Gloam.FittingCheck before
+tap Gamepad_RightThumbstick
+wait 1.1
+shot room_7_trial
+tap Gamepad_FaceButton_Bottom
+wait .55
+shot room_7_worn
+tap Gamepad_FaceButton_Bottom
+wait .36
+tap Gamepad_FaceButton_Left
+wait .95
+shot room_7_cast
+tap Gamepad_RightShoulder
+wait .89
+axis Gamepad_RightX .81
+axis Gamepad_RightY .6
+wait .44
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .3
+shot room_7_rotate
+tap Gamepad_FaceButton_Right
+wait .3
+Gloam.FittingCheck after
+report
+tap Gamepad_DPad_Right
+wait .22
+Gloam.FittingCheck before
+tap Gamepad_RightThumbstick
+wait 1.1
+shot room_8_trial
+tap Gamepad_FaceButton_Bottom
+wait .55
+shot room_8_worn
+tap Gamepad_FaceButton_Bottom
+wait .36
+tap Gamepad_FaceButton_Left
+wait .95
+shot room_8_cast
+tap Gamepad_RightShoulder
+wait .89
+axis Gamepad_RightX .81
+axis Gamepad_RightY .6
+wait .44
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .3
+shot room_8_rotate
+tap Gamepad_FaceButton_Right
+wait .3
+Gloam.FittingCheck after
+report
+tap Gamepad_DPad_Right
+wait .24
+tap Gamepad_RightThumbstick
+wait .87
+shot room_equipped
+tap Gamepad_RightThumbstick
+wait .32
+tap Gamepad_FaceButton_Right
+wait .3
+report

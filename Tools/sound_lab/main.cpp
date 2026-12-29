@@ -1,5 +1,6 @@
 // Writes every sound of the game to files. Compiled and run by Tools/sound_lab.py; not part of the game.
 #include "GloamSoundBank.cut.h"
+#include "Rules/GloamScore.h"
 #include "names.inl"
 
 static FILE* Index = nullptr;
@@ -84,7 +85,9 @@ int main(int Count, char** Words)
 		for (int32 Layer = 0; Layer < static_cast<int32>(EGloamLayer::Count); ++Layer)
 		{
 			if (Place >= TitlePlace && Layer > 1) { continue; }
-			Save("music", std::string(Name) + "_" + LayerNames[Layer], 0, BakeMusic(Place, static_cast<EGloamLayer>(Layer)), MusicRate, 2, 1.f, true);
+			const auto Which = static_cast<EGloamLayer>(Layer);
+			const auto Samples = Place < TitlePlace ? GloamScore::Render(GloamScore::Write(Place, Place * 5 + 1, 827), Which) : BakeMusic(Place, Which);
+			Save("music", std::string(Name) + "_" + LayerNames[Layer], 0, Samples, MusicRate, 2, 1.f, true);
 		}
 	}
 	fclose(Index);

@@ -1,4 +1,5 @@
 #include "Rules/GloamPaths.h"
+#include "Rules/GloamReach.h"
 
 #include "GloamRules.h"
 #include "Rules/GloamPathsWick.h"
@@ -60,6 +61,41 @@ namespace GloamPathsLocal
 		GloamWardenWays::AddRows(Rows);
 		GloamWizardWays::AddRows(Rows);
 		GloamPathsWright::AddRows(Rows);
+#include "Rules/GloamVigilPaths.inl"
+		for (const GloamReach::FTechnique& T : GloamReach::Techniques())
+		{
+			using Form = GloamReach::EForm;
+			for (int32 I = 0; I < 2; ++I)
+			{
+				FGloamPathNumbers& N = Put(T.Spell, I + 1, T.Path[I], EGloamPathWay::Old,
+					FText::FromString(T.Title[I]), FText::FromString(T.Details[I]));
+				// Per-hit adjustments. Other route effects are applied in the kit, after this step.
+				if (I == 0)
+				{
+					switch (T.Form)
+					{
+					case Form::Ray: case Form::Needle: case Form::Trap: N.Damage = .7f; break;
+					case Form::Turret: N.Damage = .68f; break;
+					case Form::Sweep: N.Damage = .85f; break;
+					case Form::Twin: N.Range = 1.3f; break;
+					case Form::Orbit: N.Radius = 1.18f; break;
+					case Form::Chain: N.Radius = 1.3f; break;
+					default: break;
+					}
+				}
+				else
+				{
+					switch (T.Form)
+					{
+					case Form::Sweep: N.Damage = 1.45f; break;
+					case Form::Needle: N.Damage = .65f; break;
+					case Form::Bolts: N.Damage = .72f; break;
+					case Form::Cross: case Form::Quake: N.Radius = 1.32f; break;
+					default: break;
+					}
+				}
+			}
+		}
 		return Rows;
 	}
 }
@@ -173,6 +209,7 @@ const TArray<EGloamSpell>& GloamPaths::Skills()
 const FGloamPathInfo& GloamPaths::Row(EGloamSpell Spell, int32 Path)
 {
 	static const FGloamPathInfo Old{};
+	if (Path <= 0) { return Old; }
 	const FGloamPathInfo* Found = All().FindByPredicate([Spell, Path](const FGloamPathInfo& Each) { return Each.Spell == Spell && Each.Path == Path; });
 	return Found ? *Found : Old;
 }

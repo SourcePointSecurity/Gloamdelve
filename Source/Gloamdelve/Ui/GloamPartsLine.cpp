@@ -1,4 +1,5 @@
 #include "Ui/GloamPartsLine.h"
+#include "Ui/GloamInteractionLayout.h"
 
 #include "GloamGameInstance.h"
 #include "GloamHero.h"
@@ -7,7 +8,7 @@
 #include "Ui/GloamWidgets.h"
 #include "World/GloamPartsBelow.h"
 
-void GloamPartsLine::Draw(FGloamGui& G, const UObject* WorldContext)
+void GloamPartsLine::Draw(FGloamGui& G, const UObject* WorldContext, bool bShowingPrompt)
 {
 	using namespace GloamStyle;
 	const UGloamPartsBelow* Below = UGloamPartsBelow::Get(WorldContext);
@@ -18,7 +19,7 @@ void GloamPartsLine::Draw(FGloamGui& G, const UObject* WorldContext)
 	float Long = -Gap;
 	for (const UGloamPartsBelow::FNews& One : Below->News()) { Long += Sign + 8.f + G.Measure(One.Words, Size).X + Gap; }
 	float X = (G.Wide - Long) * 0.5f;
-	const float Y = G.High - 112.f;
+	const float Y = G.High - GloamInteractionLayout::PartsAboveBase(bShowingPrompt);
 	const FLinearColor Dark(0.f, 0.f, 0.f, 0.55f);
 	const FLinearColor Clear(0.f, 0.f, 0.f, 0.f);
 	G.FadeAcross(FSlateRect(X - 60.f, Y - 3.f, X, Y + 29.f), Clear, Dark);

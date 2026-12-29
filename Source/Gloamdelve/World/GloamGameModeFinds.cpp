@@ -8,6 +8,9 @@
 #include "GloamOmens.h"
 #include "GloamPickup.h"
 #include "GloamRules.h"
+#include "GloamUi.h"
+#include "Gloamdelve.h"
+#include "Rules/GloamStarSigns.h"
 #include "GloamUsable.h"
 #include "Hero/GloamLens.h"
 #include "Hero/GloamVowHand.h"
@@ -28,6 +31,20 @@ namespace GloamGameModeFindsLocal
 {
 	const FLinearColor ChestAmber(1.f, 0.58f, 0.22f);
 	bool bLeavesFilings = false;                            // while an animal gives what it has to a beast friend
+
+	// Receives an item after Open Hand and any arena reward are resolved.
+	void GiveRolled(AGloamGameMode& Mode, const FGloamItem& Item, const FVector& At)
+	{
+		if (Item.Rarity == EGloamRarity::Storied || Item.Rarity == EGloamRarity::Abyssal)
+		{
+			if (UGloamHero* Hero = UGloamGameInstance::HeroOf(&Mode))
+			{
+				Hero->Change([&Item](FGloamHeroSave& Data) { GloamFinds::Note(Data.Owed, Item.Rarity); return true; });
+			}
+		}
+		GloamWatches::NoteFind(&Mode, Item);                                   // 5-H2: the travel book
+		Mode.DropItem(Item, At);
+	}
 
 	GloamFinds::FGiver GiverOf(const FGloamFoeSpawn& Spawn)
 	{
@@ -130,7 +147,30 @@ void AGloamGameMode::Give(const GloamFinds::FGiver& Giver, const FVector& At)
 	const GloamWatches::FNight Night(Holds, Giver, Info);                 // 5-F2: better luck in the Dark Watch, only for this one
 	GloamFinds::FFound Found = GloamFinds::Open(Holds, Giver, OneStoried);
 	if (GloamGameModeFindsLocal::bLeavesFilings) { Found.Filings = 0; }   // after the dice: everything else stays as it was
-	for (const FGloamItem& Item : Found.Items) { GiveItem(Item, At); }
+	if (Giver.Kind == GloamFinds::EGiver::Boss && bBossSeen && !bHatchOpen && !bHeroDown && Boss.IsValid()
+		&& GloamStarSigns::EarnedTwins(Info, bTonicTaken, Boss->GetSpawn().Number, Giver.Which))
+	{
+		// An Open Hand vow can replace a find. Pick the pair from the actual
+		// final pieces, then hand them out through the usual drop bookkeeping.
+		for (FGloamItem& Item : Found.Items) { Item = GloamVowWorld::Better(this, Item, Holds); }
+		const int32 Gifts = GloamStarSigns::TwinStars(Found.Items, Holds.Class, Info.Floor, Info.Seed);
+		for (const FGloamItem& Item : Found.Items) { GloamGameModeFindsLocal::GiveRolled(*this, Item, At); }
+		const auto& Featured = GloamStarSigns::Sign(GloamStarSigns::Favored(Info.Floor));
+		if (UGloamUi* Ui = UGloamUi::Get(this); Ui && Gifts > 0)
+		{
+			const FText Line = Gifts == 2
+				? NSLOCTEXT("GloamStars", "TwinPair", "Twin Stars    Two pieces bear the {0} star.")
+				: NSLOCTEXT("GloamStars", "TwinOne", "No tonics used    One piece bears the {0} star.");
+			Ui->ToastLater(FText::Format(Line, FText::FromString(Featured.Name)), FLinearColor(.44f, .82f, 1.f));
+		}
+#if !UE_BUILD_SHIPPING
+		UE_LOG(LogGloam, Display, TEXT("TWINSTARS floor %d seed %d sign %s pieces %d of %d"), Info.Floor, Info.Seed, Featured.Name, Gifts, Found.Items.Num());
+#endif
+	}
+	else
+	{
+		for (const FGloamItem& Item : Found.Items) { GiveItem(Item, At); }
+	}
 	for (const FGloamLens& Lens : Found.Lenses) { LayLens(Lens, At); }
 	if (Found.Filings > 0) { DropLoose(EGloamPickup::Filings, Found.Filings, At); }
 	if (Found.Motes > 0) { DropLoose(EGloamPickup::Mote, Found.Motes, At); }
@@ -139,16 +179,7 @@ void AGloamGameMode::Give(const GloamFinds::FGiver& Giver, const FVector& At)
 // Not DropItem: what the hero throws out of the satchel has not been found again.
 void AGloamGameMode::GiveItem(const FGloamItem& Found, const FVector& At)
 {
-	const FGloamItem Item = GloamVowWorld::Better(this, Found, Holds);       // Open hand
-	if (Item.Rarity == EGloamRarity::Storied || Item.Rarity == EGloamRarity::Abyssal)
-	{
-		if (UGloamHero* Hero = UGloamGameInstance::HeroOf(this))
-		{
-			Hero->Change([&Item](FGloamHeroSave& Data) { GloamFinds::Note(Data.Owed, Item.Rarity); return true; });
-		}
-	}
-	GloamWatches::NoteFind(this, Item);                                   // 5-H2: the travel book
-	DropItem(Item, At);
+	GloamGameModeFindsLocal::GiveRolled(*this, GloamVowWorld::Better(this, Found, Holds), At);
 }
 
 void AGloamGameMode::GiveOfFoe(const AGloamFoe& Foe, const FVector& At)

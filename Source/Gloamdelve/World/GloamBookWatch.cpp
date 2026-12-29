@@ -1,4 +1,5 @@
 #include "World/GloamBookWatch.h"
+#include "Rules/GloamReach.h"
 
 #include "Gloamdelve.h"
 #include "GloamBody.h"
@@ -462,6 +463,12 @@ void UGloamBookWatch::Struck(const AGloamCreature& Victim, EGloamSpell By, uint6
 	const bool bFell = !Victim.IsUp();
 	const AGloamFoe* Foe = ::Cast<AGloamFoe>(&Victim);
 	const bool bBoss = Foe && Foe->IsBoss();
+	if (GloamReach::Is(By) && GloamReach::Technique(By).Hero == Hero->Data().HeroClass)
+	{
+		const int32 Seat = GloamReach::Seat(By);
+		if (Seat == 0 && bFell) { AddGoal(GloamReach::Goal(Hero->Data().HeroClass,TEXT("First"))); }
+		if (Seat >= 6 && bBoss) { AddGoal(GloamReach::Goal(Hero->Data().HeroClass,TEXT("Crown"))); }
+	}
 	switch (Hero->Data().HeroClass)
 	{
 	case EGloamHeroClass::Wizard:
@@ -489,6 +496,56 @@ void UGloamBookWatch::Struck(const AGloamCreature& Victim, EGloamSpell By, uint6
 		break;
 	case EGloamHeroClass::Clockwright:
 		if (bBoss && bFell && IsMachineWork(By)) { AddGoal(TEXT("MachineKill")); }
+		break;
+	case EGloamHeroClass::Tidecaller:
+		if (By == EGloamSpell::SaltNeedle && bFell) { AddGoal(TEXT("NeedleShoal")); }
+		if (By == EGloamSpell::RimeLattice)
+		{
+			if (Blow != BlowNow) { BlowNow = Blow; InBlow.Reset(); }
+			InBlow.AddUnique(&Victim);
+			ReachGoal(TEXT("TidePrison"), InBlow.Num());
+		}
+		if (bBoss && By == EGloamSpell::DrowningSky) { AddGoal(TEXT("TideCrown")); }
+		break;
+	case EGloamHeroClass::Ashsmith:
+		if (By == EGloamSpell::CinderFan && bFell) { AddGoal(TEXT("CoalSweep")); }
+		if (By == EGloamSpell::AnvilDrop)
+		{
+			if (Blow != BlowNow) { BlowNow = Blow; InBlow.Reset(); }
+			InBlow.AddUnique(&Victim);
+			ReachGoal(TEXT("AnvilCrowd"), InBlow.Num());
+		}
+		if (bBoss && By == EGloamSpell::WhiteHeat) { AddGoal(TEXT("ForgeCrown")); }
+		break;
+	case EGloamHeroClass::Thornkeeper:
+		if (By == EGloamSpell::BriarArrow && bFell) { AddGoal(TEXT("BriarRain")); }
+		if (By == EGloamSpell::RootKnot)
+		{
+			if (Blow != BlowNow) { BlowNow = Blow; InBlow.Reset(); }
+			InBlow.AddUnique(&Victim);
+			ReachGoal(TEXT("RootLine"), InBlow.Num());
+		}
+		if (bBoss && By == EGloamSpell::CanopyFall) { AddGoal(TEXT("BriarCrown")); }
+		break;
+	case EGloamHeroClass::Stormrunner:
+		if (By == EGloamSpell::ArcKnife && bFell) { AddGoal(TEXT("ArcHunt")); }
+		if (By == EGloamSpell::FlashLine)
+		{
+			if (Blow != BlowNow) { BlowNow = Blow; InBlow.Reset(); }
+			InBlow.AddUnique(&Victim);
+			ReachGoal(TEXT("FlashThrough"), InBlow.Num());
+		}
+		if (bBoss && By == EGloamSpell::SkyBreak) { AddGoal(TEXT("SkyCrown")); }
+		break;
+	case EGloamHeroClass::Gravebinder:
+		if (By == EGloamSpell::SoulThread && bFell) { AddGoal(TEXT("SoulHunter")); }
+		if (By == EGloamSpell::BoneChime)
+		{
+			if (Blow != BlowNow) { BlowNow = Blow; InBlow.Reset(); }
+			InBlow.AddUnique(&Victim);
+			ReachGoal(TEXT("ChimeCall"), InBlow.Num());
+		}
+		if (bBoss && bFell && (By == EGloamSpell::LastRites || By == EGloamSpell::FuneralPyre)) { AddGoal(TEXT("SoulCrown")); }
 		break;
 	default: break;
 	}

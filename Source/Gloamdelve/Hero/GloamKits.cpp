@@ -1,8 +1,10 @@
 // Which class gets which kit, and console commands to show the parts of all four quickly.
+#include "Rules/GloamReach.h"
 #include "GloamKit.h"
 
 #include "Gloamdelve.h"
 #include "Hero/GloamHarrierKit.h"
+#include "Hero/GloamVigilKit.h"
 #include "Hero/GloamHound.h"
 #include "Hero/GloamKitActors.h"
 #include "Hero/GloamSpellCaster.h"
@@ -20,12 +22,23 @@ UGloamKit* UGloamKit::Make(EGloamHeroClass Which, UGloamSpellCaster* InCaster)
 		return nullptr;
 	}
 	UGloamKit* Made = nullptr;
-	switch (Which)
+	switch (GloamReach::Is(Which) ? EGloamHeroClass::Tidecaller : Which)
 	{
 	case EGloamHeroClass::Bellwarden: Made = NewObject<UGloamWardenKit>(InCaster); break;
 	case EGloamHeroClass::Harrier:    Made = NewObject<UGloamHarrierKit>(InCaster); break;
 	case EGloamHeroClass::Wickblade:  Made = NewObject<UGloamWickKit>(InCaster); break;
 	case EGloamHeroClass::Clockwright: Made = NewObject<UGloamWrightKit>(InCaster); break;
+	case EGloamHeroClass::Tidecaller:
+	case EGloamHeroClass::Ashsmith:
+	case EGloamHeroClass::Thornkeeper:
+	case EGloamHeroClass::Stormrunner:
+	case EGloamHeroClass::Gravebinder:
+	{
+		UGloamVigilKit* NewHand = NewObject<UGloamVigilKit>(InCaster);
+		NewHand->SetCalling(Which);
+		Made = NewHand;
+		break;
+	}
 	default:                          return nullptr;             // the Wizard's spells live in the caster
 	}
 	Made->Setup(InCaster);

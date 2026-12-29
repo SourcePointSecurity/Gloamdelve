@@ -18,6 +18,7 @@ class FGloamDeviceWatcher : public IInputProcessor
 {
 public:
 	TFunction<bool()> IsMenuOpen;
+	static bool HasConnectedPad();
 
 	bool IsPad() const { return bPad; }
 	bool BeganInMenu(const FKey& Key) const { return MenuKeys.Contains(Key); }

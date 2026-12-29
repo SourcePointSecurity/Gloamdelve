@@ -11,6 +11,7 @@
 class AGloamBoss;
 class UCameraComponent;
 class UGloamHero;
+class UGloamFamiliar;
 class UGloamPathSkill;
 class UGloamPuppet;
 class UGloamSecondHand;
@@ -162,6 +163,7 @@ private:
 	UPROPERTY() TObjectPtr<UGloamSecondHand> HandTwo;
 	UPROPERTY() TObjectPtr<UGloamBody> Body;
 
+	UPROPERTY() TObjectPtr<UGloamFamiliar> Familiar;
 	TWeakObjectPtr<UGloamHero> BoundHero;
 	FDelegateHandle HeroHandle;
 	FDelegateHandle LevelHandle;

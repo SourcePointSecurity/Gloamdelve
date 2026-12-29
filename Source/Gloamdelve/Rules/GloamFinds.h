@@ -34,13 +34,25 @@ namespace GloamFinds
 
 	struct FEyes
 	{
-		uint64 Powers = 0;                              // one bit for each EGloamPower whose skill lies on a button
-		uint64 OtherPowers = 0;                         // of the same class, for skills that do not
+		FGloamPowerMask Powers;                              // one bit for each EGloamPower whose skill lies on a button
+		FGloamPowerMask OtherPowers;                         // of the same class, for skills that do not
 		uint64 Lines = 0;                               // one bit for each EGloamStat that suits: element powers and ways to fight
 		uint64 OtherLines = 0;
+		EGloamSlot Focus = EGloamSlot::None;
+		EGloamSlot CatchUp = EGloamSlot::None;
+		bool bFallenBehind = false;                     // even the most recent equipped item is four floors behind
+		EGloamSlot Protection = EGloamSlot::None;       // oldest defence if the first offer was of no use
 		TArray<FName, TInlineAllocator<4>> Sets;        // of which something is worn
 	};
 	FEyes EyesOf(const FGloamHeroSave& Hero);
+	// An extra mark on the base metal. Independent of quality, power, level and set.
+	constexpr int32 TemperPercent=18;
+	bool Tempered(const FGloamItem& Item);
+	// Both ring positions seek the same base items.
+	EGloamSlot FocusSlot(EGloamSlot Slot);
+	bool ToggleFocus(FGloamHeroSave& Hero, EGloamSlot Slot);
+	FString FocusName(EGloamSlot Slot);
+	EGloamSlot WeighSlot(const FEyes& Eyes, FRandomStream& Rng);
 	bool SkillsOf(EGloamPower Power, TArray<EGloamSpell, TInlineAllocator<2>>& Out);     // which skills a power needs; false: any hero can use it
 	bool IsFamilyLine(EGloamStat Stat);                 // an element, or one of the twelve ways to fight
 

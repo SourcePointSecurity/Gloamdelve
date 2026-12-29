@@ -1,4 +1,5 @@
 #include "GloamBossMoods.h"
+#include "GloamGatekeepers.h"
 
 #include "Gloamdelve.h"
 #include "GloamAssets.h"
@@ -26,7 +27,9 @@
 namespace GloamBossMoodsLocal
 {
 	// ---- The scores. Each number is the warning, half width or radius of a mark.
-	constexpr float SlabHalf = 240.f;
+	// A hero beside the dial needs room to turn back through the gap
+	// before the crosswise band arrives, even when the dial blocks one side.
+	constexpr float SlabHalf = 210.f;
 	constexpr float SlabFuse = 1.3f;
 	constexpr float SlabBeat = 1.f;
 	constexpr float PlumbRadius = 135.f;
@@ -122,7 +125,7 @@ namespace GloamBossMoodsLocal
 
 	using namespace GloamFair;
 	// Half a second to see the mark, then a walk at 500 out of it: Needs(way) is the shortest warning.
-	static_assert(SlabFuse >= Needs(OutOfLine(SlabHalf)), "Day line: 261 to walk, 1.02 of 1.30 s");
+	static_assert(SlabFuse >= Needs(OutOfLine(SlabHalf)), "Day line: 231 to walk, 0.97 of 1.30 s");
 	static_assert(PlumbFuse >= Needs(OutOfCircle(PlumbRadius)), "Plumb spiral: 145, 0.79 of 1.00 s");
 	static_assert(VaultFuse >= Needs(OutOfCircle(VaultRadius)), "Vault: 260, 1.02 of 1.20 s");
 	static_assert(FootFuse >= Needs(OutOfCircle(FootRadius)), "Its feet: 140, 0.78 of 0.90 s");
@@ -174,6 +177,94 @@ namespace GloamBossMoodsLocal
 			{ EGloamFoeKind::OrphanEngine,   { Vents, Coal, Stomp, Shunt },              3, { Governor, Banked, Clinker, Quench }, 3 },
 			{ EGloamFoeKind::MayorOfTin,     { 0, 0, 0, 0 },                             0, { TramLine, ClockHands, Carousel, Overture, ByLaw, March, WireFall }, 5 },
 			{ EGloamFoeKind::TheDream,       { 0, 0, 0, 0 },                             0, { FoldingWalls, OpenDoor, TossedThings, Memories, Breath, Lullaby, MistCall }, 5 },
+			{ EGloamFoeKind::KilnCaptain, {}, 0, { AnchorFall, CinderTrain, CrucibleMouth, OilRing, Clinker, Quench, LampSkip }, 5 },
+			{ EGloamFoeKind::OrchardWidow, {}, 0, { SilkCradle, BlackOrchard, CrookedWeb, Thorns, LeafWheel, RootFork, SapFire }, 5 },
+			{ EGloamFoeKind::FerrymanOfRime, {}, 0, { FerryWake, OarsDown, PackIce, TideBand, HighTide, OpenDoor, FoldingWalls }, 5 },
+			{ EGloamFoeKind::MoonBroker, {}, 0, { Counterweight, SilverRain, DebtCollector, Governor, Keys, ByLaw, ClockHands }, 5 },
+			{ EGloamFoeKind::OssuarySaint, {}, 0, { BoneChoir, Pallbearers, LastRites, Voices, Star, Lullaby, Thorns }, 5 },
+			{ EGloamFoeKind::WireMother, {}, 0, { Shuttle, SplitCircuit, CopperWarp, WireFall, Streams, Prism, LiveLevel }, 5 },
+			{ EGloamFoeKind::PageTurner, {}, 0, { Blotter, TurnLeaf, Redaction, Keys, OpenDoor, PlumbSpiral, Voices }, 5 },
+			{ EGloamFoeKind::CombRegent, {}, 0, { BroodCells, WaxHive, StingFlight, SparkWheel, OilRing, Thorns, PearlCrown }, 5 },
+			{ EGloamFoeKind::ChainStar, {}, 0, { LockChain, PrisonBars, BlackOrbit, Governor, LiveLevel, ClockHands, PlumbSpiral }, 5 },
+			{ EGloamFoeKind::MireBeacon, {}, 0, { FenLures, MarshGas, WickTrail, Thorns, Streams, TideBand, PearlCrown }, 5 },
+			{ EGloamFoeKind::RibKing, {}, 0, { Stampede, JawTrap, Vertebrae, Vault, Lash, Clinker, RootFork }, 5 },
+			{ EGloamFoeKind::WellSinger, {}, 0, { Undertone, SoundWaves, Counterpoint, Overture, Star, Voices, HighTide }, 5 },
+			{ EGloamFoeKind::ShardHeron, {}, 0, { SpearDive, IcePins, CrystalFan, Prism, Vault, Lash, Streams }, 5 },
+			{ EGloamFoeKind::TarAdmiral, {}, 0, { BlackFleet, BilgeFire, Broadside, Clinker, Banked, Quench, LampSkip }, 5 },
+			{ EGloamFoeKind::EclipseTwin, {}, 0, { BlackNoon, TwinHands, Sundown, DayLine, ClockHands, Governor, WireFall }, 5 },
+			{ EGloamFoeKind::LastAurora, {}, 0, { ColourTide, SkyRibbon, StarNursery, HighTide, SparkWheel, Prism, Voices }, 5 },
+			{ EGloamFoeKind::SableMaw, {}, 0, { InkSpill, Floodplain, SnapTrap, TideBand, PearlCrown, Streams, Vault }, 5 },
+			{ EGloamFoeKind::FacetWarden, {}, 0, { DiamondCut, PrismBurrow, MineFall, Prism, PlumbSpiral, Clinker, ByLaw }, 5 },
+			{ EGloamFoeKind::GaleRook, {}, 0, { RopeStorm, ThunderNest, CrossWind, Lash, Star, SparkWheel, HighTide }, 5 },
+			{ EGloamFoeKind::RootGovernor, {}, 0, { LogSaw, Heartwood, RootFire, RootFork, SapFire, Thorns, Governor }, 5 },
+			{ EGloamFoeKind::CenserBear, {}, 0, { IncenseTrail, PawDrums, ColdIdol, Vault, PearlCrown, Lullaby, Breath }, 5 },
+			{ EGloamFoeKind::TideEmpress, {}, 0, { ImperialTide, PearlEdict, ThroneRoom, HighTide, Keys, Prism, ClockHands }, 5 },
+			{ EGloamFoeKind::BellDiver, {}, 0, { Descent, PistonWave, Countercurrent, Vault, LiveLevel, PlumbSpiral, HighTide }, 5 },
+			{ EGloamFoeKind::TangleHart, {}, 0, { AntlerLock, BriarStag, GreenHunt, Thorns, RootFork, LeafWheel, March }, 5 },
+			{ EGloamFoeKind::PistonDrake, {}, 0, { KilnBlast, BrokenValve, PitchDrift, OilRing, Quench, Clinker, Banked }, 5 },
+			{ EGloamFoeKind::GlassScorpion, {}, 0, { TwinClaws, ShardWall, VenomDrop, Prism, Lash, Vault, Streams }, 5 },
+			{ EGloamFoeKind::MoonHarvester, {}, 0, { HalfMoon, CrescentWaltz, StarRake, Star, DayLine, ClockHands, Breath }, 5 },
+			{ EGloamFoeKind::BlackQuill, {}, 0, { CrossHatch, Watermark, LastPage, Keys, ByLaw, OpenDoor, Thorns }, 5 },
+			{ EGloamFoeKind::WhiteCrucible, {}, 0, { PressureLeak, Permafrost, FreezeFrame, Quench, Prism, TideBand, WireFall }, 5 },
+			{ EGloamFoeKind::SaltMatron, {}, 0, { SaltFingers, FallingSalt, ThinCrust, Clinker, PlumbSpiral, FoldingWalls, Vault }, 5 },
+			{ EGloamFoeKind::OrchidHydra, {}, 0, { TripleBloom, GrassCrown, Trellis, LeafWheel, Thorns, SapFire, Lullaby }, 5 },
+			{ EGloamFoeKind::SapphireJudge, {}, 0, { FinalAppeal, Dissent, BrokenSeal, ByLaw, PearlCrown, HighTide, Prism }, 5 },
+			{ EGloamFoeKind::BronzeAbbot, {}, 0, { Procession, PrayerWheel, HighChorus, Voices, Overture, Governor, March }, 5 },
+			{ EGloamFoeKind::FlourTitan, {}, 0, { Millstones, HotChaff, GrindWheel, Banked, Governor, SparkWheel, Clinker }, 5 },
+			{ EGloamFoeKind::NightPorter, {}, 0, { GateLatch, SideDoor, Lockdown, OpenDoor, FoldingWalls, ClockHands, DayLine }, 5 },
+			{ EGloamFoeKind::SpoolHound, {}, 0, { Tripwire, Switchback, LiveThread, Lash, WireFall, Streams, Vault }, 5 },
+			{ EGloamFoeKind::RoyalDrone, {}, 0, { HoneyBomb, WaxSpires, BoilingWax, OilRing, LeafWheel, Vault, Thorns }, 5 },
+			{ EGloamFoeKind::FenOracle, {}, 0, { ReedMaze, SecondSight, ColdSmoke, HighTide, Voices, Streams, Lullaby }, 5 },
+			{ EGloamFoeKind::IvoryCarver, {}, 0, { ChiselStroke, SplitTooth, SkullWheel, Vault, March, Clinker, DayLine }, 5 },
+			{ EGloamFoeKind::KeeperOfDawn, {}, 0, { Sunrise, SunPillar, HaloBurst, Prism, Star, SparkWheel, DayLine }, 5 },
+			{ EGloamFoeKind::BaleenMonarch, {}, 0, { SpoutRun, UndertowDrums, WhaleFall, Streams, HighTide, Vault, PearlCrown }, 5 },
+			{ EGloamFoeKind::VerdigrisLord, {}, 0, { PennyRain, VerdantRust, CopperTracks, Thorns, LiveLevel, SparkWheel, Keys }, 5 },
+			{ EGloamFoeKind::SkiffOfMirrors, {}, 0, { GhostRace, SilverKeel, MirrorVolley, OpenDoor, ClockHands, Prism, Voices }, 5 },
+			{ EGloamFoeKind::PottersBull, {}, 0, { KilnRush, GlazePool, ClayFracture, Vault, Clinker, Banked, Governor }, 5 },
+			{ EGloamFoeKind::ScarletSleeper, {}, 0, { SleepWalk, PetalDrift, PollenBlight, Thorns, RootFork, LeafWheel, Lullaby }, 5 },
+			{ EGloamFoeKind::NorthDuelist, {}, 0, { TrueNorth, NeedleFlurry, FalseBearing, DayLine, Lash, ClockHands, Prism }, 5 },
+			{ EGloamFoeKind::DustCantor, {}, 0, { BellDust, ChoirWings, QuietHour, Voices, HighTide, Star, Breath }, 5 },
+			{ EGloamFoeKind::MotherTallow, {}, 0, { WaxWake, LampMarch, LanternFeast, OilRing, LampSkip, SparkWheel, Breath }, 5 },
+			{ EGloamFoeKind::HookMarshal, {}, 0, { HookSwing, DroppedCargo, WinchLock, Lash, Governor, Vault, FoldingWalls }, 5 },
+			{ EGloamFoeKind::DynamoRay, {}, 0, { PowerLoop, JumpStart, SparkShoal, LiveLevel, Streams, Prism, WireFall }, 5 },
+			{ EGloamFoeKind::ReedBaron, {}, 0, { LongTongue, PadLeap, BubbleNest, Vault, PearlCrown, LeafWheel, Thorns }, 5 },
+			{ EGloamFoeKind::NoonJackal, {}, 0, { NoonShadow, HourArc, SearingSand, DayLine, PlumbSpiral, SparkWheel, Lash }, 5 },
+			{ EGloamFoeKind::FoamSculptor, {}, 0, { BasinFlow, MarbleColumns, LatherBurst, Streams, LeafWheel, TideBand, Breath }, 5 },
+			{ EGloamFoeKind::BasaltAlbatross, {}, 0, { Breakwater, ClifftopGust, FeatherFall, Vault, Star, HighTide, ClockHands }, 5 },
+			{ EGloamFoeKind::SulfurWyrm, {}, 0, { VentRake, SulfurBreath, FaultLine, Quench, Banked, Clinker, OilRing }, 5 },
+			{ EGloamFoeKind::ScrewPine, {}, 0, { SpiralRoot, ThornCage, NeedleBed, Thorns, LeafWheel, RootFork, Governor }, 5 },
+			{ EGloamFoeKind::RubyBehemoth, {}, 0, { RedRift, CrystalShoulder, ShatterPoint, Clinker, Vault, FoldingWalls, PlumbSpiral }, 5 },
+			{ EGloamFoeKind::FoldedAdmiral, {}, 0, { PaperSquall, FoldLine, SparrowDive, OpenDoor, LeafWheel, Keys, March }, 5 },
+			{ EGloamFoeKind::JarBearer, {}, 0, { HangingJars, BrokenVessel, VesselRain, PlumbSpiral, TideBand, Vault, Clinker }, 5 },
+			{ EGloamFoeKind::ReefSmith, {}, 0, { CoralForge, SmithsTongs, RedBlow, Vault, Quench, Clinker, SparkWheel }, 5 },
+			{ EGloamFoeKind::IronHarpoon, {}, 0, { SpearCast, NetClosing, HuntingHorn, Lash, HighTide, Vault, Streams }, 5 },
+			{ EGloamFoeKind::LaceWeaver, {}, 0, { WindRose, SailCloth, MillRace, LeafWheel, ClockHands, Star, FoldingWalls }, 5 },
+			{ EGloamFoeKind::SpineColossus, {}, 0, { PinCushion, BarbStorm, NeedleRing, Thorns, PearlCrown, RootFork, LeafWheel }, 5 },
+			{ EGloamFoeKind::FossilQueen, {}, 0, { AmberDrop, ResinVeins, HiveWake, OilRing, PlumbSpiral, Vault, Thorns }, 5 },
+			{ EGloamFoeKind::FossilRam, {}, 0, { RamGate, HornSweep, WhiteMaze, Vault, DayLine, March, Clinker }, 5 },
+			{ EGloamFoeKind::UmbraOracle, {}, 0, { BlackHalo, LunarPull, CrescentRoad, Breath, Star, DayLine, Lullaby }, 5 },
+			{ EGloamFoeKind::CinderIsle, {}, 0, { IslandDrift, PumiceRoll, SinkHole, Vault, Clinker, Banked, PlumbSpiral }, 5 },
+			{ EGloamFoeKind::IndigoSpinner, {}, 0, { DyeThread, BlueStain, WeftKnife, Streams, Keys, RootFork, ClockHands }, 5 },
+			{ EGloamFoeKind::BladeHeron, {}, 0, { ReedFencing, CraneStep, ScissorGarden, Vault, Lash, DayLine, March }, 5 },
+			{ EGloamFoeKind::FloeBreaker, {}, 0, { BowWave, IceFracture, FrozenCargo, TideBand, FoldingWalls, March, Quench }, 5 },
+			{ EGloamFoeKind::SpiralSinger, {}, 0, { EchoChamber, SonicShell, WhisperWall, Voices, HighTide, Overture, Star }, 5 },
+			{ EGloamFoeKind::SawtoothKing, {}, 0, { FrenzyRun, JawClamp, FeedingGround, Vault, Lash, March, Breath }, 5 },
+			{ EGloamFoeKind::CageMother, {}, 0, { IronBasket, WhitePearls, DredgingHook, PearlCrown, FoldingWalls, TideBand, ByLaw }, 5 },
+			{ EGloamFoeKind::LightningStag, {}, 0, { SkyBranch, ForkFlash, ChargedGround, LiveLevel, WireFall, SparkWheel, Prism }, 5 },
+			{ EGloamFoeKind::EmeraldMeteor, {}, 0, { StarCrash, GreenTail, MeteorRain, Vault, OilRing, SparkWheel, PlumbSpiral }, 5 },
+			{ EGloamFoeKind::WorldChain, {}, 0, { WorldSink, BrokenChain, DeepestDark, FoldingWalls, March, Lullaby, Governor }, 5 },
+			{ EGloamFoeKind::SootHound, {}, 0, { SootTrail, SmogLeap, CharcoalBite, Vault, Banked, Clinker, OilRing }, 5 },
+			{ EGloamFoeKind::ThornBride, {}, 0, { WeddingCircle, BriarVeil, WiltedBouquet, Thorns, RootFork, Lullaby, LeafWheel }, 5 },
+			{ EGloamFoeKind::OssifiedWhaler, {}, 0, { DeadWater, RibBoat, WidowGong, Lash, March, HighTide, Overture }, 5 },
+			{ EGloamFoeKind::WardenOfGlass, {}, 0, { GlassBars, LightCell, LastWindow, Prism, DayLine, OpenDoor, Star }, 5 },
+			{ EGloamFoeKind::Sailmaker, {}, 0, { CanvasRip, RiggingKnife, LastGust, LeafWheel, FoldingWalls, HighTide, Keys }, 5 },
+			{ EGloamFoeKind::DrownedHeir, {}, 0, { FrostDecree, SilentCourt, IceCoronet, ByLaw, PearlCrown, DayLine, March }, 5 },
+			{ EGloamFoeKind::BoneNavigator, {}, 0, { BluePassage, PoleStar, IceSounding, Streams, TideBand, Vault, PlumbSpiral }, 5 },
+			{ EGloamFoeKind::WestViper, {}, 0, { CompassCoil, Sidewinder, ThunderFangs, SparkWheel, Vault, Lash, WireFall }, 5 },
+			{ EGloamFoeKind::WhiteNarwhal, {}, 0, { IvoryRush, FrostWake, TuskDrill, TideBand, Vault, March, HighTide }, 5 },
+			{ EGloamFoeKind::StarCradle, {}, 0, { FirstLight, OrbitNest, CradleSong, Star, PearlCrown, Breath, Lullaby }, 5 },
+			{ EGloamFoeKind::PetalRonin, {}, 0, { StoneDraw, SilentCut, LastPetal, DayLine, Lash, March, RootFork }, 5 },
+			{ EGloamFoeKind::SunBelow, {}, 0, { FirstDawn, SunWheel, WorldsEnd, Star, Prism, SparkWheel, DayLine }, 5 },
 		};
 		for (const FPool& Pool : Pools)
 		{
@@ -192,6 +283,7 @@ namespace GloamBossMoodsLocal
 
 	FLook LookOf(EGloamFoeKind Kind)
 	{
+		if (const auto* Gate = GloamGatekeepers::Find(Kind)) { return { Gate->Element, Gate->Mote, Gate->Trace }; }
 		switch (Kind)
 		{
 		case EGloamFoeKind::Underbloom:     return { EGloamElement::Brine, EGloamMote::Spore, EGloamMote::Leaf };
@@ -207,6 +299,7 @@ namespace GloamBossMoodsLocal
 
 	EGloamFoeKind CalledBy(EGloamFoeKind Kind)
 	{
+		if (const auto* Gate = GloamGatekeepers::Find(Kind)) { return Gate->Minion; }
 		switch (Kind)
 		{
 		case EGloamFoeKind::Underbloom:     return EGloamFoeKind::Swellcap;
@@ -293,6 +386,11 @@ namespace GloamBossMoodsLocal
 	}
 }
 
+EGloamElement GloamGatekeepers::SignatureElement(EGloamFoeKind Kind)
+{
+	return GloamBossMoodsLocal::LookOf(Kind).Element;
+}
+
 // ---------------------------------------------------------------- Names
 
 const TCHAR* GloamBossMoods::MoodName(EGloamBossMood Mood)
@@ -329,6 +427,7 @@ FText GloamBossMoods::MoodLine(EGloamBossMood Mood)
 
 const TCHAR* GloamBossMoods::MoveName(EGloamFoeKind Kind, int32 Move)
 {
+	if (const TCHAR* Name = GloamGatekeepers::MoveName(Move)) { return Name; }
 	using namespace GloamBossMove;
 	switch (Move)
 	{
@@ -453,6 +552,8 @@ void GloamBossMoods::AllSets(EGloamFoeKind Kind, TArray<TArray<int32>>& Out)
 		for (int32 Picked = 0; Picked < (1 << NewCount); ++Picked)
 		{
 			if (FMath::CountBits(static_cast<uint32>(Picked)) != Pool->NewTaken) { continue; }
+			// The gatekeeper always brings its signature and at least one other exclusive move.
+			if (GloamGatekeepers::IsKeeper(Kind) && ((Picked & 1) == 0 || (Picked & 6) == 0)) { continue; }
 			TArray<int32>& Set = Out.AddDefaulted_GetRef();
 			for (int32 i = 0; i < OldCount; ++i)
 			{
@@ -552,6 +653,7 @@ void GloamBossMoods::Write(int32 Move, const FGloamScoreIn& In, const FRandomStr
 	const float Far = static_cast<float>(Off.Size2D());
 	const float ToHero = Far > 1.f ? static_cast<float>(Off.Rotation().Yaw) : 0.f;
 	const int32 Stage = FMath::Clamp(In.Stage, 0, 2);
+	if (Move >= GloamBossMove::AnchorFall && Move <= GloamBossMove::LastNew) { GloamGatekeepers::Write(Move, In, Dice, Out); return; }
 	if (WriteLater(Move, In, Dice, Out)) { return; }
 	switch (Move)
 	{
@@ -750,11 +852,25 @@ void AGloamBoss::DrawFight()
 	const AGloamGameMode* Mode = AGloamGameMode::Get(this);
 	const UGloamHero* Hero = UGloamGameInstance::HeroOf(this);
 	const int32 FloorSeed = Mode ? Mode->GetFloorInfo().Seed : 0;
+
 	// The place counts as well, so that two bosses from the console on one floor are not the same.
 	const uint32 Place = HashCombine(static_cast<uint32>(FMath::RoundToInt32(Spawn.Location.X)), static_cast<uint32>(FMath::RoundToInt32(Spawn.Location.Y)));
 	const int32 Seed = static_cast<int32>(HashCombine(static_cast<uint32>(FloorSeed), Place));
 	FGloamBossPast& Past = Pasts.FindOrAdd(Hero ? Hero->Data().Id : FGuid());
 	Fight = GloamBossMoods::Draw(Seed, Spawn.Kind, Past);
+	// Give the signature a guaranteed place in the first two attacks. Rotate the round
+	// instead of swapping attacks, preserving the spacing of its repeated move.
+	if (const auto* Gate = GloamGatekeepers::Find(Spawn.Kind))
+	{
+		TArray<int32>& First = Fight.Order[0];
+		const int32 Start = First.Find(Gate->Signature);
+		if (Start > 1)
+		{
+			TArray<int32> Turned;
+			for (int32 At = 0; At < First.Num(); ++At) { Turned.Add(First[(At + Start - 1) % First.Num()]); }
+			First = MoveTemp(Turned);
+		}
+	}
 	if (ForcedMood != EGloamBossMood::None) { Fight.Mood = ForcedMood; }
 	Past.Note(Fight);
 	Score.Initialize(static_cast<int32>(HashCombine(static_cast<uint32>(Seed), 0x5C0Eu)));
@@ -1631,13 +1747,29 @@ bool AGloamBoss::LandNew(const FGloamFuse& Fuse)
 		Look.First = Fuse.Element == EGloamElement::Volt ? EGloamMote::Spark : (Fuse.Element == EGloamElement::Ember ? EGloamMote::Ember
 			: (Fuse.Element == EGloamElement::Brine ? EGloamMote::Splash : EGloamMote::Dust));
 	}
+	// Every mark still lands and gets its own feedback. For a quick succession,
+	// trace the later footprints with motes instead of peaking the point lights
+	// and camera shake once for each ray, ring and echoed strike.
+	bStrongImpact = !Fuse.bQuiet && ImpactCadence.Take(FPlatformTime::Seconds());
 	MarkLanded(Fuse);
 	UGloamFx* Fx = UGloamFx::Get(this);
 	const FVector Up(0.0, 0.0, 20.0);
 	const bool bHeavy = !Fuse.bLane && Fuse.Radius >= 190.f;
 	if (Fx)
 	{
-		if (Fuse.bLane)
+		if (!bStrongImpact)
+		{
+			const int32 Count = Fuse.bLane ? 9 : 12;
+			for (int32 I = 0; I < Count; ++I)
+			{
+				const FVector At = Fuse.bLane
+					? FMath::Lerp(Fuse.At, Fuse.To, (I + 0.5) / Count)
+					: Fuse.At + GloamFoeTools::Way(I * 360.f / Count) * (Fuse.Radius * 0.84f);
+				Fx->Motes(Look.First, At + Up, FVector::UpVector, 1, 137.f, 0.31f, 0.77f, FLinearColor(0.59f, 0.59f, 0.59f));
+			}
+			if (!Fuse.bQuiet && !Fuse.bLane) { Fx->Scar(Fuse.At, Fuse.Radius * 0.55f, Look.Element); }
+		}
+		else if (Fuse.bLane)
 		{
 			Fx->Beam(Fuse.At + Up * 2.0, Fuse.To + Up * 2.0, Fuse.Radius * 1.5f, 0.3f, Look.Element);
 			for (const double T : { 0.2, 0.5, 0.8 }) { Fx->Motes(Look.First, FMath::Lerp(Fuse.At, Fuse.To, T) + Up, FVector::UpVector, Fuse.Radius > 150.f ? 16 : 6, 380.f, 0.5f, 1.4f); }
@@ -1652,7 +1784,7 @@ bool AGloamBoss::LandNew(const FGloamFuse& Fuse)
 		}
 		if (!Fuse.bQuiet) { Fx->Cue(Fuse.Tag == GloamBossMove::Vault && bHeavy ? EGloamCue::EngineStomp : EGloamCue::FoeStrike, Fuse.At, bHeavy ? 0.65f : 0.9f); }
 	}
-	if (bHeavy)
+	if (bHeavy && bStrongImpact)
 	{
 		if (AGloamWizard* Hero = GetHeroUp()) { Hero->Shake(0.3f); }
 	}

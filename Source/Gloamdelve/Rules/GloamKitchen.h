@@ -7,6 +7,7 @@
 
 #include "CoreMinimal.h"
 #include "GloamTradesSave.h"
+#include "Rules/GloamBiomeMask.h"
 
 namespace GloamKitchen
 {
@@ -16,7 +17,7 @@ namespace GloamKitchen
 		FName Id;                                       // saved. Never rename
 		FText Name;
 		ESort Sort = ESort::Herb;
-		uint32 Regions = 0;                             // where it is found, one bit for each EGloamBiome; all bits: everywhere
+		FGloamBiomeMask Regions = 0;                             // where it is found, one bit for each EGloamBiome; all bits: everywhere
 		FLinearColor Colour = FLinearColor::White;
 	};
 	const TArray<FFood>& Foods();                       // twenty-four

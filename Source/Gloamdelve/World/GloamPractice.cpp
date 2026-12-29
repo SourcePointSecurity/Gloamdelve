@@ -27,10 +27,22 @@
 
 #define LOCTEXT_NAMESPACE "GloamPractice"
 
+static_assert(static_cast<int32>(EGloamSpell::Count) <= GloamPracticeCore::MostSkills, "The raft must track every skill separately.");
+
 namespace GloamPracticeLocal
 {
 	constexpr int32 Purse = 5000000;                // more than all that can be bought there; far below the end of the number
 	constexpr float HulkHealth = 3.f;
+
+	float LessonXp(const FGloamHeroSave& Data, int32 Goal)
+	{
+		// Accumulate in double. At high levels a single XP is smaller than one
+		// float step. Keep the buffer tiny compared with the following level.
+		double Need = -static_cast<double>(Data.Xp);
+		for (int32 Level = Data.Level; Level < Goal; ++Level) { Need += GloamRules::XpToNext(Level); }
+		return static_cast<float>(Need + 0.0005 * GloamRules::XpToNext(Goal));
+	}
+
 	constexpr float SignEvery = 0.2f;
 	constexpr float OilAgain = 6.5f;                // the fire of a barrel is out by then
 	const FLinearColor Colour(1.f, 0.72f, 0.34f);
@@ -193,6 +205,12 @@ EGloamSpell FGloamPracticeHand::SkillOf(const UGloamSpellCaster* Caster, const A
 
 // ---------------------------------------------------------------- Going and coming
 
+int32 UGloamPractice::NextLevel() const
+{
+	const UGloamHero* Hero = UGloamGameInstance::HeroOf(GetGameInstance());
+	return Hero ? GloamPracticeCore::NextLesson(Hero->Data().Level) : 0;
+}
+
 UGloamPractice* UGloamPractice::Get(const UObject* WorldContext)
 {
 	const UGloamGameInstance* Game = UGloamGameInstance::Get(WorldContext);
@@ -223,6 +241,7 @@ bool UGloamPractice::Begin(FString& OutWhyNot)
 	Floor = FMath::Clamp(Lent.CurrentFloor, GloamPracticeCore::LeastFloor, GloamPracticeCore::MostFloor);
 	for (TSharedPtr<FGloamHeroSave>& Each : Builds) { Each.Reset(); }
 	Meter.Clear();
+	SyncTargets();
 	Clock = 0.0;
 	bOn = true;
 	bBack = false;
@@ -292,7 +311,7 @@ void UGloamPractice::SetState(GloamPracticeCore::EState Wanted)
 {
 	if (Condition == Wanted) { return; }
 	Condition = Wanted;
-	Meter.SetBuild(Meter.Build());                          // a run is one thing: the next blow begins another
+	SyncTargets();
 	++Changes;
 }
 
@@ -300,6 +319,7 @@ void UGloamPractice::TurnCrowd(int32 By)
 {
 	const int32 Count = UE_ARRAY_COUNT(GloamPracticeCore::CrowdSizes);
 	CrowdAt = ((CrowdAt + By) % Count + Count) % Count;
+	SyncTargets();
 	++Changes;
 }
 
@@ -308,7 +328,7 @@ void UGloamPractice::SetDummyFloor(int32 Wanted)
 	const int32 Next = FMath::Clamp(Wanted, GloamPracticeCore::LeastFloor, GloamPracticeCore::MostFloor);
 	if (Next == Floor) { return; }
 	Floor = Next;
-	Meter.SetBuild(Meter.Build());
+	SyncTargets();
 	++Changes;
 }
 
@@ -343,10 +363,9 @@ void UGloamPractice::Grow()
 {
 	UGloamHero* Hero = MayGrow() ? UGloamGameInstance::HeroOf(GetGameInstance()) : nullptr;
 	if (!Hero) { return; }
-	float Need = -Hero->Data().Xp;
-	for (int32 Level = Hero->Data().Level; Level < GloamPracticeCore::GrownLevel; ++Level) { Need += GloamRules::XpToNext(Level); }
+	const int32 Goal = NextLevel();
 	Meter.SetBuild(Meter.Build());
-	Hero->AddXp(Need + 1.f);
+	Hero->AddXp(GloamPracticeLocal::LessonXp(Hero->Data(), Goal));
 }
 
 bool UGloamPractice::TakeBack()
@@ -381,7 +400,7 @@ FString UGloamPractice::Report() const
 	const GloamPracticeCore::FRun& Run = Meter.Run();
 	if (Run.Number == 0) { return TEXT("No run yet"); }
 	FString Out = FString::Printf(TEXT("run %d, build %s, floor %d, %hs: %.1f s, %.1f a second (best five seconds %.1f), %d hits, %.0f%% crits, %d falls, %d openings, %d blows taken for %.0f, %d deaths that did not happen"),
-		Run.Number, Letters[Run.Build], Floor, GloamPracticeCore::StateName(Condition), Run.Seconds(), Run.PerSecond(), Run.BestPerSecond(), Run.Hits, Run.CritShare() * 100.f,
+		Run.Number, Letters[Run.Build], Run.Targets.Floor, GloamPracticeCore::StateName(Run.Targets.State), Run.Seconds(), Run.PerSecond(), Run.BestPerSecond(), Run.Hits, Run.CritShare() * 100.f,
 		Run.Falls, Run.Openings, Run.BlowsTaken, Run.Taken, Run.Deaths);
 	int Top[8];
 	const int32 Found = Run.Top(Top, UE_ARRAY_COUNT(Top));
@@ -632,6 +651,13 @@ namespace GloamPracticeLocal
 		UGloamPractice* Practice = UGloamPractice::Get(World);
 		if (!Practice) { return; }
 		const FString Word = Args.Num() > 0 ? Args[0].ToLower() : FString(TEXT("go"));
+		if (Word == TEXT("check"))
+		{
+			const UGloamHero* Hero = UGloamGameInstance::HeroOf(World);
+			UE_LOG(LogGloam, Display, TEXT("RAFT live %d level %d points %d build %d floor %d"), Practice->IsOn()?1:0,
+				Hero ? Hero->Data().Level : 0, Hero ? Hero->Data().SpellPoints : 0, Practice->Build(), Practice->DummyFloor());
+			return;
+		}
 		const int32 Number = Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 0;
 		if (Word == TEXT("go"))
 		{
@@ -659,3 +685,76 @@ namespace GloamPracticeLocal
 #endif
 
 #undef LOCTEXT_NAMESPACE
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamRaftLessonsTest, "Gloamdelve.Vigil.Practice.Lessons",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamRaftLessonsTest::RunTest(const FString& Parameters)
+{
+	UGloamHero* Hero = NewObject<UGloamHero>(GetTransientPackage());
+	for (int32 Level = 1; Level < 150; ++Level)
+	{
+		const int32 Goal = GloamPracticeCore::NextLesson(Level);
+		TestEqual(TEXT("Next milestone"), Goal, Level < 40 ? 40 : Level < 80 ? 80 : Level < 120 ? 120 : 150);
+		for (const float Portion : {0.f, 0.4f, 0.998f})
+		{
+			FGloamHeroSave Data;
+			Data.Id = FGuid::NewGuid();
+			Data.HeroName = TEXT("Raft");
+			Data.Level = Level;
+			Data.Xp = Portion * GloamRules::XpToNext(Level);
+			Data.HeroClass = EGloamHeroClass::Wizard;
+			Hero->LoadFrom(Data);
+			const int32 Before = Hero->Data().AttributePoints;
+			Hero->AddXp(GloamPracticeLocal::LessonXp(Hero->Data(), Goal));
+			if (!TestEqual(TEXT("No rounded level lost"), Hero->Data().Level, Goal) ||
+				!TestEqual(TEXT("All points lent"), Hero->Data().AttributePoints, Before + 3 * (Goal - Level))) { return false; }
+		}
+	}
+	TestEqual(TEXT("Keep a higher level"), GloamPracticeCore::NextLesson(191), 191);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamRaftMeterTest, "Gloamdelve.Vigil.Practice.Report",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamRaftMeterTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamPracticeCore;
+	FMeter Meter;
+	const int32 Total = static_cast<int32>(EGloamSpell::Count) - 1;
+	for (int32 Skill = 1; Skill <= Total; ++Skill)
+	{
+		Meter.Struck(0.25 * Skill, Skill, Skill * 1.f, 0.f, false, true);
+	}
+	Meter.SetBuild(2);
+	int Best[6] = {};
+	const FRun& Run = Meter.Kept(0);
+	TestEqual(TEXT("All entries distinct"), Run.Hits, Total);
+	TestEqual(TEXT("No skill counted as ambient"), Run.BySkill[0], 0.f);
+	for (int32 Skill = 1; Skill <= Total; ++Skill)
+	{
+		if (Run.BySkill[Skill] != Skill || Run.HitsBySkill[Skill] != 1) { AddError(TEXT("Wrong damage attribution")); return false; }
+	}
+	TestEqual(TEXT("Six best skills"), Run.Top(Best, 6), 6);
+	TestEqual(TEXT("Highest spell index"), Best[0], Total);
+	TestEqual(TEXT("Sixth spell"), Best[5], Total - 5);
+	for (int32 I = 0; I < 12; ++I) { Meter.Struck(200 + I * 0.5, 1, 1.f, 0.f, false, true); }
+	int First = 0, Second = 0;
+	float Lead = 0.f;
+	Meter.SetTargets({1, 8, EState::Plain, true});
+	Meter.Step(211.0);
+	TestTrue(TEXT("Same setup compares"), Meter.Compare(First, Second, Lead));
+	Meter.SetTargets({360, 12, EState::Wet, false});
+	TestFalse(TEXT("Different setups never compared"), Meter.Compare(First, Second, Lead));
+	TestEqual(TEXT("History survives changes"), Meter.NumKept(), 2);
+	TestEqual(TEXT("Retain previous target floor"), Meter.Kept(0).Targets.Floor, 1);
+	Meter.Struck(220.0, Total, 35.f, 0.f, false, true);
+	Meter.SetTargets({360, 12, EState::Cold, false});
+	TestFalse(TEXT("Changing state closes an attack series"), Meter.IsRunning());
+	TestEqual(TEXT("Last run keeps old floor"), Meter.Kept(0).Targets.Floor, 360);
+	TestTrue(TEXT("Recorded conditions"), Meter.Kept(0).Targets.State == EState::Wet);
+	return true;
+}
+#endif

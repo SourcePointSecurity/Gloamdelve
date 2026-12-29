@@ -8,7 +8,7 @@ param(
 	[switch] $Packaged          # play the finished copy in Dist instead of the project
 )
 $root = Split-Path $PSScriptRoot -Parent
-$engine = "C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"
+$engine = "$HOME\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"
 $file = Join-Path $PSScriptRoot "tours\$Tour.txt"
 if (-not (Test-Path $file)) { throw "No tour called $Tour" }
 $w, $h = $Size.Split('x')
@@ -25,7 +25,7 @@ if ($Packaged) {
 }
 $env:UE_SKIP_UBT_SDK_SETUP = '1'          # else the game asks the build tool about consoles first and waits as long as anybody compiles anything
 $began = Get-Date
-$game = Start-Process $engine -ArgumentList $line -PassThru
+$game = Start-Process $engine -ArgumentList $line -PassThru -WindowStyle Hidden
 $least = 999
 while (-not $game.HasExited) {
 	$free = (Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB

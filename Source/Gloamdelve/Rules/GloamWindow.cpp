@@ -9,6 +9,7 @@
 #include "GameFramework/GameUserSettings.h"
 #include "HAL/IConsoleManager.h"
 #include "Misc/App.h"
+#include "Misc/AutomationTest.h"
 #include "Misc/CoreMisc.h"
 #include "Misc/DelayedAutoRegister.h"
 #include "UnrealEngine.h"
@@ -89,3 +90,60 @@ void GloamWindow::SetFull(bool bFull)
 	Mine->ConfirmVideoMode();
 	Mine->SaveSettings();
 }
+
+int32 GloamWindow::FrameCap()
+{
+	const UGameUserSettings* Mine = GloamWindowLocal::Settings();
+	return Mine ? FMath::Max(0, FMath::RoundToInt(Mine->GetFrameRateLimit())) : 0;
+}
+
+int32 GloamWindow::NextCap(int32 Previous, int32 Direction)
+{
+	static constexpr int32 Rates[] = { 0, 30, 45, 60, 90, 120, 144 };
+	if (Direction < 0)
+	{
+		for (int32 I = UE_ARRAY_COUNT(Rates)-1; I >= 0; --I) { if (Rates[I] < Previous) { return Rates[I]; } }
+		return Rates[UE_ARRAY_COUNT(Rates)-1];
+	}
+	for (const int32 Rate : Rates) { if (Rate > Previous) { return Rate; } }
+	return 0;
+}
+
+void GloamWindow::SetCap(int32 FramesPerSecond)
+{
+	UGameUserSettings* Mine = GloamWindowLocal::Settings();
+	if (!Mine) { return; }
+	const float Asked = static_cast<float>(FMath::Clamp(FramesPerSecond, 0, 360));
+	Mine->SetFrameRateLimit(Asked);
+	if (IConsoleVariable* Limit = IConsoleManager::Get().FindConsoleVariable(TEXT("t.MaxFPS")))
+	{
+		// Honour a command line limit in reproducible tests.
+		const uint32 Priority = static_cast<uint32>(Limit->GetFlags()) & static_cast<uint32>(ECVF_SetByMask);
+		if (Priority <= static_cast<uint32>(ECVF_SetByGameSetting))
+		{
+			Limit->Set(GloamWindowLocal::bSlowed ? static_cast<float>(GloamWindowLocal::Behind) : Asked, ECVF_SetByGameSetting);
+		}
+	}
+	Mine->SaveSettings();
+#if !UE_BUILD_SHIPPING
+	UE_LOG(LogGloam, Display, TEXT("FRAMECAP saved %d"), FrameCap());
+#endif
+}
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamCapChoices, "Gloamdelve.Quality.FrameCap",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamCapChoices::RunTest(const FString& Parameters)
+{
+	int32 Current = 0;
+	for (const int32 Rate : { 30, 45, 60, 90, 120, 144, 0 })
+	{
+		TestEqual(TEXT("Higher limit and wrap"), GloamWindow::NextCap(Current, 1), Rate);
+		TestEqual(TEXT("Can go back"), GloamWindow::NextCap(Rate, -1), Current);
+		Current = Rate;
+	}
+	TestEqual(TEXT("Unusual existing rate up"), GloamWindow::NextCap(75, 1), 90);
+	TestEqual(TEXT("Unusual existing rate down"), GloamWindow::NextCap(75, -1), 60);
+	return true;
+}
+#endif

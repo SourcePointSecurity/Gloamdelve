@@ -54,7 +54,8 @@ public:
 	USoundWavePCMBuffer* PickMurmur(EGloamFolk Who);
 
 	// Music is made for one place at a time, see GloamSynth::MusicPlaces.
-	void WantMusic(int32 Place);
+	void WantMusic(int32 Place, int32 Floor = 0, int32 Seed = 0);
+	bool MusicReady(int32 Place, uint64 Key) const;
 	USoundWavePCMBuffer* PickMusic(int32 Place, EGloamLayer Layer) const;
 
 	// Round five: loops are made when somebody asks for the first time, and forgotten when nobody has asked for a few minutes.
@@ -90,6 +91,7 @@ private:
 	TArray<double> HumAsked;                                          // when last; below zero: neither made nor being made
 	int32 PhrasePlace = INDEX_NONE;
 	int32 PhraseSeed = 0;
+	TArray<uint64> MusicKeys;                                        // floor and seed per location
 	TArray<int32> Places;                                             // music that is kept or being made, newest last
 	TSharedPtr<FGloamBakery, ESPMode::ThreadSafe> Bakery;
 	TArray<UE::Tasks::FTask> BakeTasks;

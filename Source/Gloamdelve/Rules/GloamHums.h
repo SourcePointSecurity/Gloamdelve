@@ -96,7 +96,7 @@ namespace GloamHums
 
 	EGloamHum OfWeather(EGloamWeather Weather);         // Count: none
 	EGloamHum OfMachine(EGloamMachineKind Kind);
-	EGloamHum OfRegion(EGloamBiome Biome);              // Count: the seven old ones have theirs in the music
+	EGloamHum OfRegion(EGloamBiome Biome);              // the main room sound, separate from weather and music
 	EGloamHum OfWater(EGloamWater Water, bool bRuns);
 
 	const TCHAR* Name(EGloamHum Which);                 // for the console

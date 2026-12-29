@@ -1,0 +1,35 @@
+# Right stick rotates the live model while left stick moves through skills.
+wait 6
+tap Gamepad_FaceButton_Bottom
+wait .8
+tap Gamepad_FaceButton_Top
+wait .68
+tap Gamepad_RightThumbstick
+wait 1.65
+shot sticks_1_model
+axis Gamepad_LeftX 1.0
+axis Gamepad_RightX -0.84
+axis Gamepad_RightY 0.61
+wait .16
+axis Gamepad_LeftX 0
+wait .53
+shot sticks_2_lance
+axis Gamepad_LeftY -0.9
+wait .15
+axis Gamepad_LeftY 0
+axis Gamepad_RightX 0
+axis Gamepad_RightY 0
+wait .55
+shot sticks_3_lens
+axis Gamepad_RightY -0.91
+wait .41
+axis Gamepad_RightY 0
+wait .3
+shot sticks_4_zoom
+tap Gamepad_FaceButton_Right
+wait .45
+report
+shot sticks_5_roster
+tap Gamepad_FaceButton_Right
+wait .52
+report

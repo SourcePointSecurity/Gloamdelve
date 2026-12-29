@@ -104,7 +104,97 @@ namespace GloamBossMove
 		Breath,                 // Dream: breathing in all is struck near it, breathing out all is struck around that
 		Lullaby,                // Dream: slow, wide and always where the hero is
 		MistCall,               // Dream: foes who have been beaten, made of mist
-		LastNew = MistCall
+
+		// The first move of each triple is the signature that is always in the fight.
+		AnchorFall, CinderTrain, CrucibleMouth,  // KilnCaptain
+		SilkCradle, BlackOrchard, CrookedWeb,  // OrchardWidow
+		FerryWake, OarsDown, PackIce,  // FerrymanOfRime
+		Counterweight, SilverRain, DebtCollector,  // MoonBroker
+		BoneChoir, Pallbearers, LastRites,  // OssuarySaint
+		Shuttle, SplitCircuit, CopperWarp,  // WireMother
+		Blotter, TurnLeaf, Redaction,  // PageTurner
+		BroodCells, WaxHive, StingFlight,  // CombRegent
+		LockChain, PrisonBars, BlackOrbit,  // ChainStar
+		FenLures, MarshGas, WickTrail,  // MireBeacon
+		Stampede, JawTrap, Vertebrae,  // RibKing
+		Undertone, SoundWaves, Counterpoint,  // WellSinger
+		SpearDive, IcePins, CrystalFan,  // ShardHeron
+		BlackFleet, BilgeFire, Broadside,  // TarAdmiral
+		BlackNoon, TwinHands, Sundown,  // EclipseTwin
+		ColourTide, SkyRibbon, StarNursery,  // LastAurora
+		InkSpill, Floodplain, SnapTrap,  // SableMaw
+		DiamondCut, PrismBurrow, MineFall,  // FacetWarden
+		RopeStorm, ThunderNest, CrossWind,  // GaleRook
+		LogSaw, Heartwood, RootFire,  // RootGovernor
+		IncenseTrail, PawDrums, ColdIdol,  // CenserBear
+		ImperialTide, PearlEdict, ThroneRoom,  // TideEmpress
+		Descent, PistonWave, Countercurrent,  // BellDiver
+		AntlerLock, BriarStag, GreenHunt,  // TangleHart
+		KilnBlast, BrokenValve, PitchDrift,  // PistonDrake
+		TwinClaws, ShardWall, VenomDrop,  // GlassScorpion
+		HalfMoon, CrescentWaltz, StarRake,  // MoonHarvester
+		CrossHatch, Watermark, LastPage,  // BlackQuill
+		PressureLeak, Permafrost, FreezeFrame,  // WhiteCrucible
+		SaltFingers, FallingSalt, ThinCrust,  // SaltMatron
+		TripleBloom, GrassCrown, Trellis,  // OrchidHydra
+		FinalAppeal, Dissent, BrokenSeal,  // SapphireJudge
+		Procession, PrayerWheel, HighChorus,  // BronzeAbbot
+		Millstones, HotChaff, GrindWheel,  // FlourTitan
+		GateLatch, SideDoor, Lockdown,  // NightPorter
+		Tripwire, Switchback, LiveThread,  // SpoolHound
+		HoneyBomb, WaxSpires, BoilingWax,  // RoyalDrone
+		ReedMaze, SecondSight, ColdSmoke,  // FenOracle
+		ChiselStroke, SplitTooth, SkullWheel,  // IvoryCarver
+		Sunrise, SunPillar, HaloBurst,  // KeeperOfDawn
+		SpoutRun, UndertowDrums, WhaleFall,  // BaleenMonarch
+		PennyRain, VerdantRust, CopperTracks,  // VerdigrisLord
+		GhostRace, SilverKeel, MirrorVolley,  // SkiffOfMirrors
+		KilnRush, GlazePool, ClayFracture,  // PottersBull
+		SleepWalk, PetalDrift, PollenBlight,  // ScarletSleeper
+		TrueNorth, NeedleFlurry, FalseBearing,  // NorthDuelist
+		BellDust, ChoirWings, QuietHour,  // DustCantor
+		WaxWake, LampMarch, LanternFeast,  // MotherTallow
+		HookSwing, DroppedCargo, WinchLock,  // HookMarshal
+		PowerLoop, JumpStart, SparkShoal,  // DynamoRay
+		LongTongue, PadLeap, BubbleNest,  // ReedBaron
+		NoonShadow, HourArc, SearingSand,  // NoonJackal
+		BasinFlow, MarbleColumns, LatherBurst,  // FoamSculptor
+		Breakwater, ClifftopGust, FeatherFall,  // BasaltAlbatross
+		VentRake, SulfurBreath, FaultLine,  // SulfurWyrm
+		SpiralRoot, ThornCage, NeedleBed,  // ScrewPine
+		RedRift, CrystalShoulder, ShatterPoint,  // RubyBehemoth
+		PaperSquall, FoldLine, SparrowDive,  // FoldedAdmiral
+		HangingJars, BrokenVessel, VesselRain,  // JarBearer
+		CoralForge, SmithsTongs, RedBlow,  // ReefSmith
+		SpearCast, NetClosing, HuntingHorn,  // IronHarpoon
+		WindRose, SailCloth, MillRace,  // LaceWeaver
+		PinCushion, BarbStorm, NeedleRing,  // SpineColossus
+		AmberDrop, ResinVeins, HiveWake,  // FossilQueen
+		RamGate, HornSweep, WhiteMaze,  // FossilRam
+		BlackHalo, LunarPull, CrescentRoad,  // UmbraOracle
+		IslandDrift, PumiceRoll, SinkHole,  // CinderIsle
+		DyeThread, BlueStain, WeftKnife,  // IndigoSpinner
+		ReedFencing, CraneStep, ScissorGarden,  // BladeHeron
+		BowWave, IceFracture, FrozenCargo,  // FloeBreaker
+		EchoChamber, SonicShell, WhisperWall,  // SpiralSinger
+		FrenzyRun, JawClamp, FeedingGround,  // SawtoothKing
+		IronBasket, WhitePearls, DredgingHook,  // CageMother
+		SkyBranch, ForkFlash, ChargedGround,  // LightningStag
+		StarCrash, GreenTail, MeteorRain,  // EmeraldMeteor
+		WorldSink, BrokenChain, DeepestDark,  // WorldChain
+		SootTrail, SmogLeap, CharcoalBite,  // SootHound
+		WeddingCircle, BriarVeil, WiltedBouquet,  // ThornBride
+		DeadWater, RibBoat, WidowGong,  // OssifiedWhaler
+		GlassBars, LightCell, LastWindow,  // WardenOfGlass
+		CanvasRip, RiggingKnife, LastGust,  // Sailmaker
+		FrostDecree, SilentCourt, IceCoronet,  // DrownedHeir
+		BluePassage, PoleStar, IceSounding,  // BoneNavigator
+		CompassCoil, Sidewinder, ThunderFangs,  // WestViper
+		IvoryRush, FrostWake, TuskDrill,  // WhiteNarwhal
+		FirstLight, OrbitNest, CradleSong,  // StarCradle
+		StoneDraw, SilentCut, LastPetal,  // PetalRonin
+		FirstDawn, SunWheel, WorldsEnd,  // SunBelow
+		LastNew = WorldsEnd
 	};
 }
 

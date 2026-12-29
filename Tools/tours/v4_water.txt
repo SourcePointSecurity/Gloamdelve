@@ -32,6 +32,8 @@ Gloam.Trial.Water
 wait 0.6
 Gloam.Look.WaterFilm ice 240 4
 wait 1.2
+Gloam.Quality report
+Gloam.Look.WaterReport
 shot new_04_ice
 wait 3.4
 Gloam.Look.WaterFilm oil 240 4
@@ -40,6 +42,8 @@ shot new_05_oil
 wait 3.4
 Gloam.Look.WaterFilm live 260 4
 wait 0.8
+Gloam.Quality report
+Gloam.Look.WaterReport
 shot new_06_live
 wait 3.6
 Gloam.Cast StillPool
@@ -54,6 +58,8 @@ axis Gamepad_LeftY -1
 wait 1.6
 axis Gamepad_LeftY 0
 wait 0.2
+Gloam.Quality report
+Gloam.Look.WaterReport
 shot new_08_prints
 Gloam.Look.WaterReport
 report

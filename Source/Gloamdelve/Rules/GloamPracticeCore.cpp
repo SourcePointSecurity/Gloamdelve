@@ -56,6 +56,14 @@ namespace GloamPracticeCore
 
 	void FMeter::Clear() { *this = FMeter(); }
 
+	void FMeter::SetTargets(FTargets Next)
+	{
+		if (Targets.Same(Next)) { return; }
+		if (bRunning) { End(); }
+		Targets = Next;
+		for (FRun& Champion : Champions) { Champion = FRun(); }
+	}
+
 	void FMeter::SetBuild(int Which)
 	{
 		if (bRunning) { End(); }
@@ -67,6 +75,7 @@ namespace GloamPracticeCore
 		Current = FRun();
 		Current.Number = ++Number;
 		Current.Build = BuildNow;
+		Current.Targets = Targets;
 		Current.Began = Current.Last = Now;
 		for (double& Part : Parts) { Part = 0.0; }
 		Rolling = 0.0;

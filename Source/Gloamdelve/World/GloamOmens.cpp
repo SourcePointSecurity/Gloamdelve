@@ -1,4 +1,5 @@
 #include "GloamOmens.h"
+#include "Foes/GloamGatekeepers.h"
 
 #include "GloamCreature.h"
 #include "GloamFx.h"
@@ -22,7 +23,7 @@ namespace GloamOmensLocal
 	constexpr float HungerBite = 3.f;
 	constexpr float HungerReach = 30.f;         // cm that still count as standing still
 
-	EGloamFoeKind BossIn(int32 Floor, int32 HeroSeed, TConstArrayView<EGloamBiome> Regions);
+	EGloamFoeKind BossIn(int32 Floor, int32 HeroSeed, TConstArrayView<EGloamBiome> Regions, int32 AtlasFrom = 0);
 
 	void Give(UGloamHero& Hero, EGloamStat Stat, float Value)
 	{
@@ -84,23 +85,39 @@ EGloamFoeKind GloamOmens::BossOf(int32 Floor, int32 HeroSeed) { return GloamOmen
 
 EGloamFoeKind GloamOmens::BossOf(const FGloamHeroSave& Hero, int32 Floor, EGloamRoad Road)
 {
-	return GloamOmensLocal::BossIn(Floor, Hero.HeroSeed, GloamChart::BossRegions(Hero, GloamChart::StretchOf(Floor), Road));
+	return GloamOmensLocal::BossIn(Floor, Hero.HeroSeed, GloamChart::BossRegions(Hero, GloamChart::StretchOf(Floor), Road), Hero.Below.AtlasFrom);
 }
 
 // Regions: one for each boss floor. Where there is none, the order of the seed counts.
-EGloamFoeKind GloamOmensLocal::BossIn(int32 Floor, int32 HeroSeed, TConstArrayView<EGloamBiome> Regions)
+EGloamFoeKind GloamOmensLocal::BossIn(int32 Floor, int32 HeroSeed, TConstArrayView<EGloamBiome> Regions, int32 AtlasFrom)
 {
 	using GloamOmens::NextBossFloor;
 	EGloamFoeKind Last = EGloamFoeKind::Count;
 	EGloamFoeKind Before = EGloamFoeKind::Count;
 	bool bMayorMet = false;
 	bool bDreamMet = false;
+	TSet<EGloamFoeKind> Seen;
+	TSet<EGloamBiome> Visited;
 	for (int32 At = GloamConst::BossEvery; At <= NextBossFloor(Floor); At += GloamConst::BossEvery)
 	{
 		const int32 Which = At / GloamConst::BossEvery - 1;
 		const EGloamBiome Region = Regions.IsValidIndex(Which) ? Regions[Which] : GloamRules::BiomeFor(At, HeroSeed);
 		const bool bTown = Region == EGloamBiome::Town;
 		const bool bMaw = Region == EGloamBiome::Maw;
+		const EGloamFoeKind Host = GloamGatekeepers::HomeOf(Region);
+		// The rival never replaces a first visit or a promise made before this chart.
+		// Use the same route history while previewing, replaying or loading this floor.
+		const EGloamFoeKind Rival = AtlasFrom > 0 && Which + 1 >= AtlasFrom && Visited.Contains(Region)
+			? GloamGatekeepers::RivalOf(Region) : EGloamFoeKind::Count;
+		Visited.Add(Region);
+		const EGloamFoeKind Debut = Host != EGloamFoeKind::Count && !Seen.Contains(Host) ? Host : Rival;
+		if (Debut != EGloamFoeKind::Count && !Seen.Contains(Debut) && GloamRules::Foe(Debut).MinFloor <= At)
+		{
+			Before = Last;
+			Last = Debut;
+			Seen.Add(Last);
+			continue;
+		}
 		FRandomStream Rng(static_cast<int32>(HashCombine(GetTypeHash(HeroSeed), GetTypeHash(At * 977))));
 		// At least two others lie between the same one, as long as there are enough of them.
 		TArray<EGloamFoeKind, TInlineAllocator<16>> Choices;
@@ -113,18 +130,29 @@ EGloamFoeKind GloamOmensLocal::BossIn(int32 Floor, int32 HeroSeed, TConstArrayVi
 				if (!Row.bBoss || Row.MinFloor > At || (Care < 2 && Kind == Last) || (Care < 1 && Kind == Before)) { continue; }
 				// Two of them never leave their own region. Whoever comes there for the first time meets them for certain.
 				if ((Kind == EGloamFoeKind::MayorOfTin && !bTown) || (Kind == EGloamFoeKind::TheDream && !bMaw)) { continue; }
+				if (GloamGatekeepers::IsKeeper(Kind) && Kind != Host && Kind != Rival) { continue; }
 				Choices.Add(Kind);
 				const bool bGuest = (bTown && (Kind == EGloamFoeKind::OrphanEngine || Kind == EGloamFoeKind::Lampwright))
 					|| (bMaw && (Kind == EGloamFoeKind::MotherNacre || Kind == EGloamFoeKind::ChoirmasterEbb));
-				const bool bHost = Kind == EGloamFoeKind::MayorOfTin || Kind == EGloamFoeKind::TheDream;
+				const bool bHost = Kind == Rival || Kind == Host || Kind == EGloamFoeKind::MayorOfTin || Kind == EGloamFoeKind::TheDream;
 				for (int32 More = bHost ? 3 : (bGuest ? 1 : 0); More > 0; --More) { Choices.Add(Kind); }     // likelier in later rounds
 			}
 		}
 		if (Choices.Num() == 0) { return EGloamFoeKind::OldMeridian; }
+		// The chart's open halls make up for any of the first six bosses missed in the
+		// original seven stretches. Leave pre-atlas histories and their saved floors alone.
+		if (AtlasFrom > 0 && Which + 1 >= AtlasFrom && !bTown && !bMaw && Host == EGloamFoeKind::Count)
+		{
+			if (Choices.ContainsByPredicate([&Seen](EGloamFoeKind Kind) { return !Seen.Contains(Kind); }))
+			{
+				Choices.RemoveAll([&Seen](EGloamFoeKind Kind) { return Seen.Contains(Kind); });
+			}
+		}
 		Before = Last;
 		Last = Choices[Rng.RandRange(0, Choices.Num() - 1)];
 		if (bTown && !bMayorMet) { Last = EGloamFoeKind::MayorOfTin; bMayorMet = true; }
 		if (bMaw && !bDreamMet) { Last = EGloamFoeKind::TheDream; bDreamMet = true; }
+		Seen.Add(Last);
 	}
 	return Last;
 }

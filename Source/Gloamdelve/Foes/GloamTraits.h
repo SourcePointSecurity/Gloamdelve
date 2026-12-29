@@ -107,6 +107,7 @@ private:
 	float EmberLeft = 0.f;
 	FVector RingAt = FVector::ZeroVector;
 	float TideLeft = 3.f;
+	int32 TideMark = 0;
 	float RingLeft = 0.f;                               // above zero while a ring is announced
 	float SparkRest = 0.f;
 	float WindLeft = 8.f;

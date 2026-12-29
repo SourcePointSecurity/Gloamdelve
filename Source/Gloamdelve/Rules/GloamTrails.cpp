@@ -1,4 +1,5 @@
 #include "GloamTrails.h"
+#include "Rules/GloamAtlas.h"
 
 #include "World/GloamLayout.h"
 #include "Math/RandomStream.h"
@@ -7,9 +8,9 @@
 
 namespace GloamTrailsLocal
 {
-	constexpr uint32 In(EGloamBiome A) { return 1u << static_cast<uint32>(A); }
-	template <typename... T> constexpr uint32 In(EGloamBiome A, T... More) { return In(A) | In(More...); }
-	constexpr uint32 Everywhere = ~0u;
+	constexpr FGloamBiomeMask In(EGloamBiome A) { return FGloamBiomeMask::Bit(A); }
+	template <typename... T> constexpr FGloamBiomeMask In(EGloamBiome A, T... More) { return In(A) | In(More...); }
+	constexpr FGloamBiomeMask Everywhere = FGloamBiomeMask::Full();
 	// The two regions of round five, by their numbers: these rules are also built beside the types of round four.
 	constexpr uint32 Salt = 1u << 9;
 	constexpr uint32 Rootwell = 1u << 10;
@@ -52,7 +53,7 @@ bool GloamTrails::Fits(ERule Rule, const FFacts& Facts)
 	case ERule::Dark:    return Facts.bDark;
 	case ERule::Flooded: return Facts.bFlooded;
 	case ERule::Crowded: return Facts.bCrowded;
-	case ERule::Cold:    return Facts.Biome == static_cast<int32>(EGloamBiome::FrostedPumps);
+	case ERule::Cold:    return GloamAtlas::Belongs(static_cast<EGloamBiome>(Facts.Biome), EGloamBiome::FrostedPumps);
 	case ERule::Deep:    return Facts.Floor >= 25;
 	default:             return true;
 	}
@@ -144,7 +145,7 @@ FName GloamTrails::Pick(const FFacts& Facts, int32 Seed, const FGloamTradesSave&
 	for (const FBeast& One : Beasts())
 	{
 		const float Roll = Rng.FRand();                 // always drawn, so that a new row at the end moves no other
-		if ((One.Regions >> static_cast<uint32>(FMath::Clamp(Facts.Biome, 0, 31)) & 1u) == 0 || !Fits(One.Rule, Facts)) { continue; }
+		if ((One.Regions & GloamAtlas::Mask(static_cast<EGloamBiome>(FMath::Clamp(Facts.Biome, 0, GloamCount<EGloamBiome>() - 1)))) == 0 || !Fits(One.Rule, Facts)) { continue; }
 		float Weight = One.Rule == ERule::Any ? Roll : FMath::Max(Roll, Rng.FRand());
 		if (Save.LastBeasts.Num() > 0 && Save.LastBeasts.Last() == One.Id) { Weight -= 2.f; }
 		else if (Save.LastBeasts.Contains(One.Id)) { Weight -= 0.35f; }

@@ -1110,7 +1110,7 @@ namespace GloamErrandsConsole
 		if (GloamErrands::Wants(Id, Choice) == GloamErrands::EWants::ItemFive && Fives.Num() > 0) { With.PackIndex = Fives[0]; }
 		for (const FGloamSetInfo& Set : GloamRules::Sets())
 		{
-			if (Set.ClassMask & (1u << static_cast<uint32>(Data.HeroClass))) { With.Set = Set.Id; break; }
+			if (Set.ClassMask & (1ull << static_cast<uint32>(Data.HeroClass))) { With.Set = Set.Id; break; }
 		}
 		return With;
 	}

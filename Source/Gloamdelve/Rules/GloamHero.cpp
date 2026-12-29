@@ -33,23 +33,16 @@
 
 namespace GloamHeroLocal
 {
-	constexpr int32 StartAttribute = 5;
 	constexpr int32 AttributePointsPerLevel = 3;
 	constexpr int32 TopHeroLevel = 100000;       // only a guard against broken data
 	constexpr int32 TopFloor = 1000000;
 	constexpr int32 TopFilings = 2000000000;
 	constexpr int32 TopItemLevel = 900;
 
-	// Every class begins with its basic attack and its first skill.
-	int32 StartRank(const FGloamClassInfo& Who, EGloamSpell Spell)
-	{
-		return Spell != EGloamSpell::None && (Spell == Who.Spells[0] || Spell == Who.Spells[1]) ? 1 : 0;
-	}
-
 	// The same with a second calling: each of the three borrowed skills begins at rank 1 too.
 	int32 GiftRank(const FGloamHeroSave& Data, const FGloamClassInfo& Who, EGloamSpell Spell)
 	{
-		return GloamCalling::IsBorrowed(Data, Spell) ? 1 : StartRank(Who, Spell);
+		return GloamCalling::IsBorrowed(Data, Spell) ? 1 : GloamRules::TrainingRank(Who, Spell);
 	}
 
 	// Every skill this hero may put points in: the eight of the class, then the three borrowed ones.
@@ -213,6 +206,7 @@ void UGloamHero::Repair()
 	{
 		const EGloamAttribute Which = static_cast<EGloamAttribute>(Index);
 		const int32* Found = Save.Attributes.Find(Which);
+		const int32 StartAttribute = GloamAttributeBase(Which);
 		const int32 Value = FMath::Clamp(Found ? *Found : StartAttribute, StartAttribute,
 			StartAttribute + AttributePointsPerLevel * (Save.Level - 1));
 		KeptAttributes.Add(Which, Value);
@@ -230,6 +224,12 @@ void UGloamHero::Repair()
 	GloamBuilds::Repair(Save);
 	GloamCalling::Repair(Save);
 	GloamPaths::Repair(Save);
+	for (auto It = Save.Crests.CreateIterator(); It; ++It)
+	{
+		if (!GloamHeroLocal::IsOwnSpell(Who,It.Key()) || It.Value()<1 || It.Value()>3) { It.RemoveCurrent(); }
+	}
+	if (Save.Familiar > 5) { Save.Familiar = 0; }
+	if (Save.LootFocus>=EGloamSlot::Count) { Save.LootFocus=EGloamSlot::None; }
 	GloamErrands::Repair(Save);
 	GloamParts::Repair(Save);
 	GloamChart::Repair(Save);
@@ -403,11 +403,16 @@ void UGloamHero::Repair()
 	}
 }
 
-void UGloamHero::Rebuild()
+FGloamSheet UGloamHero::SheetFor(const FGloamHeroSave& Trial) const
 {
 	TArray<FGloamAffix> More = ActiveBoons;
 	More.Append(LastingLines);
-	Cached = GloamRules::BuildSheet(Save, More);
+	return GloamRules::BuildSheet(Trial, More);
+}
+
+void UGloamHero::Rebuild()
+{
+	Cached = SheetFor(Save);
 	OnChanged.Broadcast();
 }
 
@@ -511,7 +516,7 @@ void UGloamHero::ResetAttributes()
 	Save.Attributes.Reset();
 	for (int32 Index = 0; Index < GloamCount<EGloamAttribute>(); ++Index)
 	{
-		Save.Attributes.Add(static_cast<EGloamAttribute>(Index), GloamHeroLocal::StartAttribute);
+		Save.Attributes.Add(static_cast<EGloamAttribute>(Index), GloamAttributeBase(static_cast<EGloamAttribute>(Index)));
 	}
 	Save.AttributePoints = GloamHeroLocal::AttributePointsPerLevel * (Save.Level - 1);
 }
@@ -540,24 +545,16 @@ void UGloamHero::TidyButtons()
 {
 	const FGloamClassInfo& Who = ClassRow();
 	Save.Buttons.SetNum(GloamConst::SpellButtons);
-	uint64 Used = 0;                         // there are more than 32 skills
+	TSet<EGloamSpell> Used;
 	for (EGloamSpell& Spell : Save.Buttons)
 	{
-		const bool bKeep = GloamHeroLocal::IsOwnSpell(Who, Spell) && Spell != Who.Spells[0] && Save.SpellRanks.Contains(Spell)
-			&& (Used & (1ull << GloamIndex(Spell))) == 0;
-		if (bKeep)
+		if (GloamHeroLocal::IsOwnSpell(Who, Spell) && Spell != Who.Spells[0] && Save.SpellRanks.Contains(Spell) && !Used.Contains(Spell))
 		{
-			Used |= 1ull << GloamIndex(Spell);
+			Used.Add(Spell);
 		}
-		else
-		{
-			Spell = EGloamSpell::None;
-		}
+		else { Spell = EGloamSpell::None; }
 	}
-	if (Used == 0)
-	{
-		PlaceOnButton(Who.Spells[1]);
-	}
+	GloamRules::FillBar(Who, Save.Buttons);
 }
 
 void UGloamHero::PlaceOnButton(EGloamSpell Spell)
@@ -580,7 +577,7 @@ bool UGloamHero::SpendAttribute(EGloamAttribute Attribute)
 		return false;
 	}
 	--Save.AttributePoints;
-	++Save.Attributes.FindOrAdd(Attribute, GloamHeroLocal::StartAttribute);
+	++Save.Attributes.FindOrAdd(Attribute, GloamAttributeBase(Attribute));
 	Rebuild();
 	return true;
 }
@@ -603,16 +600,25 @@ bool UGloamHero::SpendSpellPoint(EGloamSpell Spell)
 	return true;
 }
 
+FGloamRefundQuote UGloamHero::RefundQuote() const
+{
+	FGloamRefundQuote Quote;
+	Quote.Cost = 20 * FMath::Min(Save.Level, GloamHeroLocal::TopHeroLevel);
+	Quote.Attributes = GloamHeroLocal::AttributePointsPerLevel * (Save.Level - 1) - Save.AttributePoints;
+	Quote.Skills = GloamCalling::SpellPointsFor(Save) - Save.SpellPoints;
+	Quote.Masteries = Save.Level - 1 - Save.MasteryPoints;
+	Quote.bHasPoints = Quote.Attributes != 0 || Quote.Skills != 0 || Save.Masteries.Num() > 0;
+	return Quote;
+}
+
 bool UGloamHero::RefundAll()
 {
-	const int32 Cost = 20 * FMath::Min(Save.Level, GloamHeroLocal::TopHeroLevel);
-	const bool bNothingSpent = Save.AttributePoints == GloamHeroLocal::AttributePointsPerLevel * (Save.Level - 1)
-		&& Save.SpellPoints == GloamCalling::SpellPointsFor(Save) && Save.Masteries.Num() == 0;
-	if (bNothingSpent || Save.Filings < Cost)
+	const FGloamRefundQuote Quote = RefundQuote();
+	if (!Quote.bHasPoints || Save.Filings < Quote.Cost)
 	{
 		return false;
 	}
-	Save.Filings -= Cost;
+	Save.Filings -= Quote.Cost;
 	ResetAttributes();
 	ResetSpells();
 	ResetMasteries();
@@ -905,10 +911,8 @@ FGloamSheet UGloamHero::Preview(const FGloamItem& Item, EGloamSlot Slot) const
 	Trial.Worn = Save.Worn;
 	Trial.SecondWeapon = Save.SecondWeapon;
 	Trial.Worn.Add(Target, Item);
-	if (GloamHarbour::HungBits(Save) != 0ull) { Trial.Id = Save.Id; }     // the museum lends its power by the id, and the pack is not in here
-	TArray<FGloamAffix> More = ActiveBoons;
-	More.Append(LastingLines);                // as in Rebuild, or every comparison would show their loss
-	return GloamRules::BuildSheet(Trial, More);
+	if (!GloamHarbour::HungBits(Save).IsEmpty()) { Trial.Id = Save.Id; }     // the museum lends its power by the id, and the pack is not in here
+	return SheetFor(Trial);
 }
 
 // ---------------------------------------------------------------- Filings and the bench

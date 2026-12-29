@@ -1,4 +1,5 @@
 #include "Rules/GloamNotice.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Rules/GloamTrust.h"
 
@@ -6,6 +7,7 @@ int32 GloamNotice::FirstAlways() { return 9; }
 
 FName GloamNotice::OfPlace(EGloamBiome Biome)
 {
+	if (const GloamAtlas::FLand* Land = GloamAtlas::Find(Biome)) { return FName(Land->Key); }
 	switch (Biome)
 	{
 	case EGloamBiome::DrownedHalls: return TEXT("DrownedHalls");

@@ -49,6 +49,94 @@ FName GloamOwnRoom::TrophyMesh(FName Trophy)
 		{ TEXT("OldMeridian"), TEXT("SM_Mayor_HandHour") }, { TEXT("Underbloom"), TEXT("SM_BloomCrown") }, { TEXT("Lampwright"), TEXT("SM_LampwrightLamp") },
 		{ TEXT("MotherNacre"), TEXT("SM_NacreShell") }, { TEXT("ChoirmasterEbb"), TEXT("SM_ChoirBaton") }, { TEXT("OrphanEngine"), TEXT("SM_EngineDoor") },
 		{ TEXT("MayorOfTin"), TEXT("SM_Mayor_Hat") }, { TEXT("TheDream"), TEXT("SM_DreamArena_Window") },
+		{ TEXT("KilnCaptain"), TEXT("SM_GK_KilnHelm") },
+		{ TEXT("OrchardWidow"), TEXT("SM_GK_Widow") },
+		{ TEXT("FerrymanOfRime"), TEXT("SM_GK_FerryOar") },
+		{ TEXT("MoonBroker"), TEXT("SM_GK_BrokerScales") },
+		{ TEXT("OssuarySaint"), TEXT("SM_GK_SaintSkull") },
+		{ TEXT("WireMother"), TEXT("SM_GK_LoomCoil") },
+		{ TEXT("PageTurner"), TEXT("SM_GK_PageMask") },
+		{ TEXT("CombRegent"), TEXT("SM_GK_RegentMask") },
+		{ TEXT("ChainStar"), TEXT("SM_GK_PrisonEye") },
+		{ TEXT("MireBeacon"), TEXT("SM_GK_MireLure") },
+		{ TEXT("RibKing"), TEXT("SM_GK_KingSkull") },
+		{ TEXT("WellSinger"), TEXT("SM_GK_BellCrown") },
+		{ TEXT("ShardHeron"), TEXT("SM_GK_NeedleMask") },
+		{ TEXT("TarAdmiral"), TEXT("SM_GK_AdmiralHat") },
+		{ TEXT("EclipseTwin"), TEXT("SM_GK_TwinMoon") },
+		{ TEXT("LastAurora"), TEXT("SM_GK_AuroraTail") },
+		{ TEXT("SableMaw"), TEXT("SM_GK_DeepEelJaw") },
+		{ TEXT("FacetWarden"), TEXT("SM_GK_DeepDrillArm") },
+		{ TEXT("GaleRook"), TEXT("SM_GK_DeepRookWing") },
+		{ TEXT("RootGovernor"), TEXT("SM_GK_DeepLumberArm") },
+		{ TEXT("CenserBear"), TEXT("SM_GK_DeepBearHang") },
+		{ TEXT("TideEmpress"), TEXT("SM_GK_DeepEmpressArm") },
+		{ TEXT("BellDiver"), TEXT("SM_GK_DeepDiverHead") },
+		{ TEXT("TangleHart"), TEXT("SM_GK_DeepStagFeeler") },
+		{ TEXT("PistonDrake"), TEXT("SM_GK_DeepDrakeTail") },
+		{ TEXT("GlassScorpion"), TEXT("SM_GK_DeepScorpionTail") },
+		{ TEXT("MoonHarvester"), TEXT("SM_GK_DeepMantisArm") },
+		{ TEXT("BlackQuill"), TEXT("SM_GK_DeepQuillTail") },
+		{ TEXT("WhiteCrucible"), TEXT("SM_GK_DeepBellowsArm") },
+		{ TEXT("SaltMatron"), TEXT("SM_GK_DeepCrabPincer") },
+		{ TEXT("OrchidHydra"), TEXT("SM_GK_DeepHydraHead") },
+		{ TEXT("SapphireJudge"), TEXT("SM_GK_DeepJudgeArm") },
+		{ TEXT("BronzeAbbot"), TEXT("SM_GK_DeepAbbotHead") },
+		{ TEXT("FlourTitan"), TEXT("SM_GK_DeepMillSpin1") },
+		{ TEXT("NightPorter"), TEXT("SM_GK_DeepPorterArm") },
+		{ TEXT("SpoolHound"), TEXT("SM_GK_DeepHoundTail") },
+		{ TEXT("RoyalDrone"), TEXT("SM_GK_DeepHornetTail") },
+		{ TEXT("FenOracle"), TEXT("SM_GK_DeepToadHang") },
+		{ TEXT("IvoryCarver"), TEXT("SM_GK_DeepElephantPincer") },
+		{ TEXT("KeeperOfDawn"), TEXT("SM_GK_DeepSunSpin1") },
+		{ TEXT("BaleenMonarch"), TEXT("SM_GK_SeaBaleenMonarchHead") },
+		{ TEXT("VerdigrisLord"), TEXT("SM_GK_SeaVerdigrisLordHead") },
+		{ TEXT("SkiffOfMirrors"), TEXT("SM_GK_SeaSkiffOfMirrorsHead") },
+		{ TEXT("PottersBull"), TEXT("SM_GK_SeaPottersBullHead") },
+		{ TEXT("ScarletSleeper"), TEXT("SM_GK_SeaScarletSleeperHead") },
+		{ TEXT("NorthDuelist"), TEXT("SM_GK_SeaNorthDuelistHead") },
+		{ TEXT("DustCantor"), TEXT("SM_GK_SeaDustCantorHead") },
+		{ TEXT("MotherTallow"), TEXT("SM_GK_SeaMotherTallowHead") },
+		{ TEXT("HookMarshal"), TEXT("SM_GK_SeaHookMarshalHead") },
+		{ TEXT("DynamoRay"), TEXT("SM_GK_SeaDynamoRayHead") },
+		{ TEXT("ReedBaron"), TEXT("SM_GK_SeaReedBaronHead") },
+		{ TEXT("NoonJackal"), TEXT("SM_GK_SeaNoonJackalHead") },
+		{ TEXT("FoamSculptor"), TEXT("SM_GK_SeaFoamSculptorHead") },
+		{ TEXT("BasaltAlbatross"), TEXT("SM_GK_SeaBasaltAlbatrossHead") },
+		{ TEXT("SulfurWyrm"), TEXT("SM_GK_SeaSulfurWyrmHead") },
+		{ TEXT("ScrewPine"), TEXT("SM_GK_SeaScrewPineHead") },
+		{ TEXT("RubyBehemoth"), TEXT("SM_GK_SeaRubyBehemothHead") },
+		{ TEXT("FoldedAdmiral"), TEXT("SM_GK_SeaFoldedAdmiralHead") },
+		{ TEXT("JarBearer"), TEXT("SM_GK_SeaJarBearerHead") },
+		{ TEXT("ReefSmith"), TEXT("SM_GK_SeaReefSmithHead") },
+		{ TEXT("IronHarpoon"), TEXT("SM_GK_SeaIronHarpoonHead") },
+		{ TEXT("LaceWeaver"), TEXT("SM_GK_SeaLaceWeaverHead") },
+		{ TEXT("SpineColossus"), TEXT("SM_GK_SeaSpineColossusHead") },
+		{ TEXT("FossilQueen"), TEXT("SM_GK_SeaFossilQueenHead") },
+		{ TEXT("FossilRam"), TEXT("SM_GK_SeaFossilRamHead") },
+		{ TEXT("UmbraOracle"), TEXT("SM_GK_SeaUmbraOracleHead") },
+		{ TEXT("CinderIsle"), TEXT("SM_GK_SeaCinderIsleHead") },
+		{ TEXT("IndigoSpinner"), TEXT("SM_GK_SeaIndigoSpinnerHead") },
+		{ TEXT("BladeHeron"), TEXT("SM_GK_SeaBladeHeronHead") },
+		{ TEXT("FloeBreaker"), TEXT("SM_GK_SeaFloeBreakerHead") },
+		{ TEXT("SpiralSinger"), TEXT("SM_GK_SeaSpiralSingerHead") },
+		{ TEXT("SawtoothKing"), TEXT("SM_GK_SeaSawtoothKingHead") },
+		{ TEXT("CageMother"), TEXT("SM_GK_SeaCageMotherHead") },
+		{ TEXT("LightningStag"), TEXT("SM_GK_SeaLightningStagHead") },
+		{ TEXT("EmeraldMeteor"), TEXT("SM_GK_SeaEmeraldMeteorHead") },
+		{ TEXT("WorldChain"), TEXT("SM_GK_SeaWorldChainHead") },
+		{ TEXT("SootHound"), TEXT("SM_GK_SeaSootHoundHead") },
+		{ TEXT("ThornBride"), TEXT("SM_GK_SeaThornBrideHead") },
+		{ TEXT("OssifiedWhaler"), TEXT("SM_GK_SeaOssifiedWhalerHead") },
+		{ TEXT("WardenOfGlass"), TEXT("SM_GK_SeaWardenOfGlassHead") },
+		{ TEXT("Sailmaker"), TEXT("SM_GK_SeaSailmakerHead") },
+		{ TEXT("DrownedHeir"), TEXT("SM_GK_SeaDrownedHeirHead") },
+		{ TEXT("BoneNavigator"), TEXT("SM_GK_SeaBoneNavigatorHead") },
+		{ TEXT("WestViper"), TEXT("SM_GK_SeaWestViperHead") },
+		{ TEXT("WhiteNarwhal"), TEXT("SM_GK_SeaWhiteNarwhalHead") },
+		{ TEXT("StarCradle"), TEXT("SM_GK_SeaStarCradleHead") },
+		{ TEXT("PetalRonin"), TEXT("SM_GK_SeaPetalRoninHead") },
+		{ TEXT("SunBelow"), TEXT("SM_GK_SeaSunBelowHead") },
 	};
 	for (const FPiece& One : Pieces) { if (Trophy == FName(One.Trophy)) { return FName(One.Mesh); } }
 	return TEXT("SM_SpecimenCrate");
@@ -119,7 +207,9 @@ void AGloamOwnRoom::Refresh()
 
 	TArray<FName> Names;
 	for (int32 Place = 0; Place < GloamCabin::Places; ++Place) { Names.Add(Data.Home.Standing.IsValidIndex(Place) ? Data.Home.Standing[Place] : FName(NAME_None)); }
-	Names.Append(Data.Home.Trophies);
+	// The rack is finite. Older trophies stay in the cabin album as the newest ones arrive.
+	const TArray<FName>& Won = Data.Home.Trophies;
+	for (int32 I = Won.Num() - 1; I >= FMath::Max(0, Won.Num() - GloamCabin::RackSize); --I) { Names.Add(Won[I]); }
 	if (Names == ShownNames) { return; }
 	ShownNames = Names;
 	for (const TWeakObjectPtr<AGloamErrandThing>& One : Shown) { FGloamHomeHand::Forget(*Mode, One.Get()); }
@@ -135,7 +225,7 @@ void AGloamOwnRoom::Refresh()
 			One = FGloamHomeHand::Lay(*Mode, Mesh.IsNone() ? Row->StandIn : Mesh, 125.f, GloamOwnRoom::ThingAt(Index));
 			if (One) { One->SetActorRotation(FRotator(0.f, -90.f, 0.f)); }
 		}
-		else if (Index - GloamCabin::Places < 8)
+		else if (Index - GloamCabin::Places < GloamCabin::RackSize)
 		{
 			const FTransform At = GloamOwnRoom::TrophyAt(Index - GloamCabin::Places);
 			One = FGloamHomeHand::Lay(*Mode, GloamOwnRoom::TrophyMesh(Names[Index]), 72.f, At.GetLocation(), static_cast<float>(At.GetLocation().Z) - 36.f);

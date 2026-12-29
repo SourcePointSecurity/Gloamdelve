@@ -1,4 +1,5 @@
 #include "GloamGroundSkin.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Gloamdelve.h"
 #include "GloamFloorBuilder.h"
@@ -90,12 +91,13 @@ bool GloamGroundSkins::IsOn() { return GloamGroundSkinLocal::GroundSwitch.GetVal
 const TCHAR* GloamGroundSkins::SetOf(EGloamBiome Biome)
 {
 	static const TCHAR* Names[] = { TEXT("Halls"), TEXT("Kelp"), TEXT("Boiler"), TEXT("Reef"), TEXT("Star"), TEXT("Ink"), TEXT("Frost"), TEXT("Town"), TEXT("Maw"), TEXT("Salt"), TEXT("Root") };
-	static_assert(UE_ARRAY_COUNT(Names) == static_cast<int32>(EGloamBiome::Count), "One name for each biome, and a row in Tools/ue_ground.py");
-	return Names[FMath::Clamp(GloamIndex(Biome), 0, GloamCount<EGloamBiome>() - 1)];
+	static_assert(UE_ARRAY_COUNT(Names) == GloamAtlas::OldRegions, "Each stone kit needs a ground material in Tools/ue_ground.py");
+	return Names[FMath::Clamp(GloamIndex(GloamAtlas::Stone(Biome)), 0, GloamAtlas::OldRegions - 1)];
 }
 
 bool GloamGroundSkins::LaysSoil(EGloamBiome Biome)
 {
+	Biome = GloamAtlas::Stone(Biome);
 	// The second tile of the others is a grating, a dial, a heap of pages, a mosaic or pearls. Those stay, and soil drifts over them.
 	return Biome == EGloamBiome::DrownedHalls || Biome == EGloamBiome::KelpGardens || Biome == EGloamBiome::GlassReef || Biome == EGloamBiome::FrostedPumps;
 }
@@ -108,6 +110,7 @@ bool GloamGroundSkins::IsTile(FName Mesh)
 
 FName GloamGroundSkins::TileFor(EGloamBiome Biome, FName Tile, const FIntPoint& Cell)
 {
+	Biome = GloamAtlas::Stone(Biome);
 	if (Biome == EGloamBiome::DrownedHalls)
 	{
 		if (Tile != FName(TEXT("SM_FloorSilt"))) { return Tile; }
@@ -142,6 +145,54 @@ GloamGroundSkins::FTemper GloamGroundSkins::Roll(int32 Seed)
 	Made.Shift.X = Dice.FRandRange(-2700.f, 2700.f);
 	Made.Shift.Y = Dice.FRandRange(-2700.f, 2700.f);
 	return Made;
+}
+
+namespace GloamGroundSkinLocal
+{
+	// Keep the material's mean channel value and water opacity.
+	FLinearColor Wash(const FLinearColor& Base, const FLinearColor& Hue, float Share)
+	{
+		const float Value = Base.R + Base.G + Base.B;
+		const float HueValue = Hue.R + Hue.G + Hue.B;
+		if (HueValue <= .0001f || Value <= .0001f) { return Base; }
+		const float Scale = Value / HueValue;
+		return FMath::Lerp(Base, FLinearColor(Hue.R * Scale, Hue.G * Scale, Hue.B * Scale, Base.A), Share);
+	}
+
+	// Give the stone kits a local patina without moving the boundary between
+	// land and water. Shift the colour channels around their mean so a neon
+	// lamp never washes the floor out behind a warning circle.
+	GloamGroundSkins::FTemper AtPort(EGloamBiome Biome, int32 Seed)
+	{
+		auto Made = GloamGroundSkins::Roll(Seed);
+		const auto* Port = GloamAtlas::Find(Biome);
+		if (!Port) { return Made; }
+		const auto Patina = [](FLinearColor Base, const FLinearColor& Tint, float Amount)
+		{
+			const float Grey = (Tint.R + Tint.G + Tint.B) / 3.f;
+			const auto Adjust = [Grey, Amount](float Value, float Color)
+			{
+				return FMath::Clamp(Value * (1.f + (Color - Grey) * Amount), .66f, 1.40f);
+			};
+			return FLinearColor(Adjust(Base.R, Tint.R), Adjust(Base.G, Tint.G), Adjust(Base.B, Tint.B), 1.f);
+		};
+		Made.SoilShift = Patina(Made.SoilShift, Port->Lamp, .30f);
+		Made.GrowShift = Patina(Made.GrowShift, Port->Glow, .52f);
+
+		// Keep the seed's natural variation. A stable weather signature shapes
+		// the deposits at each port, even when the daily weather changes.
+		switch (Port->Weather)
+		{
+		case EGloamWeather::Rain:   Made.Growth += .046f; Made.Clump *= 1.12f; break;
+		case EGloamWeather::Fog:    Made.Growth += .024f; Made.Lean += .043f; break;
+		case EGloamWeather::Storm:  Made.Soil += .03f; Made.Clump *= .82f; break;
+		case EGloamWeather::Wind:   Made.Lean += .047f; Made.Growth -= .035f; break;
+		case EGloamWeather::HotSun: Made.Soil += .035f; Made.Growth -= .058f; break;
+		case EGloamWeather::Snow:   Made.Clump *= 1.16f; Made.Soil += .048f; break;
+		default: break;
+		}
+		return Made;
+	}
 }
 
 void GloamGroundSkins::Paint(const FSheet& Sheet, const FTemper& Temper, TArray<FColor>& Out)
@@ -203,10 +254,11 @@ bool UGloamGroundSkin::Begin(const FGloamLayout& Plan, EGloamBiome InBiome, int3
 	using namespace GloamGroundSkins;
 	Clear();
 	Biome = InBiome;
-	const FString Probe = FString::Printf(TEXT("/Game/Materials/MI_%s_G_%s"), Biome == EGloamBiome::DrownedHalls ? TEXT("Slate") : Biome == EGloamBiome::KelpGardens ? TEXT("Basalt")
-		: Biome == EGloamBiome::BoilerDeeps ? TEXT("Rust") : Biome == EGloamBiome::GlassReef ? TEXT("Coral") : Biome == EGloamBiome::StarVault ? TEXT("Starstone")
-		: Biome == EGloamBiome::InkArchive ? TEXT("Wood") : Biome == EGloamBiome::Town ? TEXT("Slate") : Biome == EGloamBiome::Maw ? TEXT("Coral")
-		: Biome == EGloamBiome::Salt ? TEXT("Shell") : Biome == EGloamBiome::Rootwell ? TEXT("Silt") : TEXT("Steel"), SetOf(Biome));
+	const EGloamBiome Kit = GloamAtlas::Stone(Biome);
+	const FString Probe = FString::Printf(TEXT("/Game/Materials/MI_%s_G_%s"), Kit == EGloamBiome::DrownedHalls ? TEXT("Slate") : Kit == EGloamBiome::KelpGardens ? TEXT("Basalt")
+		: Kit == EGloamBiome::BoilerDeeps ? TEXT("Rust") : Kit == EGloamBiome::GlassReef ? TEXT("Coral") : Kit == EGloamBiome::StarVault ? TEXT("Starstone")
+		: Kit == EGloamBiome::InkArchive ? TEXT("Wood") : Kit == EGloamBiome::Town ? TEXT("Slate") : Kit == EGloamBiome::Maw ? TEXT("Coral")
+		: Kit == EGloamBiome::Salt ? TEXT("Shell") : Kit == EGloamBiome::Rootwell ? TEXT("Silt") : TEXT("Steel"), SetOf(Biome));
 	if (!FPackageName::DoesPackageExist(Probe))
 	{
 		UE_LOG(LogGloam, Warning, TEXT("Gloam.Trial.Ground: %s is missing, so the old tiles stay. Run Tools/ue_import.py with GLOAM_STEPS=ground"), *Probe);
@@ -235,7 +287,7 @@ bool UGloamGroundSkin::Begin(const FGloamLayout& Plan, EGloamBiome InBiome, int3
 		const FName* Tile = Tiles.Find(At);
 		Sheet.Soil[Index] = Tile && TileFor(Biome, *Tile, At) != *Tile ? 1 : 0;
 	}
-	Temper = Roll(Seed);
+	Temper = GloamGroundSkinLocal::AtPort(InBiome, Seed);
 	TArray<FColor> Picture;
 	Paint(Sheet, Temper, Picture);
 
@@ -266,6 +318,18 @@ UMaterialInstanceDynamic* UGloamGroundSkin::SkinFor(const FString& Slot)
 	UMaterialInstanceDynamic* Made = Found ? UMaterialInstanceDynamic::Create(Found, this) : nullptr;
 	if (Made)
 	{
+		if (const auto* Region = GloamAtlas::Find(Biome))
+		{
+			FLinearColor Base;
+			if (Found->GetVectorParameterValue(FMaterialParameterInfo(TEXT("Tint")), Base))
+			{
+				Made->SetVectorParameterValue(TEXT("Tint"), GloamGroundSkinLocal::Wash(Base, Region->Lamp, .095f));
+			}
+			if (Found->GetVectorParameterValue(FMaterialParameterInfo(TEXT("WaterTint")), Base))
+			{
+				Made->SetVectorParameterValue(TEXT("WaterTint"), GloamGroundSkinLocal::Wash(Base, Region->Glow, .22f));
+			}
+		}
 		Made->SetTextureParameterValue(TEXT("GroundMap"), Map);
 		Made->SetVectorParameterValue(TEXT("MapFrame"), FLinearColor(1.f / Span.X, 1.f / Span.Y, 0.5f, 0.5f));
 		Made->SetVectorParameterValue(TEXT("Shift"), FLinearColor(Temper.Shift.X, Temper.Shift.Y, 0.f, 0.f));
@@ -534,6 +598,59 @@ bool FGloamGroundShoreTest::RunTest(const FString& Parameters)
 		}
 		TestEqual(FString::Printf(TEXT("Seed %d: dots with water in the wrong place"), Seed), Wrong, 0);
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamGroundAtlasTest, "Gloamdelve.Ground.Atlas",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamGroundAtlasTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamGroundSkins;
+	using GloamGroundSkinLocal::AtPort;
+	constexpr int32 Seed = 4639;
+	FRandomStream Dice(Seed);
+	const FGloamLayout Plan = GloamLayouts::Make(Seed, EGloamFloorStyle::Galleries, 182);
+	const FSheet Sheet = GloamGroundSkinLocal::SheetOf(Plan, Dice);
+	TArray<FColor> Reference;
+	Paint(Sheet, Roll(Seed), Reference);
+	TArray<FColor> Actual;
+	TArray<FTemper> Distinct;
+	for (int32 Index = 0; Index < GloamCount<EGloamBiome>(); ++Index)
+	{
+		const auto Biome = static_cast<EGloamBiome>(Index);
+		const FTemper Temper = AtPort(Biome, Seed);
+		Paint(Sheet, Temper, Actual);
+		if (Index < GloamAtlas::OldRegions)
+		{
+			TestTrue(TEXT("Earlier regions retain their ground"), Reference == Actual);
+			continue;
+		}
+		TestFalse(TEXT("Each new port has its own soil and vegetation tints"), Distinct.ContainsByPredicate([&](const FTemper& Other)
+		{
+			return Temper.GrowShift.Equals(Other.GrowShift, .0001f) && Temper.SoilShift.Equals(Other.SoilShift, .0001f);
+		}));
+		const FLinearColor Water(.02f, .08f, .11f, .71f);
+		const auto* Region = GloamAtlas::Find(Biome);
+		if (!Region) { AddError(TEXT("Missing port")); return false; }
+		const auto Tinted = GloamGroundSkinLocal::Wash(Water, Region->Glow, .22f);
+		TestTrue(TEXT("Wet stone retains opacity and mean brightness"), FMath::IsNearlyEqual(Water.A, Tinted.A) &&
+			FMath::IsNearlyEqual(Water.R + Water.G + Water.B, Tinted.R + Tinted.G + Tinted.B, .00001f));
+		Distinct.Add(Temper);
+		for (int32 I = 0; I < Actual.Num(); ++I)
+		{
+			if (Reference[I].B != Actual[I].B || Reference[I].A != Actual[I].A)
+			{
+				AddError(TEXT("Decorative paint moved a shoreline or a wall"));
+				return false;
+			}
+		}
+		const FTemper Again = AtPort(Biome, Seed);
+		TestTrue(TEXT("The same floor retains its patina"), Temper.GrowShift == Again.GrowShift && Temper.SoilShift == Again.SoilShift);
+	}
+	TestEqual(TEXT("Every region in the extended chart has a palette"), Distinct.Num(), GloamAtlas::NewRegions);
+	TestTrue(TEXT("Whale Road uses the Halls' original tile vocabulary"),
+		TileFor(EGloamBiome::WhaleRoad, TEXT("SM_FloorSilt"), FIntPoint(1, 2)) ==
+		TileFor(EGloamBiome::DrownedHalls, TEXT("SM_FloorSilt"), FIntPoint(1, 2)));
 	return true;
 }
 

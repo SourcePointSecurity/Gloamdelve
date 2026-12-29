@@ -1,4 +1,7 @@
 #include "Hero/GloamCrossHand.h"
+#include "Gloamdelve.h"
+#include "Rules/GloamElements.h"
+#include "GloamRules.h"
 
 #include "GloamCreature.h"
 #include "GloamFoe.h"
@@ -70,8 +73,13 @@ bool UGloamCrossHand::Has(const UGloamSpellCaster* Caster, EGloamHeroClass Which
 void UGloamCrossHand::Look()
 {
 	const UGloamHero* Hero = UGloamGameInstance::HeroOf(this);
-	LitNow = Hero ? GloamCrossroads::Lit(Hero->Data()) : 0;
-	ClassNow = Hero ? Hero->HeroClass() : EGloamHeroClass::Count;
+	const uint8 Active = Hero ? GloamCrossroads::Lit(Hero->Data()) : 0;
+	const EGloamHeroClass Chosen = Hero ? Hero->HeroClass() : EGloamHeroClass::Count;
+	if (Active!=LitNow || Chosen!=ClassNow)
+	{
+		Sequence={}; SteamRest=0.; LitNow=Active; ClassNow=Chosen;
+		Sparks.Reset(); bRings=false; bThrows=false; Row.Reset();
+	}
 }
 
 void UGloamCrossHand::Tick(float DeltaTime)
@@ -91,7 +99,25 @@ void UGloamCrossHand::Tick(float DeltaTime)
 	AGloamCreature* Victim = Sparks.Get();
 	bRings = bThrows = false;
 	Sparks.Reset();
-	if (!Caster) { return; }
+	const uint8 Grants=Sequence.Take();
+	if (!Caster || ClassNow!=Wizard->HeroClass()) { return; }
+	if (Grants)
+	{
+		const TGuardValue<bool> Own(bOwnBlow,true);
+		for (int32 I=0;I<GloamLinks::Count;++I)
+		{
+			if (!(LitNow & Grants & (1<<I))) { continue; }
+			const auto* Link=GloamLinks::Rule(ClassNow,I);
+			if (!Link) { continue; }
+			Grant(*Caster,Link->Gift,GloamRules::Spell(GloamRules::Class(ClassNow).Spells[Link->End]).Element);
+#if !UE_BUILD_SHIPPING
+			if (FParse::Param(FCommandLine::Get(),TEXT("GloamTraceCasts")))
+			{
+				UE_LOG(LogGloam,Display,TEXT("CROSSROAD %s index %d released"),Link->Title,I);
+			}
+#endif
+		}
+	}
 	Mend(DeltaTime);
 	const TGuardValue<bool> Own(bOwnBlow, true);
 	if (bRing) { Ring(*Caster); }
@@ -337,4 +363,122 @@ void UGloamCrossHand::Spark(UGloamSpellCaster& Caster, AGloamCreature& Victim)
 	Hit.Origin = Best->GetActorLocation();
 	const FGloamCredit Credit(&Caster, EGloamSpell::None);
 	Caster.Strike(&Victim, Hit);
+}
+
+// The caster calls this once at the successful release boundary. Delayed
+// echoes, repeat hits, blocked casts and companion attacks cannot advance it.
+void UGloamCrossHand::Released(UGloamSpellCaster* Caster,EGloamSpell Spell)
+{
+	if (!Caster || !Caster->GetWizard() || Caster->GetWizard()->HeroClass()<EGloamHeroClass::Tidecaller) { return; }
+	UGloamCrossHand* Hand=Get(Caster);
+	if (!Hand || Hand->bOwnBlow) { return; }
+	Hand->Look();
+	if (Hand->LitNow && Hand->ClassNow==Caster->GetWizard()->HeroClass())
+	{
+		Hand->Sequence.Released(Hand->ClassNow,Hand->LitNow,Spell,Hand->GetWorld()->GetTimeSeconds());
+	}
+}
+
+void UGloamCrossHand::Steam(AGloamWizard& Wizard,AGloamCreature& Enemy)
+{
+	if (Wizard.HeroClass()!=EGloamHeroClass::Wizard || !Has(Wizard.GetCaster(),EGloamHeroClass::Wizard,0)) { return; }
+	UGloamCrossHand* Hand=Get(&Wizard);
+	if (!Hand) { return; }
+	Enemy.Weaken(.22f,6.f);
+	const double Now=Hand->GetWorld()->GetTimeSeconds();
+	if (Hand->SteamRest<=Now && Wizard.GetCaster())
+	{
+		Hand->SteamRest=Now+6.;
+		Hand->Grant(*Wizard.GetCaster(),GloamLinks::EGift::Rally,EGloamElement::Brine);
+	}
+}
+
+void UGloamCrossHand::Grant(UGloamSpellCaster& Caster,GloamLinks::EGift Gift,EGloamElement Element)
+{
+	using E=GloamLinks::EGift;
+	AGloamWizard* Wizard=Caster.GetWizard();
+	if (!Wizard || !Wizard->IsUp()) { return; }
+	const FVector Here=Wizard->GetActorLocation();
+	FVector Centre=Here;
+	float Width=136.f;
+	// The rider shares the element of the second skill. It cannot start
+	// a new elemental sequence, even if the player is using a stored echo.
+	const auto Blow=[&](float Share,float Push,EGloamElement Kind)
+	{
+		FGloamHit Hit;
+		Hit.Amount=Caster.PowerDamage(Share,Kind);
+		Hit.Element=Kind; Hit.Origin=Here; Hit.bStatus=false; Hit.PushSpeed=Push;
+		return Hit;
+	};
+	switch (Gift)
+	{
+	case E::Ward: Caster.TimedWard(.13f,4.f); break;
+	case E::Mend: Wizard->Heal(.08f*Wizard->GetMaxHealth()); break;
+	case E::Rescue: Caster.TimedWard(.09f,4.f); Wizard->Heal(.04f*Wizard->GetMaxHealth()); break;
+	case E::Refill: Caster.GainMana(.2f*Wizard->GetMaxMana()); break;
+	case E::Rally:
+		Width=610.f;
+		Wizard->Heal(.05f*Wizard->GetMaxHealth());
+		for (const TWeakObjectPtr<AGloamCreature>& Other:AGloamCreature::HeroSide(GetWorld()))
+		{
+			if (Other.IsValid() && Other.Get()!=Wizard && Other->IsUp() && FVector::DistSquared(Here,Other->GetActorLocation())<=Width*Width)
+			{
+				Other->Heal(.05f*Other->GetMaxHealth());
+			}
+		}
+		break;
+	case E::Shock:
+	case E::Undertow:
+		Width=Gift==E::Shock?350.f:450.f;
+		AGloamCreature::HitCircle(GetWorld(),Centre,Width,Gift==E::Shock?Blow(.65f,400.f,Element):Blow(.55f,-420.f,Element),EGloamTeam::Foe,Wizard);
+		break;
+	case E::Bind: case E::Chill: case E::Weaken:
+		{
+			Width=380.f;
+			TArray<AGloamCreature*> Foes;
+			Caster.Gather(Here,Width,Foes);
+			for (AGloamCreature* Foe:Foes)
+			{
+				if (!IsValid(Foe) || !Foe->IsUp() || !Caster.CanSee(Here,Foe)) { continue; }
+				if (Gift==E::Bind) { Foe->Root(1.8f); }
+				else if (Gift==E::Chill) { Foe->ChillFor(4.f); }
+				else { Foe->Weaken(.22f,4.f); }
+			}
+		}
+		break;
+	case E::Burst: case E::Expose: case E::Harvest: case E::Brand:
+		{
+			TArray<AGloamCreature*> Foes;
+			Caster.Gather(Here,980.f,Foes);
+			AGloamCreature* Target=nullptr;
+			double Closest=1.e10;
+			for (AGloamCreature* Foe:Foes)
+			{
+				if (!IsValid(Foe) || !Foe->IsUp()) { continue; }
+				const double Distance=FVector::DistSquared(Here,Foe->GetActorLocation());
+				if (Distance<Closest && Caster.CanSee(Here,Foe)) { Target=Foe; Closest=Distance; }
+			}
+			if (!Target) { return; }
+			Centre=Target->GetActorLocation();
+			if (Gift==E::Burst)
+			{
+				Width=223.f;
+				AGloamCreature::HitCircle(GetWorld(),Centre,Width,Blow(.85f,0.f,Element),EGloamTeam::Foe,Wizard);
+			}
+			else if (Gift==E::Expose) { Target->ExposeFor(5.f); }
+			else if (Gift==E::Brand)
+			{
+				Element=EGloamElement::Ember;
+				Target->TakeHit(Blow(1.2f,0.f,Element),Wizard);
+			}
+			else if (Target->TakeHit(Blow(.7f,0.f,Element),Wizard)>0.f) { Wizard->Heal(.05f*Wizard->GetMaxHealth()); }
+		}
+		break;
+	default:return;
+	}
+	if (UGloamFx* Fx=UGloamFx::Get(this))
+	{
+		Fx->Ring(Centre-FVector(0.,0.,65.),Width,.31f,Element);
+		Fx->Motes(GloamElements::Secondary(Element),Centre,FVector::UpVector,12,192.f,.83f,1.12f,GloamElementColour(Element));
+	}
 }

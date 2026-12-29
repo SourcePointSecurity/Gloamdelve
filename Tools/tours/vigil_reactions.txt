@@ -1,0 +1,90 @@
+# Isolated Development hero only. Start on Pause > Satchel to check focus restoration.
+ready 120
+Gloam.God
+Gloam.Peace 1
+Gloam.PlayAs Wizard 35
+DisableAllScreenMessages
+wait .95
+tap Gamepad_Special_Right
+wait .58
+tap Gamepad_DPad_Down
+wait .32
+report
+shot react_00_pause
+tap Gamepad_RightShoulder
+wait .46
+report
+shot react_01_bar
+tap Gamepad_FaceButton_Bottom
+wait .33
+report
+shot react_02_reverse
+tap Gamepad_DPad_Down
+wait .32
+report
+shot react_03_next
+tap Gamepad_FaceButton_Left
+wait .33
+report
+shot react_04_equipped
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_1
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_2
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_3
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_4
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_5
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_6
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_7
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_8
+tap Gamepad_RightShoulder
+wait .28
+shot react_05_9
+tap Gamepad_RightShoulder
+wait .28
+report
+shot react_06_wrap
+tap Gamepad_LeftShoulder
+wait .28
+shot react_07_prev
+tap Gamepad_FaceButton_Right
+wait .4
+report
+shot react_08_back
+tap Gamepad_FaceButton_Bottom
+wait .53
+report
+shot react_09_satchel
+tap Gamepad_FaceButton_Right
+wait .44
+Gloam.Screen None
+wait .5
+tap Gamepad_Special_Right
+wait .44
+tap E
+wait .43
+tap S
+wait .34
+report
+shot react_10_desk
+tap Escape
+wait .4
+report
+shot react_11_pause
+tap Escape
+wait .4
+report

@@ -475,7 +475,7 @@ void UGloamCompanionPage::DrawList(FGloamGui& G, const UGloamHero& Who)
 		{
 			const float Share = After / FMath::Max(Before, 0.01f) - 1.f;
 			const FLinearColor Colour = Share > 0.004f ? Teal : Share < -0.004f ? Worse : InkDim;
-			G.Fit(FSlateRect(Right - 150.f, R.Top + 52.f, Right, R.Bottom - 8.f), FString::Printf(TEXT("%s %+.0f%%"), Name, Share * 100.f), 17.f, Colour, EGloamAlign::Right, EGloamFace::Bold);
+			G.Fit(FSlateRect(Right - 150.f, R.Top + 52.f, Right, R.Bottom - 8.f), FString(Name) + TEXT(" ") + GloamStyle::SignedPercent(Share), 17.f, Colour, EGloamAlign::Right, EGloamFace::Bold);
 		};
 		G.Fit(FSlateRect(R.Left + 18.f, R.Top + 46.f, R.Left + 200.f, R.Bottom - 8.f), FString::Printf(TEXT("level %d"), Item.ItemLevel), 16.f, InkDim);
 		Change(R.Left + 350.f, TEXT("harm"), Now.Damage * Now.Pace, Then.Damage * Then.Pace);

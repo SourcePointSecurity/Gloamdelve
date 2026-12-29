@@ -189,7 +189,8 @@ void AGloamBookAnimals::AddLamps()
 		bool bFound = false;
 		for (int32 Try = 0; Try < 14 && !bFound; ++Try)
 		{
-			const FVector Way = FRotator(0.f, 20.f + 40.f * (Which - 1) + (Try % 2 == 0 ? 1.f : -1.f) * 3.f * Try, 0.f).Vector();
+			const float Angle = Which <= 9 ? 20.f + 40.f * (Which - 1) : 80.f * (Which - 10);
+			const FVector Way = FRotator(0.f, Angle + (Try % 2 == 0 ? 1.f : -1.f) * 3.f * Try, 0.f).Vector();
 			At = Way * (1420.0 - 70.0 * (Try / 2));
 			bFound = FGloamBookHand::IsFree(*Mode, At, 95.f) && !Busy.ContainsByPredicate([&At](const FVector& Each) { return FVector::DistSquared2D(Each, At) < FMath::Square(260.0); });
 		}

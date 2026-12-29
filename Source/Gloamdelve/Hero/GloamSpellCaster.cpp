@@ -1,4 +1,11 @@
 #include "Hero/GloamSpellCaster.h"
+#include "Rules/GloamWeaponMatch.h"
+#include "Rules/GloamSkillHits.h"
+#include "Hero/GloamVigilKit.h"
+#include "Rules/GloamElements.h"
+#include "Gloamdelve.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 #include "Hero/GloamFlow4.h"
 #include "Hero/GloamCrossHand.h"
@@ -319,13 +326,7 @@ void UGloamSpellCaster::Tint(UStaticMeshComponent* Part, const FLinearColor& Col
 
 EGloamMote UGloamSpellCaster::MoteOf(EGloamElement Element)
 {
-	switch (Element)
-	{
-	case EGloamElement::Ember: return EGloamMote::Ember;
-	case EGloamElement::Brine: return EGloamMote::Splash;
-	case EGloamElement::Volt:  return EGloamMote::Spark;
-	default:                   return EGloamMote::Glint;
-	}
+	return GloamElements::Primary(Element);
 }
 
 // ---------------------------------------------------------------- Class
@@ -429,13 +430,19 @@ const FGloamLensEffect& UGloamSpellCaster::LensOn(EGloamSpell Spell) const
 EGloamElement UGloamSpellCaster::ElementOf(EGloamSpell Spell) const
 {
 	const EGloamElement Ground = LensOn(Spell).Element;
-	return Ground != EGloamElement::Count ? Ground : GloamRules::Spell(Spell).Element;
+	if (Ground != EGloamElement::Count) { return Ground; }
+	using S = EGloamSpell;
+	const bool bCombo = Spell == S::ArcKnife || Spell == S::ForgeBlow;
+	if (!bCombo && Spell != S::SeedBurst && Spell != S::HoundCall) { return GloamRules::Spell(Spell).Element; }
+	// This is called before the weapon increments the combo. Echoes reuse the current cadence.
+	const UGloamVigilKit* Weapon = bCombo ? Cast<UGloamVigilKit>(KitOf(Spell)) : nullptr;
+	return GloamRules::HitElement(Spell, RankOf(Spell), Ground, Weapon && Weapon->NextIsThird(IsEcho()));
 }
 
 bool UGloamSpellCaster::HasSet(EGloamSetPower Power) const
 {
 	const AGloamWizard* Wizard = GetWizard();
-	return (DebugSets & (1u << GloamIndex(Power))) != 0 || (Wizard && Wizard->SheetNow().Has(Power));
+	return DebugSets.Contains(Power) || (Wizard && Wizard->SheetNow().Has(Power));
 }
 
 float UGloamSpellCaster::WalkShare() const
@@ -452,7 +459,7 @@ float UGloamSpellCaster::WalkShare() const
 bool UGloamSpellCaster::HasStone(EGloamKeystone Stone) const
 {
 	const AGloamWizard* Wizard = GetWizard();
-	return (DebugStones & (1u << GloamIndex(Stone))) != 0 || (Wizard && Wizard->SheetNow().Has(Stone));
+	return DebugStones.Contains(Stone) || (Wizard && Wizard->SheetNow().Has(Stone));
 }
 
 float UGloamSpellCaster::StoneFactor(bool bForWard) const
@@ -550,6 +557,13 @@ FGloamHit UGloamSpellCaster::MakeHit(EGloamSpell Spell, float Amount) const
 	FGloamHit Hit;
 	Hit.Amount = Amount;
 	Hit.Element = ElementOf(Spell);
+	if (IsBasic(Spell))
+	{
+		if (const UGloamHero* Hero = UGloamGameInstance::HeroOf(this))
+		{
+			Hit.BasicHurt = GloamWeaponMatch::Profile(Hero->Worn(EGloamSlot::Weapon).Base);
+		}
+	}
 	if (const AGloamWizard* Wizard = GetWizard())
 	{
 		Hit.Origin = Wizard->FloorPoint();
@@ -560,7 +574,7 @@ FGloamHit UGloamSpellCaster::MakeHit(EGloamSpell Spell, float Amount) const
 bool UGloamSpellCaster::HasPower(EGloamPower Power) const
 {
 	const AGloamWizard* Wizard = GetWizard();
-	return (DebugPowers & (1ull << GloamIndex(Power))) != 0 || (Wizard && Wizard->SheetNow().Has(Power));
+	return DebugPowers.Has(Power) || (Wizard && Wizard->SheetNow().Has(Power));
 }
 
 float UGloamSpellCaster::PowerShare(EGloamPower Power) const
@@ -571,7 +585,7 @@ float UGloamSpellCaster::PowerShare(EGloamPower Power) const
 	}
 	const UGloamHero* Hero = UGloamGameInstance::HeroOf(this);
 	const float Worn = Hero ? GloamCraft::PowerShare(Hero->Data(), Power) : 0.f;
-	if ((DebugPowers & (1ull << GloamIndex(Power))) != 0)
+	if (DebugPowers.Has(Power))
 	{
 		return FMath::Max(Worn, 1.f);
 	}
@@ -1125,6 +1139,15 @@ bool UGloamSpellCaster::Release(EGloamSpell Spell)
 		GloamTell::SkillBegan(this, Spell);
 		GloamFlow4::Acted(this, EGloamHand::Blow);
 		const bool bWentOff = GoOff(Spell);
+#if !UE_BUILD_SHIPPING
+		static const bool bTraceCasts = FParse::Param(FCommandLine::Get(),TEXT("GloamTraceCasts"));
+		if (bTraceCasts)
+		{
+			const UGloamHero* TracedHero=UGloamGameInstance::HeroOf(this);
+			UE_LOG(LogGloam,Display,TEXT("CAST %s %s rank %d %s path %d"), *StaticEnum<EGloamHeroClass>()->GetNameStringByValue(GloamIndex(Wizard->HeroClass())),
+				*StaticEnum<EGloamSpell>()->GetNameStringByValue(GloamIndex(Spell)), RankOf(Spell), bWentOff ? TEXT("released") : TEXT("missed"), TracedHero?TracedHero->PathOf(Spell):0);
+		}
+#endif
 		if (Other)
 		{
 			Other->Closes(Spell, bWentOff, bFreeNow || bGift ? 0.f : Numbers(Spell).Mana);
@@ -1134,6 +1157,36 @@ bool UGloamSpellCaster::Release(EGloamSpell Spell)
 			GloamTell::SkillFailed(this, Spell);
 			return false;
 		}
+		// Only a successful release can earn a set benefit. Free delayed echoes do not loop through Release.
+		const auto Shorten = [this](EGloamSpell OtherSpell)
+		{
+			float& Wait = Left[GloamIndex(OtherSpell)];
+			Wait = FMath::Max(0.f,Wait - 3.f);
+		};
+		switch (Spell)
+		{
+		case EGloamSpell::SoundingBell:
+			if (HasSet(EGloamSetPower::MoonSound)) { Shorten(EGloamSpell::Moonwell); Shorten(EGloamSpell::DrowningSky); }
+			break;
+		case EGloamSpell::Quench:
+			if (HasSet(EGloamSetPower::ColdAnvil)) { ClearCooldown(EGloamSpell::AnvilDrop); GainMana(12.f); }
+			break;
+		case EGloamSpell::SeedBurst:
+			if (HasSet(EGloamSetPower::SeedBank)) { TimedWard(.10f,3.f); }
+			break;
+		case EGloamSpell::Thunderclap:
+			if (HasSet(EGloamSetPower::SwiftCircuit)) { ClearCooldown(EGloamSpell::FlashLine); }
+			break;
+		case EGloamSpell::FlashLine:
+			if (HasSet(EGloamSetPower::SwiftCircuit)) { Shorten(EGloamSpell::StaticVeil); }
+			break;
+		case EGloamSpell::LastRites:
+		case EGloamSpell::FuneralPyre:
+			if (HasSet(EGloamSetPower::PaleTithe)) { TimedWard(.14f,5.f); ClearCooldown(EGloamSpell::BoneChime); }
+			break;
+		default: break;
+		}
+		UGloamCrossHand::Released(this,Spell);
 		GloamBook::SkillBegan(this, Spell);
 		GloamLifeWorld::SkillWentOff(this, Spell);
 		if (!IsBasic(Spell)) { GloamVowWorld::WentOff(this, Spell); }
@@ -1235,13 +1288,21 @@ void UGloamSpellCaster::EchoCast(EGloamSpell Spell)
 // A Guard lens. It never makes a stronger ward weaker, and it does not add up.
 void UGloamSpellCaster::LendWard(float Share)
 {
+	TimedWard(Share, GloamFeel::WardSeconds);
+}
+
+void UGloamSpellCaster::TimedWard(float Share, float Seconds)
+{
 	AGloamWizard* Wizard = GetWizard();
+	if (!Wizard || Seconds <= 0.f) { return; }
 	const float Amount = Wizard->GetMaxHealth() * Share;
 	if (Amount <= 0.f)
 	{
 		return;
 	}
-	LentLeft = GloamFeel::WardSeconds;
+	// Do not shorten a stronger ward or leave it permanent when a weaker lens fires after it.
+	if (LentLeft > 0.f && Wizard->Ward > Amount + 0.01f && LentAmount > Amount) { return; }
+	LentLeft = Seconds;
 	LentAmount = Amount;
 	if (Wizard->Ward < Amount - 0.5f)
 	{
@@ -1373,6 +1434,25 @@ float UGloamSpellCaster::Strike(AGloamCreature* Victim, FGloamHit Hit, bool bFor
 	const FGloamLensEffect Lens = By.Spell != EGloamSpell::None ? LensOn(By.Spell) : FGloamLensEffect();
 	const FGloamSheet& Sheet = Wizard->SheetNow();
 	Hit.Amount *= Wizard->DealtScale();
+	if (Hit.BasicHurt != EGloamHurt::Count)
+	{
+		if (const AGloamFoe* Mark = ::Cast<AGloamFoe>(Victim))
+		{
+			const EGloamHide Hide = GloamArmoury::HideOf(Mark->GetKind());
+			const float Scale = GloamWeaponMatch::Scale(Hit, IsBasic(By.Spell), By.bKnown, By.Depth + HitDepth, Hide);
+#if !UE_BUILD_SHIPPING
+			static const bool bTraceMatches = FParse::Param(FCommandLine::Get(), TEXT("GloamTraceWeapons"));
+			if (bTraceMatches)
+			{
+				UE_LOG(LogGloam, Display, TEXT("WEAPON %s %s on %s %s basic %d direct %d scale %.3f in %.5f out %.5f"),
+					*StaticEnum<EGloamHeroClass>()->GetNameStringByValue(GloamIndex(Wizard->HeroClass())), GloamWeaponMatch::Name(Hit.BasicHurt),
+					*StaticEnum<EGloamFoeKind>()->GetNameStringByValue(GloamIndex(Mark->GetKind())), GloamWeaponMatch::Name(Hide),
+					IsBasic(By.Spell), By.bKnown && By.Depth == 0 && HitDepth == 0 && Hit.bStatus, Scale, Hit.Amount, Hit.Amount * Scale);
+			}
+#endif
+			Hit.Amount *= Scale;
+		}
+	}
 	UGloamSecondHand* Other = Hand();
 	if (Other) { bForceCrit |= Other->Sharpen(*Victim, Hit, By.bKnown && By.Depth == 0 ? By.Spell : EGloamSpell::None); }
 	Hit.bCrit = bForceCrit || FMath::FRand() < Sheet.CritChance;

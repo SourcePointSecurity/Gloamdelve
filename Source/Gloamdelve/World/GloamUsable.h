@@ -26,6 +26,10 @@ enum class EGloamUsable : uint8
 	Folk, MooringBell, Stash,
 	// A place to reach for in a room of GloamRegionRooms: the thing itself stands there already.
 	RoomThing,
+	// Optional tools on the second and fourth floors of a crossing.
+	Sextant, TreasureChart, SoundingLead, DressingCase, Condenser, TonicStill,
+	WardBell, FrostWheel, NetDrum, SignalMirror, SmokeBellows, OrePress,
+	PrismTray, SpecimenCase, SalvageWinch, TradeCasket, ReefGong, SignalFlare,
 	Count UMETA(Hidden)
 };
 

@@ -341,7 +341,7 @@ void AGloamDream::CallMist()
 	using namespace GloamDreamLocal;
 	const AGloamGameMode* Mode = AGloamGameMode::Get(this);
 	if (!Mode) { return; }
-	const uint32 Region = 1u << static_cast<uint32>(RoomNow);
+	const FGloamBiomeMask Region = FGloamBiomeMask::Bit(RoomNow);
 	TArray<EGloamFoeKind> Kinds;
 	for (int32 i = 0; i < GloamCount<EGloamFoeKind>(); ++i)
 	{

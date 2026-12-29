@@ -14,6 +14,18 @@ class UGloamHost;
 class UGloamHud;
 class UTexture2D;
 
+// The brush is the player's strong reference to the texture. The other fields
+// are local accounting for recently painted and still-visible pictures.
+USTRUCT()
+struct FGloamCachedIcon
+{
+	GENERATED_BODY()
+
+	UPROPERTY() FSlateBrush Brush;
+	uint64 Painted = 0;
+	int64 Bytes = 0;
+};
+
 UCLASS()
 class UGloamUi : public ULocalPlayerSubsystem
 {
@@ -36,7 +48,7 @@ public:
 	void Toast(const FText& Line, const FLinearColor& Colour = FLinearColor::White);  // small, stacks
 	void ToastLater(const FText& Line, const FLinearColor& Colour = FLinearColor::White);  // a lesson or news that can wait until nobody attacks
 	void Banner(const FText& Title, const FText& Under);       // floor name, boss name, level up
-	void Number(const FVector& At, float Amount, bool bCrit, EGloamElement Element, bool bOnHero);
+	void Number(const FVector& At, float Amount, bool bCrit, EGloamElement Element, bool bOnHero, const TCHAR* Reaction = nullptr);
 	UGloamHud* GetHud() const;                                 // package 6 and its console commands; may be null
 
 	// ---- Version three.
@@ -65,7 +77,8 @@ private:
 	UPROPERTY() TObjectPtr<UGloamHud> Hud;
 	UPROPERTY() TObjectPtr<UGloamHost> Host;
 	UPROPERTY() TObjectPtr<UGloamCover> CoverLayer;
-	UPROPERTY() TMap<FName, FSlateBrush> IconBrushes;          // keeps the textures alive
+	UPROPERTY() TMap<FName, FGloamCachedIcon> IconBrushes;
+	int64 IconBytes = 0;
 	TWeakObjectPtr<AGloamController> BoundTo;
 	FDelegateHandle DeviceHandle;
 	FTSTicker::FDelegateHandle TickHandle;

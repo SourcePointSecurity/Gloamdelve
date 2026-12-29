@@ -1,0 +1,182 @@
+ready 120
+Gloam.God
+Gloam.Mana
+Gloam.Peace 1
+DisableAllScreenMessages
+wait 1
+calm
+Gloam.KillAll
+wait .32
+Gloam.Goto exit
+wait .5
+# ForgeBlow rank one with an explicit Ember lens
+Gloam.PlayAs Ashsmith 35
+wait .43
+Gloam.Lens ForgeBlow Ember 1
+wait .6
+axis Gamepad_RightY -1
+wait .34
+Gloam.Swarm BrassUsher 1 180 160
+wait .42
+tap Gamepad_RightThumbstick
+wait .38
+tap Gamepad_RightTrigger
+wait .42
+shot element_ForgeBlow_lens
+wait .72
+calm
+Gloam.KillAll
+wait .5
+Gloam.PlayAs Ashsmith 35
+wait .65
+axis Gamepad_RightY -1
+wait .32
+Gloam.Swarm BrassUsher 1 180 160
+wait .43
+tap Gamepad_RightThumbstick
+wait .31
+tap Gamepad_RightTrigger
+wait .66
+tap Gamepad_RightTrigger
+wait .66
+tap Gamepad_RightTrigger
+wait .4
+shot element_ForgeBlow_plain
+wait .8
+Gloam.KillAll
+calm
+wait .65
+# ArcKnife rank one with an explicit Volt lens
+Gloam.PlayAs Stormrunner 35
+wait .43
+Gloam.Lens ArcKnife Volt 1
+wait .6
+axis Gamepad_RightY -1
+wait .34
+Gloam.Swarm BrassUsher 1 180 145
+wait .42
+tap Gamepad_RightThumbstick
+wait .38
+tap Gamepad_RightTrigger
+wait .42
+shot element_ArcKnife_lens
+wait .72
+calm
+Gloam.KillAll
+wait .5
+Gloam.PlayAs Stormrunner 35
+wait .65
+axis Gamepad_RightY -1
+wait .32
+Gloam.Swarm BrassUsher 1 180 145
+wait .43
+tap Gamepad_RightThumbstick
+wait .31
+tap Gamepad_RightTrigger
+wait .66
+tap Gamepad_RightTrigger
+wait .66
+tap Gamepad_RightTrigger
+wait .4
+shot element_ArcKnife_plain
+wait .8
+Gloam.KillAll
+calm
+wait .65
+# SeedBurst rank one with an explicit Ember lens
+Gloam.PlayAs Thornkeeper 35
+wait .43
+Gloam.Lens SeedBurst Ember 1
+wait .6
+axis Gamepad_RightY -1
+wait .34
+Gloam.Swarm BrassUsher 1 180 275
+wait .42
+tap Gamepad_RightThumbstick
+wait .38
+tap Gamepad_FaceButton_Top
+wait .42
+shot element_SeedBurst_lens
+wait .72
+calm
+Gloam.KillAll
+wait .5
+Gloam.PlayAs Thornkeeper 35
+wait .65
+axis Gamepad_RightY -1
+wait .32
+Gloam.Swarm BrassUsher 1 180 275
+wait .43
+tap Gamepad_RightThumbstick
+wait .31
+tap Gamepad_FaceButton_Top
+wait .62
+shot element_SeedBurst_plain
+wait .8
+Gloam.KillAll
+calm
+wait .65
+# Great Orrery path 0 with Pocket Sun and Frost
+Gloam.PlayAs Clockwright 45
+wait .52
+Gloam.Learn 10
+wait .35
+Gloam.Trial.Path GreatOrrery 0
+wait .32
+Gloam.Lens GreatOrrery Frost 4
+wait .27
+Gloam.Power PocketSun
+axis Gamepad_RightY -1
+wait .3
+Gloam.Swarm BrassUsher 4 180 285
+wait .36
+Gloam.Cast GreatOrrery
+wait 1.42
+shot element_orrery0
+wait 1.38
+Gloam.KillAll
+calm
+wait .45
+# Great Orrery path 1 with Pocket Sun and Frost
+Gloam.PlayAs Clockwright 45
+wait .52
+Gloam.Learn 10
+wait .35
+Gloam.Trial.Path GreatOrrery 1
+wait .32
+Gloam.Lens GreatOrrery Frost 4
+wait .27
+Gloam.Power PocketSun
+axis Gamepad_RightY -1
+wait .3
+Gloam.Swarm BrassUsher 4 180 285
+wait .36
+Gloam.Cast GreatOrrery
+wait 1.42
+shot element_orrery1
+wait 1.38
+Gloam.KillAll
+calm
+wait .45
+# Great Orrery path 2 with Pocket Sun and Frost
+Gloam.PlayAs Clockwright 45
+wait .52
+Gloam.Learn 10
+wait .35
+Gloam.Trial.Path GreatOrrery 2
+wait .32
+Gloam.Lens GreatOrrery Frost 4
+wait .27
+Gloam.Power PocketSun
+axis Gamepad_RightY -1
+wait .3
+Gloam.Swarm BrassUsher 4 180 285
+wait .36
+Gloam.Cast GreatOrrery
+wait 1.42
+shot element_orrery2
+wait 1.38
+Gloam.KillAll
+calm
+wait .45
+report

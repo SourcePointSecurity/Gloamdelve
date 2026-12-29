@@ -1,5 +1,8 @@
 // Formulas, the hero sheet and item rolls. Numbers come from Docs/DESIGN.md sections 2, 5 and 6, DESIGN_V2.md and DESIGN_V3.md.
 #include "GloamRules.h"
+#include "Rules/GloamStarSigns.h"
+#include "Rules/GloamFinds.h"
+#include "Rules/GloamReach.h"
 #include "Rules/GloamLife.h"
 
 #include "Misc/ScopeExit.h"
@@ -66,9 +69,9 @@ namespace GloamRulesLocal
 	{
 		using namespace GloamRulesInner;
 		const uint32 Bit = SlotBit(Base.Slot);
-		uint32 Wearers = Base.ClassMask & (ForClass < EGloamHeroClass::Count ? ClassBit(ForClass) : ~0u);
+		uint64 Wearers = Base.ClassMask & (ForClass < EGloamHeroClass::Count ? ClassBit(ForClass) : ~0ull);
 		Wearers = Wearers != 0 ? Wearers : Base.ClassMask;      // reforged by somebody who cannot wear it
-		constexpr uint32 NoRefill = ClassBit(EGloamHeroClass::Bellwarden) | ClassBit(EGloamHeroClass::Wickblade);
+		constexpr uint64 NoRefill = ClassBit(EGloamHeroClass::Bellwarden) | ClassBit(EGloamHeroClass::Wickblade);
 		const bool bNoRegen = (Wearers & ~NoRefill) == 0;       // Pressure and Flow never come back by themselves
 		FStatList Open;
 		for (int32 Index = 0; Index < GloamCount<EGloamStat>(); ++Index)
@@ -119,7 +122,13 @@ static double MiddleFloors(double N)
 float GloamRules::FoeHealthScale(int32 Floor)
 {
 	const double N = GloamRulesLocal::Steps(Floor);
-	return static_cast<float>(FMath::Pow(1.085, N) * (1.0 + 0.06 * N) * (1.0 + 0.35 * MiddleFloors(N)));
+	// From the hundredth floor onward match the compound growth of gear.
+	// The linear component still asks for trained skills and attributes. Keeping
+	// the original exponent indefinitely made one old foe take 37x longer by
+	// the first circuit and hundreds of times longer on the next one.
+	const double Early=FMath::Min(N,99.);
+	return static_cast<float>(FMath::Pow(1.085, Early) * FMath::Pow(1.07, N-Early)
+		* (1.0 + 0.06 * N) * (1.0 + 0.35 * MiddleFloors(N)));
 }
 
 float GloamRules::FoeDamageScale(int32 Floor)
@@ -308,7 +317,8 @@ TArray<FGloamAffix> GloamRules::BaseStats(const FGloamItem& Item)
 		return TArray<FGloamAffix>();
 	}
 	TArray<FGloamAffix> Lines = Base->Stats;
-	const float Strength = RarityStrength(GloamForge::StrengthOf(Item)) * GloamCraft::BaseScale(Item);
+	const float Strength = RarityStrength(GloamForge::StrengthOf(Item)) * GloamCraft::BaseScale(Item)
+		* (GloamFinds::Tempered(Item) ? 1.f + .01f*GloamFinds::TemperPercent : 1.f);
 	for (FGloamAffix& Line : Lines)
 	{
 		if (Line.Stat == EGloamStat::WeaponDamage)
@@ -511,7 +521,7 @@ FGloamItem GloamRulesInner::PlainItem(FName Base, int32 ItemLevel)
 
 FGloamItem GloamRules::RollItem(FRandomStream& Rng, int32 ItemLevel, EGloamRarity Rarity, EGloamSlot Slot, EGloamHeroClass ForClass, const FGloamFindPlace* Place)
 {
-	const uint32 Wanted = ForClass < EGloamHeroClass::Count ? GloamRulesInner::ClassBit(ForClass) : ~0u;
+	const uint64 Wanted = ForClass < EGloamHeroClass::Count ? GloamRulesInner::ClassBit(ForClass) : ~0ull;
 	if (Rarity == EGloamRarity::Matched)
 	{
 		FGloamItem Piece;
@@ -620,6 +630,7 @@ FGloamSheet GloamRules::BuildSheet(const FGloamHeroSave& Hero, const TArray<FGlo
 	GloamRulesLocal::Sum(Sheet, Boons);
 	GloamRulesLocal::Sum(Sheet, GloamLife::Lines(Hero));
 	GloamRulesLocal::Sum(Sheet, GloamForge::SheetLines(Hero));
+	GloamStarSigns::Apply(Hero, Sheet);
 
 	// Sets. What two pieces give grows with the better two of them, so an old piece never pulls the others down.
 	for (const FGloamSetInfo& Set : Sets())
@@ -650,7 +661,7 @@ FGloamSheet GloamRules::BuildSheet(const FGloamHeroSave& Hero, const TArray<FGlo
 		}
 		if (Set.Power != EGloamSetPower::None && Pieces >= Set.Pieces.Num())
 		{
-			Sheet.SetMask |= 1u << static_cast<uint32>(Set.Power);
+			Sheet.SetPowers.Add(Set.Power);
 		}
 	}
 
@@ -665,7 +676,7 @@ FGloamSheet GloamRules::BuildSheet(const FGloamHeroSave& Hero, const TArray<FGlo
 		}
 		if (Node.Keystone != EGloamKeystone::None)
 		{
-			Sheet.KeystoneMask |= 1u << static_cast<uint32>(Node.Keystone);
+			Sheet.KeystoneMask.Add(Node.Keystone);
 			continue;
 		}
 		const float Ranks = static_cast<float>(Node.MaxRank > 0 ? FMath::Min(*Bought, Node.MaxRank) : *Bought);
@@ -678,7 +689,8 @@ FGloamSheet GloamRules::BuildSheet(const FGloamHeroSave& Hero, const TArray<FGlo
 	}
 
 	const auto Total = [&Sheet](EGloamStat Stat) { return Sheet.Totals[GloamIndex(Stat)]; };
-	const EGloamStat FromGear[] = { EGloamStat::Insight, EGloamStat::Vigor, EGloamStat::Clarity, EGloamStat::Reflex };
+	const EGloamStat FromGear[] = { EGloamStat::Insight, EGloamStat::Vigor, EGloamStat::Clarity, EGloamStat::Reflex,
+		EGloamStat::Might, EGloamStat::Spirit, EGloamStat::Fortitude, EGloamStat::Fortune, EGloamStat::Cunning, EGloamStat::Discipline, EGloamStat::Agility, EGloamStat::Bond };
 	static_assert(UE_ARRAY_COUNT(FromGear) == static_cast<int32>(EGloamAttribute::Count), "one stat per attribute");
 	for (int32 Index = 0; Index < GloamCount<EGloamAttribute>(); ++Index)
 	{
@@ -689,8 +701,17 @@ FGloamSheet GloamRules::BuildSheet(const FGloamHeroSave& Hero, const TArray<FGlo
 	const float Vigor = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Vigor)]);
 	const float Clarity = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Clarity)]);
 	const float Reflex = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Reflex)]);
+	const float Might = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Might)]);
+	const float Spirit = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Spirit)]);
+	const float Fortitude = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Fortitude)]);
+	const float Fortune = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Fortune)]);
+	const float Cunning = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Cunning)]);
+	const float Discipline = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Discipline)]);
+	const float Agility = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Agility)]);
+	const float Bond = static_cast<float>(Sheet.Attributes[GloamIndex(EGloamAttribute::Bond)]);
 
-	const EGloamStat PerElement[] = { EGloamStat::ForcePower, EGloamStat::EmberPower, EGloamStat::BrinePower, EGloamStat::VoltPower };
+	const EGloamStat PerElement[] = { EGloamStat::ForcePower, EGloamStat::EmberPower, EGloamStat::BrinePower, EGloamStat::VoltPower,
+		EGloamStat::FrostPower, EGloamStat::VenomPower, EGloamStat::ShadePower, EGloamStat::RadiancePower, EGloamStat::EarthPower, EGloamStat::WindPower };
 	static_assert(UE_ARRAY_COUNT(PerElement) == static_cast<int32>(EGloamElement::Count), "one stat per element");
 	for (int32 Index = 0; Index < GloamCount<EGloamElement>(); ++Index)
 	{
@@ -698,25 +719,52 @@ FGloamSheet GloamRules::BuildSheet(const FGloamHeroSave& Hero, const TArray<FGlo
 	}
 
 	// The lower limits only matter for drawbacks from a Murky Font.
-	Sheet.MaxHealth = FMath::Max(1.f, (Info.BaseHealth + Info.HealthPerLevel * Hero.Level + 4.f * Vigor + Total(EGloamStat::Health))
+	// Guarantee some staying power even without a flat health affix. On deep floors
+	// the incoming damage curve otherwise outruns all level and attribute health.
+	// Preserve the opening progression. Past floor 100 the raw, additive
+	// level bonuses are tiny compared with scaled items. Make class growth
+	// and the player's Vigor investment continue to matter on later circuits.
+	// Use depth rather than level here so levelling cannot make health drop.
+	const float Trained=FMath::Clamp((Vigor-5.f)/FMath::Max(1.f,Hero.CurrentFloor-1.f),0.f,3.f);
+	const float LateHealth=32.f+4.f*Info.HealthPerLevel+4.f*Trained;
+	const float Share=FMath::Clamp((Hero.CurrentFloor-100.f)/75.f,0.f,1.f);
+	const float DepthTraining=FMath::Lerp(45.f,LateHealth,Share)*ItemDefence(Hero.CurrentFloor)*FMath::Clamp((Hero.CurrentFloor-40)/44.f,0.f,1.f);
+	Sheet.MaxHealth = FMath::Max(1.f, (Info.BaseHealth + Info.HealthPerLevel * Hero.Level + 4.f * Vigor + Total(EGloamStat::Health) + DepthTraining)
 		* (1.f + Bonus.Health) * GloamForge::LifeShare(Hero));
 	Sheet.MaxMana = FMath::Max(1.f, 90.f + 2.f * Clarity + Total(EGloamStat::Mana));
 	// The gauge holds 100 at the start for every class. Pressure and Flow are built by fighting only; Focus comes back at
 	// 14 a second, Tension at 7.
-	const float Refill = Hero.HeroClass == EGloamHeroClass::Harrier ? 13.7f : Hero.HeroClass == EGloamHeroClass::Clockwright ? 6.7f : 4.f;
+	float Refill = 4.f;
+	switch (Hero.HeroClass)
+	{
+	case EGloamHeroClass::Harrier:     Refill = 13.7f; break;
+	case EGloamHeroClass::Clockwright: Refill = 6.7f;  break;
+	case EGloamHeroClass::Tidecaller:  Refill = 6.7f;  break;
+	case EGloamHeroClass::Ashsmith:    Refill = 2.7f;  break;
+	case EGloamHeroClass::Thornkeeper: Refill = 9.7f;  break;
+	case EGloamHeroClass::Stormrunner: Refill = 2.7f;  break;
+	case EGloamHeroClass::Gravebinder: Refill = 5.7f;  break;
+	default: break;
+	}
+	if (GloamReach::Is(Hero.HeroClass))
+	{
+		static constexpr float Rates[] = {5.7f,3.7f,9.7f,4.2f,6.7f};
+		Refill = Rates[GloamReach::Index(Hero.HeroClass) % 5];
+	}
 	const float GaugeRate = Info.bGaugeStartsEmpty ? 0.f : Refill + 0.06f * Clarity;
-	Sheet.ManaPerSecond = GaugeRate * FMath::Max(0.1f, 1.f + Total(EGloamStat::ManaRegen));
+	Sheet.ManaPerSecond = GaugeRate * FMath::Max(0.1f, 1.f + .0125f * Spirit + Total(EGloamStat::ManaRegen));
 	Sheet.WeaponDamage = Total(EGloamStat::WeaponDamage) > 0.f ? Total(EGloamStat::WeaponDamage) : 6.f * ItemOffence(Hero.Level);
-	Sheet.Armour = FMath::Max(0.f, Total(EGloamStat::Armour)) * (1.f + Bonus.Armour);
+	Sheet.WeaponDamage *= 1.f + .0035f * Might;
+	Sheet.Armour = FMath::Max(0.f, Total(EGloamStat::Armour) + Fortitude) * (1.f + Bonus.Armour + .0025f * Fortitude);
 	Sheet.DamageCut = FMath::Clamp(Bonus.DamageCut + GloamArsenal::WeightCut(Hero), 0.f, 0.5f);
-	Sheet.CompanionScale = 1.f + FMath::Max(0.f, Bonus.Companion);
+	Sheet.CompanionScale = 1.f + FMath::Max(0.f, Bonus.Companion + .008f * Bond);
 	Sheet.CritChance = FMath::Clamp(0.05f + 0.001f * Reflex + Total(EGloamStat::CritChance), 0.f, 0.60f);
-	Sheet.CritDamage = FMath::Max(0.f, 0.5f + Total(EGloamStat::CritDamage));
+	Sheet.CritDamage = FMath::Max(0.f, 0.5f + .0065f * Cunning + Total(EGloamStat::CritDamage));
 	Sheet.CastRate = FMath::Clamp(1.f + Total(EGloamStat::CastSpeed), 0.5f, 1.75f);
-	Sheet.CooldownScale = 1.f - FMath::Clamp(Total(EGloamStat::CooldownCut), -0.25f, 0.40f);       // below zero: the omen Quiet Bells
-	Sheet.MoveScale = FMath::Clamp(1.f + Total(EGloamStat::MoveSpeed), 0.5f, 1.40f);
-	Sheet.DodgeCooldown = FMath::Max(1.f, 2.4f / FMath::Max(0.5f, 1.f + 0.004f * Reflex + Total(EGloamStat::DodgeRecharge)));
-	Sheet.Luck = Total(EGloamStat::Luck);
+	Sheet.CooldownScale = 1.f - FMath::Clamp(.0016f * Discipline + Total(EGloamStat::CooldownCut), -0.25f, 0.40f);       // below zero: the omen Quiet Bells
+	Sheet.MoveScale = FMath::Clamp(1.f + .002f * Agility + Total(EGloamStat::MoveSpeed), 0.5f, 1.40f);
+	Sheet.DodgeCooldown = FMath::Max(1.f, 2.4f / FMath::Max(0.5f, 1.f + 0.004f * Reflex + .0025f * Agility + Total(EGloamStat::DodgeRecharge)));
+	Sheet.Luck = .005f * Fortune + Total(EGloamStat::Luck);
 	Sheet.BonusRanks = FMath::RoundToInt32(FMath::Clamp(Total(EGloamStat::SpellRanks), 0.f, GloamRulesLocal::MaxGearRanks));
 
 	// For comparing gear at a glance.

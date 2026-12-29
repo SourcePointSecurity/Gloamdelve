@@ -1,0 +1,183 @@
+# Enemy encounters. Cinematic samples with one foe at a time.
+ready 120
+Gloam.God
+Gloam.Peace 1
+calm
+Gloam.Regions.Go DrownedHalls 3
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm Siltling 1 180 355 0
+wait 0.35
+Gloam.FoeCheck Siltling
+portrait Siltling
+wait 0.63
+shot close_Siltling
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm BrassUsher 1 360 355 0
+wait 0.35
+Gloam.FoeCheck BrassUsher
+portrait BrassUsher
+wait 0.63
+shot close_BrassUsher
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm WickAngler 1 540 355 0
+wait 0.35
+Gloam.FoeCheck WickAngler
+portrait WickAngler
+wait 0.63
+shot close_WickAngler
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ChimeTender 1 720 355 0
+wait 0.35
+Gloam.FoeCheck ChimeTender
+portrait ChimeTender
+wait 0.63
+shot close_ChimeTender
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm Swellcap 1 900 355 0
+wait 0.35
+Gloam.FoeCheck Swellcap
+portrait Swellcap
+wait 0.63
+shot close_Swellcap
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm LanternCrab 1 540 355 0
+wait 0.35
+Gloam.FoeCheck LanternCrab
+portrait LanternCrab
+wait 0.63
+shot close_LanternCrab
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm CinderMoth 1 900 355 0
+wait 0.35
+Gloam.FoeCheck CinderMoth
+portrait CinderMoth
+wait 0.63
+shot close_CinderMoth
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go KelpGardens 8
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm TideCantor 1 720 355 0
+wait 0.35
+Gloam.FoeCheck TideCantor
+portrait TideCantor
+wait 0.63
+shot close_TideCantor
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm MirrorEelet 1 360 355 0
+wait 0.35
+Gloam.FoeCheck MirrorEelet
+portrait MirrorEelet
+wait 0.63
+shot close_MirrorEelet
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go BoilerDeeps 13
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm Dreamcalf 1 360 355 0
+wait 0.35
+Gloam.FoeCheck Dreamcalf
+portrait Dreamcalf
+wait 0.63
+shot close_Dreamcalf
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go WhaleRoad 183
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm BonePilot 1 180 355 0
+wait 0.35
+Gloam.FoeCheck BonePilot
+portrait BonePilot
+wait 0.63
+shot close_BonePilot
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm PennySlug 1 360 355 0
+wait 0.35
+Gloam.FoeCheck PennySlug
+portrait PennySlug
+wait 0.63
+shot close_PennySlug
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+report
+calm

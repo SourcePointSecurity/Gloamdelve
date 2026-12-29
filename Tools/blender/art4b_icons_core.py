@@ -585,7 +585,7 @@ def render(name, path, size=256, samples=48, threads=5):
     scene = kc.setup_render(size, size, samples, transparent=True, world=0.62)
     scene.render.threads = threads
     scene.cycles.use_denoising = True
-    scene.cycles.denoiser = "OPENIMAGEDENOISE"
+    scene.cycles.denoiser = "OPTIX" if scene.cycles.device=="GPU" and hasattr(scene.cycles,"denoising_use_gpu") and scene.cycles.denoising_use_gpu else "OPENIMAGEDENOISE"
     scene.render.image_settings.compression = 60
     cam, right, up, away = kc.ortho_camera(yaw, pitch, 100)
     turn = Matrix.Rotation(math.radians(roll), 4, away)
@@ -603,7 +603,10 @@ def render(name, path, size=256, samples=48, threads=5):
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     img = bpy.data.images.load(path)
-    px = np.array(img.pixels[:], dtype=np.float32).reshape(size, size, 4)
+    px = np.empty(size*size*4, dtype=np.float32)
+    img.pixels.foreach_get(px)
+    px.shape = (size, size, 4)
+    bpy.data.images.remove(img)
     cover = float((px[..., 3] > 0.5).mean())
     lum = float((px[..., :3] @ np.array((0.21, 0.72, 0.07), dtype=np.float32))[px[..., 3] > 0.5].mean())
     bad = []

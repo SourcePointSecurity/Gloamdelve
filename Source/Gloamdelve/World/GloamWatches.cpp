@@ -1,4 +1,5 @@
 #include "World/GloamWatches.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Gloamdelve.h"
 #include "GloamFoe.h"
@@ -98,7 +99,7 @@ TArray<EGloamFoeKind> GloamWatches::GuestsOf(EGloamWatch Watch, int32 Floor, EGl
 	{
 		const GloamWildRules::FRow& Row = GloamWildRules::Row(static_cast<GloamWildRules::ESort>(Index));
 		const EGloamFoeKind Kind = UGloamWild::KindOf(Row.Sort);
-		if ((Row.Awake & Hour) == 0 || (Row.Homes & (1u << GloamIndex(Biome))) == 0) { continue; }
+		if ((Row.Awake & Hour) == 0 || (Row.Homes & GloamAtlas::Mask(Biome)) == 0) { continue; }
 		if (Floor < Row.MinFloor || Floor < GloamRules::Foe(Kind).MinFloor) { continue; }
 		Out.Add(Kind);
 	}

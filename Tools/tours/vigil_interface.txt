@@ -1,0 +1,98 @@
+# Use -GloamAuto=4 -GloamSeed=1234 -GloamTraceCasts. All actions go through Slate.
+ready 120
+Gloam.PlayAs Tidecaller 1
+Gloam.Peace 1
+Gloam.God
+Gloam.Mana
+wait 1
+report
+shot vigil_01_first
+axis Gamepad_LeftY 0.8
+axis Gamepad_RightX 1
+wait 0.4
+down Gamepad_RightTrigger
+wait 0.6
+up Gamepad_RightTrigger
+tap Gamepad_FaceButton_Right
+Gloam.Feel
+report
+wait 0.32
+calm
+wait 0.45
+tap Gamepad_DPad_Up
+tap Gamepad_FaceButton_Bottom
+wait 0.3
+tap Gamepad_DPad_Left
+wait 0.25
+report
+shot vigil_02_skills
+tap Gamepad_FaceButton_Right
+wait 0.35
+Gloam.Learn 20 1
+tap Gamepad_DPad_Left
+wait 0.4
+tap Gamepad_RightThumbstick
+wait 0.3
+report
+shot vigil_03_crest
+tap Gamepad_RightThumbstick
+wait 0.25
+tap Gamepad_RightThumbstick
+wait 0.25
+shot vigil_04_crest
+tap Gamepad_FaceButton_Right
+wait 0.3
+tap Gamepad_DPad_Right
+wait 0.2
+report
+shot vigil_05_attributes
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+wait 0.3
+tap Gamepad_FaceButton_Bottom
+wait 0.35
+report
+shot vigil_06_pet
+tap Gamepad_FaceButton_Right
+wait 0.45
+shot vigil_07_familiar
+tap Gamepad_DPad_Down
+wait 0.3
+report
+shot vigil_08_map
+tap Gamepad_FaceButton_Right
+wait 0.4
+tap Gamepad_Special_Left
+wait 0.3
+report
+shot vigil_09_inventory
+tap Gamepad_FaceButton_Right
+wait 0.4
+tap Gamepad_Special_Right
+wait 0.3
+report
+shot vigil_10_pause
+tap Gamepad_FaceButton_Right
+wait 0.4
+Gloam.Swarm BrassUsher 4 15
+wait 0.7
+tap Gamepad_RightThumbstick
+wait 0.3
+Gloam.Feel
+shot vigil_11_lock
+axis Gamepad_RightX 1
+wait 0.15
+axis Gamepad_RightX 0
+wait 0.4
+Gloam.Feel
+tap Gamepad_RightThumbstick
+down Gamepad_LeftThumbstick
+wait 0.5
+report
+shot vigil_12_peek
+up Gamepad_LeftThumbstick
+wait 0.4
+report
+calm

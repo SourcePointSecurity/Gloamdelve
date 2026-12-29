@@ -32,7 +32,7 @@ namespace GloamWildRules
 		constexpr double YoungEvery = 150.0;
 		constexpr double MetAgain = 60.0;
 
-		constexpr uint32_t Kelp = 1u << 1, Halls = 1u << 0, Boiler = 1u << 2, Reef = 1u << 3, Star = 1u << 4, Ink = 1u << 5, Frost = 1u << 6, Town = 1u << 7, Maw = 1u << 8, Salt = 1u << 9, Root = 1u << 10;
+		constexpr uint64_t Kelp = 1ull << 1, Halls = 1ull << 0, Boiler = 1ull << 2, Reef = 1ull << 3, Star = 1ull << 4, Ink = 1ull << 5, Frost = 1ull << 6, Town = 1ull << 7, Maw = 1ull << 8, Salt = 1ull << 9, Root = 1ull << 10;
 		constexpr uint32_t Everywhere = Halls | Kelp | Boiler | Reef | Star | Ink | Frost | Town | Maw | Salt | Root;
 
 		constexpr uint32_t Hound = Bit(ESort::KelpHound), Crab = Bit(ESort::LanternCrab), Eel = Bit(ESort::GutterEel), Moth = Bit(ESort::CinderMoth), Ray = Bit(ESort::InkRay),
@@ -1010,7 +1010,7 @@ namespace GloamWildRules
 	int NumWebs() { return static_cast<int>(sizeof(Webs) / sizeof(Webs[0])); }
 	const FWeb& Web(int Index) { return Webs[Index]; }
 
-	bool WebFits(int Index, int Floor, uint32_t Home)
+	bool WebFits(int Index, int Floor, FGloamBiomeMask Home)
 	{
 		const FRow& One = Row(Webs[Index].A);
 		const FRow& Two = Row(Webs[Index].B);
@@ -1031,7 +1031,7 @@ namespace GloamWildRules
 		return EDraw::Count;
 	}
 
-	int PickWeb(int Floor, uint32_t Home, uint32_t Without, FDice& Dice)
+	int PickWeb(int Floor, FGloamBiomeMask Home, uint32_t Without, FDice& Dice)
 	{
 		int Fit[32];
 		int Count = 0;

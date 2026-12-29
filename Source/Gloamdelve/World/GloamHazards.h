@@ -26,6 +26,8 @@ public:
 	AGloamHazards();
 	virtual void Tick(float DeltaTime) override;
 
+	// Same floor and seed on a visit or a reload. The two regional hazards take turns.
+	static EGloamHazard KindFor(EGloamBiome Biome, const FGloamFloorInfo& Info);
 	void Fill(AGloamGameMode* InMode, FGloamFlowGrid& Flow, const TArray<FVector>& Spots, EGloamBiome Biome);
 	void Disturb(const FVector& At, float Radius);          // something died or broke here: shards near it go off
 	FVector NearestTo(const FVector& At) const;             // for the console; At itself when there are none

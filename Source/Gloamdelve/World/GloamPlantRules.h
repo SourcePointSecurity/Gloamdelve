@@ -39,7 +39,7 @@ namespace GloamPlantRules
 		bool bBlow;                         // a blow sets it off
 		ESoil Soil;
 		int MinFloor;
-		unsigned Homes;                     // bits of EGloamBiome
+		FGloamBiomeMask Homes;                     // bits of EGloamBiome
 	};
 	const FRow& Row(EPlant Plant);
 
@@ -55,9 +55,9 @@ namespace GloamPlantRules
 
 	// Two or three kinds, 8 to 20 plants, in groups of two to four. Never in a passage, never near Keep (start, exit, chests).
 	// RoomOf: one number for each cell, -1 in a passage. Same seed, same plants. Returns how many.
-	int Lay(const GloamWildRules::FGround& Ground, const int* RoomOf, int Floor, unsigned Home, const FWeather& Weather, unsigned Seed,
+	int Lay(const GloamWildRules::FGround& Ground, const int* RoomOf, int Floor, FGloamBiomeMask Home, const FWeather& Weather, unsigned Seed,
 		const FPlace* Keep, int NumKeep, FPlace* Out);
-	int KindsFor(int Floor, unsigned Home, const FWeather& Weather, EPlant* Out);           // all that could grow here
+	int KindsFor(int Floor, FGloamBiomeMask Home, const FWeather& Weather, EPlant* Out);           // all that could grow here
 
 	struct FPlant
 	{

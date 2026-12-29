@@ -1,4 +1,5 @@
 #include "Ui/GloamPathCards.h"
+#include "Rules/GloamReach.h"
 
 #include "EngineUtils.h"
 #include "GloamGameInstance.h"
@@ -36,6 +37,11 @@ namespace GloamPathCardsLocal
 	float Clean(float Share) { return FMath::IsFinite(Share) ? FMath::Clamp(Share, -0.99f, 9.99f) : 0.f; }
 }
 
+FString GloamPathCards::FWorth::Words() const
+{
+	return Detail.IsEmpty()?GloamPathCards::ShareWords(Share):Detail;
+}
+
 TArray<GloamPathCards::FWorth> GloamPathCards::Worth(EGloamSpell Spell, int32 Path, int32 Rank)
 {
 	using namespace GloamPathCardsLocal;
@@ -52,6 +58,77 @@ TArray<GloamPathCards::FWorth> GloamPathCards::Worth(EGloamSpell Spell, int32 Pa
 		return List;
 	}
 	const EGloamHeroClass Owner = OwnerOf(Spell);
+	if (Owner >= EGloamHeroClass::Tidecaller && Owner < EGloamHeroClass::Count)
+	{
+		// Give exact changes to the hit, duration or footprint. Conditional damage is
+		// labelled with the condition, since two waves can hit quite different foes.
+		using S = EGloamSpell;
+		const FGloamPathNumbers& Change = GloamPaths::Row(Spell, Path).Numbers;
+		const FGloamSpellNumbers Base = GloamRules::SpellNumbers(Spell, Rank);
+		const bool bA = Path == 1;
+		const float D = Change.Damage;
+		const auto Show = [&List](const TCHAR* Name, float Ratio)
+		{
+			List.Add({ FString(Name), Clean(Ratio - 1.f) });
+		};
+		if (Change.Range != 1.f) { Show(TEXT("Reach"), Change.Range); }
+		if (Change.Radius != 1.f) { Show(Spell == S::RootKnot ? TEXT("Width") : TEXT("Radius"), Change.Radius); }
+		if (GloamReach::Is(Spell))
+		{
+			// A second hit is conditional, so avoid claiming that the whole
+			// skill does double damage to a single target.
+			if (D!=1.f) { Show(TEXT("Damage per hit"),D); }
+			switch (GloamReach::Technique(Spell).Form)
+			{
+#define GLOAM_PATH(Form,First,ValueA,Second,ValueB) case GloamReach::EForm::Form: List.Add({FString(bA?TEXT(First):TEXT(Second)),0.f,FString(bA?TEXT(ValueA):TEXT(ValueB))}); break;
+#include "Ui/GloamPathChanges.inl"
+#undef GLOAM_PATH
+			}
+			return List;
+		}
+		switch (Spell)
+		{
+		case S::SaltNeedle:  Show(bA ? TEXT("Both passes") : TEXT("All three shards"), D * (bA ? 2.f : 3.f)); break;
+		case S::BriarArrow:  Show(bA ? TEXT("All three arrows") : TEXT("Both passes"), D * (bA ? 3.f : 2.f)); break;
+		case S::CinderFan:   if (bA) { Show(TEXT("Both passes"), D * 2.f); } break;
+		case S::PaleRiders:  Show(bA ? TEXT("Both passes") : TEXT("All riders"), D * (bA ? 2.f : (Base.Count + 2.f) / Base.Count)); break;
+		case S::SporeFlight: if (bA) { Show(TEXT("All spores"), D * (Base.Count + 3.f) / Base.Count); } break;
+		case S::ForgeBlow:   Show(bA ? TEXT("Both strokes") : TEXT("Swing angle"), bA ? D * 2.f : 360.f / 128.f); break;
+		case S::ArcKnife:    Show(TEXT("Swing angle"), (bA ? 62.f : 360.f) / 114.f); break;
+		case S::SeedBurst:   if (!bA) { Show(TEXT("Both bursts"), D * 1.6f); } break;
+		case S::Undertow:    if (!bA) { Show(TEXT("All lashes"), D * 5.f / 3.f); } break;
+		case S::BoneChime:   if (!bA) { Show(TEXT("Both chimes"), D * 1.65f); } break;
+		case S::Moonwell:    if (!bA) { Show(TEXT("Damage each second"), D * 2.f); } break;
+		case S::FurnaceMarch:Show(bA ? TEXT("Every flash lands") : TEXT("March speed"), bA ? D * 1.5f : 1.55f / 1.25f); break;
+		case S::FoamMantle:
+		case S::Shroud:
+			if (bA) { Show(TEXT("Ward strength"), Spell == S::Shroud ? 0.38f / 0.25f : 0.32f / 0.2f); }
+			else { Show(TEXT("Both bursts"), D * 2.f); }
+			break;
+		case S::StaticVeil:  if (bA) { Show(TEXT("Incoming harm"), 0.5f / 0.7f); } break;
+		case S::RimeLattice: Show(bA ? TEXT("Both prisons") : TEXT("Time rooted"), bA ? D * 2.f : 2.f); break;
+		case S::SoundingBell:
+		case S::WakeFlame:
+		case S::IronApron:
+		case S::Quench:
+		case S::RootKnot:
+		case S::LastRites:   if (bA) { Show(TEXT("Both hits land"), D * 2.f); } break;
+		case S::BoreWave:
+		case S::AnvilDrop:
+		case S::WildOrchard:
+		case S::Thunderclap:
+		case S::BallLightning:
+		case S::SoulThread:
+		case S::MourningPool:if (!bA) { Show(TEXT("Both hits land"), D * 2.f); } break;
+		case S::CanopyFall:  if (bA) { Show(TEXT("All three blasts"), D * 3.f); } break;
+		case S::WhiteHeat:   Show(bA ? TEXT("Both blasts") : TEXT("All four blasts"), D * (bA ? 2.f : 4.f)); break;
+		case S::SkyBreak:    if (bA) { Show(TEXT("Number of bolts"), (Base.Count + 4.f) / Base.Count); } break;
+		case S::FuneralPyre: if (!bA) { Show(TEXT("All eruptions"), D * (1.5f + 0.65f) / 1.5f); } break;
+		default: break;
+		}
+		if (List.IsEmpty() || D != 1.f) { Show(TEXT("Damage per hit"), D); }
+		return List;
+	}
 	if (Owner == EGloamHeroClass::Clockwright)
 	{
 		for (const bool bGood : { true, false })
@@ -178,7 +255,7 @@ namespace GloamPathCardsLocal
 			const float High = FMath::Min(56.f, FMath::Max(29.f, G.Wrap(One.Name, 18.f, Room).Num() * G.LineHigh(18.f)));
 			if (Y + High > Bottom) { break; }
 			G.ParaIn(FSlateRect(X, Y, X + Room, Y + High), One.Name, 18.f, Ink);
-			G.Fit(FSlateRect(Right - 112.f, Y, Right, Y + 29.f), ShareWords(One.Share), 19.f, One.Share > 0.005f ? Teal : One.Share < -0.005f ? Worse : InkDim, EGloamAlign::Right, EGloamFace::Bold);
+			G.Fit(FSlateRect(Right - 112.f, Y, Right, Y + 29.f), One.Words(), 19.f, !One.Detail.IsEmpty() ? Brass : One.Share > 0.005f ? Teal : One.Share < -0.005f ? Worse : InkDim, EGloamAlign::Right, EGloamFace::Bold);
 			Y += High;
 		}
 		FGloamHeroSave Bare = GloamHeroParts::LensesOnly(Who.Data());

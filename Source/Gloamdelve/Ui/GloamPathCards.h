@@ -17,6 +17,8 @@ namespace GloamPathCards
 	{
 		FString Name;                  // who stands there: "Eight all round you"
 		float Share = 0.f;             // 0.25: a quarter more. -0.1: a tenth less
+		FString Detail;               // explicit condition when a percent alone would be misleading
+		FString Words() const;
 	};
 	TArray<FWorth> Worth(EGloamSpell Spell, int32 Path, int32 Rank);       // empty for a skill that does no harm
 	FString ShareWords(float Share);                                       // "+25%", "the same"

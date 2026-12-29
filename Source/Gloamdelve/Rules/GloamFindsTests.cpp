@@ -225,10 +225,9 @@ bool FGloamFindsLeanTest::RunTest(const FString& Parameters)
 			Broken += GloamRulesInner::RepairItem(Copy) && Print(Copy) == Print(Item) ? 0 : 1;
 			if (Rarity != EGloamRarity::Storied || Item.Power == EGloamPower::None) { continue; }
 			++With[GloamIndex(Way)];
-			const uint64 Bit = 1ull << GloamIndex(Item.Power);
-			Right[GloamIndex(Way)] += ((Way == ELean::Other ? Eyes.OtherPowers : Eyes.Powers) & Bit) != 0 ? 1 : 0;
-			Suiting[0] += (Eyes.Powers & Bit) != 0 ? 1 : 0;
-			Suiting[1] += (Eyes.Powers & (1ull << GloamIndex(Bare.Power))) != 0 ? 1 : 0;
+			Right[GloamIndex(Way)] += (Way == ELean::Other ? Eyes.OtherPowers : Eyes.Powers).Has(Item.Power) ? 1 : 0;
+			Suiting[0] += Eyes.Powers.Has(Item.Power) ? 1 : 0;
+			Suiting[1] += Eyes.Powers.Has(Bare.Power) ? 1 : 0;
 		}
 		const float All = static_cast<float>(Ways[0] + Ways[1] + Ways[2]);
 		const float Powers = static_cast<float>(FMath::Max(1, With[0] + With[1] + With[2]));
@@ -306,7 +305,7 @@ bool FGloamFindsPlaceTest::RunTest(const FString& Parameters)
 	const auto ClassOf = [](const FGloamNamedRow& Row)
 	{
 		const FGloamItemBase* Base = GloamRules::FindBase(Row.Base);
-		for (int32 Class = 0; Base && Class < GloamCount<EGloamHeroClass>(); ++Class) { if ((Base->ClassMask & (1u << Class)) != 0) { return static_cast<EGloamHeroClass>(Class); } }
+		for (int32 Class = 0; Base && Class < GloamCount<EGloamHeroClass>(); ++Class) { if ((Base->ClassMask & (1ull << Class)) != 0) { return static_cast<EGloamHeroClass>(Class); } }
 		return EGloamHeroClass::Wizard;
 	};
 

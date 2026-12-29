@@ -1,0 +1,1235 @@
+# Enemy encounters. Cinematic samples with one foe at a time.
+ready 120
+Gloam.God
+Gloam.Peace 1
+calm
+Gloam.Regions.Go DrownedHalls 3
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm Siltling 1 180 355 0
+wait 0.35
+Gloam.FoeCheck Siltling
+portrait Siltling
+wait 0.63
+shot close_Siltling
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm BrassUsher 1 360 355 0
+wait 0.35
+Gloam.FoeCheck BrassUsher
+portrait BrassUsher
+wait 0.63
+shot close_BrassUsher
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm WickAngler 1 540 355 0
+wait 0.35
+Gloam.FoeCheck WickAngler
+portrait WickAngler
+wait 0.63
+shot close_WickAngler
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ChimeTender 1 720 355 0
+wait 0.35
+Gloam.FoeCheck ChimeTender
+portrait ChimeTender
+wait 0.63
+shot close_ChimeTender
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm Swellcap 1 900 355 0
+wait 0.35
+Gloam.FoeCheck Swellcap
+portrait Swellcap
+wait 0.63
+shot close_Swellcap
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm GlassHeron 1 180 355 0
+wait 0.35
+Gloam.FoeCheck GlassHeron
+portrait GlassHeron
+wait 0.63
+shot close_GlassHeron
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm KelpHound 1 360 355 0
+wait 0.35
+Gloam.FoeCheck KelpHound
+portrait KelpHound
+wait 0.63
+shot close_KelpHound
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm LanternCrab 1 540 355 0
+wait 0.35
+Gloam.FoeCheck LanternCrab
+portrait LanternCrab
+wait 0.63
+shot close_LanternCrab
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm GutterEel 1 720 355 0
+wait 0.35
+Gloam.FoeCheck GutterEel
+portrait GutterEel
+wait 0.63
+shot close_GutterEel
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm CinderMoth 1 900 355 0
+wait 0.35
+Gloam.FoeCheck CinderMoth
+portrait CinderMoth
+wait 0.63
+shot close_CinderMoth
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm GlassUrchin 1 180 355 0
+wait 0.35
+Gloam.FoeCheck GlassUrchin
+portrait GlassUrchin
+wait 0.63
+shot close_GlassUrchin
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm InkRay 1 360 355 0
+wait 0.35
+Gloam.FoeCheck InkRay
+portrait InkRay
+wait 0.63
+shot close_InkRay
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm DrownedDiver 1 540 355 0
+wait 0.35
+Gloam.FoeCheck DrownedDiver
+portrait DrownedDiver
+wait 0.63
+shot close_DrownedDiver
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go KelpGardens 8
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm TideCantor 1 720 355 0
+wait 0.35
+Gloam.FoeCheck TideCantor
+portrait TideCantor
+wait 0.63
+shot close_TideCantor
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm BellJelly 1 900 355 0
+wait 0.35
+Gloam.FoeCheck BellJelly
+portrait BellJelly
+wait 0.63
+shot close_BellJelly
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RustBoar 1 180 355 0
+wait 0.35
+Gloam.FoeCheck RustBoar
+portrait RustBoar
+wait 0.63
+shot close_RustBoar
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm MirrorEelet 1 360 355 0
+wait 0.35
+Gloam.FoeCheck MirrorEelet
+portrait MirrorEelet
+wait 0.63
+shot close_MirrorEelet
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm StarOwl 1 540 355 0
+wait 0.35
+Gloam.FoeCheck StarOwl
+portrait StarOwl
+wait 0.63
+shot close_StarOwl
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ShieldBailiff 1 720 355 0
+wait 0.35
+Gloam.FoeCheck ShieldBailiff
+portrait ShieldBailiff
+wait 0.63
+shot close_ShieldBailiff
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm WickPriest 1 900 355 0
+wait 0.35
+Gloam.FoeCheck WickPriest
+portrait WickPriest
+wait 0.63
+shot close_WickPriest
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm BombRunner 1 180 355 0
+wait 0.35
+Gloam.FoeCheck BombRunner
+portrait BombRunner
+wait 0.63
+shot close_BombRunner
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm TinWarden 1 360 355 0
+wait 0.35
+Gloam.FoeCheck TinWarden
+portrait TinWarden
+wait 0.63
+shot close_TinWarden
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm Shutterback 1 540 355 0
+wait 0.35
+Gloam.FoeCheck Shutterback
+portrait Shutterback
+wait 0.63
+shot close_Shutterback
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm WaxDancer 1 720 355 0
+wait 0.35
+Gloam.FoeCheck WaxDancer
+portrait WaxDancer
+wait 0.63
+shot close_WaxDancer
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ClingLamprey 1 900 355 0
+wait 0.35
+Gloam.FoeCheck ClingLamprey
+portrait ClingLamprey
+wait 0.63
+shot close_ClingLamprey
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go BoilerDeeps 13
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm PearlDigger 1 180 355 0
+wait 0.35
+Gloam.FoeCheck PearlDigger
+portrait PearlDigger
+wait 0.63
+shot close_PearlDigger
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm Dreamcalf 1 360 355 0
+wait 0.35
+Gloam.FoeCheck Dreamcalf
+portrait Dreamcalf
+wait 0.63
+shot close_Dreamcalf
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm HookMan 1 540 355 0
+wait 0.35
+Gloam.FoeCheck HookMan
+portrait HookMan
+wait 0.63
+shot close_HookMan
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm LampThief 1 720 355 0
+wait 0.35
+Gloam.FoeCheck LampThief
+portrait LampThief
+wait 0.63
+shot close_LampThief
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm AshGunner 1 900 355 0
+wait 0.35
+Gloam.FoeCheck AshGunner
+portrait AshGunner
+wait 0.63
+shot close_AshGunner
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ThornDrone 1 180 355 0
+wait 0.35
+Gloam.FoeCheck ThornDrone
+portrait ThornDrone
+wait 0.63
+shot close_ThornDrone
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RimeOarsman 1 360 355 0
+wait 0.35
+Gloam.FoeCheck RimeOarsman
+portrait RimeOarsman
+wait 0.63
+shot close_RimeOarsman
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm GiltDecoy 1 540 355 0
+wait 0.35
+Gloam.FoeCheck GiltDecoy
+portrait GiltDecoy
+wait 0.63
+shot close_GiltDecoy
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm WireMite 1 720 355 0
+wait 0.35
+Gloam.FoeCheck WireMite
+portrait WireMite
+wait 0.63
+shot close_WireMite
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm PaperKite 1 900 355 0
+wait 0.35
+Gloam.FoeCheck PaperKite
+portrait PaperKite
+wait 0.63
+shot close_PaperKite
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm BoneLancer 1 180 355 0
+wait 0.35
+Gloam.FoeCheck BoneLancer
+portrait BoneLancer
+wait 0.63
+shot close_BoneLancer
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm TarLeech 1 360 355 0
+wait 0.35
+Gloam.FoeCheck TarLeech
+portrait TarLeech
+wait 0.63
+shot close_TarLeech
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go GlassReef 18
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm SiltSkater 1 540 355 0
+wait 0.35
+Gloam.FoeCheck SiltSkater
+portrait SiltSkater
+wait 0.63
+shot close_SiltSkater
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm OpalCrab 1 720 355 0
+wait 0.35
+Gloam.FoeCheck OpalCrab
+portrait OpalCrab
+wait 0.63
+shot close_OpalCrab
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RiggingWasp 1 900 355 0
+wait 0.35
+Gloam.FoeCheck RiggingWasp
+portrait RiggingWasp
+wait 0.63
+shot close_RiggingWasp
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm VineSaw 1 180 355 0
+wait 0.35
+Gloam.FoeCheck VineSaw
+portrait VineSaw
+wait 0.63
+shot close_VineSaw
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RimeAcolyte 1 360 355 0
+wait 0.35
+Gloam.FoeCheck RimeAcolyte
+portrait RimeAcolyte
+wait 0.63
+shot close_RimeAcolyte
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm PearlGuard 1 540 355 0
+wait 0.35
+Gloam.FoeCheck PearlGuard
+portrait PearlGuard
+wait 0.63
+shot close_PearlGuard
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm DepthCharge 1 720 355 0
+wait 0.35
+Gloam.FoeCheck DepthCharge
+portrait DepthCharge
+wait 0.63
+shot close_DepthCharge
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm Mossback 1 900 355 0
+wait 0.35
+Gloam.FoeCheck Mossback
+portrait Mossback
+wait 0.63
+shot close_Mossback
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm CoalWorm 1 180 355 0
+wait 0.35
+Gloam.FoeCheck CoalWorm
+portrait CoalWorm
+wait 0.63
+shot close_CoalWorm
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm StarMoth 1 360 355 0
+wait 0.35
+Gloam.FoeCheck StarMoth
+portrait StarMoth
+wait 0.63
+shot close_StarMoth
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm InkSnail 1 540 355 0
+wait 0.35
+Gloam.FoeCheck InkSnail
+portrait InkSnail
+wait 0.63
+shot close_InkSnail
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ChoirMask 1 720 355 0
+wait 0.35
+Gloam.FoeCheck ChoirMask
+portrait ChoirMask
+wait 0.63
+shot close_ChoirMask
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go WhaleRoad 183
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm BonePilot 1 180 355 0
+wait 0.35
+Gloam.FoeCheck BonePilot
+portrait BonePilot
+wait 0.63
+shot close_BonePilot
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm PennySlug 1 360 355 0
+wait 0.35
+Gloam.FoeCheck PennySlug
+portrait PennySlug
+wait 0.63
+shot close_PennySlug
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm EchoSailor 1 540 355 0
+wait 0.35
+Gloam.FoeCheck EchoSailor
+portrait EchoSailor
+wait 0.63
+shot close_EchoSailor
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm GlazeTick 1 720 355 0
+wait 0.35
+Gloam.FoeCheck GlazeTick
+portrait GlazeTick
+wait 0.63
+shot close_GlazeTick
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm DrowseBat 1 900 355 0
+wait 0.35
+Gloam.FoeCheck DrowseBat
+portrait DrowseBat
+wait 0.63
+shot close_DrowseBat
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm CompassSquire 1 180 355 0
+wait 0.35
+Gloam.FoeCheck CompassSquire
+portrait CompassSquire
+wait 0.63
+shot close_CompassSquire
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm HushMoth 1 360 355 0
+wait 0.35
+Gloam.FoeCheck HushMoth
+portrait HushMoth
+wait 0.63
+shot close_HushMoth
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm WaxDrifter 1 540 355 0
+wait 0.35
+Gloam.FoeCheck WaxDrifter
+portrait WaxDrifter
+wait 0.63
+shot close_WaxDrifter
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ChainHauler 1 720 355 0
+wait 0.35
+Gloam.FoeCheck ChainHauler
+portrait ChainHauler
+wait 0.63
+shot close_ChainHauler
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm BatteryFry 1 900 355 0
+wait 0.35
+Gloam.FoeCheck BatteryFry
+portrait BatteryFry
+wait 0.63
+shot close_BatteryFry
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm LilyHopper 1 180 355 0
+wait 0.35
+Gloam.FoeCheck LilyHopper
+portrait LilyHopper
+wait 0.63
+shot close_LilyHopper
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm SunScarab 1 360 355 0
+wait 0.35
+Gloam.FoeCheck SunScarab
+portrait SunScarab
+wait 0.63
+shot close_SunScarab
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go CopperMarsh 188
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm SoapJelly 1 540 355 0
+wait 0.35
+Gloam.FoeCheck SoapJelly
+portrait SoapJelly
+wait 0.63
+shot close_SoapJelly
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm CliffGull 1 720 355 0
+wait 0.35
+Gloam.FoeCheck CliffGull
+portrait CliffGull
+wait 0.63
+shot close_CliffGull
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm VentImp 1 900 355 0
+wait 0.35
+Gloam.FoeCheck VentImp
+portrait VentImp
+wait 0.63
+shot close_VentImp
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm SpindleCrab 1 180 355 0
+wait 0.35
+Gloam.FoeCheck SpindleCrab
+portrait SpindleCrab
+wait 0.63
+shot close_SpindleCrab
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm GarnetBorer 1 360 355 0
+wait 0.35
+Gloam.FoeCheck GarnetBorer
+portrait GarnetBorer
+wait 0.63
+shot close_GarnetBorer
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm PaperSwift 1 540 355 0
+wait 0.35
+Gloam.FoeCheck PaperSwift
+portrait PaperSwift
+wait 0.63
+shot close_PaperSwift
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ChainPot 1 720 355 0
+wait 0.35
+Gloam.FoeCheck ChainPot
+portrait ChainPot
+wait 0.63
+shot close_ChainPot
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm CoralAnvil 1 900 355 0
+wait 0.35
+Gloam.FoeCheck CoralAnvil
+portrait CoralAnvil
+wait 0.63
+shot close_CoralAnvil
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm NetRunner 1 180 355 0
+wait 0.35
+Gloam.FoeCheck NetRunner
+portrait NetRunner
+wait 0.63
+shot close_NetRunner
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm SailKite 1 360 355 0
+wait 0.35
+Gloam.FoeCheck SailKite
+portrait SailKite
+wait 0.63
+shot close_SailKite
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm BarbCreeper 1 540 355 0
+wait 0.35
+Gloam.FoeCheck BarbCreeper
+portrait BarbCreeper
+wait 0.63
+shot close_BarbCreeper
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ResinWasp 1 720 355 0
+wait 0.35
+Gloam.FoeCheck ResinWasp
+portrait ResinWasp
+wait 0.63
+shot close_ResinWasp
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go MirrorDock 193
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm ChalkCrawler 1 900 355 0
+wait 0.35
+Gloam.FoeCheck ChalkCrawler
+portrait ChalkCrawler
+wait 0.63
+shot close_ChalkCrawler
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm ShadowFry 1 180 355 0
+wait 0.35
+Gloam.FoeCheck ShadowFry
+portrait ShadowFry
+wait 0.63
+shot close_ShadowFry
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RaftLouse 1 360 355 0
+wait 0.35
+Gloam.FoeCheck RaftLouse
+portrait RaftLouse
+wait 0.63
+shot close_RaftLouse
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm DyeLeech 1 540 355 0
+wait 0.35
+Gloam.FoeCheck DyeLeech
+portrait DyeLeech
+wait 0.63
+shot close_DyeLeech
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm SedgeMantis 1 720 355 0
+wait 0.35
+Gloam.FoeCheck SedgeMantis
+portrait SedgeMantis
+wait 0.63
+shot close_SedgeMantis
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm IceOtter 1 900 355 0
+wait 0.35
+Gloam.FoeCheck IceOtter
+portrait IceOtter
+wait 0.63
+shot close_IceOtter
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm TrumpetSnail 1 180 355 0
+wait 0.35
+Gloam.FoeCheck TrumpetSnail
+portrait TrumpetSnail
+wait 0.63
+shot close_TrumpetSnail
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RazorFin 1 360 355 0
+wait 0.35
+Gloam.FoeCheck RazorFin
+portrait RazorFin
+wait 0.63
+shot close_RazorFin
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm OysterKnight 1 540 355 0
+wait 0.35
+Gloam.FoeCheck OysterKnight
+portrait OysterKnight
+wait 0.63
+shot close_OysterKnight
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RodKnight 1 720 355 0
+wait 0.35
+Gloam.FoeCheck RodKnight
+portrait RodKnight
+wait 0.63
+shot close_RodKnight
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm MeteorWisp 1 900 355 0
+wait 0.35
+Gloam.FoeCheck MeteorWisp
+portrait MeteorWisp
+wait 0.63
+shot close_MeteorWisp
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm AnchorKeeper 1 180 355 0
+wait 0.35
+Gloam.FoeCheck AnchorKeeper
+portrait AnchorKeeper
+wait 0.63
+shot close_AnchorKeeper
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Regions.Go ThunderHead 348
+ready 90
+Gloam.Peace 1
+wait 1.2
+Gloam.KillAll
+wait 0.5
+Gloam.KillAll
+wait 0.5
+Gloam.Swarm AshProwler 1 360 355 0
+wait 0.35
+Gloam.FoeCheck AshProwler
+portrait AshProwler
+wait 0.63
+shot close_AshProwler
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RotBud 1 540 355 0
+wait 0.35
+Gloam.FoeCheck RotBud
+portrait RotBud
+wait 0.63
+shot close_RotBud
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm GraveDiver 1 720 355 0
+wait 0.35
+Gloam.FoeCheck GraveDiver
+portrait GraveDiver
+wait 0.63
+shot close_GraveDiver
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm PrismJailer 1 900 355 0
+wait 0.35
+Gloam.FoeCheck PrismJailer
+portrait PrismJailer
+wait 0.63
+shot close_PrismJailer
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm CordWasp 1 180 355 0
+wait 0.35
+Gloam.FoeCheck CordWasp
+portrait CordWasp
+wait 0.63
+shot close_CordWasp
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm FrostPage 1 360 355 0
+wait 0.35
+Gloam.FoeCheck FrostPage
+portrait FrostPage
+wait 0.63
+shot close_FrostPage
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm BluePilot 1 540 355 0
+wait 0.35
+Gloam.FoeCheck BluePilot
+portrait BluePilot
+wait 0.63
+shot close_BluePilot
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm RibbonAdder 1 720 355 0
+wait 0.35
+Gloam.FoeCheck RibbonAdder
+portrait RibbonAdder
+wait 0.63
+shot close_RibbonAdder
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm SpearFry 1 900 355 0
+wait 0.35
+Gloam.FoeCheck SpearFry
+portrait SpearFry
+wait 0.63
+shot close_SpearFry
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm OrbitWisp 1 180 355 0
+wait 0.35
+Gloam.FoeCheck OrbitWisp
+portrait OrbitWisp
+wait 0.63
+shot close_OrbitWisp
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm StoneDueller 1 360 355 0
+wait 0.35
+Gloam.FoeCheck StoneDueller
+portrait StoneDueller
+wait 0.63
+shot close_StoneDueller
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+Gloam.Swarm AnchorSeraph 1 540 355 0
+wait 0.35
+Gloam.FoeCheck AnchorSeraph
+portrait AnchorSeraph
+wait 0.63
+shot close_AnchorSeraph
+portrait end
+wait 0.10
+Gloam.KillAll
+wait 0.47
+Gloam.KillAll
+wait 0.37
+report
+calm

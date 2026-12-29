@@ -1,5 +1,6 @@
 // Hero slots, saving and options. A save is written to the backup slot first, then to the main slot, always in order.
 #include "GloamGameInstance.h"
+#include "Rules/GloamChart.h"
 #include "Hero/GloamLifeHand.h"
 
 #include "Async/Async.h"
@@ -10,6 +11,7 @@
 #include "GloamHarbour.h"
 #include "GloamHero.h"
 #include "GloamHeroBackups.h"
+#include "GloamHeroSlots.h"
 #include "GloamRules.h"
 #include "GloamSaveDisk.h"
 #include "GloamStash.h"
@@ -20,6 +22,7 @@
 #include "Misc/Paths.h"
 #include "PlatformFeatures.h"
 #include "Rules/GloamLastRun.h"
+#include "Rules/GloamUpgrade.h"
 #include "SaveGameSystem.h"
 #include "UObject/Package.h"
 #include "World/GloamArrival.h"
@@ -108,6 +111,7 @@ UGloamHero* UGloamGameInstance::HeroOf(const UObject* WorldContext)
 void UGloamGameInstance::Init()
 {
 	GloamLastRun::Begin();
+	GloamUpgrade::PreserveOldRoster();             // before options, stash or harbour can be rewritten
 	Backups = MakeShared<FGloamBackups>(FGloamBackups::LiveFolder(), FGloamBackups::ShelfFolder());
 	LoadOptions();                           // before the subsystems, which read the volumes
 	Stash = NewObject<UGloamStash>(this);
@@ -215,8 +219,32 @@ TArray<FGloamHeroSummary> UGloamGameInstance::ListHeroes() const
 	return List;
 }
 
-bool UGloamGameInstance::CreateHero(const FString& Name, bool bTemporary, EGloamHeroClass Class)
+TArray<FGloamHeroSummary> UGloamGameInstance::ListHeroSlots() const
 {
+	const auto Live = ListHeroes(); // finishes earlier writes, then reads only real heroes
+	return GloamHeroSlots::Arrange(Live, GloamHeroSlots::ReadOrder());
+}
+
+void UGloamGameInstance::RememberSlots(TArray<FGloamHeroSummary> Slots) const
+{
+	auto Task = Disk().Queue([Rows = MoveTemp(Slots)]() { return GloamHeroSlots::WriteOrder(Rows); });
+	if (!Task.GetResult())
+	{
+		// Hero and backup saves already succeeded, so keep them available even if the small order file is missing.
+		UE_LOG(LogGloam, Warning, TEXT("The order of the hero slots could not be saved. All live saves are still available."));
+	}
+}
+
+bool UGloamGameInstance::CreateHero(const FString& Name, bool bTemporary, EGloamHeroClass Class, int32 SlotNumber)
+{
+	TArray<FGloamHeroSummary> Slots;
+	if (!bTemporary)
+	{
+		// Recheck at commit, not just on the title screen. A rejected choice leaves the current hero attached.
+		Slots = ListHeroSlots();
+		SlotNumber = GloamHeroSlots::Available(Slots, SlotNumber);
+		if (!SlotNumber) { return false; }
+	}
 	ReleaseHero();
 
 	FGloamHeroSave Fresh;
@@ -225,6 +253,7 @@ bool UGloamGameInstance::CreateHero(const FString& Name, bool bTemporary, EGloam
 	Fresh.HeroClass = Class < EGloamHeroClass::Count ? Class : EGloamHeroClass::Wizard;
 	Fresh.HeroSeed = static_cast<int32>(GetTypeHash(FGuid::NewGuid()));
 	Fresh.Below.LandsFrom = 1;               // a new hero knows the regions of round five from the start
+	Fresh.Below.AtlasFrom = GloamChart::RegionsFrom;
 	Fresh.LastPlayed = FDateTime::UtcNow();
 	Fresh.Worn.Add(EGloamSlot::Weapon, GloamRulesInner::PlainItem(GloamRules::Class(Fresh.HeroClass).StartWeapon, 1));
 	Fresh.Worn[EGloamSlot::Weapon].bSeen = true;
@@ -240,6 +269,8 @@ bool UGloamGameInstance::CreateHero(const FString& Name, bool bTemporary, EGloam
 			if (UGameplayStatics::DoesSaveGameExist(GloamSaveLocal::BackupFor(Fresh.Id), 0)) { UGameplayStatics::DeleteGameInSlot(GloamSaveLocal::BackupFor(Fresh.Id), 0); }
 			return false;
 		}
+		Slots[SlotNumber - 1].Id = Fresh.Id;
+		RememberSlots(MoveTemp(Slots));
 	}
 	return true;
 }
@@ -272,6 +303,7 @@ bool UGloamGameInstance::SelectHero(const FGuid& Id)
 			}
 		};
 		for (FGloamItem& Item : Data.Pack) { Settle(Item); }
+		Settle(Data.SecondWeapon);   // a backup can predate putting the spare weapon into the shared chest
 		for (TPair<EGloamSlot, FGloamItem>& Pair : Data.Worn) { Settle(Pair.Value); }
 		for (TPair<EGloamCompanion, FGloamCompanionState>& Pair : Data.Companions) { for (FGloamItem& Item : Pair.Value.Gear) { Settle(Item); } }
 	}
@@ -293,28 +325,46 @@ bool UGloamGameInstance::SelectHero(const FGuid& Id)
 
 bool UGloamGameInstance::DeleteHero(const FGuid& Id)
 {
-	if (!Id.IsValid())
+	if (!Id.IsValid()) { return false; }
+	// The caller may be passing the current hero's own Id by reference.
+	const FGuid Target = Id;
+	const FString Main = GloamSaveLocal::SlotFor(Target);
+	const FString Backup = GloamSaveLocal::BackupFor(Target);
+	auto Slots = ListHeroSlots();
+	const int32 Place = GloamHeroSlots::Find(Slots, Target);
+	if (!Place) { return false; }
+
+	// Keep the latest playable state under Lost heroes. A copy failure must leave the
+	// original in place, including when the only good file is the secondary save.
+	if (Hero && Hero->Data().Id == Target && !bTemporaryHero) { SaveHero(true); }
+	if (Disk().Owes()) { Disk().PayOwed(); }
+	if (!Disk().Unwritten(Main).IsEmpty()) { return false; }
+	if (Backups && !Slots[Place - 1].bDamaged)
 	{
-		return false;
-	}
-	if (Hero && Hero->Data().Id == Id)
-	{
-		Detach();                            // without a save, or the file would come straight back
-	}
-	if (Backups)
-	{
-		Disk().Queue([Shelf = Backups, Slot = GloamSaveLocal::SlotFor(Id), Now = FDateTime::UtcNow()]() { return Shelf->KeepLive(Slot, Now); });
-	}
-	Disk().Forgive(GloamSaveLocal::SlotFor(Id));
-	bool bDeleted = false;
-	for (const FString& Slot : { GloamSaveLocal::SlotFor(Id), GloamSaveLocal::BackupFor(Id) })
-	{
-		if (UGameplayStatics::DoesSaveGameExist(Slot, 0))
+		// A whole primary can still be unreadable here (for example, a newer save version).
+		// Preserve that file too, but the copy shown in Lost heroes must be the one we can play.
+		TArray<uint8> Playable;
+		bool bFromBackup = false;
+		if (!GloamSaveLocal::ReadHero(Target, &Playable, &bFromBackup)) { return false; }
+		auto Copy = Disk().Queue([Shelf = Backups, Main, Now = FDateTime::UtcNow(), bFromBackup, Playable = MoveTemp(Playable)]()
 		{
-			bDeleted |= UGameplayStatics::DeleteGameInSlot(Slot, 0);
-		}
+			if (bFromBackup && !Shelf->KeepLive(Main, Now)) { return false; }
+			return Shelf->Keep(Main, Playable, Now) != EGloamKept::Failed;
+		});
+		if (!Copy.GetResult()) { return false; }
 	}
-	return bDeleted;
+
+	if (Hero && Hero->Data().Id == Target) { Detach(); }
+	Disk().Forgive(Main);
+	// Remove the secondary first. A partial deletion still lists the remaining hero.
+	for (const FString& Slot : { Backup, Main })
+	{
+		if (UGameplayStatics::DoesSaveGameExist(Slot, 0) && !UGameplayStatics::DeleteGameInSlot(Slot, 0)) { return false; }
+	}
+	if (UGameplayStatics::DoesSaveGameExist(Main, 0) || UGameplayStatics::DoesSaveGameExist(Backup, 0)) { return false; }
+	Slots[Place - 1] = FGloamHeroSummary();
+	RememberSlots(MoveTemp(Slots));
+	return true;
 }
 
 void UGloamGameInstance::ReleaseHero()
@@ -438,18 +488,28 @@ FGloamHeroCopy UGloamGameInstance::PresentState(const FGuid& Id) const
 	return GloamGameInstanceLocal::Describe(Id, Id.IsValid() ? GloamSaveLocal::ReadHero(Id) : nullptr);
 }
 
-bool UGloamGameInstance::RestoreHero(const FGuid& Id, int32 Number)
+bool UGloamGameInstance::RestoreHero(const FGuid& RequestedId, int32 Number)
 {
+	// The selected ID may belong to the live hero released below.
+	const FGuid Id = RequestedId;
 	if (!Backups || !Id.IsValid())
 	{
 		return false;
 	}
+	auto Slots = ListHeroSlots();
+	int32 Place = GloamHeroSlots::Find(Slots, Id);
+	// Rewinding a live save does not need a spare slot. A lost hero does.
+	if (!Place) { Place = GloamHeroSlots::Available(Slots); }
+	if (!Place) { return false; }
 	if (Hero && Hero->Data().Id == Id)
 	{
 		ReleaseHero();                       // its last state goes to the disk, and from there into a copy
 	}
 	if (Disk().Owes()) { Disk().PayOwed(); }     // the present state, so that the copy made below has it
 	const FString Slot = GloamSaveLocal::SlotFor(Id);
+	// Keep the newest state selectable even if only an older, smaller backup
+	// would fit on disk. A pending save on a different hero is independent.
+	if (!Disk().Unwritten(Slot).IsEmpty()) { return false; }
 	const TArray<FGloamBackupEntry> Entries = Backups->Entries(Slot);
 	const FGloamBackupEntry* Entry = Entries.FindByPredicate([Number](const FGloamBackupEntry& One) { return One.Number == Number; });
 	FGloamHeroCopy Copy;
@@ -457,12 +517,21 @@ bool UGloamGameInstance::RestoreHero(const FGuid& Id, int32 Number)
 	{
 		return false;
 	}
-	UE::Tasks::TTask<bool> Task = Disk().Queue([Shelf = Backups, Slot, Number, Now = FDateTime::UtcNow()]() { return Shelf->Restore(Slot, Number, Now); });
+	// A CRC-valid primary can still be from another version. Resolve the playable
+	// bytes on the game thread, leaving the worker to archive them in order.
+	TArray<uint8> Playable;
+	if (Slots[Place - 1].Id == Id && !Slots[Place - 1].bDamaged && !GloamSaveLocal::ReadHero(Id, &Playable)) { return false; }
+	UE::Tasks::TTask<bool> Task = Disk().Queue([Shelf = Backups, Slot, Number, Now = FDateTime::UtcNow(), Playable = MoveTemp(Playable)]()
+	{
+		return Shelf->Restore(Slot, Number, Now, Playable);
+	});
 	const bool bDone = Task.GetResult();
 	Disk().SetGood(Slot, TArray<uint8>());   // what was good before is no longer what is on the disk
 	if (bDone)
 	{
 		Disk().Forgive(Slot);                // it would land on top of the hero who was brought back
+		Slots[Place - 1].Id = Id;
+		RememberSlots(MoveTemp(Slots));
 		UE_LOG(LogGloam, Display, TEXT("%s was brought back from copy %d: level %d, floor %d."), *Copy.Who.HeroName, Number, Copy.Who.Level, Copy.Who.CurrentFloor);
 	}
 	return bDone;
@@ -713,8 +782,8 @@ namespace GloamConsoleLocal
 		UE_LOG(LogGloam, Display, TEXT("%s, level %d: health %.0f, %s %.0f (+%.1f a second), weapon %.1f, armor %.0f, crit %.0f%% for +%.0f%%"),
 			*Who.Name.ToString(), Hero->Data().Level, Sheet.MaxHealth, *Who.GaugeName.ToString(), Sheet.MaxMana, Sheet.ManaPerSecond,
 			Sheet.WeaponDamage, Sheet.Armour, Sheet.CritChance * 100.f, Sheet.CritDamage * 100.f);
-		UE_LOG(LogGloam, Display, TEXT("damage a second %.1f, toughness %.0f, tide %d of %d, sets 0x%x"),
-			Sheet.DamagePerSecond, Sheet.Toughness, Hero->Data().Tide, Hero->Data().OpenTide, Sheet.SetMask);
+		UE_LOG(LogGloam, Display, TEXT("damage a second %.1f, toughness %.0f, tide %d of %d, active set powers %d"),
+			Sheet.DamagePerSecond, Sheet.Toughness, Hero->Data().Tide, Hero->Data().OpenTide, Sheet.SetPowers.Num());
 		UE_LOG(LogGloam, Display, TEXT("damage cut %.1f%%, animals x%.2f, points to spend: %d attribute, %d skill, %d mastery"),
 			Sheet.DamageCut * 100.f, Sheet.CompanionScale, Hero->Data().AttributePoints, Hero->Data().SpellPoints, Hero->Data().MasteryPoints);
 		for (const EGloamSpell Spell : Who.Spells)
@@ -735,7 +804,7 @@ namespace GloamConsoleLocal
 		const int64 Kind = Args.Num() > 0 ? StaticEnum<EGloamLens>()->GetValueByNameString(Args[0]) : INDEX_NONE;
 		if (!Hero || Kind <= 0 || Kind >= GloamCount<EGloamLens>())
 		{
-			UE_LOG(LogGloam, Display, TEXT("Use: Gloam.GiveLens <Broad|Long|Split|Swift|Heavy|Thrifty|Hungry|Echo|Ember|Brine|Volt|Gather|Shatter|Guard> [quality]"));
+			UE_LOG(LogGloam, Display, TEXT("Use: Gloam.GiveLens <Broad|Long|Split|Swift|Heavy|Thrifty|Hungry|Echo|Ember|Brine|Volt|Gather|Shatter|Guard|Force|Frost|Venom|Shade|Radiance|Earth|Wind> [quality]"));
 			return;
 		}
 		FGloamLens Lens;

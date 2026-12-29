@@ -17,8 +17,8 @@ class AGloamCompanionStage : public AActor
 	GENERATED_BODY()
 
 public:
-	static constexpr int32 PictureWide = 576;
-	static constexpr int32 PictureHigh = 704;
+	static constexpr int32 PictureWide = 1152;
+	static constexpr int32 PictureHigh = 1408;
 
 	AGloamCompanionStage();
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -40,4 +40,5 @@ private:
 	bool bLit = true;
 	bool bSeen = false;
 	float Clock = 0.f;
+	float NextStream = 0.f;
 };

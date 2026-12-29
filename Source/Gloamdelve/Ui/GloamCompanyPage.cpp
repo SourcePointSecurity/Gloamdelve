@@ -546,7 +546,7 @@ void UGloamCompanyPage::DrawJobs(FGloamGui& G, const FGloamHeroSave& Save) const
 		G.Fit(FSlateRect(R.Left + 20.f, R.Top + 8.f, R.Right - 160.f, R.Top + 42.f), Row->Name.ToString(), 23.f, bLit ? Amber : Ink, EGloamAlign::Left, EGloamFace::Bold);
 		G.Fit(FSlateRect(R.Right - 150.f, R.Top + 10.f, R.Right - 18.f, R.Top + 40.f), FString::Printf(TEXT("%d floors"), FMath::Max(Company.Offers[Index].Floors - Less, 1)), 18.f, Brass, EGloamAlign::Right);
 		G.ParaIn(FSlateRect(R.Left + 20.f, R.Top + 44.f, R.Right - 18.f, R.Bottom - 40.f), Row->Asks.ToString(), 18.f, Ink);
-		G.Fit(FSlateRect(R.Left + 20.f, R.Bottom - 36.f, R.Left + Half * 0.55f, R.Bottom - 8.f), GloamJobs::Promise(*Row, FMath::Max(Save.DeepestFloor, 1)).ToString(), 17.f, Teal);
+		G.Fit(FSlateRect(R.Left + 20.f, R.Bottom - 36.f, R.Left + Half * 0.55f, R.Bottom - 8.f), GloamJobs::Promise(*Row, Save, Company.Offers[Index].Seed).ToString(), 17.f, Teal);
 		G.Fit(FSlateRect(R.Left + Half * 0.56f, R.Bottom - 36.f, R.Right - 18.f, R.Bottom - 8.f), TEXT("best: ") + TagWords(Row->Tags), 17.f, InkDim, EGloamAlign::Right);
 		if (G.Is(Id)) { G.FocusFrame(R, 12.f); }
 	}

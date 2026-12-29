@@ -26,7 +26,7 @@ namespace GloamCalling
 	};
 
 	// ---- The table
-	const TArray<FPair>& Pairs();                                                  // all twenty, by first and then second class
+	const TArray<FPair>& Pairs();                                                  // every ordered pair of different classes
 	const FPair& Pair(EGloamHeroClass First, EGloamHeroClass Second);              // an empty row, which changes nothing, when there is no such pair
 	const FPair& Of(const FGloamHeroSave& Hero);                                   // the pair this hero is; the empty row without a second calling
 	bool HasKnot(const FGloamHeroSave& Hero, EGloamHeroClass First, EGloamHeroClass Second);
@@ -49,7 +49,7 @@ namespace GloamCalling
 	bool IsOwn(const FGloamHeroSave& Hero, EGloamSpell Spell);                     // of the first class, the basic attack too
 	bool IsBorrowed(const FGloamHeroSave& Hero, EGloamSpell Spell);                // one of the three
 	bool Knows(const FGloamHeroSave& Hero, EGloamSpell Spell);                     // either: points and lenses may go into it
-	int32 TopRank(const FGloamHeroSave& Hero, EGloamSpell Spell);                  // 20, 15 for a borrowed one, 0 for a stranger
+	int32 TopRank(const FGloamHeroSave& Hero, EGloamSpell Spell);                  // 20 to 40, 15 for a borrowed one, 0 for a stranger
 	// Cost, damage and gift of a borrowed skill; does nothing to all others. Only GloamRules::Tuned calls it.
 	void Shape(const FGloamHeroSave& Hero, EGloamSpell Spell, FGloamSpellNumbers& Numbers, FGloamLensEffect& Effect);
 

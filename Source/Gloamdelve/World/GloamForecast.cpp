@@ -171,7 +171,7 @@ EGloamFoeKind GloamForecast::LeaderOf(int32 Seed, int32 Floor, EGloamBiome Biome
 	{
 		const EGloamFoeKind Kind = static_cast<EGloamFoeKind>(Index);
 		const FGloamFoeInfo& Row = GloamRules::Foe(Kind);
-		if (Row.bBoss || Row.SpawnWeight <= 0.f || Row.MinFloor > Floor || (Row.BiomeMask >> static_cast<uint32>(Biome) & 1u) == 0) { continue; }
+		if (Row.bBoss || Row.SpawnWeight <= 0.f || Row.MinFloor > Floor || (Row.BiomeMask & FGloamBiomeMask::Bit(Biome)) == 0) { continue; }
 		if (Row.SpawnWeight * 3.f <= Most) { continue; }     // the greatest taste there is could not lift it
 		const float Share = Row.SpawnWeight * GloamOmens::FoeTaste(Seed, Kind);
 		if (Share > Most) { Most = Share; Best = Kind; }

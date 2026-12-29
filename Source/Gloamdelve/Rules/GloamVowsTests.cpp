@@ -172,7 +172,7 @@ bool FGloamVowsCardsTest::RunTest(const FString&)
 		for (const FName Each : GloamVows::Cards(Young))
 		{
 			const EAct Act = GloamVows::Vow(Each)->Act;
-			TestTrue(TEXT("nobody alone is asked to go alone, nobody in rags to keep them on, nobody with two skills to use three"), Act != EAct::Friend && Act != EAct::Change && Act != EAct::Skill);
+			TestTrue(TEXT("nobody alone is asked to go alone, nobody in rags to keep them on, no beginner is asked to limit their new skills"), Act != EAct::Friend && Act != EAct::Change && Act != EAct::Skill);
 		}
 		Young.Vows.Cards.Reset();
 		++Young.Vows.Deal;

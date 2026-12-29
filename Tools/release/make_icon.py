@@ -93,30 +93,17 @@ def write_ico(path, pictures):
 
 
 def splash():
-    w, h = 800, 450
-    out = Image.new("RGBA", (w, h), NIGHT + (255,))
-    d = ImageDraw.Draw(out)
-    for y in range(h):
-        k = y / h
-        d.line([(0, y), (w, y)], fill=tuple(round(a + (b - a) * k) for a, b in zip(tone(0.004, 0.006, 0.008), tone(0.017, 0.022, 0.025))) + (255,))
-    out = Image.alpha_composite(out, lantern((w, h), (w / 2, 178), 215))
-    d = ImageDraw.Draw(out)
-    font = next((ImageFont.truetype(str(f), 44) for f in (Path("C:/Program Files/Epic Games/UE_5.9/Engine/Content/Slate/Fonts/Roboto-Bold.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")) if f.exists()), None)
-    word, gap = "GLOAMDELVE", 9
-    wide = sum(d.textlength(c, font=font) for c in word) + gap * (len(word) - 1)
-    x = (w - wide) / 2
-    for c in word: d.text((x, 330), c, font=font, fill=AMBER); x += d.textlength(c, font=font) + gap
-    d.rectangle([w / 2 - 150, 398, w / 2 + 150, 399], fill=BRASS)
-    d.rectangle([0, 0, w - 1, h - 1], outline=BRASS)
-    return out.convert("RGB")
+    # The splash and in-game title use the same artwork and vector lettering.
+    import subprocess
+    subprocess.run(["powershell", "-NoProfile", "-File", str(ROOT / "Tools/release/title_art.ps1")], check=True)
+    with Image.open(ROOT / "Content/Splash/Splash.bmp") as cover:
+        return cover.copy()
 
 
 def main():
     pictures = [icon(n) for n in SIZES]
     write_ico(ROOT / "Build/Windows/Application.ico", pictures)
     start = splash()
-    (ROOT / "Content/Splash").mkdir(parents=True, exist_ok=True)
-    start.save(ROOT / "Content/Splash/Splash.bmp")
     if len(sys.argv) > 1:
         sheet = Image.new("RGB", (1400, 760), (128, 128, 128))
         x = 10

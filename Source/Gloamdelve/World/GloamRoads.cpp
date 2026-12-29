@@ -1,4 +1,5 @@
 #include "World/GloamRoads.h"
+#include "Rules/GloamAtlas.h"
 
 #include "World/GloamForecast.h"
 #include "World/GloamRoadPick.h"
@@ -302,7 +303,18 @@ void GloamRoads::BossFell(AGloamGameMode& Mode, UGloamHero& Hero, EGloamFoeKind 
 	// That the stretch is done is told by GloamTell::FloorDone, when the hero leaves. It asks EndedRoad.
 
 	UGloamUi* Ui = UGloamUi::Get(&Mode);
-	if (!Ui || Reward.Road == EGloamRoad::None) { return; }
+	if (!Ui) { return; }
+	if (Reward.AtlasStock > 0)
+	{
+		Ui->Toast(FText::Format(LOCTEXT("SealSupplies", "Atlas  {0}/{1}    +{2} part from each sealed region"),
+			Reward.AtlasSeals, GloamCount<EGloamBiome>(), Reward.AtlasStock), GloamRoadsLocal::RoadAmber);
+	}
+	else if (Reward.AtlasSeals > 0)
+	{
+		Ui->Toast(FText::Format(LOCTEXT("SealNew", "{0} sealed    Atlas  {1}/{2}"),
+			GloamRules::BiomeName(Info.Biome), Reward.AtlasSeals, GloamCount<EGloamBiome>()), GloamRoadsLocal::RoadAmber);
+	}
+	if (Reward.Road == EGloamRoad::None) { return; }
 	const FLinearColor Tone = GloamChart::Colour(Reward.Road);
 	if (UGloamFx* Fx = UGloamFx::Get(&Mode)) { Fx->CueUi(Reward.bGiven ? EGloamCue::ContractDone : EGloamCue::Denied); }
 	Ui->Toast(FText::Format(Reward.bGiven ? LOCTEXT("RoadEnds", "{0} ends here") : LOCTEXT("RoadEndsBare", "{0} ends here. The crossing has cost what waited"), GloamChart::Name(Reward.Road)), Tone);

@@ -1,4 +1,5 @@
 #include "GloamSightRules.h"
+#include "Rules/GloamAtlas.h"
 
 #include "GloamFlowGrid.h"
 #include "GloamLayout.h"
@@ -56,7 +57,7 @@ const FGloamSightRow* GloamSightRules::Find(FName Id)
 	return nullptr;
 }
 
-bool GloamSightRules::LivesIn(const FGloamSightRow& Row, EGloamBiome Biome) { return (Row.Regions & (1u << static_cast<uint32>(Biome))) != 0; }
+bool GloamSightRules::LivesIn(const FGloamSightRow& Row, EGloamBiome Biome) { return (Row.Regions & GloamAtlas::Mask(Biome)) != 0; }
 
 FName GloamSightRules::Preview(int32 Seed, EGloamBiome Biome, int32 Floor)
 {

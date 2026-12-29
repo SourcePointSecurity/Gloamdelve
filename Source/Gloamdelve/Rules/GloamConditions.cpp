@@ -29,6 +29,7 @@ const TArray<GloamConditions::FRow>& GloamConditions::Rows()
 		TArray<FRow> R;
 		GloamConditionRows::Fill(R);
 		GloamConditionRows::FillLands(R);
+		GloamConditionRows::FillAtlas(R);
 		return R;
 	}();
 	return List;
@@ -41,9 +42,9 @@ const GloamConditions::FRow* GloamConditions::Find(FName Id)
 
 const GloamConditions::FRow& GloamConditions::Of(ERule Rule)
 {
-	// The rows stand in the order of the rules; a test looks after that.
+	// One prototype per rule precedes the regional variations.
 	const TArray<FRow>& List = Rows();
-	return List[FMath::Clamp(static_cast<int32>(Rule), 0, List.Num() - 1)];
+	return List[FMath::Clamp(static_cast<int32>(Rule), 0, static_cast<int32>(ERule::Count) - 1)];
 }
 
 TArray<const GloamConditions::FRow*, TInlineAllocator<3>> GloamConditions::In(EGloamBiome Biome)

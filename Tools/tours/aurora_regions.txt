@@ -1,0 +1,295 @@
+# Tools/run_tour.ps1 -Tour aurora_regions -Limit 720 -Extra "-GloamAuto=8 -GloamSeed=0"
+# One third-floor arrival for each of the 36 outer regions, including both sides of the 64-bit boundary.
+ready 120
+Gloam.Peace 1
+Gloam.God
+
+Gloam.Regions.Go WhaleRoad 183
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report WhaleRoad 183
+report
+shot aurora_region_37_WhaleRoad
+
+Gloam.Regions.Go CopperMarsh 188
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report CopperMarsh 188
+report
+shot aurora_region_38_CopperMarsh
+
+Gloam.Regions.Go MirrorDock 193
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report MirrorDock 193
+report
+shot aurora_region_39_MirrorDock
+
+Gloam.Regions.Go KilnBay 198
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report KilnBay 198
+report
+shot aurora_region_40_KilnBay
+
+Gloam.Regions.Go PoppyBanks 203
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report PoppyBanks 203
+report
+shot aurora_region_41_PoppyBanks
+
+Gloam.Regions.Go CompassCourt 208
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report CompassCourt 208
+report
+shot aurora_region_42_CompassCourt
+
+Gloam.Regions.Go MothBelfry 213
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report MothBelfry 213
+report
+shot aurora_region_43_MothBelfry
+
+Gloam.Regions.Go CandleDrift 218
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report CandleDrift 218
+report
+shot aurora_region_44_CandleDrift
+
+Gloam.Regions.Go JettyNine 223
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report JettyNine 223
+report
+shot aurora_region_45_JettyNine
+
+Gloam.Regions.Go EelRun 228
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report EelRun 228
+report
+shot aurora_region_46_EelRun
+
+Gloam.Regions.Go LilySteps 233
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report LilySteps 233
+report
+shot aurora_region_47_LilySteps
+
+Gloam.Regions.Go Sundial 238
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Sundial 238
+report
+shot aurora_region_48_Sundial
+
+Gloam.Regions.Go MarbleBaths 243
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report MarbleBaths 243
+report
+shot aurora_region_49_MarbleBaths
+
+Gloam.Regions.Go GullRookery 248
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report GullRookery 248
+report
+shot aurora_region_50_GullRookery
+
+Gloam.Regions.Go Fumarole 253
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Fumarole 253
+report
+shot aurora_region_51_Fumarole
+
+Gloam.Regions.Go SpindleWood 258
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report SpindleWood 258
+report
+shot aurora_region_52_SpindleWood
+
+Gloam.Regions.Go RubyFissure 263
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report RubyFissure 263
+report
+shot aurora_region_53_RubyFissure
+
+Gloam.Regions.Go PaperFleet 268
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report PaperFleet 268
+report
+shot aurora_region_54_PaperFleet
+
+Gloam.Regions.Go Cistern 273
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Cistern 273
+report
+shot aurora_region_55_Cistern
+
+Gloam.Regions.Go CoralKilns 278
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report CoralKilns 278
+report
+shot aurora_region_56_CoralKilns
+
+Gloam.Regions.Go ReefHunt 283
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report ReefHunt 283
+report
+shot aurora_region_57_ReefHunt
+
+Gloam.Regions.Go WindFarm 288
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report WindFarm 288
+report
+shot aurora_region_58_WindFarm
+
+Gloam.Regions.Go UrchinBed 293
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report UrchinBed 293
+report
+shot aurora_region_59_UrchinBed
+
+Gloam.Regions.Go AmberWake 298
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report AmberWake 298
+report
+shot aurora_region_60_AmberWake
+
+Gloam.Regions.Go ChalkMaze 303
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report ChalkMaze 303
+report
+shot aurora_region_61_ChalkMaze
+
+Gloam.Regions.Go MoonPool 308
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report MoonPool 308
+report
+shot aurora_region_62_MoonPool
+
+Gloam.Regions.Go PumiceReach 313
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report PumiceReach 313
+report
+shot aurora_region_63_PumiceReach
+
+Gloam.Regions.Go DyeWorks 318
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report DyeWorks 318
+report
+shot aurora_region_64_DyeWorks
+
+Gloam.Regions.Go SwordGarden 323
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report SwordGarden 323
+report
+shot aurora_region_65_SwordGarden
+
+Gloam.Regions.Go Icebreaker 328
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report Icebreaker 328
+report
+shot aurora_region_66_Icebreaker
+
+Gloam.Regions.Go ConchHall 333
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report ConchHall 333
+report
+shot aurora_region_67_ConchHall
+
+Gloam.Regions.Go SharkTeeth 338
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report SharkTeeth 338
+report
+shot aurora_region_68_SharkTeeth
+
+Gloam.Regions.Go OysterBanks 343
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report OysterBanks 343
+report
+shot aurora_region_69_OysterBanks
+
+Gloam.Regions.Go ThunderHead 348
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report ThunderHead 348
+report
+shot aurora_region_70_ThunderHead
+
+Gloam.Regions.Go GlassComet 353
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report GlassComet 353
+report
+shot aurora_region_71_GlassComet
+
+Gloam.Regions.Go WorldAnchor 358
+ready 90
+Gloam.Peace 1
+wait 3.2
+Gloam.Regions.Report WorldAnchor 358
+report
+shot aurora_region_72_WorldAnchor
+wait 5.5
+Gloam.FxStats

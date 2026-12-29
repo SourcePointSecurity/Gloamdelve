@@ -154,6 +154,8 @@ private:
 	bool TryEdge(FGloamFlowGrid& Grid, const FPiece& Piece, const FIntPoint& A, const FIntPoint& B);
 	bool TryPillar(FGloamFlowGrid& Grid, const FIntPoint& Corner);
 	FVector StandAt(const FSpot& Spot, float Depth, float Aside = 0.f) const;
+	bool PutAtlasStand(FGloamFlowGrid& Grid, const FGloamRoom& Room, const TArray<FSpot>& Far);
+	void TickAtlasLamps(const FVector& Here, float DeltaTime);
 	void PutLantern(FGloamFlowGrid& Grid, const FSpot& Spot);
 	double NearestLamp(const FVector& At) const;
 	bool TouchesPassage(const FIntPoint& Cell) const;
@@ -192,6 +194,9 @@ private:
 	UPROPERTY() TArray<TObjectPtr<USceneComponent>> GroundSets;                // tiles and shallow water; also in Pieces
 
 	TArray<float> LampStrength;                 // full intensity of each lamp
+	FName AtlasLamp;
+	TArray<FVector> AtlasWicks;
+	float AtlasBeat = 0.f;
 	TArray<FVector> Flames;                     // wall lamps only
 	TArray<FBatch> Batches;
 	TArray<FTall> TallThings;

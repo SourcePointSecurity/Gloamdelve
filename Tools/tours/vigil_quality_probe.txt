@@ -1,0 +1,26 @@
+# Development tour, temporary hero, native timing. Use -GloamAuto=5 -GloamSeed=1234 -GloamQuality=auto -ResX=1920 -ResY=1080.
+# Compare 7D67 adapter 1 vs NVIDIA adapter 0 on this laptop. No fixed time step.
+ready 120
+Gloam.God
+Gloam.Peace 0
+calm
+Gloam.BossMood Lights
+Gloam.Boss MotherNacre
+ready 90
+Gloam.Goto exit
+Gloam.FaceBoss
+Gloam.Entrance
+wait 4
+Gloam.Quality report
+wait 8
+Gloam.Quality report
+shot qa_vsm_intro
+Gloam.Regions.Go KelpGardens 8 1234
+ready 90
+Gloam.Peace 1
+wait 5
+Gloam.Quality report
+wait 8
+Gloam.Quality report
+shot qa_vsm_kelpgardens
+report

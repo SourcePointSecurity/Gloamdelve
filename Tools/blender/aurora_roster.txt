@@ -1,0 +1,30 @@
+Cloudbinder|Wizard|NimbusCane|Sky conductor|pale sea glass and navy, storm clouds and thunderhead
+Tuskguard|Bellwarden|IvoryDriver|Tusked bulwark|walrus ivory, oxblood red, tusks
+Kitewarden|Harrier|KiteString|Storm archer|lapis blue and vermilion, forked kite
+Thornveil|Wickblade|BrambleTeeth|Venom dancer|deep pine, orange rose thorns
+Sandwright|Clockwright|GrainPistol|Clockwork geometer|ocher sand, polished brass, hourglass
+Dreamteller|Wizard|LullabyReed|Sleep hexer|deep indigo and lavender, stars and sleep mask
+Pearlguard|Bellwarden|PearlAnchor|Tidal protector|pearl-white, purple and seashell plates
+Flintlock|Harrier|SparkRecurve|Powder ranger|charcoal with steel gray and fire orange, cartridge belt
+Oathbreaker|Wickblade|BrokenVows|Cursed fencer|iron red and black, broken crown
+Swarmkeeper|Clockwright|ApiarySpindle|Hive artificer|honey gold and chocolate brown, bee hive
+Cometseer|Wizard|TrailOfIce|Ice astronomer|deep cyan and white, comet tail
+Basaltborn|Bellwarden|ObsidianWeight|Lava defender|glowing magma stripes over black basalt
+Fenrider|Harrier|SedgeBow|Bog marksman|yellow reed, emerald green and willow-leaf edges
+Mirage|Wickblade|SunScissors|Light acrobat|cerise silk and sun gold, mirrored discs
+Wirewalker|Clockwright|SpoolThrower|Chain engineer|electric turquoise and copper, wire reels
+Orchidist|Wizard|BloomingWand|Flower mystic|magenta petals, fern green, orchid crown
+Galeheart|Bellwarden|GustBreaker|Wind charger|sky blue and steel, eagle wing plates
+Stagcaller|Harrier|AntlerBow|Forest archer|copper antlers with deep green tunic
+Cuttleblade|Wickblade|InkSpurs|Ink duelist|teal tentacles, mother of pearl, deep purple
+Starforger|Clockwright|CometEngine|Celestial machinist|midnight black, platinum and sky stars
+Tollkeeper|Wizard|VaultKey|Soul taxer|patinated copper and scarlet, golden coins
+Glacierborn|Bellwarden|FjordHammer|Ice bastion|armored polar bear, ice blue and white pelt
+Spindrifter|Harrier|WhitecapBow|Wave stalker|weathered blue and white, salt-spray
+Scorchwing|Wickblade|BlazeSickles|Fire acrobat|bright orange and plum, feathered wings
+Gravetinker|Clockwright|MarrowGear|Bone mechanic|ivory, ash, dark violet, bone wheels
+Aurorist|Wizard|PolarLight|Aurora mage|ice blue and emerald, aurora streamers
+Goldhand|Bellwarden|MintPress|Golden sentinel|royal purple and ornate coin gold, crowned helm
+Nightjar|Harrier|DuskString|Midnight hunter|silver feathers against ink black, night bird
+Stormscar|Wickblade|StaticEdges|Thunder duelist|brilliant blue-white lightning bolt scars on gray
+Coralwright|Clockwright|ReefLoom|Reef architect|pink coral branches over turquoise, starfish

@@ -72,7 +72,7 @@ struct FGloamSideRow
 	const TCHAR* Door;                      // Door, Well or Boat: what leads there
 	int32 MinFloor;
 	float Weight;
-	uint32 Home;                            // regions where it is met three times as often, one bit per EGloamBiome
+	FGloamBiomeMask Home;                            // regions where it is met three times as often, one bit per EGloamBiome
 	float FoeShare;                         // of a floor's budget
 	float LeastMinutes;
 	float MostMinutes;

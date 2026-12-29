@@ -1,4 +1,5 @@
 #include "Rules/GloamCrossroads.h"
+#include "Rules/GloamLinks.h"
 
 #include "GloamRules.h"
 
@@ -23,8 +24,7 @@ namespace GloamCrossroadsLocal
 		static const FRows Rows = []()
 		{
 			FRows Out;
-			Add(Out, TEXT("WizardCross1"), LOCTEXT("Wizard1", "Long Steam"), LOCTEXT("Wizard1T", "Your steam lasts twice as long and hides companions too."),
-				LOCTEXT("Wizard1W", "There is no steam yet that hides anybody. This opens when there is."));
+			Add(Out, TEXT("WizardCross1"), LOCTEXT("Wizard1", "Long Steam"), LOCTEXT("Wizard1T", "Your steam weakens foes for 6 seconds and heals nearby allies for 5% every 6 seconds."));
 			Add(Out, TEXT("WizardCross2"), LOCTEXT("Wizard2", "Wet Glass"), LOCTEXT("Wizard2T", "A ward that is up drips: foes that strike it are wet and chilled."));
 			Add(Out, TEXT("WizardCross3"), LOCTEXT("Wizard3", "Burning Glass"), LOCTEXT("Wizard3T", "Glass Lance through burning ground scorches all it strikes."));
 			Add(Out, TEXT("WardenCross1"), LOCTEXT("Warden1", "Ringing Hull"), LOCTEXT("Warden1T", "A blow you take on Brass Guard rings for 40% weapon damage, once a second."));
@@ -39,6 +39,17 @@ namespace GloamCrossroadsLocal
 			Add(Out, TEXT("WrightCross1"), LOCTEXT("Wright1", "Wound Together"), LOCTEXT("Wright1T", "A machine you build while another stands within 3 meters works 10% faster."));
 			Add(Out, TEXT("WrightCross2"), LOCTEXT("Wright2", "Pocket Storm"), LOCTEXT("Wright2T", "A critical hit of yours lets the nearest coil spark for 40% weapon damage."));
 			Add(Out, TEXT("WrightCross3"), LOCTEXT("Wright3", "Small Orbit"), LOCTEXT("Wright3T", "Your turrets shoot 25% further while a ring of yours turns."));
+			static_assert(GloamLinks::Count==GloamCrossroads::PerClass);
+			for (int32 I=GloamIndex(EGloamHeroClass::Tidecaller); I<GloamCount<EGloamHeroClass>(); ++I)
+			{
+				const auto Hero=static_cast<EGloamHeroClass>(I);
+				for (int32 J=0;J<GloamLinks::Count;++J)
+				{
+					const auto& Link=*GloamLinks::Rule(Hero,J);
+					const FString Id=StaticEnum<EGloamHeroClass>()->GetNameStringByValue(I)+TEXT("Cross")+FString::FromInt(J+1);
+					Add(Out,*Id,FText::FromString(Link.Title),FText::FromString(GloamLinks::Explain(Hero,Link)));
+				}
+			}
 			return Out;
 		}();
 		return Rows;

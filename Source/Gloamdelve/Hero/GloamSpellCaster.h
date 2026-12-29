@@ -89,6 +89,7 @@ public:
 	void Gather(const FVector& Centre, float Radius, TArray<AGloamCreature*>& Out) const;   // standing foes, no wall check
 	bool CanSee(const FVector& From, const AGloamCreature* Foe) const;
 	void GainMana(float Amount);
+	void TimedWard(float Share, float Seconds);                 // temporary ward, shared with Guard lenses
 	void LaunchDart(const FGloamDartPlan& Plan);
 	void Remember(AActor* Actor);                               // so that Reset can remove it
 	AGloamWizard* GetWizard() const;
@@ -123,9 +124,9 @@ public:
 	static FVector Raised(const FVector& At);                   // the height at which spells travel
 	static void Tint(UStaticMeshComponent* Part, const FLinearColor& Colour, float Glow);
 
-	uint64 DebugPowers = 0;                                     // set by the console command Gloam.Power only
-	uint32 DebugStones = 0;                                     // and Gloam.Keystone
-	uint32 DebugSets = 0;                                       // and Gloam.SetPower
+	FGloamPowerMask DebugPowers;                                     // set by the console command Gloam.Power only
+	TSet<EGloamKeystone> DebugStones;                                     // and Gloam.Keystone
+	TSet<EGloamSetPower> DebugSets;                                       // and Gloam.SetPower
 
 private:
 	friend struct FGloamFloorHand;                             // a floor that is kept: World/GloamFloorKeeper.h

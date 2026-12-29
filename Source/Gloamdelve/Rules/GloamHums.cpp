@@ -113,16 +113,104 @@ EGloamHum GloamHums::OfMachine(EGloamMachineKind Kind)
 	}
 }
 
+namespace GloamHumsLocal
+{
+	// The first sound carries the room. A quieter second sound hints at what
+	// stands behind it, such as a mill wheel, dry reeds or a boat against a pier.
+	using B = EGloamBiome;
+	using H = EGloamHum;
+	struct FRoomTone { B Region; H Main; H Detail; };
+	constexpr FRoomTone Rooms[] = {
+		{ B::DrownedHalls,     H::Drips,      H::Lap },
+		{ B::KelpGardens,      H::Leaves,     H::Stream },
+		{ B::BoilerDeeps,      H::Furnace,    H::Hiss },
+		{ B::GlassReef,        H::Glass,      H::Lap },
+		{ B::StarVault,        H::Night,      H::Glass },
+		{ B::InkArchive,       H::Draught,    H::Drips },
+		{ B::FrostedPumps,     H::Frost,      H::Sluice },
+		{ B::Town,             H::Street,     H::Lap },
+		{ B::Maw,              H::Heart,      H::Rumble },
+		{ B::Salt,             H::Grit,       H::Drips },
+		{ B::Rootwell,         H::Growth,     H::Leaves },
+		{ B::AshQuay,          H::Furnace,    H::Lap },
+		{ B::PearlCourt,       H::Glass,      H::Street },
+		{ B::BlackOrchard,     H::Leaves,     H::Night },
+		{ B::WhiteFerry,       H::Frost,      H::Barge },
+		{ B::BrassAbbey,       H::Clockwork,  H::Draught },
+		{ B::MoonMarket,       H::Street,     H::Night },
+		{ B::CoralGrave,       H::Lap,        H::Growth },
+		{ B::StormLoom,        H::Fan,        H::Hiss },
+		{ B::PaleLibrary,      H::Draught,    H::Frost },
+		{ B::Hive,             H::Heart,      H::Fan },
+		{ B::StarPrison,       H::Rumble,     H::Glass },
+		{ B::EmberMill,        H::Crackle,    H::Clockwork },
+		{ B::LanternFen,       H::Blossom,    H::Drips },
+		{ B::BoneFlats,        H::Grit,       H::Draught },
+		{ B::EchoWells,        H::Drips,      H::Glass },
+		{ B::NeedleSea,        H::Frost,      H::Lap },
+		{ B::TarWharf,         H::Hiss,       H::Barge },
+		{ B::TideClock,        H::Clockwork,  H::Sluice },
+		{ B::LastLight,        H::Stream,     H::Glass },
+		{ B::SableDelta,       H::Stream,     H::Grit },
+		{ B::OpalMine,         H::Glass,      H::Grit },
+		{ B::CrowsNest,        H::Draught,    H::Barge },
+		{ B::VerdantEngine,    H::Furnace,    H::Growth },
+		{ B::RimeTemple,       H::Frost,      H::Glass },
+		{ B::SunkenThrone,     H::Lap,        H::Heart },
+		{ B::WhaleRoad,        H::Lap,        H::Rumble },
+		{ B::CopperMarsh,      H::Drips,      H::Hiss },
+		{ B::MirrorDock,       H::Glass,      H::Barge },
+		{ B::KilnBay,          H::Furnace,    H::Grit },
+		{ B::PoppyBanks,       H::Blossom,    H::Leaves },
+		{ B::CompassCourt,     H::Clockwork,  H::Street },
+		{ B::MothBelfry,       H::Night,      H::Clockwork },
+		{ B::CandleDrift,      H::Crackle,    H::Draught },
+		{ B::JettyNine,        H::Barge,      H::Street },
+		{ B::EelRun,           H::Stream,     H::Hiss },
+		{ B::LilySteps,        H::Lap,        H::Blossom },
+		{ B::Sundial,          H::Grit,       H::Clockwork },
+		{ B::MarbleBaths,      H::Hiss,       H::Lap },
+		{ B::GullRookery,      H::Draught,    H::Lap },
+		{ B::Fumarole,         H::Rumble,     H::Hiss },
+		{ B::SpindleWood,      H::Leaves,     H::Clockwork },
+		{ B::RubyFissure,      H::Crackle,    H::Glass },
+		{ B::PaperFleet,       H::Draught,    H::Leaves },
+		{ B::Cistern,          H::Drips,      H::Sluice },
+		{ B::CoralKilns,       H::Furnace,    H::Crackle },
+		{ B::ReefHunt,         H::Barge,      H::Rumble },
+		{ B::WindFarm,         H::Fan,        H::Draught },
+		{ B::UrchinBed,        H::Growth,     H::Grit },
+		{ B::AmberWake,        H::Heart,      H::Crackle },
+		{ B::ChalkMaze,        H::Grit,       H::Rumble },
+		{ B::MoonPool,         H::Night,      H::Lap },
+		{ B::PumiceReach,      H::Sluice,     H::Rumble },
+		{ B::DyeWorks,         H::Sluice,     H::Street },
+		{ B::SwordGarden,      H::Draught,    H::Glass },
+		{ B::Icebreaker,       H::Frost,      H::Rumble },
+		{ B::ConchHall,        H::Draught,    H::Heart },
+		{ B::SharkTeeth,       H::Rumble,     H::Stream },
+		{ B::OysterBanks,      H::Lap,        H::Grit },
+		{ B::ThunderHead,      H::Rumble,     H::Fan },
+		{ B::GlassComet,       H::Glass,      H::Hiss },
+		{ B::WorldAnchor,      H::Clockwork,  H::Rumble },
+	};
+	static_assert(UE_ARRAY_COUNT(Rooms) == GloamCount<EGloamBiome>());
+	static_assert([]()
+	{
+		for (int32 I = 0; I < GloamCount<EGloamBiome>(); ++I)
+		{
+			const FRoomTone& R = Rooms[I];
+			if (GloamIndex(R.Region) != I || R.Main == R.Detail || R.Main == H::Deep || R.Detail == H::Deep) { return false; }
+			// Weather is decided by the sky and roof, not by the room.
+			if (R.Main <= H::Snow || R.Detail <= H::Snow || R.Main >= H::Count || R.Detail >= H::Count) { return false; }
+		}
+		return true;
+	}(), "Two dry-land sounds per place, in region order");
+}
+
 EGloamHum GloamHums::OfRegion(EGloamBiome Biome)
 {
-	switch (Biome)
-	{
-	case EGloamBiome::Town:     return EGloamHum::Street;
-	case EGloamBiome::Maw:      return EGloamHum::Heart;
-	case EGloamBiome::Salt:     return EGloamHum::Grit;
-	case EGloamBiome::Rootwell: return EGloamHum::Growth;
-	default:                    return EGloamHum::Count;
-	}
+	return Biome < EGloamBiome::Count ? GloamHumsLocal::Rooms[GloamIndex(Biome)].Main : EGloamHum::Count;
 }
 
 EGloamHum GloamHums::OfWater(EGloamWater Water, bool bRuns)
@@ -151,7 +239,18 @@ void GloamHums::Mix(const FAsk& Ask, FMix& Out)
 
 	if (!Ask.bHome)
 	{
-		if (Ask.Place >= 0 && Ask.Place < GloamCount<EGloamBiome>()) { Raise(Out, OfRegion(static_cast<EGloamBiome>(Ask.Place)), 0.55f); }
+		if (Ask.Place >= 0 && Ask.Place < GloamCount<EGloamBiome>())
+		{
+			const FRoomTone& Room = Rooms[Ask.Place];
+			Raise(Out, Room.Main, 0.55f);
+			if (!Ask.bBoss && !Ask.bUnder)
+			{
+				// The second voice sits farther away on some floors. It yields
+				// first to weather, moving terrain and a change of watch.
+				const uint32 Distance = (static_cast<uint32>(Ask.Seed) * 2654435761u) >> 28;
+				Raise(Out, Room.Detail, .13f + .007f * Distance);
+			}
+		}
 		if (const FStateRow* Row = StateOf(Ask.Rule)) { Raise(Out, Row->Hum, Row->Loud); }
 		if (Ask.Journey == EGloamJourney::Barge) { Raise(Out, EGloamHum::Barge, 0.85f); }
 		if (Ask.Journey == EGloamJourney::Falling) { Raise(Out, EGloamHum::Rumble, 0.80f); }

@@ -17,7 +17,7 @@
 
 namespace GloamHomeTestsLocal
 {
-	constexpr EAutomationTestFlags Flags = EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter;
+	constexpr EAutomationTestFlags HomeTestFlags = EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter;
 
 	FGloamHeroSave NewHero(int32 Seed)
 	{
@@ -98,7 +98,7 @@ namespace GloamHomeTestsLocal
 
 using namespace GloamHomeTestsLocal;
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeLivesTest, "Gloamdelve.Home.A thousand lives", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeLivesTest, "Gloamdelve.Home.A thousand lives", HomeTestFlags)
 bool FGloamHomeLivesTest::RunTest(const FString&)
 {
 	constexpr int32 Lives = 1000;
@@ -228,7 +228,7 @@ bool FGloamHomeLivesTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeOthersTest, "Gloamdelve.Home.Two heroes meet other people", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeOthersTest, "Gloamdelve.Home.Two heroes meet other people", HomeTestFlags)
 bool FGloamHomeOthersTest::RunTest(const FString&)
 {
 	double Shared = 0.0;
@@ -260,7 +260,7 @@ bool FGloamHomeOthersTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeOldTest, "Gloamdelve.Home.Old and broken saves", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeOldTest, "Gloamdelve.Home.Old and broken saves", HomeTestFlags)
 bool FGloamHomeOldTest::RunTest(const FString&)
 {
 	// A hero of round four who has felled twenty bosses: no house, and it begins on the next floor.
@@ -326,7 +326,7 @@ bool FGloamHomeOldTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeLikingTest, "Gloamdelve.Home.What they think", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeLikingTest, "Gloamdelve.Home.What they think", HomeTestFlags)
 bool FGloamHomeLikingTest::RunTest(const FString&)
 {
 	// Hanne likes chests, hidden places and late dodges; she hates smashing and falling.
@@ -451,7 +451,7 @@ bool FGloamHomeLikingTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeServicesTest, "Gloamdelve.Home.What they do", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeServicesTest, "Gloamdelve.Home.What they do", HomeTestFlags)
 bool FGloamHomeServicesTest::RunTest(const FString&)
 {
 	// Everybody does something from the first day, and one thing more from step 2 on.
@@ -667,7 +667,7 @@ bool FGloamHomeServicesTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeHappeningsTest, "Gloamdelve.Home.Happenings", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeHappeningsTest, "Gloamdelve.Home.Happenings", HomeTestFlags)
 bool FGloamHomeHappeningsTest::RunTest(const FString&)
 {
 	for (const GloamHappenings::FRow& Row : GloamHappenings::Rows())
@@ -721,7 +721,7 @@ bool FGloamHomeHappeningsTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeCabinTest, "Gloamdelve.Home.The cabin", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeCabinTest, "Gloamdelve.Home.The cabin", HomeTestFlags)
 bool FGloamHomeCabinTest::RunTest(const FString&)
 {
 	FGloamHeroSave Hero = NewHero(17);
@@ -806,7 +806,7 @@ bool FGloamHomeCabinTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeAshoreTest, "Gloamdelve.Home.Heroes ashore", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeAshoreTest, "Gloamdelve.Home.Heroes ashore", HomeTestFlags)
 bool FGloamHomeAshoreTest::RunTest(const FString&)
 {
 	TArray<FGloamAshore> All;
@@ -859,7 +859,7 @@ bool FGloamHomeAshoreTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeBoxingTest, "Gloamdelve.Home.A bout with Bo", Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamHomeBoxingTest, "Gloamdelve.Home.A bout with Bo", HomeTestFlags)
 bool FGloamHomeBoxingTest::RunTest(const FString&)
 {
 	using namespace GloamBoxing;

@@ -1,12 +1,13 @@
 // The chart of Orla: a tall sheet on which the hero's way is an inked line, and below it the roads that lead to the next boss.
 // What a road does and gives is decided in Rules/GloamChart.h, and when the page opens in World/GloamRoads.h. Here it is only shown.
 //
-// Five faces of one page:
+// Six faces of one page:
 //   Prize    three things wait from the end of a road: one is taken
 //   Choose   a road for the next five floors
 //   Cross    the third floor of a stretch: stay, or change over
 //   Look     nothing to choose: the road under the feet and the ones that were left aside
 //   Way      Y: every stretch that was walked, from the first
+//   Atlas    LB: seals and conditions. X: local keepers, trophies and tools.
 #pragma once
 
 #include "GloamTypes.h"
@@ -29,7 +30,7 @@ public:
 
 private:
 	enum class EFace : uint8 { Prize, Choose, Cross, Look, Way };
-	enum : int32 { RoadBase = 10, PrizeBase = 30, EmptyId = 40, WayBase = 100 };
+	enum : int32 { RoadBase = 10, PrizeBase = 30, EmptyId = 40, WayBase = 100, AtlasBase = 3000 };
 	static constexpr int32 LinePoints = 25;
 	static constexpr float HoldSeconds = 0.4f;
 	static constexpr int32 WayShown = 4;                   // stretches above the roads
@@ -43,6 +44,10 @@ private:
 		FString Lines[3];
 		FString AtTheEnd;
 		FString Region;
+		FString LocalPart;
+		EGloamBiome Biome = EGloamBiome::Count;
+		bool bSealed = false;
+		EGloamFoeKind Keeper = EGloamFoeKind::Count;
 		FString Boss;                                      // from floor 36 on each road may lead to another one
 		TArray<GloamFieldBook::FStroke> BossSign;
 		FName Icon;
@@ -72,6 +77,9 @@ private:
 	void BuildLines();
 	FWayView WayOf(const FGloamHeroSave& Life, int32 Which) const;
 	void OpenWay();
+	void OpenAtlas();
+	void DrawAtlas(FGloamGui& G, const FGloamHeroSave& Life) const;
+	void CloseAtlas();
 	void Turn();                                           // the page shows something else now
 	EFace FaceNow() const { return bWay ? EFace::Way : Face; }
 
@@ -93,6 +101,18 @@ private:
 
 	EFace Face = EFace::Look;
 	bool bWay = false;
+	bool bAtlas = false;
+	bool bFieldNotes = false;
+	int32 AtlasIndex = 0;
+	struct FRegionView
+	{
+		EGloamBiome Biome = EGloamBiome::Count;
+		FString Name;
+		TArray<GloamFieldBook::FStroke> Sign;
+		int32 Road = INDEX_NONE;
+		int32 LastSeen = 0;
+	};
+	TArray<FRegionView> Atlas;
 	bool bPrizeLater = false;                              // left for another time, while this page is open
 	bool bMayRedraw = false;
 	int32 Stretch = 1;                                     // the one the roads belong to

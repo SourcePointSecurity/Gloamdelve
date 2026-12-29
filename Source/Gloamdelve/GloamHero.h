@@ -7,6 +7,16 @@
 #include "UObject/Object.h"
 #include "GloamHero.generated.h"
 
+// A read-only price and the point pools that a full retraining returns.
+struct FGloamRefundQuote
+{
+	int32 Cost = 0;
+	int32 Attributes = 0;
+	int32 Skills = 0;
+	int32 Masteries = 0;
+	bool bHasPoints = false;
+};
+
 UCLASS()
 class UGloamHero : public UObject
 {
@@ -20,6 +30,7 @@ public:
 	void LoadFrom(const FGloamHeroSave& InData);                         // repairs array sizes and missing keys
 	const FGloamHeroSave& Data() const { return Save; }
 	const FGloamSheet& Sheet() const { return Cached; }
+	FGloamSheet SheetFor(const FGloamHeroSave& Trial) const;           // same active and permanent bonuses as the live build
 	// Round four. The rules of each part are plain functions on the save (Rules/GloamCalling.h, GloamChart.h, GloamCraft.h, GloamErrands.h ...);
 	// whoever calls them does it through Change, so that the sheet, the screens and the file follow.
 	bool Change(TFunctionRef<bool(FGloamHeroSave&)> Edit);               // Edit returns false when it changed nothing
@@ -42,6 +53,7 @@ public:
 	// Points. Each returns false and changes nothing when not allowed.
 	bool SpendAttribute(EGloamAttribute Attribute);
 	bool SpendSpellPoint(EGloamSpell Spell);
+	FGloamRefundQuote RefundQuote() const;
 	bool RefundAll();                                                    // costs filings: 20 x level; masteries too
 	EGloamHeroClass HeroClass() const { return Save.HeroClass; }
 	int32 MasteryRank(FName Node) const;

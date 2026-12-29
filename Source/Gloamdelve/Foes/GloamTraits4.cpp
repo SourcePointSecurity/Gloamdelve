@@ -194,7 +194,7 @@ void UGloamTraits::TickSnare(float DeltaTime, bool bHeld)
 	{
 		if (!Each.IsOn()) { continue; }
 		bAny = true;
-		if (!Each.Step(DeltaTime)) { continue; }
+		if (!Each.Step(DeltaTime, this)) { continue; }
 		if (Fx)
 		{
 			Fx->Motes(EGloamMote::Leaf, Each.At + FVector(0.0, 0.0, 6.0), FVector::UpVector, 12, 240.f, 0.6f, 1.2f, TraitColour(EGloamTrait::Snaring));
@@ -240,7 +240,7 @@ void UGloamTraits::TickEcho(float DeltaTime)
 	UGloamFx* Fx = UGloamFx::Get(Me);
 	for (int32 i = Echoes.Num() - 1; i >= 0; --i)
 	{
-		if (!Echoes[i].Mark.Step(DeltaTime)) { continue; }
+		if (!Echoes[i].Mark.Step(DeltaTime, this)) { continue; }
 		const FEcho Now = Echoes[i];                    // a copy: the blow may end the foe, and with it the list
 		Echoes.RemoveAt(i);
 		const FVector Middle = (Now.From + Now.To) * 0.5;
@@ -316,8 +316,8 @@ void UGloamTraits::TickSwap(float DeltaTime, bool bHeld)
 	UGloamFx* Fx = UGloamFx::Get(Me);
 	if (SwapHis.IsOn())
 	{
-		SwapMine.Step(DeltaTime);
-		if (!SwapHis.Step(DeltaTime)) { return; }
+		SwapMine.Step(DeltaTime, this);
+		if (!SwapHis.Step(DeltaTime, this)) { return; }
 		SwapMine.Cancel(Me);
 		if (Me->IsBuried() || !Me->CanAct()) { return; }
 		const FVector Mine = Me->GetActorLocation();

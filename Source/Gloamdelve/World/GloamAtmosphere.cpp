@@ -1,4 +1,5 @@
 #include "GloamAtmosphere.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Gloamdelve.h"
 #include "GloamFloorBuilder.h"
@@ -251,8 +252,41 @@ namespace GloamAirLocal
 				FleckBokeh, FLinearColor(0.18f, 0.24f, 0.34f), 7.f, FleckSoft, FLinearColor(0.24f, 0.46f, 0.70f), 5.f, 4.f,
 				FleckStreak, FLinearColor(0.34f, 0.40f, 0.50f), EGloamMote::Dust },
 		};
-		static_assert(UE_ARRAY_COUNT(Rows) == GloamCount<EGloamBiome>() + 1, "One air for each region and one for the Mooring");
-		return Rows[FMath::Clamp(Which, 0, GloamCount<EGloamBiome>())];
+		static_assert(UE_ARRAY_COUNT(Rows) == GloamAtlas::OldRegions + 1, "Eleven air profiles and the Mooring");
+		if (Which >= GloamCount<EGloamBiome>()) { return Rows[GloamAtlas::OldRegions]; }
+		if (Which < GloamAtlas::OldRegions) { return Rows[FMath::Max(0, Which)]; }
+		// In a new land shafts fall through the windows of its walls. Spores and ground
+		// fog are coloured by what grows there, so they also fit its air during storms.
+		static const TArray<FAir> DeepAir = []()
+		{
+			TArray<FAir> Out;
+			Out.Reserve(GloamAtlas::NewRegions);
+			for (int32 Id = GloamAtlas::OldRegions; Id < GloamCount<EGloamBiome>(); ++Id)
+			{
+				const GloamAtlas::FLand& Land = *GloamAtlas::Find(static_cast<EGloamBiome>(Id));
+				const FAir& Wall = Rows[GloamIndex(Land.Guest)];
+				FAir& Air = Out.Add_GetRef(Rows[GloamIndex(Land.Stone)]);
+				Air.Name = Land.Key;
+				Air.Mist = FMath::Lerp(Air.Mist, Land.Glow, 0.22f);
+				Air.Own = Land.Mist * 0.16f;
+				Air.Thick = Land.Weather == EGloamWeather::Fog ? 0.042f : FMath::Lerp(Air.Thick, Wall.Thick, 0.4f);
+				Air.Gobo = Wall.Gobo;
+				Air.Opening = Wall.Opening;
+				Air.Tile = Wall.Tile;
+				Air.Speed = Wall.Speed;
+				Air.Shaft = FMath::Lerp(Wall.Shaft, Land.Lamp, 0.35f);
+				Air.NearTint = FMath::Lerp(Air.NearTint, Land.Lamp * 0.5f, 0.68f);
+				Air.DeepTint = Land.Glow * 0.76f;
+				Air.DeepShape = Wall.DeepShape;
+				Air.StormTint = FMath::Lerp(Wall.StormTint, Land.Glow, 0.3f);
+				Air.StormShape = Wall.StormShape;
+				Air.Fall = Land.Weather == EGloamWeather::Snow ? -34.f : Wall.Fall;
+				if (Land.Weather == EGloamWeather::Snow) { Air.Blow = EGloamMote::Frost; }
+				if (Land.Weather == EGloamWeather::Storm) { Air.Blow = EGloamMote::Spark; }
+			}
+			return Out;
+		}();
+		return DeepAir[Which - GloamAtlas::OldRegions];
 	}
 
 	const TCHAR* TurnName(EGloamAirTurn Which)

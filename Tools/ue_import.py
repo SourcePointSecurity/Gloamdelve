@@ -34,7 +34,8 @@ EXPORT = os.path.join(PROJECT, "Art", "Export")
 MESH_LIST = os.path.join(PROJECT, "Source", "Gloamdelve", "GloamMeshList.inl")
 MESHES, ICONS, MAP = "/Game/Meshes", "/Game/Icons", "/Game/Maps/L_Delve"
 LEDGER = os.path.join(EXPORT, "imported.json")
-ICON_SIZE = 128
+ICON_SIZE = 1080               # minimum short edge, including non-square portraits
+ICON_SETTINGS = 6             # keep independent of the mesh and surface ledgers
 SETTINGS = 5                    # raise it when the import settings below change, to have everything imported again
 
 MEL = unreal.MaterialEditingLibrary
@@ -419,21 +420,31 @@ def import_meshes(only, ledger):
     return problems
 
 
+def configure_icon(icon):
+    # All entry points use the same sampling policy as the shipped artwork.
+    # The menu evicts icons between visits. Keep the mip chain of each loaded
+    # image available while the player scrolls, including very small cells.
+    for prop, value in [
+        ("CompressionSettings", pick(unreal.TextureCompressionSettings, "TC_BC7")),
+        ("MipGenSettings", pick(unreal.TextureMipGenSettings, "TMGS_SimpleAverage")),
+        ("Filter", pick(unreal.TextureFilter, "TF_Trilinear")),
+        ("LODGroup", pick(unreal.TextureGroup, "TEXTUREGROUP_UI")),
+        ("LODBias", 0), ("MaxTextureSize", 0), ("SRGB", True), ("NeverStream", True)
+    ]:
+        icon.set_editor_property(prop,value)
+
+
 def import_icons(only, ledger):
     problems, names = [], [n for n in icon_files() if not only or n in only]
     done = 0
     for name in names:
         source, path = os.path.join(EXPORT, name + ".png"), ICONS + "/" + name
-        mark = digest(source, SETTINGS)
+        mark = digest(source, ICON_SETTINGS)
         if ledger.fresh(path, mark):
             continue
         try:
             icon = import_file(source, ICONS, name, unreal.Texture2D, texture=True, page=True)
-            icon.set_editor_property("CompressionSettings", pick(unreal.TextureCompressionSettings, "TC_EditorIcon"))
-            icon.set_editor_property("MipGenSettings", pick(unreal.TextureMipGenSettings, "TMGS_NoMipmaps"))
-            icon.set_editor_property("LODGroup", pick(unreal.TextureGroup, "TEXTUREGROUP_UI"))
-            icon.set_editor_property("SRGB", True)
-            icon.set_editor_property("NeverStream", True)
+            configure_icon(icon)
             save(icon)
             ledger.note(path, mark)
             done += 1

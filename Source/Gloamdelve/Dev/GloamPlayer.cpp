@@ -10,6 +10,7 @@
 //
 // It is an object of its own beside the world, ticked by the engine's core ticker, because it has to go on while a page holds the
 // game. No reflected class, and nothing of it in a shipped game.
+#include "Rules/GloamReach.h"
 #include "CoreMinimal.h"
 
 #if !UE_BUILD_SHIPPING
@@ -26,6 +27,8 @@
 #include "Dev/GloamPlayerHead.h"
 #include "Dev/GloamPlayerPages.h"
 #include "Foes/GloamDummy.h"
+#include "Foes/GloamSides.h"
+#include "Hero/GloamSpellCaster.h"
 #include "Hero/GloamTradeHands.h"
 #include "Rules/GloamPaths.h"
 #include "World/GloamDoors.h"
@@ -77,7 +80,11 @@ namespace GloamPlayerLocal
 	FString Num(double Value, int32 Digits = 1) { return FString::Printf(TEXT("%.*f"), Digits, Value); }
 	FVector2D Flat(const FVector& At) { return FVector2D(At.X, At.Y); }
 	FVector Way(const FVector2D& On) { return FVector(On.X, On.Y, 0.0); }
-	bool IsNear(EGloamHeroClass Class) { return Class == EGloamHeroClass::Bellwarden || Class == EGloamHeroClass::Wickblade; }
+	bool IsNear(EGloamHeroClass Class)
+	{
+		return GloamReach::Parent(Class) == EGloamHeroClass::Bellwarden || GloamReach::Parent(Class) == EGloamHeroClass::Wickblade ||
+			Class == EGloamHeroClass::Ashsmith || Class == EGloamHeroClass::Stormrunner;
+	}
 
 	// Numbers tell what most skills are good for. Guards, leaps and what is set up are named, since no number says so.
 	GloamPlayerHead::EUse UseOf(EGloamSpell Spell, const FGloamSpellNumbers& Numbers)
@@ -446,6 +453,7 @@ bool FPlayer::Tick(float)
 		if ((Context.WorldType == EWorldType::Game || Context.WorldType == EWorldType::PIE) && Context.World()) { Where = Context.World(); break; }
 	}
 	World = Where;
+	Pad.Observe(Where);
 	AGloamGameMode* Mode = Where ? AGloamGameMode::Get(Where) : nullptr;
 	UGloamUi* Ui = Where ? UGloamUi::Get(Where) : nullptr;
 	if (!Mode || !Ui)
@@ -841,6 +849,7 @@ void FPlayer::See(AGloamGameMode& Mode, AGloamWizard& Wizard, const UGloamHero& 
 	View.Pace = GloamRules::Class(Class).MoveSpeed;
 	View.Keeps = IsNear(Class) ? 50.f : Class == EGloamHeroClass::Clockwright ? 480.f : 600.f;
 	View.BasicReach = IsNear(Class) ? 160.f : 800.f;
+	View.ChangeLine = ChangeLineFor(Target, View.Keeps, NoHarm);
 	const TWeakObjectPtr<AGloamGameMode> Ground = &Mode;
 	View.Free = [Ground](const FVector2D& Spot) { return !Ground.IsValid() || Ground->IsWalkable(Way(Spot)); };
 
@@ -848,7 +857,7 @@ void FPlayer::See(AGloamGameMode& Mode, AGloamWizard& Wizard, const UGloamHero& 
 	for (const TWeakObjectPtr<AGloamFoe>& Entry : Mode.GetFoes())
 	{
 		const AGloamFoe* Foe = Entry.Get();
-		if (!Foe || !Foe->IsUp() || Foe->IsBuried() || Foe->IsEntering() || !Foe->MayBeLocked() || Foe->KeepsToItself() || Foe->IsUnaware()) { continue; }
+		if (!Foe || !Foe->IsUp() || Foe->IsBuried() || Foe->IsEntering() || !Foe->MayBeLocked() || Foe->KeepsToItself() || Foe->IsUnaware() || !GloamSides::IsFoe(Foe)) { continue; }
 		if (Foe->IsA<AGloamDummy>()) { continue; }                      // the practice raft: these are whole again at once, a fight with them never ends
 		const FVector Its = Foe->GetActorLocation();
 		const double Far = FVector::Dist2D(Its, Here);
@@ -865,7 +874,11 @@ void FPlayer::See(AGloamGameMode& Mode, AGloamWizard& Wizard, const UGloamHero& 
 		One.Health = Foe->HealthFraction();
 		One.Weight = Foe->IsBoss() ? 9.f : Foe->IsElite() ? 4.f : 1.f;
 		One.bAwake = Foe->IsAwake();
-		One.bClear = bClear;
+		// First try the normal attack, which can break props. For a fighter stuck
+		// firing at cover, use the same line of sight as the controller's aim help.
+		// Keep acquisition separate so the retry cannot make the target disappear.
+		const bool bRetry = View.ChangeLine != 0 && One.Id == View.ChangeLine && Wizard.GetCaster();
+		One.bClear = bRetry ? Wizard.GetCaster()->CanSee(FVector(Here.X, Here.Y, 0.0), Foe) : bClear;
 	}
 
 	View.Marks.Reset();
@@ -898,7 +911,7 @@ bool FPlayer::Fight(AGloamGameMode& Mode, AGloamWizard& Wizard, float DeltaTime)
 {
 	// The way round a wall to the one it fights.
 	View.Round = FVector2D::ZeroVector;
-	if (const GloamPlayerHead::FFoe* Foe = View.Foes.FindByPredicate([this](const GloamPlayerHead::FFoe& One) { return One.Id == Target; }); Foe && (!Foe->bClear || FVector2D::Distance(Foe->At, View.Me) > View.BasicReach))
+	if (const GloamPlayerHead::FFoe* Foe = View.Foes.FindByPredicate([this](const GloamPlayerHead::FFoe& One) { return One.Id == Target; }); Foe && (View.ChangeLine != 0 || !Foe->bClear || FVector2D::Distance(Foe->At, View.Me) > View.BasicReach))
 	{
 		View.Round = Flat(WayTo(Wizard, Way(Foe->At), DeltaTime));
 	}
@@ -914,12 +927,25 @@ bool FPlayer::Fight(AGloamGameMode& Mode, AGloamWizard& Wizard, float DeltaTime)
 
 	// Somebody who takes no harm for a long time, or whom no way leads to, is left alone for a while. That is worth a line.
 	OnTarget = Hands.Target == Target ? OnTarget + DeltaTime : 0.f;
+	const float Before = NoHarm;
 	NoHarm = Hands.Target == Target ? NoHarm + DeltaTime : 0.f;
 	Target = Hands.Target;
+	const bool bTryingCloser = Before < GloamPlayerHead::ChangeLineAfter && GloamPlayerHead::ChangeLineFor(Target, View.Keeps, NoHarm) != 0;
+	const AGloamFoe* Foe = nullptr;
+	if (Target != 0 && (bTryingCloser || NoHarm > 22.f))
+	{
+		for (const TWeakObjectPtr<AGloamFoe>& Entry : Mode.GetFoes()) { if (Entry.IsValid() && Entry->GetUniqueID() == Target) { Foe = Entry.Get(); break; } }
+		if (Foe)
+		{
+			const UGloamSpellCaster* Caster = Wizard.GetCaster();
+			const FVector Gap = Foe->GetActorLocation() - Wizard.GetActorLocation();
+			UE_LOG(LogGloam, Display, TEXT("PLAYER sight %s vs %s idle %.1f s range %.0f cm visible %d aimDot %.3f assist %d held %u recent %d mana %.1f"),
+				*NameOf(Wizard.HeroClass()), *NameOf(Foe->GetKind()), NoHarm, Gap.Size2D(), Caster && Caster->CanSee(FVector(Wizard.GetActorLocation().X, Wizard.GetActorLocation().Y, 0.0), Foe),
+				Wizard.GetAim() | Gap.GetSafeNormal2D(), Wizard.GetAimTarget() == Foe, HeldBefore, Caster && Caster->CastRecently(), Wizard.GetMana());
+		}
+	}
 	if (Target != 0 && NoHarm > 22.f)
 	{
-		const AGloamFoe* Foe = nullptr;
-		for (const TWeakObjectPtr<AGloamFoe>& Entry : Mode.GetFoes()) { if (Entry.IsValid() && Entry->GetUniqueID() == Target) { Foe = Entry.Get(); } }
 		const FIntPoint Cell = Foe ? Mode.GetFloorInfo().WorldToCell(Foe->GetActorLocation()) : FIntPoint::ZeroValue;
 		Trouble(TEXT("FOE"), FString::Printf(TEXT("%s in cell %d %d took no harm in %.0f s, health %.2f, %s"), Foe ? *NameOf(Foe->GetKind()) : TEXT("somebody"), Cell.X, Cell.Y, NoHarm,
 			Foe ? Foe->HealthFraction() : 0.f, Foe && Foe->IsAwake() ? TEXT("awake") : TEXT("asleep")));
@@ -1022,6 +1048,8 @@ void FPlayer::Choose(AGloamGameMode& Mode, AGloamWizard& Wizard)
 	};
 
 	FGoal Best;
+	FGoal Frontier;
+	FFrontierChoice Choice;
 	double Least = TNumericLimits<double>::Max();
 	const auto Offer = [&](EDo Do, const FVector& Spot, AActor* Thing, const FString& Key, double Extra)
 	{
@@ -1029,14 +1057,21 @@ void FPlayer::Choose(AGloamGameMode& Mode, AGloamWizard& Wizard)
 		const double Away = Far(Spot);
 		if (bShutOff && bNoWay && Do != EDo::Hatch && Do != EDo::Boss && Do != EDo::Bell && Do != EDo::Home && !bHome) { return; }
 		const double Cost = Away + Extra - (Key == Goal.Key ? 250.0 : 0.0);        // it does not change its mind for a few steps
-		if (Cost >= Least) { return; }
-		Least = Cost;
-		Best = FGoal();
-		Best.Do = Do;
-		Best.At = Spot;
-		Best.Thing = Thing;
-		Best.Key = Key;
-		Best.Most = 15.f + static_cast<float>(Away) / 180.f;
+		if (Do == EDo::Explore)
+		{
+			if (!Choice.Offer(Cost, Key == Goal.Key)) { return; }
+		}
+		else
+		{
+			if (Cost >= Least) { return; }
+			Least = Cost;
+		}
+		FGoal& Pick = Do == EDo::Explore ? Frontier : Best;
+		Pick.Do = Do;
+		Pick.At = Spot;
+		Pick.Thing = Thing;
+		Pick.Key = Key;
+		Pick.Most = 15.f + static_cast<float>(Away) / 180.f;
 	};
 
 	AGloamUsable* Down = nullptr;                       // the nearest hatch that is open, or the bell of the harbour
@@ -1075,7 +1110,7 @@ void FPlayer::Choose(AGloamGameMode& Mode, AGloamWizard& Wizard)
 		for (const TWeakObjectPtr<AGloamFoe>& Entry : Mode.GetFoes())
 		{
 			AGloamFoe* Foe = Entry.Get();
-			if (!Foe || !Foe->IsUp() || Foe->IsBuried() || !Foe->MayBeLocked() || Foe->KeepsToItself() || Foe->IsUnaware() || Foe->IsBoss() || !IsSeen(Foe->GetActorLocation())) { continue; }
+			if (!Foe || !Foe->IsUp() || Foe->IsBuried() || !Foe->MayBeLocked() || Foe->KeepsToItself() || Foe->IsUnaware() || !GloamSides::IsFoe(Foe) || Foe->IsBoss() || !IsSeen(Foe->GetActorLocation())) { continue; }
 			Offer(EDo::Foe, Foe->GetActorLocation(), Foe, FString::Printf(TEXT("foe %u"), Foe->GetUniqueID()), 300.0);
 		}
 		if (OpenCells > 0 && static_cast<float>(SeenCells) / OpenCells < EnoughSeen)
@@ -1091,6 +1126,9 @@ void FPlayer::Choose(AGloamGameMode& Mode, AGloamWizard& Wizard)
 		}
 	}
 
+	// Staying with the same key below keeps its original deadline. A seen,
+	// unreachable or shunned cell drops out because it no longer makes an offer.
+	if (Choice.Beats(Least)) { Best = MoveTemp(Frontier); }
 	if (Best.Do == EDo::None)
 	{
 		Least = TNumericLimits<double>::Max();
@@ -1296,9 +1334,12 @@ void FPlayer::Help(EHelp How, AGloamGameMode& Mode, AGloamWizard& Wizard)
 	}
 	FText Verb;
 	const bool bPrompt = Mode.GetInteractPrompt(&Wizard, Verb);
+	const FVector Next = Path.IsEmpty() ? PathGoal : Path[0];
+	const FString Route = FString::Printf(TEXT(", goal age %.1f/%.1f s, blocked %.1f s, last path to %.0f %.0f via %.0f %.0f (%d points, %.1f s old)"),
+		Goal.Age, Goal.Most, Blocked, PathGoal.X, PathGoal.Y, Next.X, Next.Y, Path.Num(), PathAge);
 	const FString What = FString::Printf(TEXT("goal: %s %s, %.0f cm away%s%s%s%s, seen %d of %d cells"), Word(Goal.Do), *Goal.Key, Goal.Do == EDo::None ? 0.0 : FVector::Dist2D(Goal.At, Here),
 		bPrompt ? *FString::Printf(TEXT(", prompt: %s"), *Verb.ToString()) : TEXT(""), Named > 0 ? TEXT(", near:") : TEXT(""), *Around, Info.Below.HasOwnPlan() ? TEXT(", a journey") : TEXT(""), SeenCells, OpenCells)
-		+ (bMeshWay ? FString(TEXT(", the mesh has a way")) : CellSteps >= 0 ? FString::Printf(TEXT(", NO WAY ON THE MESH, %d cells"), CellSteps) : FString(TEXT(", NO WAY AT ALL"))) + TEXT("; before: ") + FString::Join(LastGoals, TEXT(", "));
+		+ (bMeshWay ? FString(TEXT(", the mesh has a way")) : CellSteps >= 0 ? FString::Printf(TEXT(", NO WAY ON THE MESH, %d cells"), CellSteps) : FString(TEXT(", NO WAY AT ALL"))) + Route + TEXT("; before: ") + FString::Join(LastGoals, TEXT(", "));
 	Pad.Calm();
 	PathAge = 99.f;
 	switch (How)

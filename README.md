@@ -1,149 +1,69 @@
-<p align="center"><img src="Docs/Images/banner.jpg" alt="Gloamdelve, the endless action RPG" width="100%"></p>
+<p align="center"><img src="Docs/Images/banner.jpg" alt="Gloamdelve" width="100%"></p>
 
 <h1 align="center">Gloamdelve</h1>
 
 <p align="center"><b>The sea came in. The machine still turns. Go down.</b><br>
-An endless action RPG for Windows, made for a controller.<br>Every floor is random, and there is always another one below.</p>
+A single-player action RPG for Windows, built for a controller.</p>
 
 <p align="center">
-<a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Install-Gloamdelve.bat"><img alt="Download the game" src="https://img.shields.io/badge/%E2%96%BC%20%20DOWNLOAD%20THE%20GAME-Windows-ffc478?style=for-the-badge&labelColor=8a4b12" height="46"></a>
-&nbsp;
-<a href="https://sourcepointsecurity.github.io/Gloamdelve/"><img alt="Watch the trailer" src="https://img.shields.io/badge/%E2%96%B6%20%20WATCH%20THE%20TRAILER-60%20seconds-2b7fb8?style=for-the-badge&labelColor=12384f" height="46"></a>
+<a href="https://sourcepointsecurity.github.io/Gloamdelve/"><b>Visit the game site</b></a> ·
+<a href="Docs/RELEASE_2_0.md"><b>What’s new in 2.0</b></a> ·
+<a href="https://sourcepointsecurity.github.io/Gloamdelve/reference/2_0/README.html"><b>Search the guide</b></a> ·
+<a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v2.0/Install-Gloamdelve.bat"><b>Download 2.0 for Windows x64</b></a>
 </p>
 
-<p align="center"><img src="Docs/Images/action.webp" alt="Highlights from the trailer" width="100%"></p>
+The Hollowmere Observatory was dug downward to study lights that move beneath the world. Then the sea came in. Each turn of the mechanism below rearranges the floors above it. Pick a hero, fight your way to the next hatch and bring home enough salvage to build a harbor. There’s always another floor.
 
-## Play it in 3 steps
+## Play Gloamdelve 2.0
 
-1. **[Download the installer](https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Install-Gloamdelve.bat)** and put it in the folder where you want the game.
-2. **Double-click `Install-Gloamdelve.bat`.** It downloads the ready-to-run game (4.4 GB), checks it and unpacks it.
-3. **Press Y to play.** Next time, start `Gloamdelve.exe` in the new folder `Gloamdelve 1.0`.
+Use **64-bit Windows**, an Xbox controller or keyboard and mouse, and a drive with **33 GB free**. The download is about 15.5 GB. The game and five illustrated guides work offline after installation.
 
-Nothing to build and nothing else to install. Plug in an Xbox controller, or use keyboard and mouse.
+1. Save [Install-Gloamdelve.bat](https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v2.0/Install-Gloamdelve.bat) in a new folder with a short path. The installer is an unsigned text file. [Review the script](Tools/release/Install-Gloamdelve.bat) before running it.
+2. Run the installer. It downloads eight parts, checks their SHA-256 hashes and unpacks the game. If the connection drops, run it again in the same folder.
+3. [Back up any 1.0 heroes](Docs/RELEASE_2_0.md#moving-from-10) before first launch. Open **`Gloamdelve 2.0\Gloamdelve.exe`** and choose **Hero slots**.
 
-> **You need:** Windows 10 or 11 (64-bit), a graphics card with about 2.5 GB of free memory, and 14 GB of free disk space during the download. The game keeps 4.5 GB of it. After that it needs no internet.
+[All 2.0 downloads](https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v2.0) · [Manual or offline install](Docs/RELEASE_2_0.md#manual-and-offline-installation) · [Checksums](https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v2.0/SHA256SUMS.txt) · [Troubleshooting](Docs/2_0/README.md#if-something-is-wrong)
 
-<details>
-<summary><b>Windows shows a "Windows protected your PC" box</b></summary>
-<br>
-The installer is not signed with a paid certificate, so Windows may warn you the first time. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>. It is a short text file: right-click it and choose Edit to read what it does.
-</details>
+## Watch Gloamdelve 2.0
 
-<details>
-<summary><b>I would rather download everything myself</b></summary>
-<br>
+Select a picture to watch a 90-second film or open the [film guide](Docs/2_0/Films.md). The films feature music, rapid cuts and flashing effects.
 
-1. From the [1.0 release](https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v1.0), download `Gloamdelve-1.0.zip.001`, `.002` and `.003` into the same folder.
-2. Put `Install-Gloamdelve.bat` beside them and double-click it. It uses the parts that are already there. Or install [7-Zip](https://www.7-zip.org) and extract the `.001` file; it finds the other two by itself.
-3. Open the folder `Gloamdelve 1.0` and start `Gloamdelve.exe`.
+| [![Combat and exploration](Docs/Images/v2/gameplay.jpg)](https://sourcepointsecurity.github.io/Gloamdelve/#gameplay) | [![The playable roster](Docs/Images/v2/heroes.jpg)](https://sourcepointsecurity.github.io/Gloamdelve/#heroes) | [![Spells and active skills](Docs/Images/v2/spells.jpg)](https://sourcepointsecurity.github.io/Gloamdelve/#spells) |
+|:---:|:---:|:---:|
+| **[Into the Deep](https://sourcepointsecurity.github.io/Gloamdelve/#gameplay)** | **[Sixty Heroes](https://sourcepointsecurity.github.io/Gloamdelve/#heroes)** | **[Spellcraft](https://sourcepointsecurity.github.io/Gloamdelve/#spells)** |
+| Gameplay · [MP4](https://sourcepointsecurity.github.io/Gloamdelve/films/gameplay.mp4) | Characters · [MP4](https://sourcepointsecurity.github.io/Gloamdelve/films/heroes.mp4) | Skills · [MP4](https://sourcepointsecurity.github.io/Gloamdelve/films/spells.mp4) |
 
-</details>
+## Plan your descent
 
-<details>
-<summary><b>The game runs slowly or does not start</b></summary>
-<br>
+[Build a skill bar](https://sourcepointsecurity.github.io/Gloamdelve/book/FIELD_GUIDE.html) · [Try equipment](https://sourcepointsecurity.github.io/Gloamdelve/book/FIELD_GUIDE.html#All/Equipment) · [Open the atlas](https://sourcepointsecurity.github.io/Gloamdelve/book/ATLAS.html) · [See the bestiary](https://sourcepointsecurity.github.io/Gloamdelve/book/BESTIARY.html) · [Compare 100 floors of loot](https://sourcepointsecurity.github.io/Gloamdelve/book/LOOT.html)
 
-- Under Options, set Picture quality to Small, and close other programs that use the graphics card.
-- Update the driver of your graphics card.
-- If Windows says a file named VCRUNTIME or MSVCP is missing, run `Engine\Extras\Redist\en-us\vc_redist.x64.exe` in the game's folder once.
+Every class starts with a weapon, a basic attack and five more skills on the controller. Learn two more skills as you level. By level 30 you can borrow three from another class. A Wizard can borrow the Bellwarden’s Anchor Toss, drag a foe into range and follow with a spell.
 
-</details>
+| In 2.0 | Where to start |
+| --- | --- |
+| [60 heroes and 480 skills](Docs/2_0/Classes.md) | Compare starting weapons, two paths per skill, mastery trees, [12 attributes](Docs/2_0/README.md#attributes-and-points) and second callings. |
+| [1,720 equipment bases](Docs/2_0/Armory.md) | Browse 535 weapons, 250 off-hands, 667 armor pieces, 160 rings and 108 amulets. |
+| [10 elements and 45 reactions](Docs/2_0/Reactions.md) | Combine Ember and Force for Flashpoint. Use a lens to change an attack’s element. |
+| [72 regions in a 360-floor circuit](Docs/2_0/Atlas.md) | Look up local hazards, crafting materials, waystations and the boss at the end of a road. |
+| [96 bosses and 97 other enemies](Docs/2_0/Bestiary.md) | Learn which attack to dodge, when to strike and which weapon suits each hide. |
+| [15 hero slots](Docs/2_0/README.md#saves-and-recovery) | Name your heroes, manage separate builds and recover an older save. They share a harbor and chest. |
 
-<details>
-<summary><b>Remove the game</b></summary>
-<br>
-Delete its folder. Your heroes are kept in <code>%LOCALAPPDATA%\Gloamdelve\Saved</code>; delete that folder too if you want them gone.
-</details>
+**First run?** Start with the [controller and keyboard chart](Docs/2_0/README.md#controls), try the [Wizard’s opening combination](Docs/RELEASE_2_0.md#your-first-five-floors) or see [when each harbor service opens](Docs/2_0/README.md#the-first-half-hour). If you already play 1.0, [back up your heroes](Docs/RELEASE_2_0.md#moving-from-10) before opening them in 2.0.
 
-## Watch the trailer
+The [offline guide and films](https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v2.0/Gloamdelve-2.0-Player-Guide.zip) work without the game. Extract the ZIP and open **index.html**. It includes the five illustrated manuals, a loot comparison, a searchable reference and all three 90-second films.
 
-<p align="center"><a href="https://sourcepointsecurity.github.io/Gloamdelve/"><img src="Docs/Images/trailer.jpg" alt="Play the trailer" width="100%"></a></p>
+## Build from source
 
-<p align="center">60 seconds of real gameplay. <a href="https://sourcepointsecurity.github.io/Gloamdelve/">Watch it here</a> or <a href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Gloamdelve-hype-video.mp4">download it in full HD</a> (204 MB). It has fast cuts and flashing lights.</p>
+The [2.0 build guide](Docs/BUILD_2_0.md) covers Unreal Engine 5.9, Blender 5.3, the C++ project, twelve Unreal content archives and seven art source archives. Use all 19 archives for a [playable rebuild](Docs/BUILD_2_0.md#package-a-playable-windows-build). Epic’s sample characters and the movement clips derived from them are omitted from the source distribution. The Windows game includes the animations. Developers can [regenerate the 358 moves](Docs/ANIMATIONS_2_0.md) with their own copy of the licensed engine template.
 
-## Controls
+[Read the test results](Docs/VALIDATION_2_0.md) for controller, save recovery, loot, graphics, installation and source checks.
 
-| Controller | Does | Keyboard |
-|---|---|---|
-| Left stick / right stick | Move / aim | W A S D / mouse |
-| RT | Basic attack | Left click |
-| X, Y, RB, LB, LT | Your five skills | Right click, 1, 2, 3, 4 |
-| B | Dodge | Space |
-| A | Use, talk, pick up | E |
-| D-pad up / down | Drink a tonic / map | Q / Tab |
-| D-pad left / right | Skills / attributes | K / C |
-| Back / Start | Satchel / pause | I / Esc |
+## Looking for 1.0?
 
-The full guide, with everything about lenses, the forge, item colors and tides, is in **[HOW TO PLAY](HOW%20TO%20PLAY.md)**.
-
-## What it is
-
-The Hollowmere Observatory was dug downward, to study lights that move beneath the world. Then the sea came in. The great mechanism at the bottom still turns, and each turn rearranges the floors above it.
-
-You pick a hero, go down, fight, find better gear, and go deeper. There is no last floor.
-
-- **5 heroes** with 8 skills each, and two paths for every skill
-- **11 regions** with their own foes, dangers and weather
-- **8 bosses**, one on every fifth floor
-- **Loot in 7 rarities**, item sets, cursed finds and a forge
-- **Random every time:** floors, foes, events, items and bosses
-- **Mix two classes** from level 30 on
-- **A harbor of your own** that grows, with people who remember what you did
-- **No internet needed.** The game sends nothing anywhere
-
-<p align="center"><img src="Docs/Images/play.jpg" alt="Playing the Wizard in the Glass Reef" width="100%"></p>
-
-## The heroes
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="Docs/Images/hero_wizard.jpg" alt="Wizard" width="100%"><br><b>Wizard.</b> Strikes hard and wide from afar, breaks easily</td>
-<td width="50%" valign="top"><img src="Docs/Images/hero_bellwarden.jpg" alt="Bellwarden" width="100%"><br><b>Bellwarden.</b> Wades in with a great maul</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="Docs/Images/hero_harrier.jpg" alt="Harrier" width="100%"><br><b>Harrier.</b> Always moving, with a bow, traps and a hound</td>
-<td width="50%" valign="top"><img src="Docs/Images/hero_wickblade.jpg" alt="Wickblade" width="100%"><br><b>Wickblade.</b> Two burning knives, in and out</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="Docs/Images/hero_clockwright.jpg" alt="Clockwright" width="100%"><br><b>Clockwright.</b> Builds small machines and stands behind them</td>
-<td width="50%" valign="top"><img src="Docs/Images/satchel.jpg" alt="The satchel" width="100%"><br><b>The satchel.</b> Every item shows what it would change</td>
-</tr>
-</table>
-
-## The regions
-
-<p align="center"><img src="Docs/Images/regions.jpg" alt="The eleven regions" width="100%"></p>
-
-## The bosses
-
-<p align="center"><img src="Docs/Images/bosses.jpg" alt="The eight bosses" width="100%"></p>
-
-## For developers
-
-The game is written in C++ for Unreal Engine 5.9. Its models, textures and icons are made by scripts for Blender 5.3.
-
-| Folder | Holds |
-|---|---|
-| `Source` | The C++ code of the game |
-| `Config` | Project settings |
-| `Art` | Models (FBX) and textures (PNG) |
-| `Tools` | Blender and import scripts, packaging, and the test tours that play the game by themselves |
-| `Docs` | Design documents and pictures |
-| `Content` | The map, stories and small data files. The large Unreal files are separate, see below |
-
-**To open the project in Unreal**
-
-1. Clone this repository.
-2. Download the five `Project-art-….zip` files from the [release](https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v1.0) and unpack them into the project folder, so that they fill `Content`.
-3. Add Unreal's own Mannequin sample characters (they come with the Third Person template) as `Content/Characters/Mannequins`.
-4. Open `Gloamdelve.uproject` with Unreal Engine 5.9 and let it build. The scripts in `Tools` expect the engine in `C:\Program Files\Epic Games\UE_5.9`; change the path at the top of a script if yours is elsewhere.
-
-**What is left out:** Epic's sample characters, and the movement clips built from them (`Content/Bodies/Clips`). They are part of the finished game, but are not shared here as separate files. Without the clips the people in a project built from this source will not move as they do in the finished game. Opening the project from a fresh copy of this repository has not been tested yet.
+The original edition has five heroes, eleven regions and eight bosses. Use the [1.0 release](https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v1.0), [1.0 manual](https://github.com/SourcePointSecurity/Gloamdelve/blob/v1.0/HOW%20TO%20PLAY.md), [1.0 source and build notes](https://github.com/SourcePointSecurity/Gloamdelve/tree/v1.0) or [original trailer](https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Gloamdelve-hype-video.mp4). Install each version in its own folder. Both versions share live saves, so keep upgraded heroes in 2.0.
 
 ## Credits and license
 
-Gloamdelve is an original game: its name, world, creatures, items and sounds are its own. Made with Unreal Engine and Blender.
-
-No open source license has been chosen for the code and art, so normal copyright applies: please ask before you reuse them. The software of others inside the game is listed with its licenses in [LICENSES.txt](LICENSES.txt).
+Gloamdelve is an original game made with Unreal Engine and Blender. The code and art carry no open-source license. Please ask before reusing them. See [LICENSES.txt](LICENSES.txt) for third-party notices.
 
 Gloamdelve uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 - 2026, Epic Games, Inc. All rights reserved.

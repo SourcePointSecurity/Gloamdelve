@@ -1,4 +1,5 @@
 #include "GloamWaterSkin.h"
+#include "Rules/GloamAtlas.h"
 
 #include "Gloamdelve.h"
 #include "GloamCreature.h"
@@ -57,7 +58,19 @@ namespace GloamWaterSkinLocal
 		float Span;                             // cm
 		float Seconds;                          // of one step
 	};
-	const FSheetPlan Plans[3] = { { 256, 2560.f, 1.f / 60.f }, { 512, 3072.f, 1.f / 60.f }, { 1024, 4096.f, 1.f / 120.f } };
+	constexpr FSheetPlan Plans[3] = {
+		{ 1088, 5760.f, 1.f / 60.f },
+		{ 1152, 3456.f, 1.f / 120.f },
+		{ 1536, 4096.f, 1.f / 120.f }
+	};
+
+	// Five-point 2D stencil. A CFL ratio above 1/sqrt(2) makes even a still pool explode.
+	constexpr bool StableField(FSheetPlan Plan)
+	{
+		return Plan.Dots >= 1080 && Plan.Dots % 16 == 0 && Plan.Dots <= 1536
+			&& Plan.Seconds > 0.f && WaveSpeed * Plan.Seconds * Plan.Dots < 0.7f * Plan.Span;
+	}
+	static_assert(StableField(Plans[0]) && StableField(Plans[1]) && StableField(Plans[2]), "Check the ripple sheet resolution, step size and span");
 
 	// How the water of a region looks. Absorb: how fast each colour is lost in a metre.
 	struct FTone
@@ -94,10 +107,37 @@ namespace GloamWaterSkinLocal
 			// The Rootwell: brown and deep, with hardly a wave.
 			{ FLinearColor(0.016f, 0.036f, 0.042f, 0.012f), FLinearColor(2.2f, 1.80f, 2.60f, 48.f), FLinearColor(0.50f, 0.52f, 0.42f, 0.60f), FLinearColor(0.08f, 7.f, 0.30f, 0.f) },
 		};
-		static_assert(UE_ARRAY_COUNT(Tones) == static_cast<int32>(EGloamBiome::Count), "one kind of water for each biome");
+		static_assert(UE_ARRAY_COUNT(Tones) == GloamAtlas::OldRegions, "One base water type for each geological kit");
 		// The sea round the Mooring: nearly black, with long waves.
 		static const FTone Sea = { FLinearColor(0.004f, 0.017f, 0.028f, 0.006f), FLinearColor(2.4f, 1.10f, 0.80f, 40.f), FLinearColor(0.52f, 0.62f, 0.68f, 0.75f), FLinearColor(0.30f, 26.f, 0.f, 0.f) };
-		return bHome ? Sea : Tones[FMath::Clamp(GloamIndex(Biome), 0, GloamCount<EGloamBiome>() - 1)];
+		if (bHome) { return Sea; }
+		if (!GloamAtlas::IsDeep(Biome)) { return Tones[FMath::Clamp(GloamIndex(Biome), 0, GloamAtlas::OldRegions - 1)]; }
+		static const TArray<FTone> DeepWater = []()
+		{
+			TArray<FTone> Out;
+			Out.Reserve(GloamAtlas::NewRegions);
+			for (int32 Id = GloamAtlas::OldRegions; Id < GloamCount<EGloamBiome>(); ++Id)
+			{
+				const GloamAtlas::FLand& Land = *GloamAtlas::Find(static_cast<EGloamBiome>(Id));
+				const FTone& Other = Tones[GloamIndex(Land.Guest)];
+				FTone& Water = Out.Add_GetRef(Tones[GloamIndex(Land.Stone)]);
+				Water.Murk = FMath::Lerp(Water.Murk, Land.Mist * 2.5f, 0.45f);
+				Water.Murk.A = Land.Biome == EGloamBiome::LastLight ? 0.074f : 0.024f;
+				Water.Absorb = FMath::Lerp(Water.Absorb, Other.Absorb, 0.25f);
+				Water.Foam = FMath::Lerp(Other.Foam, Land.Glow, 0.25f);
+				Water.Move = FMath::Lerp(Water.Move, Other.Move, 0.33f);
+				Water.Move.A = Land.Weather == EGloamWeather::Snow ? 0.88f : 0.f;
+				if (Land.Weather == EGloamWeather::Storm) { Water.Move.R = 0.32f; Water.Move.G = 30.f; }
+				if (Land.Biome == EGloamBiome::TarWharf)
+				{
+					Water.Murk = FLinearColor(0.011f, 0.006f, 0.014f, 0.008f);
+					Water.Absorb = FLinearColor(8.f, 11.f, 8.f, 36.f);
+					Water.Move = FLinearColor(0.06f, 5.f, 0.06f, 0.f);
+				}
+			}
+			return Out;
+		}();
+		return DeepWater[GloamIndex(Biome) - GloamAtlas::OldRegions];
 	}
 
 	UMaterialInterface* LoadPart(const TCHAR* Name)

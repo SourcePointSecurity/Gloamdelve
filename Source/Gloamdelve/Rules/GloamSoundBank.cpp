@@ -1,6 +1,7 @@
 // Makes every short sound in code and hands all sounds out. Three families keep it readable by ear: glass and struck
 // brass for the hero, wet and hollow sounds for foes, bell tones for events.
 #include "GloamSoundBank.h"
+#include "Rules/GloamScore.h"
 
 #include "Containers/Queue.h"
 #include "Engine/Engine.h"
@@ -9,6 +10,9 @@
 #include "HAL/PlatformMisc.h"
 #include "HAL/PlatformTime.h"
 #include "Misc/App.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundConcurrency.h"
 #include "Sound/SoundWavePCMBuffer.h"
@@ -766,6 +770,8 @@ namespace GloamSoundBankLocal
 		int32 Phrase = INDEX_NONE;               // EGloamPhrase of this place and this floor number
 		int32 Place = 0;
 		int32 Seed = 0;
+		int32 Floor = 0;
+		uint32 Version = 0;
 	};
 
 	struct FBaked
@@ -814,7 +820,10 @@ namespace GloamSoundBankLocal
 		else if (Job.Music != INDEX_NONE)
 		{
 			Out.Rate = GloamSynth::MusicRate;
-			Out.Samples = GloamSynth::BakeMusic(Job.Music / Layers, static_cast<EGloamLayer>(Job.Music % Layers));
+			const EGloamLayer Layer = static_cast<EGloamLayer>(Job.Music % Layers);
+			Out.Samples = Job.Place < GloamSynth::TitlePlace
+				? GloamScore::Render(GloamScore::Write(Job.Place, Job.Floor, Job.Seed), Layer)
+				: GloamSynth::BakeMusic(Job.Place, Layer);
 		}
 		else if (Job.Wave >= FirstMurmur)
 		{
@@ -860,7 +869,18 @@ struct FGloamBakery
 	std::atomic<int32> NextJob{ 0 };
 	TQueue<GloamSoundBankLocal::FJob, EQueueMode::Spsc> MusicJobs;       // asked for later; read by the one music worker only
 	TQueue<GloamSoundBankLocal::FBaked, EQueueMode::Mpsc> Ready;
+	TQueue<GloamSoundBankLocal::FBaked, EQueueMode::Mpsc> Live;
+
+	// Give one out of three handoffs to the current floor. The other two
+	// keep UI and combat effects loading, even across rapid scene changes.
+	// Reuse every slot if only one queue has work. The per-frame cap stands.
+	bool Take(int32 Slot, GloamSoundBankLocal::FBaked& Out)
+	{
+		return Slot % 3 == 0 ? (Live.Dequeue(Out) || Ready.Dequeue(Out))
+			: (Ready.Dequeue(Out) || Live.Dequeue(Out));
+	}
 	TQueue<GloamSoundBankLocal::FJob, EQueueMode::Spsc> HumJobs;         // the same for loops and short tunes, so neither waits for the music
+	std::atomic<uint32> MusicVersion[GloamSynth::MusicPlaces]{};
 	std::atomic<bool> bMusicBusy{ false };
 	std::atomic<bool> bHumBusy{ false };
 	std::atomic<bool> bStop{ false };
@@ -881,6 +901,7 @@ void UGloamSoundBank::Initialize(FSubsystemCollectionBase& Collection)
 
 	Waves.SetNum(WaveCount);
 	MusicWaves.SetNum(MusicPlaces * Layers);
+	MusicKeys.Init(0ull, MusicPlaces);
 	HumWaves.SetNum(GloamHums::Num);
 	HumAsked.Init(-1.0, GloamHums::Num);
 	PhraseWaves.SetNum(Phrases);
@@ -974,38 +995,63 @@ void UGloamSoundBank::Deinitialize()
 	Super::Deinitialize();
 }
 
-void UGloamSoundBank::WantMusic(int32 Place)
+void UGloamSoundBank::WantMusic(int32 Place, int32 Floor, int32 Seed)
 {
 	using namespace GloamSoundBankLocal;
 
-	if (!Bakery || Place < 0 || Place >= MusicPlaces)
+	if (!Bakery || Place < 0 || Place >= MusicPlaces) { return; }
+	const uint64 Key = GloamScore::Key(Place, Floor, Seed);
+
+	// Audio components still hold their waves during a crossfade. Releasing the
+	// bank's reference here is safe. Invalidate unfinished jobs for this slot too.
+	const auto Forget = [this](int32 Old)
 	{
-		return;
-	}
-	if (Places.Contains(Place))
-	{
-		Places.Remove(Place);                    // to the end of the list: it is the newest again
-		Places.Add(Place);
-		return;
-	}
-	Places.Add(Place);
-	while (Places.Num() > PlacesKept)
-	{
-		const int32 Old = Places[0];
-		Places.RemoveAt(0);
-		for (int32 Layer = 0; Layer < Layers; ++Layer)
+		++Bakery->MusicVersion[Old];
+		for (int32 Layer = 0; Layer < GloamSoundBankLocal::Layers; ++Layer)
 		{
-			if (const USoundWavePCMBuffer* Wave = MusicWaves[Old * Layers + Layer]) { Bytes -= Wave->GetPCMData().Num() * sizeof(int16); }
-			MusicWaves[Old * Layers + Layer] = nullptr;      // whoever still plays it keeps it until it has faded
+			const int32 Slot = Old * GloamSoundBankLocal::Layers + Layer;
+			if (const USoundWavePCMBuffer* Wave = MusicWaves[Slot]) { Bytes -= Wave->GetPCMData().Num() * sizeof(int16); }
+			MusicWaves[Slot] = nullptr;
+		}
+	};
+	if (Places.Remove(Place) > 0)
+	{
+		Places.Add(Place);
+		if (MusicKeys[Place] == Key) { return; }
+		Forget(Place);
+	}
+	else
+	{
+		Places.Add(Place);
+		while (Places.Num() > PlacesKept)
+		{
+			Forget(Places[0]);
+			Places.RemoveAt(0);
 		}
 	}
-	const int32 Wanted = Place == GloamSynth::HomePlace ? static_cast<int32>(EGloamLayer::Pulse) : Layers;      // nobody fights at the Mooring
+	MusicKeys[Place] = Key;
+	const int32 Wanted = Place >= GloamSynth::TitlePlace ? static_cast<int32>(EGloamLayer::Pulse) : Layers;
 	for (int32 Layer = 0; Layer < Wanted; ++Layer)
 	{
 		FJob Job;
 		Job.Music = Place * Layers + Layer;
+		Job.Place = Place;
+		Job.Floor = Floor;
+		Job.Seed = Seed;
+		Job.Version = Bakery->MusicVersion[Place].load();
 		Bakery->MusicJobs.Enqueue(Job);
 	}
+}
+
+bool UGloamSoundBank::MusicReady(int32 Place, uint64 Key) const
+{
+	if (!Places.Contains(Place) || MusicKeys[Place] != Key) { return false; }
+	const int32 Wanted = Place >= GloamSynth::TitlePlace ? GloamIndex(EGloamLayer::Pulse) : GloamCount<EGloamLayer>();
+	for (int32 I = 0; I < Wanted; ++I)
+	{
+		if (!PickMusic(Place, static_cast<EGloamLayer>(I))) { return false; }
+	}
+	return true;
 }
 
 void UGloamSoundBank::Collect()
@@ -1026,10 +1072,11 @@ void UGloamSoundBank::Collect()
 			FJob Job;
 			while (!Work->bStop && Work->MusicJobs.Dequeue(Job))
 			{
-				Work->Ready.Enqueue(Bake(Job));
+				// A quick series of descents should not queue minutes of obsolete arrangements.
+				if (Work->MusicVersion[Job.Place].load() == Job.Version) { Work->Live.Enqueue(Bake(Job)); }
 			}
 			Work->bMusicBusy = false;
-		}, UE::Tasks::ETaskPriority::BackgroundLow));
+		}, UE::Tasks::ETaskPriority::BackgroundNormal));
 	}
 	if (!Bakery->HumJobs.IsEmpty() && !Bakery->bHumBusy)
 	{
@@ -1040,14 +1087,14 @@ void UGloamSoundBank::Collect()
 			FJob Job;
 			while (!Work->bStop && Work->HumJobs.Dequeue(Job))
 			{
-				Work->Ready.Enqueue(Bake(Job));
+				Work->Live.Enqueue(Bake(Job));
 			}
 			Work->bHumBusy = false;
-		}, UE::Tasks::ETaskPriority::BackgroundLow));
+		}, UE::Tasks::ETaskPriority::BackgroundNormal));
 	}
 
 	FBaked Baked;
-	for (int32 Count = 0; Count < WavesPerCollect && Bakery->Ready.Dequeue(Baked); ++Count)
+	for (int32 Count = 0; Count < WavesPerCollect && Bakery->Take(Count, Baked); ++Count)
 	{
 		if (Baked.Job.Hum != INDEX_NONE || Baked.Job.Phrase != INDEX_NONE)
 		{
@@ -1061,7 +1108,7 @@ void UGloamSoundBank::Collect()
 			++Collected;
 			if (Collected == Bakery->Jobs.Num()) { Finished = FPlatformTime::Seconds(); }
 		}
-		if (bMusic && !Places.Contains(Baked.Job.Music / Layers))
+		if (bMusic && (!Places.Contains(Baked.Job.Place) || Bakery->MusicVersion[Baked.Job.Place].load() != Baked.Job.Version))
 		{
 			continue;                            // the hero has moved on since
 		}
@@ -1348,3 +1395,47 @@ FString UGloamSoundBank::Report() const
 	return FString::Printf(TEXT("%d of %d sounds ready, %d music layers, %d loops, %.1f MB, all short sounds made in %.1f s"), Collected, All, Songs, Loops, Bytes / 1048576.0,
 		Finished > 0.0 ? Finished - Began : FPlatformTime::Seconds() - Began);
 }
+
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamLiveQueueTest, "Gloamdelve.Sound.LiveQueue",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamLiveQueueTest::RunTest(const FString& Parameters)
+{
+	using namespace GloamSoundBankLocal;
+	FGloamBakery Batch;
+	FBaked Out;
+	TestFalse(TEXT("An idle mixer takes nothing"), Batch.Take(0, Out));
+	for (int32 Index = 0; Index < 40; ++Index)
+	{
+		FBaked Take;
+		Take.Job.Wave = Index;
+		Batch.Ready.Enqueue(MoveTemp(Take));
+	}
+	for (int32 Index = 0; Index < 4; ++Index)
+	{
+		FBaked Layer;
+		Layer.Job.Music = Index;
+		Batch.Live.Enqueue(MoveTemp(Layer));
+	}
+	int32 ShortCount = 0;
+	int32 LiveCount = 0;
+	for (int32 Slot = 0; Slot < 44; ++Slot)
+	{
+		if (!Batch.Take(Slot % WavesPerCollect, Out)) { AddError(TEXT("Lost queued audio")); return false; }
+		if (Out.Job.Music != INDEX_NONE) { TestEqual(TEXT("Floor layer order"), Out.Job.Music, LiveCount++); }
+		else { TestEqual(TEXT("Effect order"), Out.Job.Wave, ShortCount++); }
+		if (Slot == WavesPerCollect - 1)
+		{
+			TestEqual(TEXT("Four layers ready on first collect"), LiveCount, 4);
+			TestTrue(TEXT("Combat takes keep moving"), ShortCount > 0);
+		}
+	}
+	TestEqual(TEXT("All effects delivered once"), ShortCount, 40);
+	TestFalse(TEXT("Nothing queued twice"), Batch.Take(0, Out));
+	FBaked Hum;
+	Hum.Job.Hum = 2;
+	Batch.Live.Enqueue(MoveTemp(Hum));
+	TestTrue(TEXT("An idle effects slot services a nearby sound"), Batch.Take(1, Out) && Out.Job.Hum == 2);
+	return true;
+}
+#endif

@@ -1,6 +1,10 @@
 // Lenses: what each one does, which skill it can do it to, and the numbers of a skill with its lenses in.
 // Docs/DESIGN_V3.md section 3.
+#include "Rules/GloamReach.h"
 #include "GloamRules.h"
+#include "Rules/GloamSkillHits.h"
+#include "Rules/GloamVigilPowers.h"
+#include "Rules/GloamCrests.h"
 #include "Rules/GloamArsenal.h"
 #include "Rules/GloamCalling.h"
 #include "Foes/GloamCompanion.h"
@@ -84,6 +88,66 @@ namespace GloamLensesLocal
 		Put(S::WalkingEngine,  Blow | Time | Bodies | Cover);
 		Put(S::MagnetCrank,    Blow | Area | Reach | Time | Again | Cover);         // gathers by itself
 		Put(S::GreatOrrery,    Blow | Area | Time | Bodies | Cover);
+
+		Put(S::SaltNeedle,     Blow | Reach | Bodies | Again);
+		Put(S::BoreWave,       Blow | Area | Reach | Again | Cover);
+		Put(S::SoundingBell,   Blow | Area | Reach | Middle | Again | Cover);
+		Put(S::Undertow,       Blow | Area | Reach | Middle | Again | Cover);
+		Put(S::FoamMantle,     Blow | Area | Middle | Time | Cover);
+		Put(S::RimeLattice,    Blow | Area | Reach | Middle | Time | Again | Cover);
+		Put(S::Moonwell,       Blow | Area | Reach | Middle | Time | Again | Cover);
+		Put(S::DrowningSky,    Blow | Area | Reach | Middle | Bodies | Again | Cover);
+
+		Put(S::ForgeBlow,      Blow | Reach | Sweep | Again);
+		Put(S::Crucible,       Blow | Area | Reach | Time | Middle | Again | Cover);
+		Put(S::CinderFan,      Blow | Reach | Bodies | Again | Cover);
+		Put(S::AnvilDrop,      Blow | Area | Reach | Middle | Again | Cover);
+		Put(S::IronApron,      Blow | Area | Time | Middle | Cover);
+		Put(S::Quench,         Blow | Area | Middle | Again | Cover);
+		Put(S::FurnaceMarch,   Blow | Area | Time | Middle | Cover);
+		Put(S::WhiteHeat,      Blow | Area | Middle | Again | Cover);
+
+		Put(S::BriarArrow,     Blow | Reach | Bodies | Again);
+		Put(S::BramblePatch,   Blow | Area | Reach | Middle | Time | Again | Cover);
+		Put(S::SeedBurst,      Blow | Area | Reach | Middle | Again | Cover);
+		Put(S::SporeFlight,    Blow | Reach | Bodies | Again | Cover);
+		Put(S::Barkskin,       Blow | Area | Time | Middle | Cover);
+		Put(S::RootKnot,       Blow | Area | Reach | Time | Again | Cover);
+		Put(S::WildOrchard,    Blow | Area | Reach | Time | Again | Cover);
+		Put(S::CanopyFall,     Blow | Area | Reach | Middle | Again | Cover);
+
+		Put(S::ArcKnife,       Blow | Reach | Sweep | Again);
+		Put(S::ForkedSky,      Blow | Reach | Jumps | Bodies | Again | Cover);
+		Put(S::Cloudburst,     Blow | Area | Reach | Middle | Again | Cover);
+		Put(S::FlashLine,      Blow | Area | Reach | Cover);
+		Put(S::StaticVeil,     Blow | Area | Time | Middle | Cover);
+		Put(S::Thunderclap,    Blow | Area | Middle | Again | Cover);
+		Put(S::BallLightning,  Blow | Area | Reach | Time | Middle | Again | Cover);
+		Put(S::SkyBreak,       Blow | Reach | Bodies | Again | Cover);
+
+		Put(S::SoulThread,     Blow | Area | Reach | Again);
+		Put(S::WakeFlame,      Blow | Area | Reach | Middle | Again | Cover);
+		Put(S::BoneChime,      Blow | Area | Middle | Again | Cover);
+		Put(S::PaleRiders,     Blow | Reach | Bodies | Again | Cover);
+		Put(S::Shroud,         Blow | Area | Middle | Time | Cover);
+		Put(S::MourningPool,   Blow | Area | Reach | Time | Middle | Again | Cover);
+		Put(S::LastRites,      Blow | Area | Reach | Middle | Again | Cover);
+		Put(S::FuneralPyre,    Blow | Area | Reach | Middle | Again | Cover);
+		for (const GloamReach::FTechnique& T : GloamReach::Techniques())
+		{
+			using F = GloamReach::EForm;
+			const int32 Slot = GloamReach::Seat(T.Spell);
+			uint32 Flags = Blow;
+			if (Slot) { Flags |= Cover; }
+			if (Slot != 4 && T.Form != F::Dash && T.Form != F::Lunge && T.Form != F::Retreat && T.Form != F::Jump && T.Form != F::Blink) { Flags |= Again; }
+			if (T.Base.Range > 0.f) { Flags |= Reach; }
+			if (T.Base.Radius > 0.f) { Flags |= T.Form == F::Chain || T.Form == F::Turret ? Jumps : Area; }
+			if (T.Form == F::Sweep || T.Form == F::Twin || T.Form == F::Cone) { Flags |= Sweep; }
+			if (T.Base.Seconds > 0.f) { Flags |= Time; }
+			if (T.Base.Count > 0) { Flags |= Bodies; }
+			if (T.Base.Radius >= 150.f && T.Form != F::Chain && T.Form != F::Turret) { Flags |= Middle; }
+			Put(T.Spell, Flags);
+		}
 		return H;
 	}
 
@@ -118,9 +182,21 @@ namespace GloamLensesLocal
 			Put(EGloamLens::Thrifty, -0.20f, -0.06f, FLinearColor(0.35f, 0.75f, 0.75f), LOCTEXT("Thrifty", "Thrifty"));
 			Put(EGloamLens::Hungry,   0.015f, 0.005f, FLinearColor(0.90f, 0.25f, 0.40f), LOCTEXT("Hungry", "Hungry"));
 			Put(EGloamLens::Echo,     0.12f,  0.04f, FLinearColor(0.70f, 0.80f, 0.95f), LOCTEXT("Echo", "Echo"));
-			Put(EGloamLens::Ember,    0.06f,  0.04f, GloamElementColour(EGloamElement::Ember), LOCTEXT("Ember", "Ember"));
-			Put(EGloamLens::Brine,    0.06f,  0.04f, GloamElementColour(EGloamElement::Brine), LOCTEXT("Brine", "Brine"));
-			Put(EGloamLens::Volt,     0.06f,  0.04f, GloamElementColour(EGloamElement::Volt), LOCTEXT("Volt", "Volt"));
+			const auto PutElement = [&](EGloamLens Kind, EGloamElement Element, const FText& Name)
+			{
+				Put(Kind, 0.06f, 0.04f, GloamElementColour(Element), Name);
+				R[GloamIndex(Kind)].Element = Element;
+			};
+			PutElement(EGloamLens::Force, EGloamElement::Force, LOCTEXT("Force", "Force"));
+			PutElement(EGloamLens::Ember, EGloamElement::Ember, LOCTEXT("Ember", "Ember"));
+			PutElement(EGloamLens::Brine, EGloamElement::Brine, LOCTEXT("Brine", "Brine"));
+			PutElement(EGloamLens::Volt, EGloamElement::Volt, LOCTEXT("Volt", "Volt"));
+			PutElement(EGloamLens::Frost, EGloamElement::Frost, LOCTEXT("Frost", "Frost"));
+			PutElement(EGloamLens::Venom, EGloamElement::Venom, LOCTEXT("Venom", "Venom"));
+			PutElement(EGloamLens::Shade, EGloamElement::Shade, LOCTEXT("Shade", "Shade"));
+			PutElement(EGloamLens::Radiance, EGloamElement::Radiance, LOCTEXT("Radiance", "Radiance"));
+			PutElement(EGloamLens::Earth, EGloamElement::Earth, LOCTEXT("Earth", "Earth"));
+			PutElement(EGloamLens::Wind, EGloamElement::Wind, LOCTEXT("Wind", "Wind"));
 			Put(EGloamLens::Gather, 120.f,   40.f,   FLinearColor(0.30f, 0.45f, 0.75f), LOCTEXT("Gather", "Gather"));
 			Put(EGloamLens::Shatter,  0.60f,  0.20f, FLinearColor(0.90f, 0.95f, 1.00f), LOCTEXT("Shatter", "Shatter"));
 			Put(EGloamLens::Guard,    0.03f,  0.015f, FLinearColor(0.85f, 0.70f, 0.35f), LOCTEXT("Guard", "Guard"));
@@ -132,21 +208,18 @@ namespace GloamLensesLocal
 	constexpr float HeavyCost = 1.25f;
 	constexpr int32 TopQuality = GloamConst::LensQualities;
 
-	EGloamElement ElementOf(EGloamLens Kind)
-	{
-		switch (Kind)
-		{
-		case EGloamLens::Ember: return EGloamElement::Ember;
-		case EGloamLens::Brine: return EGloamElement::Brine;
-		case EGloamLens::Volt:  return EGloamElement::Volt;
-		default:                return EGloamElement::Count;
-		}
-	}
-
 	// Puts one lens into the numbers and the effect.
 	void Apply(const FGloamLens& Glass, uint32 Hooks, FGloamSpellNumbers& N, FGloamLensEffect& Out)
 	{
 		const float Amount = GloamRules::LensAmount(Glass);
+		const EGloamElement Element = GloamRules::Lens(Glass.Kind).Element;
+		if (Element != EGloamElement::Count)
+		{
+			Out.Element = Element;
+			Out.DamageScale *= 1.f + Amount;
+			N.Damage *= 1.f + Amount;
+			return;
+		}
 		switch (Glass.Kind)
 		{
 		case EGloamLens::Broad:
@@ -182,13 +255,6 @@ namespace GloamLensesLocal
 		case EGloamLens::Echo:
 			Out.EchoChance += Amount;
 			break;
-		case EGloamLens::Ember:
-		case EGloamLens::Brine:
-		case EGloamLens::Volt:
-			Out.Element = ElementOf(Glass.Kind);
-			Out.DamageScale *= 1.f + Amount;
-			N.Damage *= 1.f + Amount;
-			break;
 		case EGloamLens::Gather:
 			Out.Gather += Amount;
 			break;
@@ -212,6 +278,16 @@ const FGloamLensInfo& GloamRules::Lens(EGloamLens Kind)
 	return Rows[Rows.IsValidIndex(GloamIndex(Kind)) ? GloamIndex(Kind) : 0];
 }
 
+EGloamLens GloamRules::LensForElement(EGloamElement Element)
+{
+	if (Element == EGloamElement::Count) { return EGloamLens::None; }
+	for (const FGloamLensInfo& Row : GloamLensesLocal::Rows())
+	{
+		if (Row.Element == Element) { return Row.Kind; }
+	}
+	return EGloamLens::None;
+}
+
 float GloamRules::LensAmount(const FGloamLens& Glass)
 {
 	const FGloamLensInfo& Row = Lens(Glass.Kind);
@@ -229,6 +305,11 @@ FText GloamRules::LensBlurb(const FGloamLens& Glass)
 			? FString::Printf(TEXT("%.0f"), Tenths) : FString::Printf(TEXT("%.1f"), Tenths));
 	};
 	const FText Share = Digits(Amount * 100.f);
+	const FGloamLensInfo& Row = Lens(Glass.Kind);
+	if (Row.Element != EGloamElement::Count)
+	{
+		return FText::Format(LOCTEXT("ElementBlurb", "Turns the skill to {0}. Damage +{1}%."), Row.Name, Share);
+	}
 	switch (Glass.Kind)
 	{
 	case EGloamLens::Broad:   return FText::Format(LOCTEXT("BroadBlurb", "Area and arc +{0}%."), Share);
@@ -239,14 +320,29 @@ FText GloamRules::LensBlurb(const FGloamLens& Glass)
 	case EGloamLens::Thrifty: return FText::Format(LOCTEXT("ThriftyBlurb", "Costs {0}% less."), Share);
 	case EGloamLens::Hungry:  return FText::Format(LOCTEXT("HungryBlurb", "{0}% of the damage comes back to you as health."), Share);
 	case EGloamLens::Echo:    return FText::Format(LOCTEXT("EchoBlurb", "{0}% chance to go off again for nothing, a moment later."), Share);
-	case EGloamLens::Ember:   return FText::Format(LOCTEXT("EmberBlurb", "Turns the skill to Ember. Damage +{0}%."), Share);
-	case EGloamLens::Brine:   return FText::Format(LOCTEXT("BrineBlurb", "Turns the skill to Brine. Damage +{0}%."), Share);
-	case EGloamLens::Volt:    return FText::Format(LOCTEXT("VoltBlurb", "Turns the skill to Volt. Damage +{0}%."), Share);
 	case EGloamLens::Gather:  return FText::Format(LOCTEXT("GatherBlurb", "Pulls foes {0} meters toward the middle of the hit."), Digits(Amount / 100.f));
 	case EGloamLens::Shatter: return FText::Format(LOCTEXT("ShatterBlurb", "Foes that fall to this skill burst for {0}% weapon damage, 2 meters around."), Share);
 	case EGloamLens::Guard:   return FText::Format(LOCTEXT("GuardBlurb", "Each use puts up a ward of {0}% of your health for 4 seconds."), Share);
 	default:                  return FText::GetEmpty();
 	}
+}
+
+EGloamElement GloamRules::HitElement(EGloamSpell Skill, int32 Rank, EGloamElement LensElement, bool bThird)
+{
+	if (LensElement != EGloamElement::Count) { return LensElement; }
+	using S = EGloamSpell;
+	using E = EGloamElement;
+	if (Skill == S::HoundCall) { return Rank >= 5 ? E::Ember : E::Force; }
+	if (Rank < 5 && (Skill == S::SeedBurst || (!bThird && (Skill == S::ArcKnife || Skill == S::ForgeBlow))))
+	{
+		return E::Force;
+	}
+	return Spell(Skill).Element;
+}
+
+bool GloamRules::DealsHarm(EGloamSpell Skill)
+{
+	return (GloamLensesLocal::HooksOf(Skill) & GloamLensesLocal::Harm) != 0;
 }
 
 bool GloamRules::LensFits(EGloamLens Kind, EGloamSpell Which)
@@ -269,11 +365,8 @@ bool GloamRules::LensFits(EGloamLens Kind, EGloamSpell Which)
 	case EGloamLens::Gather:  return (Hooks & Middle) != 0;
 	case EGloamLens::Guard:   return (Hooks & Cover) != 0;
 	case EGloamLens::Hungry:
-	case EGloamLens::Shatter:
-	case EGloamLens::Ember:
-	case EGloamLens::Brine:
-	case EGloamLens::Volt:    return (Hooks & Harm) != 0;
-	default:                  return false;
+	case EGloamLens::Shatter: return (Hooks & Harm) != 0;
+	default:                  return (Hooks & Harm) != 0 && Lens(Kind).Element != EGloamElement::Count;
 	}
 }
 
@@ -304,6 +397,8 @@ FGloamSpellNumbers GloamRules::Tuned(const FGloamHeroSave& Hero, EGloamSpell Whi
 	}
 	GloamCalling::Shape(Hero, Which, N, Effect);             // a borrowed skill: cost and damage of the pair
 	GloamArsenal::Shape(Hero, Which, N);                     // the worn weapon's way with the basic attack, and middle armour
+	GloamCrests::Apply(Hero,Which,N);
+	GloamVigilPowers::Shape(Hero,Which,N);
 	N.Range *= GloamCompanions::RangeShare(Hero);            // Isolt's rope
 	if (OutEffect)
 	{
@@ -320,7 +415,7 @@ float GloamRules::TunedDamage(const FGloamSheet& Sheet, const FGloamHeroSave& He
 	{
 		return Sheet.MaxHealth * Numbers.Damage;
 	}
-	const EGloamElement Element = Effect.Element < EGloamElement::Count ? Effect.Element : Spell(Which).Element;
+	const EGloamElement Element = HitElement(Which,Rank,Effect.Element);
 	return Sheet.WeaponDamage * Numbers.Damage * Sheet.ElementScale[FMath::Clamp(GloamIndex(Element), 0, GloamCount<EGloamElement>() - 1)];
 }
 

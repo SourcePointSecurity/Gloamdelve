@@ -16,6 +16,8 @@ namespace GloamHdStone
 
 	// One great landmark for each region, SM_<Region>_Landmark. None when it has not been imported, or the switch is off.
 	FName Landmark(EGloamBiome Biome);
+	// Each region beyond the first eleven has a smaller sculpture to light its public rooms.
+	FName Sconce(EGloamBiome Biome);
 
 	// For logs: how many of the detailed pieces are there.
 	FString StateLine();

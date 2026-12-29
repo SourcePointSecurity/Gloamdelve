@@ -187,6 +187,7 @@ GloamPlayerHead::FHands GloamPlayerHead::FHead::Think(const FView& View, float D
 	const int32 At = PickFoe(View);
 	if (At == INDEX_NONE) { Target = 0; Holding = INDEX_NONE; return Out; }
 	const FFoe& Foe = View.Foes[At];
+	const bool bSameFoe = Target == Foe.Id;
 	Target = Out.Target = Foe.Id;
 	const double Away = FVector2D::Distance(Foe.At, View.Me);
 	const FVector2D To = Away > 1.0 ? (Foe.At - View.Me) / Away : FVector2D(1.0, 0.0);
@@ -214,13 +215,17 @@ GloamPlayerHead::FHands GloamPlayerHead::FHead::Think(const FView& View, float D
 	else if (Foe.bClear && Away - Foe.Radius < View.BasicReach) { Out.Held |= 1u; }
 
 	if (bFlees) { return Out; }
-	if (!Foe.bClear || Away - Foe.Radius > FMath::Max(View.Keeps * 1.6f, View.BasicReach))
+	const bool bChangeLine = View.ChangeLine != 0 && View.ChangeLine == Foe.Id;
+	const double StandOff = bChangeLine ? 160.0 : View.Keeps;
+	const double Approach = bChangeLine ? StandOff + 60.0 : FMath::Max(View.Keeps * 1.6f, View.BasicReach);
+	if (!Foe.bClear || Away - Foe.Radius > Approach)
 	{
-		Out.Move = View.Round.IsNearlyZero() ? To : View.Round;
+		// The waypoint belongs to last frame's foe. A new foe may be on the opposite side.
+		Out.Move = !bSameFoe || View.Round.IsNearlyZero() ? To : View.Round;
 		return Out;
 	}
 	// Keeps the distance of its class and walks round while that is right. Nobody stands still in a fight.
-	const double In = FMath::Clamp((Away - Foe.Radius - View.Keeps) / 140.0, -1.0, 1.0);
+	const double In = FMath::Clamp((Away - Foe.Radius - StandOff) / 140.0, -1.0, 1.0);
 	const auto Go = [&](double Forward, double Around) { return To * Forward + FVector2D(-To.Y, To.X) * Around; };
 	const auto Shut = [&View](const FVector2D& Way) { return View.Free && !View.Free(View.Me + Way * 110.0); };
 	FVector2D Way = Go(In, (1.0 - FMath::Abs(In)) * 0.7 * Side);

@@ -162,18 +162,29 @@ def check_materials():
 
 def check_icons():
     names = kit.icon_files()
-    for name in names:
+    for index,name in enumerate(names):
         icon = load("%s/%s" % (kit.ICONS, name), unreal.Texture2D)
         if icon is None:
             continue
         # The saved size: a texture that is still being built reports a 32 x 32 placeholder.
         saved = unreal.AssetRegistryHelpers.create_asset_data(icon).get_tag_value("Dimensions") or "0x0"
         size = tuple(int(part) for part in str(saved).split("x")[:2])
-        want = 512 if name.startswith("T_Portrait_") else kit.ICON_SIZE
-        if size != (want, want):
+        if min(size) < kit.ICON_SIZE:
             bad("%s is %d x %d" % (name, size[0], size[1]))
-        if icon.get_editor_property("LODGroup") != kit.pick(unreal.TextureGroup, "TEXTUREGROUP_UI"):
-            bad(name + " is not in the UI texture group")
+        for prop, want in [
+            ("LODGroup", kit.pick(unreal.TextureGroup, "TEXTUREGROUP_UI")),
+            ("CompressionSettings", kit.pick(unreal.TextureCompressionSettings, "TC_BC7")),
+            ("MipGenSettings", kit.pick(unreal.TextureMipGenSettings, "TMGS_SimpleAverage")),
+            ("Filter", kit.pick(unreal.TextureFilter, "TF_Trilinear")),
+            ("SRGB", True), ("LODBias", 0), ("NeverStream", True)
+        ]:
+            if icon.get_editor_property(prop) != want:
+                bad("%s has incorrect %s" % (name,prop))
+        if 0 < icon.get_editor_property("MaxTextureSize") < max(size):
+            bad(name + " clamps the image below its source resolution")
+        if (index + 1) % 64 == 0:
+            del icon
+            unreal.SystemLibrary.collect_garbage()
     kit.say("looked at %d icons" % len(names))
 
 

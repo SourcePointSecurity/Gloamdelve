@@ -7,6 +7,7 @@
 #include "Ui/GloamWidgets.h"
 
 class UGloamHero;
+class AGloamWizard;
 
 // The drawings of the book, and the frame that a goal lets a hero wear round its name. Other pages use them too.
 namespace GloamBookArt
@@ -28,7 +29,8 @@ public:
 	virtual void Press(EGloamKey Key) override;
 	virtual void Scroll(float Amount) override { List.By(Amount); }
 
-	static void TurnTo(int32 Leaf, FName Entry);                 // for the console: what the page opens with
+	static void TurnTo(int32 Leaf, FName Entry, bool bDetails = false);
+	static FName Nearby(const UObject* Context, const AGloamGameMode* Mode, const AGloamWizard* Body);
 
 private:
 	enum : int32 { CellBase = 100, LeafCount = 5, GoalLeaf = 4 };
@@ -37,11 +39,19 @@ private:
 	{
 		FName Id;
 		TArray<GloamFieldBook::FStroke> Sign;
+		int32 Original = 0;
 	};
 
 	void Turn(int32 By);
 	void Fill();
+	void CycleFilter();
+	int32 FilterCount() const;
+	const TCHAR* FilterLabel() const;
+	int32 Filters[LeafCount] = {};
 	void NextOpen();
+	bool bNotes = false;
+	bool HasNotes() const;
+	void DrawNotes(FGloamGui& G, const FSlateRect& R, const GloamFieldBook::FEntry& Entry, const FGloamFieldPage& Page, float X, float Width);
 	void DrawLeaves(FGloamGui& G);
 	void DrawGrid(FGloamGui& G);
 	void DrawPage(FGloamGui& G, const FSlateRect& R, const FCell& Cell);

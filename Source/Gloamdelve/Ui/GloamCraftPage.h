@@ -31,7 +31,8 @@ public:
 	virtual void Accept(int32 Id, bool bByPad) override;
 	virtual bool Steer(int32 Id, EGloamKey Direction) override;
 	virtual void Press(EGloamKey Key) override;
-	virtual float HoldFor(EGloamKey Key) const override { return Key == EGloamKey::Act ? 0.5f : 0.f; }
+	virtual void Back() override;
+	virtual float HoldFor(EGloamKey Key) const override { return Material == INDEX_NONE && Key == EGloamKey::Act ? 0.5f : 0.f; }
 
 private:
 	// What stands on the page about the chosen thing. Worked out when something changed, not in every picture.
@@ -67,6 +68,8 @@ private:
 	void DrawImprove(FGloamGui& G, const UGloamHero& Who);
 	void DrawChange(FGloamGui& G, const UGloamHero& Who);
 	void DrawMake(FGloamGui& G, const UGloamHero& Who);
+	void DrawMaterials(FGloamGui& G, const UGloamHero& Who);
+	void CloseMaterials(bool bUse);
 	void DrawBill(FGloamGui& G, const UGloamHero& Who, const GloamCraft::FBill& Bill, float Top, float Bottom);
 	int32 Offers() const { return View.Lines.Num() + View.Powers.Num(); }
 	int32 IdOf(int32 Where) const;
@@ -79,6 +82,9 @@ private:
 	GloamCraftPages::ETab Tab = GloamCraftPages::ETab::Improve;
 	int32 Place = 0;                                               // of the chosen thing, see GloamCraft::ItemAt
 	int32 Choice = INDEX_NONE;
+	int32 Material = INDEX_NONE;                                    // zero-based Atlas cell while choosing the material for a pattern
+	int32 BeforeMaterials = 0;
+	int32 WarmedMaterials = 0;
 	FView View;
 	FPlan Plan;
 	FGloamItem Made;                                               // shown until the pattern changes

@@ -1,7 +1,10 @@
 #include "GloamFloorBuilder.h"
+#include "Rules/GloamAtlas.h"
+#include "World/GloamArchitecture.h"
 
 #include "Gloamdelve.h"
 #include "GloamAssets.h"
+#include "GloamFx.h"
 #include "GloamArrival.h"
 #include "GloamAtmosphere.h"
 #include "GloamCity.h"
@@ -10,6 +13,7 @@
 #include "GloamGroundSkin.h"
 #include "Rules/GloamHdStone.h"
 #include "World/GloamSky.h"
+#include "Rules/GloamQuality.h"
 #include "World/GloamWaters.h"
 #include "GloamLandmark.h"
 #include "GloamLayoutCuts.h"
@@ -148,8 +152,36 @@ namespace GloamFloorBuilderLocal
 				FVector4(1.06, 1.06, 1.06, 1.0), FVector4(1.05, 1.05, 1.05, 1.0), FVector4(1.02, 1.01, 0.97, 1.0), 0.98f, 0.8f,
 				EGloamSurface::Silt, EGloamSurface::Water, EGloamSurface::Wood },
 		};
-		static_assert(UE_ARRAY_COUNT(Looks) == static_cast<int32>(EGloamBiome::Count), "One look for each biome");
-		return Looks[FMath::Clamp(GloamIndex(Biome), 0, GloamCount<EGloamBiome>() - 1)];
+		static_assert(UE_ARRAY_COUNT(Looks) == GloamAtlas::OldRegions, "One material kit per coast");
+		if (GloamAtlas::IsDeep(Biome))
+		{
+			// The tile kit owns exposure and footsteps. Contrast the walls against it with a
+			// separate light for tall objects, reflected colour under bridges, and a second sun.
+			static const TArray<FLook> Atlas = []()
+			{
+				TArray<FLook> Out;
+				Out.Reserve(GloamAtlas::NewRegions);
+				for (int32 Id = GloamAtlas::OldRegions; Id < GloamCount<EGloamBiome>(); ++Id)
+				{
+					const GloamAtlas::FLand& Land = *GloamAtlas::Find(static_cast<EGloamBiome>(Id));
+					FLook& Look = Out.Add_GetRef(Looks[GloamIndex(Land.Stone)]);
+					const FLook& Other = Looks[GloamIndex(Land.Guest)];
+					Look.Lamp = Land.Lamp;
+					Look.LampB = Land.Glow;
+					Look.Glow = FMath::Lerp(Land.Glow, Other.Glow, 0.15f);
+					Look.Deep = FMath::Lerp(Land.Glow, Land.Mist, 0.52f);
+					Look.Fill = FMath::Lerp(Other.Fill, Land.Glow, 0.22f);
+					Look.Key = FMath::Lerp(Look.Key, Land.Lamp, 0.24f);
+					Look.Mist = Land.Mist;
+					Look.Haze = FMath::Lerp(Other.Glow, FLinearColor::White, 0.56f).ToFColorSRGB();
+					Look.GrowthShare = FMath::Lerp(Look.GrowthShare, Other.GrowthShare, 0.4f);
+					Look.Density = Land.Weather == EGloamWeather::Fog ? 0.042f : FMath::Lerp(Look.Density, Other.Density, 0.30f);
+				}
+				return Out;
+			}();
+			return Atlas[GloamIndex(Biome) - GloamAtlas::OldRegions];
+		}
+		return Looks[FMath::Clamp(GloamIndex(Biome), 0, GloamAtlas::OldRegions - 1)];
 	}
 
 	// The Mooring: a clear night over black water, with moonlight and small warm lamps.
@@ -174,6 +206,28 @@ namespace GloamFloorBuilderLocal
 	const float FacingYaw[4] = { 180.f, -90.f, 0.f, 90.f };
 
 	FVector Flat(const FIntPoint& Way) { return FVector(Way.X, Way.Y, 0.0); }
+
+	// A near-side buttress continues down to a lower pier in open water. A
+	// decorated corner must not identify a secret or borrow a neighbour's bay.
+	float Cutwater(const FGloamLayout& Layout, FIntPoint Cell, FIntPoint Way, TSet<FIntPoint>& Built)
+	{
+		const FIntPoint Next(-Way.Y, -Way.X);
+		const FIntPoint First = Cell + Way;
+		const FIntPoint Last = First + Way;
+		const FIntPoint Bay[] = { First, Last, First + Next, Last + Next };
+		for (FIntPoint C : Bay)
+		{
+			if (Layout.At(C) != EGloamCell::Void || Built.Contains(C) || Layout.Vault.Holds(C)) { return 0.f; }
+			for (const FGloamNook& Nook : Layout.Secrets)
+			{
+				if (Nook.Holds(C)) { return 0.f; }
+			}
+		}
+		for (FIntPoint C : Bay) { Built.Add(C); }
+		// Use a separate hash. Turning up graphics must leave the floor roll intact.
+		const uint32 Roll = HashCombine(GetTypeHash(Layout.Seed), GetTypeHash(First));
+		return 258.f + 76.f * static_cast<float>(Roll % 4u);
+	}
 }
 
 AGloamFloorBuilder::AGloamFloorBuilder()
@@ -345,6 +399,9 @@ void AGloamFloorBuilder::Clear()
 	Lamps.Empty();
 	LampStrength.Empty();
 	Flames.Empty();
+	AtlasWicks.Reset();
+	AtlasLamp = NAME_None;
+	AtlasBeat = 0.f;
 	Batches.Empty();
 	TallThings.Empty();
 	Nooks.Empty();
@@ -401,6 +458,7 @@ void AGloamFloorBuilder::Begin(const FGloamLayout& Layout, const FGloamFloorInfo
 	}
 	bHome = Info.IsMooring();
 	SetLook(Info.Biome);
+	if (!bHome && GloamAtlas::IsDeep(Biome)) { AtlasLamp = GloamHdStone::Sconce(Biome); }
 	Rng.Initialize(static_cast<int32>(HashCombine(static_cast<uint32>(Info.Seed), 0x51u)));
 	Ground.Init(EGloamSurface::Stone, Plan.Cells.Num());
 	Wet.Init(false, Plan.Cells.Num());
@@ -618,7 +676,7 @@ UBoxComponent* AGloamFloorBuilder::AddBlock(const FVector& Centre, const FVector
 void AGloamFloorBuilder::AddWater(const TArray<FIntPoint>& Cells, float Height, float TileCells)
 {
 	UGloamAssets* Assets = UGloamAssets::Get(this);
-	UMaterialInterface* Liquid = Assets ? Assets->Material(Biome == EGloamBiome::InkArchive ? EGloamMat::Ink : (Biome == EGloamBiome::BoilerDeeps && Height < 0.f ? EGloamMat::Cinder : EGloamMat::Water)) : nullptr;
+	UMaterialInterface* Liquid = Assets ? Assets->Material(Biome == EGloamBiome::InkArchive || Biome == EGloamBiome::TarWharf || Biome == EGloamBiome::SableDelta ? EGloamMat::Ink : (GloamAtlas::Stone(Biome) == EGloamBiome::BoilerDeeps && Height < 0.f ? EGloamMat::Cinder : EGloamMat::Water)) : nullptr;
 	if (!WaterSquare || !Liquid || Cells.Num() == 0) { return; }
 	TArray<FTransform> Where;
 	Where.Reserve(Cells.Num());
@@ -647,6 +705,9 @@ FName AGloamFloorBuilder::HallsPart(const TCHAR* Name, int32 Turn)
 	struct FRow { const TCHAR* Name; const TCHAR* Meshes[3]; };
 	static const FRow Rows[] =
 	{
+		{ TEXT("Floor"), { TEXT("SM_FloorSlate"), TEXT("SM_Halls_FloorWorn"), TEXT("SM_FloorSlate") } },
+		{ TEXT("FloorAlt"), { TEXT("SM_FloorSilt"), TEXT("SM_FloorSilt"), TEXT("SM_FloorSilt") } },
+		{ TEXT("FloorPath"), { TEXT("SM_FloorGrate"), TEXT("SM_FloorGrate"), TEXT("SM_Halls_FloorMosaic") } },
 		{ TEXT("Big"), { TEXT("SM_Telescope"), TEXT("SM_Telescope"), TEXT("SM_Telescope") } },
 		{ TEXT("Tall"), { TEXT("SM_GrowthTall"), TEXT("SM_Pillar"), TEXT("SM_Halls_Statue") } },
 		{ TEXT("Low"), { TEXT("SM_Halls_Table"), TEXT("SM_BrokenDial"), TEXT("SM_Halls_Table") } },
@@ -662,14 +723,30 @@ FName AGloamFloorBuilder::HallsPart(const TCHAR* Name, int32 Turn)
 	return NAME_None;
 }
 
+FName GloamArchitecture::PartFor(EGloamBiome Region, const TCHAR* Role, bool bHome)
+{
+	// The modules share footprints. Walls, tall furnishings and lights can
+	// change independently from the paving without changing the collision grid.
+	EGloamBiome Kit = Region;
+	if (!bHome)
+	{
+		if (const auto* Land = GloamAtlas::Find(Region))
+		{
+			Kit = Land->Stone;
+			for (const TCHAR* Part : Borrowed)
+			{
+				if (FCString::Strcmp(Role, Part) == 0) { Kit = Land->Guest; break; }
+			}
+		}
+		if (Kit == EGloamBiome::DrownedHalls) { return AGloamFloorBuilder::HallsPart(Role, 0); }
+	}
+	const TCHAR* Set = GloamFloorBuilderLocal::LookNow(Kit, bHome).Set;
+	return FName(*FString::Printf(TEXT("SM_%s_%s"), Set, Role));
+}
+
 FName AGloamFloorBuilder::Part(const TCHAR* Name) const
 {
-	if (Biome == EGloamBiome::DrownedHalls && !bHome)
-	{
-		const FName Known = HallsPart(Name, 0);
-		if (!Known.IsNone()) { return Known; }
-	}
-	return FName(*FString::Printf(TEXT("SM_%s_%s"), GloamFloorBuilderLocal::LookNow(Biome, bHome).Set, Name));
+	return GloamArchitecture::PartFor(Biome, Name, bHome);
 }
 
 void AGloamFloorBuilder::BuildGround()
@@ -683,7 +760,7 @@ void AGloamFloorBuilder::BuildGround()
 	TSet<FIntPoint> Paved;
 	TSet<FIntPoint> Hub;
 	float WetShare = 0.f;
-	switch (Biome)
+	switch (GloamAtlas::Stone(Biome))
 	{
 	case EGloamBiome::KelpGardens:  WetShare = 0.45f; break;
 	case EGloamBiome::GlassReef:    WetShare = 0.14f; break;
@@ -710,7 +787,7 @@ void AGloamFloorBuilder::BuildGround()
 			}
 		}
 		const bool bRolledWet = Rng.FRand() < WetShare;
-		const bool bPool = (GloamSetPieces::IsWet(Room.Set) && (Room.Set != EGloamRoomSet::Pool || Biome != EGloamBiome::BoilerDeeps))
+		const bool bPool = (GloamSetPieces::IsWet(Room.Set) && (Room.Set != EGloamRoomSet::Pool || GloamAtlas::Stone(Biome) != EGloamBiome::BoilerDeeps))
 			|| (Recipes.IsValidIndex(Index) && GloamRecipes::IsWet(Recipes[Index]));
 		if (Plan.Style == EGloamFloorStyle::Arena && Index == 0 && Facts.BossKind == EGloamFoeKind::MotherNacre)
 		{
@@ -765,7 +842,7 @@ void AGloamFloorBuilder::BuildGround()
 			{
 				Tile = Part(TEXT("Floor"));
 				// The dials of the Star Vault are gold and as wide as a tile. Side by side nobody is seen on them, so no two ever touch.
-				const bool bOdd = Biome == EGloamBiome::StarVault ? (X + 2 * Y) % 5 == 0 && (bPatch || Roll < 0.12f) : bPatch || Roll < 0.06f;
+				const bool bOdd = GloamAtlas::Stone(Biome) == EGloamBiome::StarVault ? (X + 2 * Y) % 5 == 0 && (bPatch || Roll < 0.12f) : bPatch || Roll < 0.06f;
 				if (bOdd) { Tile = Part(TEXT("FloorAlt")); Kind = Look.Alt; }
 				if (bPath || Paved.Contains(Cell)) { Tile = Part(TEXT("FloorPath")); Kind = Look.Path; }
 			}
@@ -814,6 +891,12 @@ void AGloamFloorBuilder::BuildWalls()
 	const FName Wall = bHalls ? FName(TEXT("SM_WallSlate")) : Part(TEXT("Wall"));
 	const FName WallAlt = bHalls ? FName(TEXT("SM_WallPipes")) : Part(TEXT("WallAlt"));
 	const FName WallLow = bHalls ? FName(TEXT("SM_WallLow")) : Part(TEXT("WallLow"));
+	// The near wall is a cutaway for the camera. Carry its masonry below the floor,
+	// where the camera sees it, without raising the rim or touching the collision map.
+	const bool bFoundation = GloamQuality::Level() >= GloamQuality::High && Plan.Levels.IsFlat() &&
+		!bPads && !GloamSky::IsOutside() && GloamAtlas::Stone(Biome) != EGloamBiome::StarVault;
+	const FName Pier = bFoundation ? Part(TEXT("Pillar")) : NAME_None;
+	TSet<FIntPoint> Cutwaters;
 	const TArray<uint8> Slants = GloamCuts::ByCell(Plan, Plan.Cuts);
 
 	for (int32 Side = 0; Side < 4; ++Side)
@@ -852,9 +935,28 @@ void AGloamFloorBuilder::BuildWalls()
 					if (TallThings.Num() > Before) { TallThings.Last().Face = FVector2D(Way.X, Way.Y); }
 					// The face of the rock under an edge that the camera looks at.
 					const bool bCliff = GloamSky::IsOutside() && !bPads && PlaceNook == INDEX_NONE && Plan.Levels.LevelOf(Cell) == 0;      // down to the sea
-					if (!bFar && (Kind == 2 || bCliff))
+					const bool bIndoor = bFoundation && Kind == 1 && PlaceNook == INDEX_NONE;
+					if (!bFar && (Kind == 2 || bCliff || bIndoor))
 					{
-						for (int32 Down = 0; Down < (bCliff ? 3 : 1); ++Down) { Place(Wall, Facts.CellToWorld(Cell) + Flat(Way) * (HalfCell - WallOut) - FVector(0.0, 0.0, 340.0 + 320.0 * Down), FacingYaw[Side] + 180.f); }
+						const FVector Foot = Facts.CellToWorld(Cell) + Flat(Way) * (HalfCell - WallOut);
+						for (int32 Down = 0; Down < (bCliff ? 3 : 1); ++Down) { Place(Wall, Foot - FVector(0.0, 0.0, 340.0 + 320.0 * Down), FacingYaw[Side] + 180.f); }
+						// A projecting support at intervals gives the exposed edge a broken silhouette.
+						if (bIndoor && (Walk + Row) % 3 == 1)
+						{
+							const FVector Joint = Foot + Flat(Way) * 26.0 - FVector(Way.Y, Way.X, 0.0) * HalfCell;
+							Place(Pier, Joint - FVector(0.0, 0.0, 502.0), FacingYaw[Side], FVector(1.12, 1.12, 1.5));
+							const float Span = Cutwater(Plan, Cell, Way, Cutwaters);
+							if (Span > 0.f)
+							{
+								// Both crowns are well below the floor. Keep the top of the
+								// bridge inside the footing, just under the exposed capital.
+								const FVector Out = Flat(Way) * Span;
+								const double Sink = 222.0 + Span * .22;
+								Place(Wall, Joint + Out * .5 - FVector(0,0,Sink + 208.0), FacingYaw[Side] + 90.f,
+									FVector(1.68, Span / GloamConst::CellSize, .65));
+								Place(Pier, Joint + Out - FVector(0,0,Sink + 391.0), FacingYaw[Side], FVector(1.7, 1.7, 1.4));
+							}
+						}
 					}
 				}
 				if (Kind == RunKind) { continue; }
@@ -884,6 +986,11 @@ void AGloamFloorBuilder::BuildWalls()
 		const int32 Before = TallThings.Num();
 		Place(Seat.bTall ? Wall : WallLow, At, Seat.Yaw, FVector(1.0, Seat.Longer, 1.0), Seat.bTall ? GloamConst::WallHeight : 0.f, HalfCell * Seat.Longer);
 		if (TallThings.Num() > Before) { TallThings.Last().Face = FVector2D(Cut.Way.X, Cut.Way.Y) * UE_DOUBLE_INV_SQRT_2; }
+		if (bFoundation && !Seat.bTall)
+		{
+			const FVector Foot = At - Flat(Cut.Way) * (2.0 * WallOut * UE_DOUBLE_INV_SQRT_2);
+			Place(Wall, Foot - FVector(0.0, 0.0, 340.0), Seat.Yaw + 180.f, FVector(1.0, Seat.Longer, 1.0));
+		}
 		AddBlock(FVector(At.X, At.Y, BlockHeight * 0.5f), FVector(WallOut, HalfCell * Seat.Longer, BlockHeight * 0.5f), Seat.Yaw);
 		for (const double End : { -1.0, 1.0 })
 		{
@@ -1163,7 +1270,7 @@ void AGloamFloorBuilder::BuildDeep()
 		Cells = Seen.Array();
 	}
 	// The Star Vault stands over nothing at all.
-	if (Biome != EGloamBiome::StarVault) { AddWater(Cells, WaterDepth, TileCells); }
+	if (GloamAtlas::Stone(Biome) != EGloamBiome::StarVault) { AddWater(Cells, WaterDepth, TileCells); }
 
 	// Light from below, along the cuts and beside the bridges.
 	int32 Count = 0;
@@ -1192,7 +1299,9 @@ void AGloamFloorBuilder::BuildLandmark()
 	if (Mesh.IsNone() || Facts.Below.Journey == EGloamJourney::Barge || !GloamLandmarks::FindSeat(Plan, Corner)) { return; }      // nothing stands still beside a barge
 	const float Foot = Plan.Style == EGloamFloorStyle::Causeways ? -120.f : 0.f;
 	const FVector At = CornerAt(Corner) + FVector(0.0, 0.0, Foot);
-	Place(Mesh, At, 225.f);                     // its front is towards the camera
+	// The seat accepts 660 cm across and 820 cm high. Each vigil is at most 230 x 400.
+	const bool bVigil = GloamAtlas::IsDeep(Biome) && Mesh == GloamAtlas::Landmark(Biome);
+	Place(Mesh, At, 225.f, FVector(bVigil ? 2.0 : 1.0));
 	AddLamp(At + FVector(-380.0, -380.0, 620.0), GloamFloorBuilderLocal::LookNow(Biome, bHome).Lamp, 90.f, 1300.f, false);
 }
 
@@ -1329,13 +1438,101 @@ bool AGloamFloorBuilder::TryPillar(FGloamFlowGrid& Grid, const FIntPoint& Corner
 	return true;
 }
 
+// The skyline sculpture is sometimes behind a wall. Its smaller counterpart sits in a lit
+// bay near the landing. Keep the centre of a wall cell open and the entire stand within
+// the cell. In a very large room try an island off to either side of the camera instead.
+bool AGloamFloorBuilder::PutAtlasStand(FGloamFlowGrid& Grid, const FGloamRoom& Room, const TArray<FSpot>& Far)
+{
+	using namespace GloamFloorBuilderLocal;
+	if (AtlasLamp.IsNone() || Flames.Num() >= MaxLamps || Facts.Below.Journey == EGloamJourney::Barge) { return false; }
+	const FName Statue = GloamHdStone::Landmark(Biome);
+	if (Statue != GloamAtlas::Landmark(Biome)) { return false; }
+
+	const FVector Start = Facts.CellToWorld(Plan.Start);
+	const FSpot* Wall = nullptr;
+	double Best = TNumericLimits<double>::Max();
+	for (const FSpot& Spot : Far)
+	{
+		if (Taken.Contains(Spot.Cell) || KeepOpen.Contains(Spot.Cell) || !Plan.Levels.IsSame(Spot.Cell, Plan.Start)) { continue; }
+		const FVector Off = StandAt(Spot, 128.f) - Start;
+		// The camera looks along +X,+Y. A stand above the hero is soon cut off by
+		// the top of the screen. A stand to either side has much more room.
+		const double Score = Off.Size2D() + 0.38 * FMath::Abs(Off.X + Off.Y);
+		if (Score < Best) { Best = Score; Wall = &Spot; }
+	}
+
+	const FLook& Look = LookNow(Biome, false);
+	auto Illuminate = [this, &Look](const FVector& At, const FVector& TowardRoom)
+	{
+		const FVector Flame = At + TowardRoom * 112.0 + FVector(0.0, 0.0, 182.0);
+		AddLamp(Flame, Look.Lamp, Look.Candela, 1150.f, true);
+		Flames.Add(Flame);
+		AtlasWicks.Add(At + FVector(0.0, 0.0, 207.0));
+		Taken.Add(Facts.WorldToCell(At));
+	};
+
+	// On a 16:9 view the right diagonal lands behind the diamond map.
+	// Inset only that stand, within its original cell. Its rotated footprint
+	// extends 90 cm on each world axis. Cell centres within 106 cm of its
+	// local axes are blocked by Claim, so an island keeps its occupied
+	// centre (64 * sqrt(2) = 91) and a wall bay stays open (82 * sqrt(2) = 116).
+	const FIntPoint MapCell = Plan.Start + FIntPoint(-1, 1);
+	auto Island = [&](FIntPoint Cell, double Inset)
+	{
+		if (!Room.Cells.Contains(Cell) || Taken.Contains(Cell) || KeepOpen.Contains(Cell) || TouchesPassage(Cell)
+			|| Plan.At(Cell) != EGloamCell::Room || !Plan.Levels.IsSame(Cell, Plan.Start)) { return false; }
+		const FPiece Idol{ Statue, FVector(230.0, 230.0, 400.0), true };
+		const FVector At = Facts.CellToWorld(Cell) + FVector(Inset, -Inset, 0.0);
+		if (!TryPiece(Grid, Idol, At, 225.f, 0.55f)) { return false; }
+		Illuminate(At, FVector(-0.707, -0.707, 0.0));
+		return true;
+	};
+	if (Best > 870.0 && Plan.Style != EGloamFloorStyle::Arena)
+	{
+		const int32 Side = (Facts.Seed & 1) != 0 ? -1 : 1;
+		for (const int32 Sign : { Side, -Side })
+		{
+			const FIntPoint Cell = Plan.Start + FIntPoint(Sign, -Sign);
+			if (Island(Cell, Cell == MapCell ? 64.0 : 0.0)) { return true; }
+		}
+	}
+	if (!Wall) { return false; }
+	if (Wall->Cell == MapCell && Plan.Style != EGloamFloorStyle::Arena && Island(MapCell, 82.0)) { return true; }
+
+	const FVector At = StandAt(*Wall, 128.f);
+	const float Yaw = FacingYaw[Wall->Side];
+	GloamSetPieces::FScene Scene{ Plan, Facts, Biome, Rng, Grid, Taken, KeepOpen };
+	if (!GloamSetPieces::Claim(Scene, FVector(128.0, 298.0, 220.0), At, Yaw)) { return false; }
+	Place(Statue, At, Yaw, FVector(0.55), 220.f, 64.f);
+	AddBlock(At + FVector(0.0, 0.0, 110.0), FVector(55.0, 55.0, 110.0));
+	for (const float Side : { -1.f, 1.f })
+	{
+		const FVector Beside = StandAt(*Wall, 128.f, Side * 108.f);
+		Place(AtlasLamp, Beside, Yaw, FVector(0.78));
+		AddBlock(Beside + FVector(0.0, 0.0, 45.0), FVector(20.0, 23.0, 45.0));
+	}
+	Illuminate(At, -Flat(Ways[Wall->Side]));
+	return true;
+}
+
 void AGloamFloorBuilder::PutLantern(FGloamFlowGrid& Grid, const FSpot& Spot)
 {
 	using namespace GloamFloorBuilderLocal;
 	const FLook& Look = LookNow(Biome, bHome);
 	const FVector At = StandAt(Spot, 60.f);
-	const FName Mesh = Biome == EGloamBiome::DrownedHalls ? FName(TEXT("SM_LanternStand")) : Part(TEXT("Light"));
-	Place(Mesh, At, FacingYaw[Spot.Side], FVector::OneVector, 220.f, 30.f);
+	const bool bSculpture = !AtlasLamp.IsNone() && Spot.Side < 2 && Flames.Num() % 3 != 1;
+	if (bSculpture)
+	{
+		// The low plinth puts the new fixture at the same flame height as a stock stand.
+		Place(TEXT("SM_CornerLow"), At, FacingYaw[Spot.Side], FVector(1.0, 1.0, 1.45));
+		Place(AtlasLamp, At + FVector(0.0, 0.0, 101.0), FacingYaw[Spot.Side], FVector::OneVector, 116.f, 50.f);
+		AtlasWicks.Add(At + FVector(0.0, 0.0, 203.0));
+	}
+	else
+	{
+		const FName Mesh = Biome == EGloamBiome::DrownedHalls ? FName(TEXT("SM_LanternStand")) : Part(TEXT("Light"));
+		Place(Mesh, At, FacingYaw[Spot.Side], FVector::OneVector, 220.f, 30.f);
+	}
 	AddBlock(At + FVector(0.0, 0.0, 110.0), FVector(22.0, 22.0, 110.0));
 	Grid.AddDisc(At, 32.f);
 	// Beside the stand rather than inside it, or the stand would shade its own light.
@@ -1590,6 +1787,7 @@ void AGloamFloorBuilder::FurnishRoom(FGloamFlowGrid& Grid, int32 RoomIndex)
 
 	// Lanterns.
 	int32 WantedLamps = bCave ? FMath::Clamp(Size / 24, 1, 3) : FMath::Clamp(FMath::RoundToInt32(Size / 15.f), 1, 6);
+	if (RoomIndex == Plan.StartRoom && PutAtlasStand(Grid, Room, Far)) { --WantedLamps; }
 	for (const TArray<FSpot>* Spots : { &Far, &Near })
 	{
 		for (const FSpot& Spot : *Spots)
@@ -1920,6 +2118,7 @@ void AGloamFloorBuilder::Tick(float DeltaTime)
 	// Flames near the hero waver a little. All others are too far away to notice.
 	const FVector Here = Hero->GetActorLocation();
 	if (Skin) { Skin->Follow(Here, IsWet(Facts.WorldToCell(Here))); }
+	TickAtlasLamps(Here, DeltaTime);
 	for (int32 Index = 0; Index < Lamps.Num(); ++Index)
 	{
 		if (!Lamps[Index] || LampStrength[Index] < 40.f || FVector::DistSquared2D(Lamps[Index]->GetRelativeLocation(), Here) > FMath::Square(2200.0)) { continue; }
@@ -1927,6 +2126,28 @@ void AGloamFloorBuilder::Tick(float DeltaTime)
 		Lamps[Index]->SetIntensity(LampStrength[Index] * RoomLight * DimNow * HourLight * TuneLamp * Waver * (RoomLights ? RoomLights->LampShare(LampStrength[Index]) : 1.f));
 	}
 	TickTall(DeltaTime);
+}
+
+// Only nearby lamps emit loose ash, pages, spores, etc. The small number of
+// local emitters share a low-rate clock. No per-lamp actor or tick is needed.
+void AGloamFloorBuilder::TickAtlasLamps(const FVector& Here, float DeltaTime)
+{
+	if (AtlasWicks.IsEmpty()) { return; }
+	AtlasBeat -= DeltaTime;
+	if (AtlasBeat > 0.f) { return; }
+	AtlasBeat = 0.29f;
+	UGloamFx* Fx = UGloamFx::Get(this);
+	const GloamAtlas::FLand* Land = GloamAtlas::Find(Biome);
+	if (!Fx || !Land) { return; }
+	const EGloamMote Kind = GloamAtlas::Drift(Biome);
+	const FLinearColor Hue = FMath::Lerp(FLinearColor::White, Land->Glow, 0.55f);
+	for (const FVector& Wick : AtlasWicks)
+	{
+		if (FVector::DistSquared(Wick, Here) > FMath::Square(1300.0)) { continue; }
+		const double Phase = Clock * 2.9 + Wick.Y * 0.019;
+		const FVector Wind(0.54 * FMath::Cos(Phase), 0.54 * FMath::Sin(Phase), 0.84);
+		Fx->Motes(Kind, Wick, Wind, Kind == EGloamMote::Page ? 1 : 2, 74.f, 0.46f, 0.85f, Hue);
+	}
 }
 
 // The hero must always be in view. Whatever tall thing comes between them and the camera sinks into the floor for that time;
@@ -1973,3 +2194,56 @@ void AGloamFloorBuilder::TickTall(float DeltaTime)
 		Row.Sheet->UpdateInstanceTransform(Row.Index, Row.Fix * Now, true, false, false);
 	}
 }
+
+#if WITH_DEV_AUTOMATION_TESTS && WITH_EDITOR
+#include "Misc/AutomationTest.h"
+#include "Misc/PackageName.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamAtlasKitTest, "Gloamdelve.Atlas.Architecture",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+bool FGloamAtlasKitTest::RunTest(const FString& Parameters)
+{
+	// Both halves of every mixed kit must resolve to real packages.
+	TSet<FName> Seen;
+	for (int32 Index = 0; Index < GloamCount<EGloamBiome>(); ++Index)
+	{
+		for (const TCHAR* Role : GloamArchitecture::Roles)
+		{
+			const FName Mesh = GloamArchitecture::PartFor(static_cast<EGloamBiome>(Index), Role);
+			if (Seen.Contains(Mesh)) { continue; }
+			Seen.Add(Mesh);
+			if (Mesh.IsNone() || !FPackageName::DoesPackageExist(FString(TEXT("/Game/Meshes/")) + Mesh.ToString()))
+			{
+				AddError(FString::Printf(TEXT("Region %d lacks %s (%s)"), Index + 1, Role, *Mesh.ToString()));
+			}
+		}
+	}
+	TestTrue(TEXT("Architecture draws on every kit"), Seen.Num() >= GloamAtlas::OldRegions * 12);
+
+	FGloamLayout Floor;
+	Floor.Width = Floor.Height = 8;
+	Floor.Cells.Init(EGloamCell::Void, Floor.Width * Floor.Height);
+	Floor.Seed = -23;
+	const FIntPoint From(4,4);
+	const FIntPoint West(-1,0);
+	const FIntPoint South(0,-1);
+	TSet<FIntPoint> Taken;
+	auto Seat = [&]() { return GloamFloorBuilderLocal::Cutwater(Floor, From, West, Taken); };
+	Floor.Cells[5 * Floor.Width + 2] = EGloamCell::Passage;
+	TestEqual(TEXT("The second corner of a cutwater stays clear of passages"), Seat(), 0.f);
+	Floor.Cells[5 * Floor.Width + 2] = EGloamCell::Void;
+	Floor.Vault.Cells.Add(FIntPoint(3,4));
+	TestEqual(TEXT("No cutwater at a vault door"), Seat(), 0.f);
+	Floor.Vault.Cells.Reset();
+	Floor.Secrets.AddDefaulted_GetRef().Cells.Add(FIntPoint(2,4));
+	TestEqual(TEXT("No cutwater at a secret chamber"), Seat(), 0.f);
+	Floor.Secrets.Reset();
+	TestTrue(TEXT("Rejected locations remain untouched"), Taken.IsEmpty());
+	const float Span = Seat();
+	TestTrue(TEXT("A short pier in a clear bay"), Span >= 258.f && Span <= 486.f && Taken.Num() == 4);
+	TestEqual(TEXT("The next wall cannot claim the same space"), GloamFloorBuilderLocal::Cutwater(Floor, FIntPoint(2,6), South, Taken), 0.f);
+	Taken.Reset();
+	TestEqual(TEXT("A saved floor has the same supports"), Seat(), Span);
+	return true;
+}
+#endif

@@ -51,7 +51,7 @@ struct FGloamGroupRow
 {
 	EGloamGroup Group = EGloamGroup::SerjeantsWatch;
 	int32 FromFloor = 5;
-	uint32 Homes = ~0u;                     // bits of EGloamBiome
+	FGloamBiomeMask Homes = FGloamBiomeMask::Full();                     // bits of EGloamBiome
 	bool bOnlyHome = false;                 // never met elsewhere, however deep
 	EGloamFoeKind Leader = EGloamFoeKind::ShieldBailiff;
 	float LeaderHealth = 1.5f;

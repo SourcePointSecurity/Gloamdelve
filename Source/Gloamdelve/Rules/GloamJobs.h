@@ -72,7 +72,7 @@ namespace GloamJobs
 	bool IsBack(const FGloamJobRun& Run);
 	bool HasTrouble(const FGloamJobRun& Run);               // the other half is still out there
 	FPay PayOf(const FGloamHeroSave& Hero, const FGloamJobRun& Run);
-	FText Promise(const FRow& Row, int32 Level);            // "About 60 filings"
+	FText Promise(const FRow& Row, const FGloamHeroSave& Hero, int32 Seed);   // base pay, including the actual regional material
 	FText Tale(const FGloamJobRun& Run);                    // what they tell
 	int32 NextTrouble(const FGloamHeroSave& Hero);          // place in Jobs, INDEX_NONE
 	bool Settle(FGloamHeroSave& Hero, int32 Index);         // the guards are felled

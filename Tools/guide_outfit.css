@@ -1,0 +1,76 @@
+#dress{border-color:#a9824d;color:var(--gold)}
+.entry [data-try]{margin-top:8px;padding:5px 10px;color:var(--teal)}
+#kit{width:min(1220px,96vw);max-width:96vw;max-height:96dvh;overscroll-behavior:contain;padding:clamp(12px,1.6vw,26px);border:1px solid #876f4e;border-radius:10px;background:radial-gradient(ellipse at center top,#1d3239,transparent 62%),var(--bg);color:var(--ink);box-shadow:0 20px 60px #0009}
+#kit::backdrop{background:rgba(4,8,10,.86)}
+#kit button,#kit select{padding:8px 11px}
+#kit button:disabled{opacity:.64;cursor:default;color:var(--muted);border-color:var(--line);background:var(--bg)}
+#kit kbd{color:var(--gold);font:600 .8em "Segoe UI",sans-serif;margin-right:4px}
+.kitHead,.kitRow,.kitPair,.kitTotal{display:flex;gap:10px;align-items:center}
+.kitHead{flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px}
+#kitTitle{margin:0 auto 0 0;color:var(--gold)}
+.kitHead label{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.kitHead select{color:var(--ink)}
+.kitWork{display:grid;grid-template-columns:minmax(190px,25fr) minmax(305px,43fr) minmax(215px,32fr);gap:clamp(10px,1.3vw,20px);margin:16px 0}
+.kitWork>*{min-width:0;overflow-wrap:anywhere}
+#kitSlots{display:grid;grid-template-rows:repeat(9,1fr);gap:5px}
+#kitSlots button{display:flex;align-items:center;text-align:left;gap:11px;padding:5px 9px;line-height:1.24}
+#kitSlots strong,#kitSlots small{display:block}
+#kitSlots strong{font-weight:600}
+.kitIcon,.kitEmpty{width:43px;height:43px;object-fit:contain;flex:none}
+.kitEmpty{display:grid;place-items:center;color:#799296;font-size:1.15em}
+#kitSlots .kitEmpty+span strong{color:#96aaac;font-weight:400}
+#kitSlots .on small{color:var(--gold)}
+.kitPiece,.kitNotes{padding:clamp(12px,1.3vw,22px);border:1px solid var(--line);border-radius:6px}
+.kitPiece{display:flex;flex-direction:column;background:linear-gradient(170deg,#0e1c22,#14252b)}
+.kitNotes{background:#101b21}
+.kitRow>*{flex:1}
+#kitItem{flex:auto;width:65%}
+#kitPrev,#kitNext{font-size:1.4em;line-height:1}
+#kitWear:enabled{background:#254745;color:#c9fff5;border-color:#55877f}
+#kitMatch:enabled{color:var(--gold)}
+#kitView{flex:1;padding-bottom:14px}
+.kitArt{display:grid;place-items:center;position:relative;height:clamp(130px,21vh,222px);background:radial-gradient(closest-side,#31545b,transparent)}
+.kitArt:before,.kitArt:after{content:"";position:absolute;aspect-ratio:1;height:78%;border:1px solid #a68a5766;border-radius:50%}
+.kitArt:after{height:70%;border-style:dashed;border-color:#9e89624d}
+.kitArt img{height:94%;width:94%;object-fit:contain;position:absolute;z-index:1;filter:drop-shadow(0 6px 5px #0006)}
+#kit .tag{margin:0 0 5px}
+#kit h3{font:400 1.55em/1.12 Georgia,serif;margin:0}
+#kit p{font-size:.95em;line-height:1.35;margin:.54em 0}
+#kit p b{color:var(--ink)}
+.kitStats{color:var(--teal);line-height:1.42;margin:10px 0 5px}
+#kitSets{padding-top:16px;border-top:1px solid var(--line);margin-top:16px}
+.kitTotal{justify-content:space-between;margin-top:6px}
+.kitTotal span{flex:none;color:var(--gold)}
+#kit .kitBonus,#kit #kitMsg{color:var(--teal)}
+.kitFoot{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.kitFoot b{font-weight:600;color:var(--ink)}
+.kitFoot span{float:right}
+@media(max-height:850px),(max-width:1110px){
+  #kit{font-size:14px;padding:14px}
+  #kitSlots button{padding:3px 7px}
+  #kitTitle{font-size:1.6rem}
+  .kitHead{padding-bottom:10px}
+  .kitWork{margin:10px 0}
+  .kitIcon,.kitEmpty{width:36px;height:36px}
+  #kitSlots small{font-size:12px}
+  .kitPiece,.kitNotes{padding:12px}
+  .kitFoot{padding-top:8px;font-size:13px}
+}
+@media(max-width:1110px){.kitFoot span{display:block;float:none;margin-top:.35em}}
+@media(max-width:910px){.kitHead label{margin-right:auto}#kitTitle{font-size:1.4rem}.kitHead{gap:6px}.kitWork{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}.kitNotes{grid-column:1/-1}}
+@media(max-width:750px){
+  #kit{padding:10px}
+  #kitTitle{width:100%}
+  .kitHead label{flex:1 0 100%}
+  .kitHead select{flex:1}
+  #kit button,#kit select{padding:8px}
+  .kitWork{grid-template-columns:1fr}
+  #kitSlots{grid-template-rows:auto;grid-template-columns:repeat(3,1fr);gap:4px}
+  #kitSlots button{text-align:center;flex-direction:column;gap:2px;padding:4px 1px}
+  #kitSlots strong{font-size:.88em}
+  .kitIcon,.kitEmpty{width:30px;height:30px}
+  .kitEmpty{display:none}
+  .kitArt{height:136px}
+  .kitRow{gap:5px}
+}
+@media(max-width:400px){#kit kbd{display:none}#kitSlots strong{font-size:12px}#kit .tag{font-size:11px;letter-spacing:.09em}}

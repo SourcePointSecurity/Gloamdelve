@@ -26,7 +26,7 @@ namespace GloamPlantRules
 
 	const FRow& Row(EPlant Plant) { return PlantTable::Rows[static_cast<int>(Plant) < NumPlants ? static_cast<int>(Plant) : 0]; }
 
-	int KindsFor(int Floor, unsigned Home, const FWeather& Weather, EPlant* Out)
+	int KindsFor(int Floor, FGloamBiomeMask Home, const FWeather& Weather, EPlant* Out)
 	{
 		int Count = 0;
 		for (const FRow& Each : PlantTable::Rows)
@@ -40,7 +40,7 @@ namespace GloamPlantRules
 		return Count;
 	}
 
-	int Lay(const GloamWildRules::FGround& Ground, const int* RoomOf, int Floor, unsigned Home, const FWeather& Weather, unsigned Seed,
+	int Lay(const GloamWildRules::FGround& Ground, const int* RoomOf, int Floor, FGloamBiomeMask Home, const FWeather& Weather, unsigned Seed,
 		const FPlace* Keep, int NumKeep, FPlace* Out)
 	{
 		using namespace GloamWildRules;

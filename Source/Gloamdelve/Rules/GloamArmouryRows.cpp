@@ -1,5 +1,7 @@
 // Written by Tools/make_arms_rows.py from Tables/arms_*. Do not change by hand: change the tables and write it again.
+#include "Rules/GloamReachGear.h"
 #include "Rules/GloamArmoury.h"
+#include "Rules/GloamVigil.h"
 
 #define LOCTEXT_NAMESPACE "GloamArmoury"
 
@@ -10,16 +12,12 @@ namespace GloamArmouryRowsLocal
 	using B = EGloamBiome;
 	using K = EGloamFoeKind;
 	using Q = EGloamRarity;
-	constexpr uint32 Wizard = GloamRulesInner::ClassBit(EGloamHeroClass::Wizard);
-	constexpr uint32 Bellwarden = GloamRulesInner::ClassBit(EGloamHeroClass::Bellwarden);
-	constexpr uint32 Harrier = GloamRulesInner::ClassBit(EGloamHeroClass::Harrier);
-	constexpr uint32 Wickblade = GloamRulesInner::ClassBit(EGloamHeroClass::Wickblade);
-	constexpr uint32 Clockwright = GloamRulesInner::ClassBit(EGloamHeroClass::Clockwright);
-	// The two classes of round ten. As long as EGloamHeroClass does not know them, nothing here is theirs: both joins fit in either order.
-	constexpr bool bTen = GloamCount<EGloamHeroClass>() >= 7;
-	constexpr uint32 Scrivener = bTen ? 1u << 5 : 0u;
-	constexpr uint32 Stillkeeper = bTen ? 1u << 6 : 0u;
-	constexpr uint32 Everybody = ~0u;
+	constexpr uint64 Wizard = GloamRulesInner::ClassBit(EGloamHeroClass::Wizard);
+	constexpr uint64 Bellwarden = GloamRulesInner::ClassBit(EGloamHeroClass::Bellwarden);
+	constexpr uint64 Harrier = GloamRulesInner::ClassBit(EGloamHeroClass::Harrier);
+	constexpr uint64 Wickblade = GloamRulesInner::ClassBit(EGloamHeroClass::Wickblade);
+	constexpr uint64 Clockwright = GloamRulesInner::ClassBit(EGloamHeroClass::Clockwright);
+	constexpr uint64 Everybody = ~0ull;
 
 	FGloamAffix L(EGloamStat Stat, float Value)
 	{
@@ -37,17 +35,18 @@ const TArray<FGloamFamilyRow>& GloamArmoury::Families()
 	{
 		TArray<FGloamFamilyRow> R;
 		R.Add({ TEXT("Staves"), LOCTEXT("FamilyStaves", "Staves"), Wizard | Clockwright, TEXT("Staff"), TEXT("Staff"), TEXT("Lampstaff"), 20.f, { { M::Jab, 220.f, 0.34f }, { M::Fan, 900.f, 0.5f, 0.f, 3 }, { M::Ring, 200.f, 0.6f } } });
-		R.Add({ TEXT("Lamps"), LOCTEXT("FamilyLamps", "Lamps"), Wizard | Wickblade | Stillkeeper, TEXT("Lamp"), TEXT("OneHanded"), TEXT("SnuffLamp"), 30.f, { { M::Spot, 280.f, 0.55f, 120.f }, { M::Cone, 320.f, 0.5f, 60.f }, { M::Toss, 450.f, 0.5f } } });
+		R.Add({ TEXT("Lamps"), LOCTEXT("FamilyLamps", "Lamps"), Wizard | Wickblade, TEXT("Lamp"), TEXT("OneHanded"), TEXT("SnuffLamp"), 30.f, { { M::Spot, 280.f, 0.55f, 120.f }, { M::Cone, 320.f, 0.5f, 60.f }, { M::Toss, 450.f, 0.5f } } });
 		R.Add({ TEXT("Chimes"), LOCTEXT("FamilyChimes", "Chimes"), Wizard | Bellwarden, TEXT("Chime"), TEXT("TwoHanded"), TEXT("TuningFork"), 25.f, { { M::Jab, 700.f, 0.36f }, { M::Slam, 200.f, 0.6f }, { M::Cone, 420.f, 0.55f, 70.f } } });
-		R.Add({ TEXT("Spears"), LOCTEXT("FamilySpears", "Spears"), Wizard | Harrier | Scrivener, TEXT("Spear"), TEXT("TwoHanded"), TEXT("AnchorHook"), 35.f, { { M::Ring, 240.f, 0.62f }, { M::Pull, 320.f, 0.48f }, { M::Toss, 600.f, 0.6f } } });
+		R.Add({ TEXT("Spears"), LOCTEXT("FamilySpears", "Spears"), Wizard | Harrier, TEXT("Spear"), TEXT("TwoHanded"), TEXT("AnchorHook"), 35.f, { { M::Ring, 240.f, 0.62f }, { M::Pull, 320.f, 0.48f }, { M::Toss, 600.f, 0.6f } } });
 		R.Add({ TEXT("Mauls"), LOCTEXT("FamilyMauls", "Mauls"), Bellwarden | Clockwright, TEXT("TwoHanded"), TEXT("TwoHanded"), TEXT("ClapperMaul"), 70.f, { { M::Lunge, 240.f, 0.6f }, { M::Cut, 260.f, 0.75f, 200.f }, { M::Cone, 300.f, 0.65f, 60.f } } });
 		R.Add({ TEXT("Hooks"), LOCTEXT("FamilyHooks", "Hooks"), Bellwarden | Harrier, TEXT("TwoHanded"), TEXT("TwoHanded"), TEXT("AnchorHook"), 45.f, { { M::Slam, 180.f, 0.6f }, { M::Cut, 320.f, 0.6f, 180.f }, { M::Jab, 420.f, 0.45f } } });
-		R.Add({ TEXT("Blades"), LOCTEXT("FamilyBlades", "Blades"), Bellwarden | Wickblade | Scrivener, TEXT("Blade"), TEXT("OneHanded"), TEXT("GlassStilettos"), 40.f, { { M::Ring, 210.f, 0.6f }, { M::Lunge, 280.f, 0.4f }, { M::Spot, 200.f, 0.6f, 120.f } } });
+		R.Add({ TEXT("Blades"), LOCTEXT("FamilyBlades", "Blades"), Bellwarden | Wickblade, TEXT("Blade"), TEXT("OneHanded"), TEXT("GlassStilettos"), 40.f, { { M::Ring, 210.f, 0.6f }, { M::Lunge, 280.f, 0.4f }, { M::Spot, 200.f, 0.6f, 120.f } } });
 		R.Add({ TEXT("Fists"), LOCTEXT("FamilyFists", "Fists"), Bellwarden | Clockwright, TEXT("Fists"), TEXT("Unarmed"), TEXT("BrassBuckler"), 30.f, { { M::Slam, 160.f, 0.44f }, { M::Cut, 170.f, 0.34f, 140.f }, { M::Pull, 220.f, 0.4f } } });
 		R.Add({ TEXT("Bows"), LOCTEXT("FamilyBows", "Bows"), Harrier | Wickblade, TEXT("Bow"), TEXT("Bow"), TEXT("ReelBow"), 15.f, { { M::Fan, 800.f, 0.55f, 0.f, 3 }, { M::Spot, 700.f, 0.6f, 120.f }, { M::Shot, 1000.f, 0.3f } } });
 		R.Add({ TEXT("Guns"), LOCTEXT("FamilyGuns", "Guns"), Harrier | Clockwright, TEXT("Barrel"), TEXT("Barrel"), TEXT("HarpoonGun"), 25.f, { { M::Cone, 350.f, 0.45f, 50.f }, { M::Shot, 1500.f, 0.6f }, { M::Fan, 600.f, 0.6f, 0.f, 5 } } });
 		R.Add({ TEXT("Knives"), LOCTEXT("FamilyKnives", "Knives"), Harrier | Wickblade, TEXT("Knives"), TEXT("Knives"), TEXT("HookKnives"), 15.f, { { M::Lunge, 260.f, 0.3f }, { M::Toss, 400.f, 0.36f }, { M::Ring, 150.f, 0.4f } } });
-		R.Add({ TEXT("Tools"), LOCTEXT("FamilyTools", "Tools"), Wickblade | Clockwright | Stillkeeper, TEXT("Tool"), TEXT("OneHanded"), TEXT("SpringHammer"), 35.f, { { M::Cut, 200.f, 0.46f, 140.f }, { M::Pull, 260.f, 0.46f }, { M::Shot, 600.f, 0.4f } } });
+		R.Add({ TEXT("Tools"), LOCTEXT("FamilyTools", "Tools"), Wickblade | Clockwright, TEXT("Tool"), TEXT("OneHanded"), TEXT("SpringHammer"), 35.f, { { M::Cut, 200.f, 0.46f, 140.f }, { M::Pull, 260.f, 0.46f }, { M::Shot, 600.f, 0.4f } } });
+		for (auto& Family : R) { GloamVigil::Extend(Family.ClassMask); }
 		return R;
 	}();
 	return Rows;
@@ -1502,128 +1501,8 @@ const TArray<FGloamKindRow>& GloamArmoury::Kinds()
 			Row.StepText = LOCTEXT("ForemansBatonStep", "A quick shot.");
 			Row.Mesh = TEXT("SM_HeldSpringHammer");
 		}
-		if constexpr (bTen)
-		{
-			{
-				FGloamKindRow& Row = R.AddDefaulted_GetRef();
-				Row.Base = TEXT("LongNib");
-				Row.Family = TEXT("Spears");
-				Row.Name = LOCTEXT("LongNib", "Long Nib");
-				Row.From = 10;
-				Row.Hurt = EGloamHurt::Point;
-				Row.Length = 190.f;
-				Row.Gather = 0.7f;
-				Row.Row = { { M::Jab, 300.f, 0.4f }, { M::Jab, 300.f, 0.4f }, { M::Cut, 260.f, 0.4f, 160.f, 1, 1, 0.f, 1.65f } };
-				Row.HeldEnd = { { M::Lunge, 380.f, 0.3f } };
-				Row.StepBlow = { M::Jab, 360.f, 0.35f };
-				Row.HeldWork = { { TEXT("through"), 9.f } };
-				Row.HeldText = LOCTEXT("LongNibHeld", "A lunge through everything.");
-				Row.StepText = LOCTEXT("LongNibStep", "A thrust that reaches farther.");
-				Row.Mesh = TEXT("SM_HeldLongNib");
-			}
-			{
-				FGloamKindRow& Row = R.AddDefaulted_GetRef();
-				Row.Base = TEXT("SplitNib");
-				Row.Family = TEXT("Spears");
-				Row.Name = LOCTEXT("SplitNib", "Split Nib");
-				Row.From = 10;
-				Row.Hurt = EGloamHurt::Point;
-				Row.Length = 190.f;
-				Row.Own = 1.16f;
-				Row.SpareFit[2] = 0.94f;
-				Row.Gather = 0.7f;
-				Row.Row = { { M::Jab, 300.f, 0.4f }, { M::Jab, 300.f, 0.4f }, { M::Cut, 260.f, 0.4f, 160.f, 1, 1, 0.f, 0.825f } };
-				Row.HeldEnd = { { M::Cut, 300.f, 0.3f, 120.f } };
-				Row.StepBlow = { M::Jab, 300.f, 0.3f };
-				Row.Habit = { { TEXT("stitch"), 5.f, 1.f } };
-				Row.HabitText = LOCTEXT("SplitNibHabit", "Every fifth hit on the same foe strikes twice.");
-				Row.HeldText = LOCTEXT("SplitNibHeld", "Both points in one wide cut.");
-				Row.StepText = LOCTEXT("SplitNibStep", "A short thrust of both points.");
-				Row.Mesh = TEXT("SM_HeldLongNib");
-			}
-			{
-				FGloamKindRow& Row = R.AddDefaulted_GetRef();
-				Row.Base = TEXT("RulerBlade");
-				Row.Family = TEXT("Blades");
-				Row.Name = LOCTEXT("RulerBlade", "Ruler Blade");
-				Row.From = 10;
-				Row.Hurt = EGloamHurt::Edge;
-				Row.Length = 130.f;
-				Row.Own = 0.968f;
-				Row.SpareFit[2] = 0.94f;
-				Row.Gather = 0.9f;
-				Row.Row = { { M::Cut, 260.f, 0.62f, 160.f }, { M::Cut, 260.f, 0.62f, 160.f }, { M::Cut, 260.f, 0.62f, 160.f } };
-				Row.HeldEnd = { { M::Slam, 240.f, 0.4f } };
-				Row.StepBlow = { M::Cut, 260.f, 0.4f, 120.f };
-				Row.Habit = { { TEXT("shockline"), 3.f, 650.f, 0.7f } };
-				Row.HeldWork = { { TEXT("stagger"), 20.f } };
-				Row.HabitText = LOCTEXT("RulerBladeHabit", "Every third blow sends a crack 6.5 meters ahead.");
-				Row.HeldText = LOCTEXT("RulerBladeHeld", "The flat comes down and staggers.");
-				Row.StepText = LOCTEXT("RulerBladeStep", "A short cut.");
-				Row.Mesh = TEXT("SM_HeldRulerBlade");
-			}
-			{
-				FGloamKindRow& Row = R.AddDefaulted_GetRef();
-				Row.Base = TEXT("CopperDipper");
-				Row.Family = TEXT("Lamps");
-				Row.Name = LOCTEXT("CopperDipper", "Copper Dipper");
-				Row.From = 10;
-				Row.Hurt = EGloamHurt::Weight;
-				Row.Length = 90.f;
-				Row.SpareFit[1] = 1.08f;
-				Row.Gather = 0.6f;
-				Row.Row = { { M::Spot, 1100.f, 0.45f, 90.f }, { M::Spot, 1100.f, 0.45f, 90.f }, { M::Spot, 1100.f, 0.45f, 90.f }, { M::Spot, 1100.f, 0.45f, 90.f } };
-				Row.HeldEnd = { { M::Spot, 1100.f, 0.3f, 180.f } };
-				Row.StepBlow = { M::Spot, 500.f, 0.3f, 90.f };
-				Row.StepWork = { { TEXT("burn"), 1.5f } };
-				Row.HeldText = LOCTEXT("CopperDipperHeld", "A full dipper: the dram bursts twice as wide.");
-				Row.StepText = LOCTEXT("CopperDipperStep", "A dram that leaves embers for 1.5 seconds.");
-				Row.Mesh = TEXT("SM_HeldCopperDipper");
-			}
-			{
-				FGloamKindRow& Row = R.AddDefaulted_GetRef();
-				Row.Base = TEXT("GlassSling");
-				Row.Family = TEXT("Lamps");
-				Row.Name = LOCTEXT("GlassSling", "Glass Sling");
-				Row.From = 10;
-				Row.Hurt = EGloamHurt::Weight;
-				Row.Length = 110.f;
-				Row.Own = 0.95f;
-				Row.SpareFit[0] = 0.94f;
-				Row.SpareFit[1] = 1.06f;
-				Row.Gather = 0.8f;
-				Row.Row = { { M::Spot, 1500.f, 0.45f, 60.f }, { M::Spot, 1500.f, 0.45f, 60.f }, { M::Spot, 1500.f, 0.45f, 60.f }, { M::Spot, 1500.f, 0.45f, 60.f } };
-				Row.HeldEnd = { { M::Spot, 1500.f, 0.1f, 60.f, 1, 3, 0.1f } };
-				Row.StepBlow = { M::Spot, 700.f, 0.3f, 60.f };
-				Row.Habit = { { TEXT("far"), 1000.f, 0.4f } };
-				Row.HabitText = LOCTEXT("GlassSlingHabit", "The farther the foe the harder it hits, up to 40%.");
-				Row.HeldText = LOCTEXT("GlassSlingHeld", "Three drams, one after another.");
-				Row.StepText = LOCTEXT("GlassSlingStep", "A dram from the hip.");
-				Row.Mesh = TEXT("SM_HeldGlassSling");
-			}
-			{
-				FGloamKindRow& Row = R.AddDefaulted_GetRef();
-				Row.Base = TEXT("BellowsPipe");
-				Row.Family = TEXT("Tools");
-				Row.Name = LOCTEXT("BellowsPipe", "Bellows Pipe");
-				Row.From = 10;
-				Row.Hurt = EGloamHurt::Weight;
-				Row.Length = 100.f;
-				Row.Own = 0.975f;
-				Row.SpareFit[0] = 0.88f;
-				Row.SpareFit[1] = 0.92f;
-				Row.Gather = 0.6f;
-				Row.Row = { { M::Cone, 420.f, 0.18f, 40.f }, { M::Cone, 420.f, 0.18f, 40.f }, { M::Cone, 420.f, 0.18f, 40.f }, { M::Cone, 420.f, 0.18f, 40.f }, { M::Cone, 420.f, 0.18f, 40.f }, { M::Cone, 420.f, 0.18f, 40.f } };
-				Row.HeldEnd = { { M::Cone, 420.f, 0.1f, 60.f, 1, 5, 0.12f } };
-				Row.StepBlow = { M::Cone, 300.f, 0.3f, 90.f };
-				Row.Habit = { { TEXT("near"), 300.f, 0.35f } };
-				Row.StepWork = { { TEXT("burn"), 1.5f } };
-				Row.HabitText = LOCTEXT("BellowsPipeHabit", "35% more within 3 meters.");
-				Row.HeldText = LOCTEXT("BellowsPipeHeld", "One long breath of fire.");
-				Row.StepText = LOCTEXT("BellowsPipeStep", "A puff that leaves fire for 1.5 seconds.");
-				Row.Mesh = TEXT("SM_HeldBellowsPipe");
-			}
-		}
+		GloamVigil::AddKinds(R);
+		GloamReachGear::AddKinds(R);
 		return R;
 	}();
 	return Rows;
@@ -1643,10 +1522,10 @@ const TArray<FGloamOffhandRow>& GloamArmoury::Offhands()
 		R.Add({ TEXT("TideGlobe"), TEXT("Glasses"), LOCTEXT("TideGlobe", "Tide Globe"), 1, Wizard | Harrier, {}, NAME_None, { { TEXT("fifthback"), 0.33f } }, LOCTEXT("TideGlobeAct", "Every fifth skill gives back a third of what it cost.") });
 		R.Add({ TEXT("Spyglass"), TEXT("Glasses"), LOCTEXT("Spyglass", "Spyglass"), 11, Wizard | Harrier, { L(S::CritChance, 0.03f) }, TEXT("SM_HeldSpyglass"), { { TEXT("farmore"), 700.f, 0.12f } }, LOCTEXT("SpyglassAct", "Foes beyond 7 meters take 12% more from you.") });
 		R.Add({ TEXT("StarDisc"), TEXT("Glasses"), LOCTEXT("StarDisc", "Star Disc"), 11, Wizard | Harrier, { L(S::SpellPower, 0.04f) }, TEXT("SM_HeldStarDisc"), { { TEXT("discs"), 2.f, 0.25f } }, LOCTEXT("StarDiscAct", "Two discs circle you and cut whom they touch for 25% weapon damage.") });
-		R.Add({ TEXT("Logbook"), TEXT("Voices"), LOCTEXT("Logbook", "Water-Stained Logbook"), 1, Wizard | Harrier | Bellwarden | Scrivener, {}, NAME_None, { { TEXT("newskill"), 0.04f, 0.16f, 6.f } }, LOCTEXT("LogbookAct", "Each different skill within 6 seconds adds 4% damage, 16% at most.") });
-		R.Add({ TEXT("HuntersHorn"), TEXT("Voices"), LOCTEXT("HuntersHorn", "Hunter's Horn"), 1, Wizard | Harrier | Bellwarden | Scrivener, {}, NAME_None, { { TEXT("firstsight"), 4.f, 0.1f } }, LOCTEXT("HuntersHornAct", "When a group first sees you, you strike and walk 10% faster for 4 seconds.") });
-		R.Add({ TEXT("StormWhistle"), TEXT("Voices"), LOCTEXT("StormWhistle", "Storm Whistle"), 11, Wizard | Harrier | Bellwarden | Scrivener, { L(S::SpellPower, 0.05f), L(S::MoveSpeed, 0.03f) }, TEXT("SM_HeldStormWhistle"), { { TEXT("gust"), 8.f, 1.f } }, LOCTEXT("StormWhistleAct", "Every 8 seconds a gust turns shots aside for one second.") });
-		R.Add({ TEXT("PsalmSlate"), TEXT("Voices"), LOCTEXT("PsalmSlate", "Psalm Slate"), 11, Wizard | Harrier | Bellwarden | Scrivener, { L(S::Mana, 10.f), L(S::Health, 6.f) }, TEXT("SM_HeldPsalmSlate"), { { TEXT("standgauge"), 1.5f, 1.f } }, LOCTEXT("PsalmSlateAct", "Stand for 1.5 seconds and your gauge comes back twice as fast.") });
+		R.Add({ TEXT("Logbook"), TEXT("Voices"), LOCTEXT("Logbook", "Water-Stained Logbook"), 1, Wizard | Harrier | Bellwarden, {}, NAME_None, { { TEXT("newskill"), 0.04f, 0.16f, 6.f } }, LOCTEXT("LogbookAct", "Each different skill within 6 seconds adds 4% damage, 16% at most.") });
+		R.Add({ TEXT("HuntersHorn"), TEXT("Voices"), LOCTEXT("HuntersHorn", "Hunter's Horn"), 1, Wizard | Harrier | Bellwarden, {}, NAME_None, { { TEXT("firstsight"), 4.f, 0.1f } }, LOCTEXT("HuntersHornAct", "When a group first sees you, you strike and walk 10% faster for 4 seconds.") });
+		R.Add({ TEXT("StormWhistle"), TEXT("Voices"), LOCTEXT("StormWhistle", "Storm Whistle"), 11, Wizard | Harrier | Bellwarden, { L(S::SpellPower, 0.05f), L(S::MoveSpeed, 0.03f) }, TEXT("SM_HeldStormWhistle"), { { TEXT("gust"), 8.f, 1.f } }, LOCTEXT("StormWhistleAct", "Every 8 seconds a gust turns shots aside for one second.") });
+		R.Add({ TEXT("PsalmSlate"), TEXT("Voices"), LOCTEXT("PsalmSlate", "Psalm Slate"), 11, Wizard | Harrier | Bellwarden, { L(S::Mana, 10.f), L(S::Health, 6.f) }, TEXT("SM_HeldPsalmSlate"), { { TEXT("standgauge"), 1.5f, 1.f } }, LOCTEXT("PsalmSlateAct", "Stand for 1.5 seconds and your gauge comes back twice as fast.") });
 		R.Add({ TEXT("SnuffLamp"), TEXT("Lights"), LOCTEXT("SnuffLamp", "Snuff Lamp"), 1, Wickblade | Wizard, {}, NAME_None, { { TEXT("unheard"), 0.15f } }, LOCTEXT("SnuffLampAct", "Foes notice you 15% later.") });
 		R.Add({ TEXT("JarOfEels"), TEXT("Lights"), LOCTEXT("JarOfEels", "Jar of Eels"), 11, Wickblade | Wizard, { L(S::VoltPower, 0.08f) }, TEXT("SM_HeldJarOfEels"), { { TEXT("everyhit"), 10.f, 0.8f, 3.f } }, LOCTEXT("JarOfEelsAct", "Every tenth hit an eel leaps out: 80% weapon damage and a jolt.") });
 		R.Add({ TEXT("EmberBox"), TEXT("Lights"), LOCTEXT("EmberBox", "Ember Box"), 11, Wickblade | Wizard, { L(S::EmberPower, 0.08f) }, TEXT("SM_HeldEmberBox"), { { TEXT("coals"), 3.f, 1.f, 200.f } }, LOCTEXT("EmberBoxAct", "Foes you fell leave coals. Three coals close together burst for 100% weapon damage.") });
@@ -1655,10 +1534,10 @@ const TArray<FGloamOffhandRow>& GloamArmoury::Offhands()
 		R.Add({ TEXT("ThrowingBelt"), TEXT("Belts"), LOCTEXT("ThrowingBelt", "Throwing Belt"), 1, Harrier | Wickblade, {}, NAME_None, { { TEXT("slipknives"), 2.f, 0.4f } }, LOCTEXT("ThrowingBeltAct", "Slipstep throws two knives, 40% weapon damage each.") });
 		R.Add({ TEXT("SpareBlade"), TEXT("Belts"), LOCTEXT("SpareBlade", "Spare Blade"), 11, Harrier | Wickblade, { L(S::CritChance, 0.02f), L(S::SpellPower, 0.05f) }, TEXT("SM_HeldSpareBlade"), { { TEXT("afterheld"), 0.5f } }, LOCTEXT("SpareBladeAct", "A held end is followed by one more cut.") });
 		R.Add({ TEXT("PowderHorn"), TEXT("Belts"), LOCTEXT("PowderHorn", "Powder Horn"), 11, Harrier | Wickblade, { L(S::ForcePower, 0.08f) }, TEXT("SM_HeldPowderHorn"), { { TEXT("firstburst"), 120.f, 4.f, 0.45f } }, LOCTEXT("PowderHornAct", "Every 4 seconds the first hit of a row bursts, 1.2 meters around, for 45% weapon damage.") });
-		R.Add({ TEXT("ToolRoll"), TEXT("Cases"), LOCTEXT("ToolRoll", "Tool Roll"), 1, Clockwright | Bellwarden | Stillkeeper, {}, NAME_None, { { TEXT("scrap"), 3.f, 0.05f } }, LOCTEXT("ToolRollAct", "Things you break mend a machine, or give 3 gauge.") });
-		R.Add({ TEXT("GearCase"), TEXT("Cases"), LOCTEXT("GearCase", "Gear Case"), 1, Clockwright | Bellwarden | Stillkeeper, {}, NAME_None, { { TEXT("freeskill"), 12.f } }, LOCTEXT("GearCaseAct", "Every 12 seconds your next skill costs nothing.") });
-		R.Add({ TEXT("BrassRat"), TEXT("Cases"), LOCTEXT("BrassRat", "Brass Rat"), 11, Clockwright | Bellwarden | Stillkeeper, { L(S::Luck, 0.06f), L(S::Mana, 6.f) }, TEXT("SM_HeldBrassRat"), { { TEXT("rat"), 0.3f } }, LOCTEXT("BrassRatAct", "A rat fetches filings and bites for 30% weapon damage a second.") });
-		R.Add({ TEXT("SpringArm"), TEXT("Cases"), LOCTEXT("SpringArm", "Spring Arm"), 11, Clockwright | Bellwarden | Stillkeeper, { L(S::CastSpeed, 0.04f) }, TEXT("SM_HeldSpringArm"), { { TEXT("backarm"), 2.f, 0.6f } }, LOCTEXT("SpringArmAct", "An arm on your back strikes whoever is behind you every 2 seconds for 60% weapon damage.") });
+		R.Add({ TEXT("ToolRoll"), TEXT("Cases"), LOCTEXT("ToolRoll", "Tool Roll"), 1, Clockwright | Bellwarden, {}, NAME_None, { { TEXT("scrap"), 3.f, 0.05f } }, LOCTEXT("ToolRollAct", "Things you break mend a machine, or give 3 gauge.") });
+		R.Add({ TEXT("GearCase"), TEXT("Cases"), LOCTEXT("GearCase", "Gear Case"), 1, Clockwright | Bellwarden, {}, NAME_None, { { TEXT("freeskill"), 12.f } }, LOCTEXT("GearCaseAct", "Every 12 seconds your next skill costs nothing.") });
+		R.Add({ TEXT("BrassRat"), TEXT("Cases"), LOCTEXT("BrassRat", "Brass Rat"), 11, Clockwright | Bellwarden, { L(S::Luck, 0.06f), L(S::Mana, 6.f) }, TEXT("SM_HeldBrassRat"), { { TEXT("rat"), 0.3f } }, LOCTEXT("BrassRatAct", "A rat fetches filings and bites for 30% weapon damage a second.") });
+		R.Add({ TEXT("SpringArm"), TEXT("Cases"), LOCTEXT("SpringArm", "Spring Arm"), 11, Clockwright | Bellwarden, { L(S::CastSpeed, 0.04f) }, TEXT("SM_HeldSpringArm"), { { TEXT("backarm"), 2.f, 0.6f } }, LOCTEXT("SpringArmAct", "An arm on your back strikes whoever is behind you every 2 seconds for 60% weapon damage.") });
 		R.Add({ TEXT("WeatherGlass"), TEXT("Glasses"), LOCTEXT("WeatherGlass", "Weather Glass"), 4, Wizard, {}, NAME_None, {}, FText() });
 		R.Add({ TEXT("FerryLedger"), TEXT("Voices"), LOCTEXT("FerryLedger", "Ferry Ledger"), 4, Wizard, {}, NAME_None, {}, FText() });
 		R.Add({ TEXT("HarbourDoor"), TEXT("Shields"), LOCTEXT("HarbourDoor", "Harbor Door"), 4, Bellwarden, {}, NAME_None, {}, FText() });
@@ -1669,13 +1548,9 @@ const TArray<FGloamOffhandRow>& GloamArmoury::Offhands()
 		R.Add({ TEXT("SmokePouch"), TEXT("Belts"), LOCTEXT("SmokePouch", "Smoke Pouch"), 4, Wickblade, {}, NAME_None, {}, FText() });
 		R.Add({ TEXT("SpareBoiler"), TEXT("Cases"), LOCTEXT("SpareBoiler", "Spare Boiler"), 4, Clockwright, {}, NAME_None, {}, FText() });
 		R.Add({ TEXT("MagnetBoard"), TEXT("Cases"), LOCTEXT("MagnetBoard", "Magnet Board"), 4, Clockwright, {}, NAME_None, {}, FText() });
-		if constexpr (bTen)
-		{
-			R.Add({ TEXT("InkHorn"), TEXT("Voices"), LOCTEXT("InkHorn", "Ink Horn"), 10, Scrivener, {}, NAME_None, {}, FText() });
-			R.Add({ TEXT("BlotterBoard"), TEXT("Voices"), LOCTEXT("BlotterBoard", "Blotter Board"), 10, Scrivener, {}, NAME_None, {}, FText() });
-			R.Add({ TEXT("SaltBag"), TEXT("Cases"), LOCTEXT("SaltBag", "Salt Bag"), 10, Stillkeeper, {}, NAME_None, {}, FText() });
-			R.Add({ TEXT("SpareLid"), TEXT("Cases"), LOCTEXT("SpareLid", "Spare Lid"), 10, Stillkeeper, {}, NAME_None, {}, FText() });
-		}
+		for (auto& Hand : R) { if (Hand.From != 4) { GloamVigil::Extend(Hand.ClassMask); } }
+		GloamVigil::AddOffhands(R);
+		GloamReachGear::AddOffhands(R);
 		return R;
 	}();
 	return Rows;
@@ -1696,6 +1571,7 @@ const TArray<FGloamClothFamily>& GloamArmoury::ClothFamilies()
 		R.Add({ TEXT("Boilerplate"), LOCTEXT("ClothBoilerplate", "Boilerplate"), EGloamHeft::Heavy, { { TEXT("frontless"), 0.03f } }, { { TEXT("steamback"), 0.1f, 1.f, 5.f } }, LOCTEXT("ClothBoilerplateOne", "3% less harm from the front."), LOCTEXT("ClothBoilerplateFour", "A blow of a tenth of your health lets off steam ahead of you, 100% weapon damage, every 5 seconds at most.") });
 		R.Add({ TEXT("Bellmetal"), LOCTEXT("ClothBellmetal", "Bellmetal"), EGloamHeft::Heavy, { { TEXT("staggerback"), 3.f } }, { { TEXT("fourthtoll"), 4.f, 1.2f, 260.f, 20.f } }, LOCTEXT("ClothBellmetalOne", "Whoever strikes you is staggered a little."), LOCTEXT("ClothBellmetalFour", "Every fourth blow you take tolls: 120% weapon damage, 2.6 meters around, and a hard stagger.") });
 		R.Add({ TEXT("Barnacle"), LOCTEXT("ClothBarnacle", "Barnacle"), EGloamHeft::Heavy, { { TEXT("thorns"), 0.04f } }, { { TEXT("crust"), 1.f, 0.08f } }, LOCTEXT("ClothBarnacleOne", "4% of blows from close by go back."), LOCTEXT("ClothBarnacleFour", "Stand for a second and a crust grows: a ward of 8% of your health. Slipstep breaks it off.") });
+		GloamReachGear::AddClothFamilies(R);
 		return R;
 	}();
 	return Rows;
@@ -1754,6 +1630,8 @@ const TArray<FGloamClothRow>& GloamArmoury::Clothes()
 		R.Add({ TEXT("BulkheadPlate"), TEXT("Boilerplate"), EGloamSlot::Chest, 2, 4, LOCTEXT("BulkheadPlate", "Bulkhead Plate"), {} });
 		R.Add({ TEXT("ViceGauntlets"), TEXT("Bellmetal"), EGloamSlot::Gloves, 2, 4, LOCTEXT("ViceGauntlets", "Vice Gauntlets"), {} });
 		R.Add({ TEXT("BallastBoots"), TEXT("Barnacle"), EGloamSlot::Boots, 2, 4, LOCTEXT("BallastBoots", "Ballast Boots"), {} });
+		GloamVigil::AddClothes(R);
+		GloamReachGear::AddClothes(R);
 		return R;
 	}();
 	return Rows;
@@ -1771,6 +1649,7 @@ const TArray<FGloamJewelRow>& GloamArmoury::Jewels()
 		R.Add({ TEXT("GlassBand"), LOCTEXT("GlassBand", "Glass Band"), EGloamSlot::RingLeft, { L(S::CritDamage, 0.08f) }, TEXT("CogRing") });
 		R.Add({ TEXT("SaltRing"), LOCTEXT("SaltRing", "Salt Ring"), EGloamSlot::RingLeft, { L(S::BrinePower, 0.05f), L(S::VoltPower, 0.05f) }, TEXT("KelpBand") });
 		R.Add({ TEXT("EyeRing"), LOCTEXT("EyeRing", "Eye Ring"), EGloamSlot::RingLeft, { L(S::Luck, 0.06f) }, TEXT("HawserRing") });
+		GloamReachGear::AddJewels(R);
 		return R;
 	}();
 	return Rows;
@@ -2054,6 +1933,8 @@ const TArray<FGloamNamedRow>& GloamArmoury::Named()
 			LOCTEXT("NamedItLooksBackBlurb", "The foe you aim at is 35% slower, all others are 8% faster. Warnings keep their length.") });
 		R.Add({ TEXT("OneGoodEye"), TEXT("EyeRing"), Q::Storied, B::StarVault, K::Lampwright, { { TEXT("critover"), 0.4f, 2.f } }, LOCTEXT("NamedOneGoodEye", "One Good Eye"),
 			LOCTEXT("NamedOneGoodEyeBlurb", "Critical chance above 40% becomes critical damage, twofold.") });
+		GloamVigil::AddNames(R);
+		GloamReachGear::AddNames(R);
 		return R;
 	}();
 	return Rows;
@@ -2075,6 +1956,7 @@ const TArray<FGloamPairRow>& GloamArmoury::Pairs()
 		R.Add({ TEXT("RopedSoft"), TEXT("TheLongRope"), TEXT("TiedToTheMast"), { { TEXT("ropedsoft"), 0.15f } }, LOCTEXT("PairRopedSoft", "Foes on the line do 15% less harm to you.") });
 		R.Add({ TEXT("IceHolds"), TEXT("ThinIce"), TEXT("BreakMe"), { { TEXT("iceholds"), 1.f } }, LOCTEXT("PairIceHolds", "A crack does not end the ice.") });
 		R.Add({ TEXT("DarkWater"), TEXT("KneeDeep"), TEXT("TheNinthFathom"), { { TEXT("darkwater"), 1.f } }, LOCTEXT("PairDarkWater", "The dark water counts as water.") });
+		GloamReachGear::AddPairs(R);
 		return R;
 	}();
 	return Rows;
@@ -2324,6 +2206,8 @@ const TArray<FGloamSetRow>& GloamArmoury::SetRows()
 			Row.Six = { { TEXT("tenthburst"), 10.f, 0.6f, 160.f } };
 			Row.SixText = LOCTEXT("SetRainOfSmallThingsSix", "Every tenth such hit bursts: 60% weapon damage, 1.6 meters around.");
 		}
+		GloamVigil::AddSets(R);
+		GloamReachGear::AddSets(R);
 		return R;
 	}();
 	return Rows;
@@ -2649,6 +2533,162 @@ const TArray<FGloamFoeHide>& GloamArmoury::Hides()
 		R.Add({ K::PearlDigger, EGloamHide::Wrapped });
 		R.Add({ K::HookMan, EGloamHide::Hard });
 		R.Add({ K::LampThief, EGloamHide::Wrapped });
+		R.Add({ K::KilnCaptain, EGloamHide::Hard });
+		R.Add({ K::OrchardWidow, EGloamHide::Soft });
+		R.Add({ K::FerrymanOfRime, EGloamHide::Wrapped });
+		R.Add({ K::MoonBroker, EGloamHide::Hard });
+		R.Add({ K::OssuarySaint, EGloamHide::Hard });
+		R.Add({ K::WireMother, EGloamHide::Hard });
+		R.Add({ K::PageTurner, EGloamHide::Wrapped });
+		R.Add({ K::CombRegent, EGloamHide::Soft });
+		R.Add({ K::ChainStar, EGloamHide::Hard });
+		R.Add({ K::MireBeacon, EGloamHide::Soft });
+		R.Add({ K::RibKing, EGloamHide::Hard });
+		R.Add({ K::WellSinger, EGloamHide::Wrapped });
+		R.Add({ K::ShardHeron, EGloamHide::Hard });
+		R.Add({ K::TarAdmiral, EGloamHide::Wrapped });
+		R.Add({ K::EclipseTwin, EGloamHide::Hard });
+		R.Add({ K::LastAurora, EGloamHide::Soft });
+		R.Add({ K::AshGunner, EGloamHide::Hard });
+		R.Add({ K::ThornDrone, EGloamHide::Soft });
+		R.Add({ K::RimeOarsman, EGloamHide::Wrapped });
+		R.Add({ K::GiltDecoy, EGloamHide::Hard });
+		R.Add({ K::WireMite, EGloamHide::Hard });
+		R.Add({ K::PaperKite, EGloamHide::Wrapped });
+		R.Add({ K::BoneLancer, EGloamHide::Hard });
+		R.Add({ K::TarLeech, EGloamHide::Soft });
+		R.Add({ K::SableMaw, EGloamHide::Soft });
+		R.Add({ K::FacetWarden, EGloamHide::Hard });
+		R.Add({ K::GaleRook, EGloamHide::Soft });
+		R.Add({ K::RootGovernor, EGloamHide::Hard });
+		R.Add({ K::CenserBear, EGloamHide::Wrapped });
+		R.Add({ K::TideEmpress, EGloamHide::Wrapped });
+		R.Add({ K::BellDiver, EGloamHide::Hard });
+		R.Add({ K::TangleHart, EGloamHide::Wrapped });
+		R.Add({ K::PistonDrake, EGloamHide::Hard });
+		R.Add({ K::GlassScorpion, EGloamHide::Hard });
+		R.Add({ K::MoonHarvester, EGloamHide::Soft });
+		R.Add({ K::BlackQuill, EGloamHide::Wrapped });
+		R.Add({ K::WhiteCrucible, EGloamHide::Hard });
+		R.Add({ K::SaltMatron, EGloamHide::Hard });
+		R.Add({ K::OrchidHydra, EGloamHide::Soft });
+		R.Add({ K::SapphireJudge, EGloamHide::Wrapped });
+		R.Add({ K::BronzeAbbot, EGloamHide::Hard });
+		R.Add({ K::FlourTitan, EGloamHide::Hard });
+		R.Add({ K::NightPorter, EGloamHide::Wrapped });
+		R.Add({ K::SpoolHound, EGloamHide::Hard });
+		R.Add({ K::RoyalDrone, EGloamHide::Soft });
+		R.Add({ K::FenOracle, EGloamHide::Soft });
+		R.Add({ K::IvoryCarver, EGloamHide::Hard });
+		R.Add({ K::KeeperOfDawn, EGloamHide::Hard });
+		R.Add({ K::SiltSkater, EGloamHide::Soft });
+		R.Add({ K::OpalCrab, EGloamHide::Hard });
+		R.Add({ K::RiggingWasp, EGloamHide::Soft });
+		R.Add({ K::VineSaw, EGloamHide::Hard });
+		R.Add({ K::RimeAcolyte, EGloamHide::Wrapped });
+		R.Add({ K::PearlGuard, EGloamHide::Hard });
+		R.Add({ K::DepthCharge, EGloamHide::Hard });
+		R.Add({ K::Mossback, EGloamHide::Soft });
+		R.Add({ K::CoalWorm, EGloamHide::Soft });
+		R.Add({ K::StarMoth, EGloamHide::Soft });
+		R.Add({ K::InkSnail, EGloamHide::Hard });
+		R.Add({ K::ChoirMask, EGloamHide::Wrapped });
+		R.Add({ K::BaleenMonarch, EGloamHide::Soft });
+		R.Add({ K::VerdigrisLord, EGloamHide::Hard });
+		R.Add({ K::SkiffOfMirrors, EGloamHide::Hard });
+		R.Add({ K::PottersBull, EGloamHide::Hard });
+		R.Add({ K::ScarletSleeper, EGloamHide::Soft });
+		R.Add({ K::NorthDuelist, EGloamHide::Hard });
+		R.Add({ K::DustCantor, EGloamHide::Wrapped });
+		R.Add({ K::MotherTallow, EGloamHide::Wrapped });
+		R.Add({ K::HookMarshal, EGloamHide::Hard });
+		R.Add({ K::DynamoRay, EGloamHide::Soft });
+		R.Add({ K::ReedBaron, EGloamHide::Soft });
+		R.Add({ K::NoonJackal, EGloamHide::Hard });
+		R.Add({ K::FoamSculptor, EGloamHide::Hard });
+		R.Add({ K::BasaltAlbatross, EGloamHide::Hard });
+		R.Add({ K::SulfurWyrm, EGloamHide::Soft });
+		R.Add({ K::ScrewPine, EGloamHide::Hard });
+		R.Add({ K::RubyBehemoth, EGloamHide::Hard });
+		R.Add({ K::FoldedAdmiral, EGloamHide::Wrapped });
+		R.Add({ K::JarBearer, EGloamHide::Hard });
+		R.Add({ K::ReefSmith, EGloamHide::Hard });
+		R.Add({ K::IronHarpoon, EGloamHide::Hard });
+		R.Add({ K::LaceWeaver, EGloamHide::Wrapped });
+		R.Add({ K::SpineColossus, EGloamHide::Hard });
+		R.Add({ K::FossilQueen, EGloamHide::Soft });
+		R.Add({ K::FossilRam, EGloamHide::Hard });
+		R.Add({ K::UmbraOracle, EGloamHide::Wrapped });
+		R.Add({ K::CinderIsle, EGloamHide::Hard });
+		R.Add({ K::IndigoSpinner, EGloamHide::Soft });
+		R.Add({ K::BladeHeron, EGloamHide::Hard });
+		R.Add({ K::FloeBreaker, EGloamHide::Hard });
+		R.Add({ K::SpiralSinger, EGloamHide::Hard });
+		R.Add({ K::SawtoothKing, EGloamHide::Soft });
+		R.Add({ K::CageMother, EGloamHide::Hard });
+		R.Add({ K::LightningStag, EGloamHide::Hard });
+		R.Add({ K::EmeraldMeteor, EGloamHide::Hard });
+		R.Add({ K::WorldChain, EGloamHide::Soft });
+		R.Add({ K::SootHound, EGloamHide::Soft });
+		R.Add({ K::ThornBride, EGloamHide::Wrapped });
+		R.Add({ K::OssifiedWhaler, EGloamHide::Hard });
+		R.Add({ K::WardenOfGlass, EGloamHide::Hard });
+		R.Add({ K::Sailmaker, EGloamHide::Wrapped });
+		R.Add({ K::DrownedHeir, EGloamHide::Hard });
+		R.Add({ K::BoneNavigator, EGloamHide::Soft });
+		R.Add({ K::WestViper, EGloamHide::Soft });
+		R.Add({ K::WhiteNarwhal, EGloamHide::Soft });
+		R.Add({ K::StarCradle, EGloamHide::Hard });
+		R.Add({ K::PetalRonin, EGloamHide::Hard });
+		R.Add({ K::SunBelow, EGloamHide::Wrapped });
+		R.Add({ K::BonePilot, EGloamHide::Soft });
+		R.Add({ K::PennySlug, EGloamHide::Hard });
+		R.Add({ K::EchoSailor, EGloamHide::Wrapped });
+		R.Add({ K::GlazeTick, EGloamHide::Hard });
+		R.Add({ K::DrowseBat, EGloamHide::Wrapped });
+		R.Add({ K::CompassSquire, EGloamHide::Hard });
+		R.Add({ K::HushMoth, EGloamHide::Wrapped });
+		R.Add({ K::WaxDrifter, EGloamHide::Wrapped });
+		R.Add({ K::ChainHauler, EGloamHide::Hard });
+		R.Add({ K::BatteryFry, EGloamHide::Soft });
+		R.Add({ K::LilyHopper, EGloamHide::Soft });
+		R.Add({ K::SunScarab, EGloamHide::Hard });
+		R.Add({ K::SoapJelly, EGloamHide::Soft });
+		R.Add({ K::CliffGull, EGloamHide::Soft });
+		R.Add({ K::VentImp, EGloamHide::Wrapped });
+		R.Add({ K::SpindleCrab, EGloamHide::Hard });
+		R.Add({ K::GarnetBorer, EGloamHide::Soft });
+		R.Add({ K::PaperSwift, EGloamHide::Wrapped });
+		R.Add({ K::ChainPot, EGloamHide::Hard });
+		R.Add({ K::CoralAnvil, EGloamHide::Hard });
+		R.Add({ K::NetRunner, EGloamHide::Hard });
+		R.Add({ K::SailKite, EGloamHide::Wrapped });
+		R.Add({ K::BarbCreeper, EGloamHide::Hard });
+		R.Add({ K::ResinWasp, EGloamHide::Soft });
+		R.Add({ K::ChalkCrawler, EGloamHide::Hard });
+		R.Add({ K::ShadowFry, EGloamHide::Soft });
+		R.Add({ K::RaftLouse, EGloamHide::Hard });
+		R.Add({ K::DyeLeech, EGloamHide::Soft });
+		R.Add({ K::SedgeMantis, EGloamHide::Soft });
+		R.Add({ K::IceOtter, EGloamHide::Soft });
+		R.Add({ K::TrumpetSnail, EGloamHide::Hard });
+		R.Add({ K::RazorFin, EGloamHide::Soft });
+		R.Add({ K::OysterKnight, EGloamHide::Hard });
+		R.Add({ K::RodKnight, EGloamHide::Hard });
+		R.Add({ K::MeteorWisp, EGloamHide::Wrapped });
+		R.Add({ K::AnchorKeeper, EGloamHide::Hard });
+		R.Add({ K::AshProwler, EGloamHide::Soft });
+		R.Add({ K::RotBud, EGloamHide::Soft });
+		R.Add({ K::GraveDiver, EGloamHide::Wrapped });
+		R.Add({ K::PrismJailer, EGloamHide::Hard });
+		R.Add({ K::CordWasp, EGloamHide::Wrapped });
+		R.Add({ K::FrostPage, EGloamHide::Wrapped });
+		R.Add({ K::BluePilot, EGloamHide::Soft });
+		R.Add({ K::RibbonAdder, EGloamHide::Wrapped });
+		R.Add({ K::SpearFry, EGloamHide::Hard });
+		R.Add({ K::OrbitWisp, EGloamHide::Wrapped });
+		R.Add({ K::StoneDueller, EGloamHide::Hard });
+		R.Add({ K::AnchorSeraph, EGloamHide::Wrapped });
 		return R;
 	}();
 	return Rows;

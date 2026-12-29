@@ -1,0 +1,76 @@
+# Dedicated disposable saves only. Start at title, no -GloamAuto.
+# Supply -GloamSlotTrial and -userdir=<fresh absolute folder>/ with gloam_slots.txt in that folder.
+# The guard exits with code 7 on failure before pad input. This tour deletes exactly one named test hero via the UI.
+wait 5
+slottrial seed
+wait 1
+tap Gamepad_LeftShoulder
+wait 0.35
+tap Gamepad_RightShoulder
+wait 0.4
+shot slots01_first
+tap Gamepad_RightShoulder
+wait 0.4
+shot slots02_middle
+tap Gamepad_RightShoulder
+wait 0.25
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+tap Gamepad_DPad_Down
+wait 0.4
+shot slots03_last
+tap Gamepad_DPad_Right
+wait 0.24
+tap Gamepad_DPad_Up
+wait 0.4
+shot slots04_delete
+# A short press must leave Iris Bell untouched.
+tap Gamepad_FaceButton_Bottom 0.2
+wait 0.34
+slottrial shorttap
+tap Gamepad_FaceButton_Bottom 1.24
+wait 0.4
+shot slots05_confirmation
+# Press A on default Keep. Then B on a second confirmation.
+tap Gamepad_FaceButton_Bottom
+wait 0.32
+slottrial kept
+tap Gamepad_FaceButton_Bottom 1.24
+wait 0.4
+tap Gamepad_FaceButton_Right
+wait 0.32
+slottrial cancelled
+tap Gamepad_FaceButton_Bottom 1.24
+wait 0.4
+tap Gamepad_DPad_Down
+wait 0.35
+shot slots06_confirm_delete
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+slottrial cleared
+shot slots07_vacancy
+tap Gamepad_FaceButton_Left
+wait 0.4
+shot slots08_lost
+tap Gamepad_FaceButton_Right
+wait 0.45
+tap Gamepad_FaceButton_Bottom
+wait 0.5
+slottrial picker
+# Back from the picker must return to the just-freed slot on page three.
+tap Gamepad_FaceButton_Right
+wait 0.45
+slottrial cleared
+tap Gamepad_FaceButton_Bottom
+wait 0.55
+slottrial picker
+tap Gamepad_RightShoulder
+wait 0.3
+shot slots09_picker
+tap Gamepad_FaceButton_Bottom
+wait 0.4
+tap Gamepad_FaceButton_Bottom
+wait 1.5
+slottrial replaced
+report

@@ -1,9 +1,14 @@
 #include "Ui/GloamHeroScreens.h"
+#include "Ui/GloamAttributePreview.h"
+#include "Ui/GloamFittingRoom.h"
+#include "Ui/GloamGearFinder.h"
+#include "Rules/GloamCrests.h"
 
 #include "GloamController.h"
 #include "GloamGameInstance.h"
 #include "GloamGameMode.h"
 #include "GloamHero.h"
+#include "Hero/GloamFamiliar.h"
 #include "GloamRules.h"
 #include "Rules/GloamCrossroads.h"
 #include "GloamUi.h"
@@ -12,6 +17,7 @@
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
+#include "Misc/AutomationTest.h"
 #include "Rules/GloamCalling.h"
 #include "Rules/GloamChart.h"
 #include "Rules/GloamCraft.h"
@@ -109,15 +115,80 @@ namespace GloamHeroScreensLocal
 	public:
 		virtual int32 FirstFocus() const override { return PackBase; }
 
+		virtual void Step(float Dt) override { Fitting.Step(Dt); }
+		virtual void Closing() override { Fitting.Close(); }
+		virtual void Back() override
+		{
+			if (Fitting.Active()) { ToggleFitting(); }
+			else if (Finder.Active()) { LeaveFinder(false); }
+			else { FTabPage::Back(); }
+		}
+		virtual void StartKey() override
+		{
+			if (Fitting.Active()) { ToggleFitting(); }
+			else if (Finder.Active()) { LeaveFinder(false); }
+			else { FTabPage::StartKey(); }
+		}
+		virtual bool RawAnalog(const FKey& Key,float Axis) override
+		{
+			return Fitting.Active() && Fitting.Analog(Key,Axis);
+		}
+		virtual bool RawKey(const FKey& Key) override
+		{
+			if (Key==EKeys::Gamepad_RightThumbstick || Key==EKeys::V) { ToggleFitting(); return true; }
+			if (!Fitting.Active() && (Key == EKeys::Gamepad_LeftThumbstick || Key == EKeys::H))
+			{
+				if (Finder.Active()) { LeaveFinder(false); }
+				else { OpenFinder(); }
+				return true;
+			}
+			if (!Fitting.Active() && !Finder.Active() && (Key == EKeys::Gamepad_RightTrigger || Key == EKeys::PageDown))
+			{
+				ToggleRing();
+				return true;
+			}
+			if (!Fitting.Active()) { return false; }
+			if (Key==EKeys::Gamepad_FaceButton_Bottom || Key==EKeys::Enter)
+			{
+				if (const auto* Who=Hero()) { Fitting.Compare(*Who); }
+				return true;
+			}
+			return Fitting.KeyDown(Key);
+		}
+		virtual bool Steer(int32 Id,EGloamKey Direction) override
+		{
+			if (!Fitting.Active() && Finder.Active())
+			{
+				if (Direction == EGloamKey::Up || Direction == EGloamKey::Down)
+				{
+					Finder.Group(Finder.Filter() + (Direction == EGloamKey::Up ? -1 : 1));
+				}
+				else { Finder.Next(Direction == EGloamKey::Left ? -1 : 1); }
+				HighlightResult();
+				return true;
+			}
+			if (!Fitting.Active()) { return false; }
+			if (Direction==EGloamKey::Left || Direction==EGloamKey::Right)
+			{
+				Fitting.Shift(Direction==EGloamKey::Left?-1:1);
+			}
+			return true;
+		}
+
 		virtual void Focused(int32 Id, bool bByPad) override
 		{
+			if (Finder.Active() || Fitting.Active()) { return; }
 			if (UGloamHero* Who = Hero(); Who && IsPackId(Id)) { Who->MarkSeen(Id - PackBase); }
+			if (CompareAt != Id) { CompareAt = INDEX_NONE; }
 		}
 
 		virtual void Draw(FGloamGui& G) override
 		{
 			const UGloamHero* Who = Hero();
 			if (!Who) { Dark(G); G.Prompts({ { EGloamKey::Back, TEXT("Back") } }); return; }
+			if (Fitting.Active()) { Fitting.Draw(G,*Who); return; }
+			if (Finder.Active()) { DrawFinder(G, *Who); return; }
+			if (Question) { G.Focus = Question->FocusBefore; }
 			DrawFrame(G, *Who);
 			DrawDial(G, *Who);
 			for (int32 i = 0; i < Who->Data().Pack.Num(); ++i) { G.ItemCell(PackBase + i, PackCell(i, GridX, GridY), PackItem(*Who, i), FString()); }
@@ -135,7 +206,7 @@ namespace GloamHeroScreensLocal
 			if (IsPackId(Id))
 			{
 				const FGloamItem& Item = PackItem(*Who, Id - PackBase);
-				const EGloamSlot Versus = Item.IsValid() && Who->CanWear(Item) ? GloamHeroScreens::SlotFor(*Who, Item) : EGloamSlot::None;
+				const EGloamSlot Versus = Item.IsValid() && Who->CanWear(Item) ? Comparison(*Who, Id) : EGloamSlot::None;
 				G.ItemCard(Card, Item, Who, Versus);
 				if (Versus != EGloamSlot::None) { DrawWorn(G, Below, *Who, Versus); }
 			}
@@ -148,14 +219,44 @@ namespace GloamHeroScreensLocal
 					: TEXT("Puts the finest items first and closes the gaps."), 20.f, Ink);
 			}
 			DrawPrompts(G, *Who);
+			Link(G, FindId, Box(1584.f, 1007.f, 288.f, 52.f), G.bPad ? TEXT("L3    Find gear") : TEXT("H    Find gear"));
+			if (CanCompareRings(*Who, Id))
+			{
+				Link(G, RingId, Box(1224.f, 1007.f, 340.f, 52.f), G.bPad ? TEXT("RT    Switch ring") : TEXT("PgDn    Switch ring"));
+			}
+			if (Question) { G.Focus = FocusNow(); }
 		}
 
-		virtual float HoldFor(EGloamKey Key) const override { return Key == EGloamKey::Act ? 0.4f : 0.f; }
+		virtual float HoldFor(EGloamKey Key) const override { return !Fitting.Active() && !Finder.Active() && Key == EGloamKey::Act ? 0.4f : 0.f; }
 
 		virtual void Accept(int32 Id, bool bByPad) override
 		{
 			UGloamHero* Who = Hero();
 			if (!Who) { return; }
+			if (Fitting.Active())
+			{
+				if (Id==FGloamFittingRoom::CloseId) { ToggleFitting(); }
+				else if (Id==FGloamFittingRoom::CompareId) { Fitting.Compare(*Who); }
+				else if (Id==FGloamFittingRoom::CastId) { Fitting.Play(); }
+				return;
+			}
+			if (Finder.Active())
+			{
+				if (Id >= FilterBase && Id < FilterBase + FGloamGearFinder::Count)
+				{
+					Finder.Group(Id - FilterBase);
+					HighlightResult();
+				}
+				else if (Id == SearchBackId) { LeaveFinder(false); }
+				else if (Id == SearchFitId) { ToggleFitting(); }
+				else if (IsPackId(Id) && Finder.Pick(Id - PackBase)) { LeaveFinder(true); }
+				else if (Id == TakeId) { LeaveFinder(true); }
+				else { Deny(); }
+				return;
+			}
+			if (Id == FindId) { OpenFinder(); return; }
+			if (Id == RingId) { ToggleRing(); return; }
+			if (Id==FGloamFittingRoom::OpenId) { ToggleFitting(); return; }
 			if (IsPackId(Id)) { Wear(Id - PackBase); }
 			else if (IsWornId(Id)) { TakeOff(static_cast<EGloamSlot>(Id - WornBase)); }
 			else if (Id == SortId) { Who->SortPack(); Cue(EGloamCue::UiAccept); }
@@ -173,11 +274,30 @@ namespace GloamHeroScreensLocal
 		virtual void Press(EGloamKey Key) override
 		{
 			const int32 Id = FocusNow();
+			if (Fitting.Active())
+			{
+				if (Key==EGloamKey::Prev || Key==EGloamKey::Next) { Fitting.Shift(Key==EGloamKey::Prev?-1:1); }
+				else if (Key==EGloamKey::Act) { Fitting.Play(); }
+				return;
+			}
+			if (Finder.Active())
+			{
+				if (Key == EGloamKey::Prev || Key == EGloamKey::Next)
+				{
+					Finder.Next(Key == EGloamKey::Prev ? -1 : 1);
+					HighlightResult();
+				}
+				else if (Key == EGloamKey::Satchel) { LeaveFinder(false); }
+				return;
+			}
 			const int32 Index = Id - PackBase;
 			switch (Key)
 			{
 			case EGloamKey::Act:     if (IsPackId(Id)) { Salvage(Index); } break;
-			case EGloamKey::Mark:    if (IsPackId(Id)) { Lock(Index); } break;
+			case EGloamKey::Mark:
+				if (IsPackId(Id)) { Lock(Index); }
+				else if (IsWornId(Id)) { Seek(static_cast<EGloamSlot>(Id-WornBase)); }
+				break;
 			case EGloamKey::Drop:    if (IsPackId(Id)) { Drop(Index); } break;
 			case EGloamKey::Context: More(Id); break;
 			default: FTabPage::Press(Key); break;
@@ -189,6 +309,185 @@ namespace GloamHeroScreensLocal
 		static constexpr int32 ClearId = 11;
 		static constexpr float GridX = 600.f;
 		static constexpr float GridY = 136.f;
+
+		using FSearch = FGloamGearFinder;
+		FSearch Finder;
+		int32 Previous = PackBase;
+		int32 CompareAt = INDEX_NONE;
+		static constexpr int32 FindId = 60, RingId = 61, TakeId = 62, SearchBackId = 63, SearchFitId = 64, FilterBase = 70;
+
+		static void Link(FGloamGui& G, int32 Id, const FSlateRect& BoxAt, const FString& Words)
+		{
+			G.Hot(Id, BoxAt, 0.f, true);
+			G.Plate(BoxAt, G.Hovered == Id ? Lit : Raised, Brass, 9.f, CutTL | CutBR);
+			G.Fit(Grow(BoxAt,-5.f), Words, 18.f, Amber, EGloamAlign::Centre, EGloamFace::Bold);
+		}
+
+		bool CanCompareRings(const UGloamHero& Who, int32 Id) const
+		{
+			if (!IsPackId(Id) || !Who.Worn(EGloamSlot::RingLeft).IsValid() || !Who.Worn(EGloamSlot::RingRight).IsValid()) { return false; }
+			const auto& Item = PackItem(Who, Id - PackBase);
+			return Item.IsValid() && Who.CanWear(Item) && GloamHeroScreens::SlotFor(Who, Item) == EGloamSlot::RingLeft;
+		}
+
+		EGloamSlot Comparison(const UGloamHero& Who, int32 Id) const
+		{
+			if (!IsPackId(Id)) { return EGloamSlot::None; }
+			if (CompareAt == Id && CanCompareRings(Who, Id)) { return EGloamSlot::RingRight; }
+			const auto& Item = PackItem(Who, Id - PackBase);
+			return Item.IsValid() ? GloamHeroScreens::SlotFor(Who, Item) : EGloamSlot::None;
+		}
+
+		void ToggleRing()
+		{
+			const int32 Id = FocusNow();
+			if (const UGloamHero* Who = Hero(); Who && CanCompareRings(*Who, Id))
+			{
+				CompareAt = CompareAt == Id ? INDEX_NONE : Id;
+				Cue(EGloamCue::UiMove);
+			}
+		}
+
+		void HighlightResult()
+		{
+			const auto Selected = Finder.Selected();
+			if (Host) { Host->Turned(Selected.Index == INDEX_NONE ? TakeId : PackBase + Selected.Index); }
+			Cue(EGloamCue::UiMove);
+#if !UE_BUILD_SHIPPING
+			UE_LOG(LogGloam, Display, TEXT("FINDER filter %d results %d cell %d slot %d"), static_cast<int32>(Finder.Filter()),
+				Finder.Total(Finder.Filter()), Selected.Index, GloamIndex(Selected.Slot));
+#endif
+		}
+
+		void OpenFinder()
+		{
+			if (const UGloamHero* Who = Hero())
+			{
+				Previous = FocusNow();
+				Finder.Open(*Who, IsPackId(Previous) ? Previous - PackBase : INDEX_NONE);
+				HighlightResult();
+			}
+		}
+
+		void LeaveFinder(bool bTake)
+		{
+			const auto Selected = Finder.Selected();
+			if (bTake && Selected.Index == INDEX_NONE) { Deny(TEXT("No gear in this group.")); return; }
+			Finder.Close();
+			const int32 Id = bTake ? PackBase + Selected.Index : Previous;
+			if (bTake)
+			{
+				CompareAt = Selected.Slot == EGloamSlot::RingRight ? Id : INDEX_NONE;
+				Cue(EGloamCue::UiAccept);
+			}
+			if (Host) { Host->Turned(Id); }
+		}
+
+		void DrawFinder(FGloamGui& G, const UGloamHero& Who)
+		{
+			Dark(G);
+			const FSearch::EFilter Which = Finder.Filter();
+			const auto Selection = Finder.Selected();
+			const int32 Total = Finder.Total(Which);
+			const bool bFound = Total > 0 && Who.Data().Pack.IsValidIndex(Selection.Index);
+			G.Heading(48.f, 32.f, TEXT("Find gear"), 36.f);
+			G.Fit(Box(600.f, 36.f, 750.f, 56.f), FSearch::Name(Which), 28.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+			G.Fit(Box(1410.f, 36.f, 458.f, 56.f), FString::Printf(TEXT("%d of %d items"), Total, Finder.Total(FSearch::All)), 22.f, InkDim, EGloamAlign::Right);
+			G.Rule(48.f, 104.f, 1824.f);
+			for (int32 I = 0; I < FSearch::Count; ++I)
+			{
+				const auto Group = static_cast<FSearch::EFilter>(I);
+				const bool bHere = Which == Group;
+				const int32 Count = Finder.Total(Group);
+				const FSlateRect R = Box(48.f, 134.f + I * 58.f, 512.f, 52.f);
+				G.Hot(FilterBase + I, R, 0.f, true);
+				G.Plate(R, bHere ? Lit : G.Hovered == FilterBase + I ? Raised : GloamStyle::Plate, bHere ? Amber : BrassDim, 7.f, CutTL | CutBR);
+				G.Fit(Box(R.Left+20.f,R.Top+4.f,378.f,44.f), FSearch::Name(Group), 20.f, bHere ? Amber : Count ? Ink : InkDim, EGloamAlign::Left, EGloamFace::Bold);
+				G.Fit(Box(R.Right-102.f,R.Top+4.f,80.f,44.f), FString::FromInt(Count), 20.f, bHere ? Amber : Count ? Teal : InkDim, EGloamAlign::Right);
+			}
+			G.Plate(Box(48.f, 840.f, 512.f, 144.f), GloamStyle::Plate, BrassDim, 10.f, CutTL | CutBR);
+			FString Tip = FSearch::Tip(Which);
+			if (!G.bPad) { Tip.ReplaceInline(TEXT(" Y "), TEXT(" F "), ESearchCase::CaseSensitive); }
+			G.Para(68.f, 854.f, 472.f, Tip, 18.f, Ink, 4);
+
+			const int32 OldFocus = G.Focus;
+			G.Focus = bFound ? PackBase + Selection.Index : 0;
+			for (int32 I = 0; I < Who.Data().Pack.Num(); ++I)
+			{
+				const auto& Item = PackItem(Who, I);
+				const auto R = PackCell(I, GridX, GridY);
+				const bool bMatch = Finder.Includes(I);
+				G.ItemCell(bMatch ? PackBase + I : 0, R, Item, FString());
+				if (Item.IsValid() && !bMatch) { G.Rect(R, FLinearColor(.003f,.006f,.008f,.76f)); }
+			}
+			G.Focus = OldFocus;
+			const float Under = UnderPack(Who, GridY);
+			G.Plate(Box(GridX, Under, 760.f, 58.f), Raised, BrassDim, 10.f, CutTL | CutBR);
+			const FString Line = !bFound ? FString(TEXT("No items in this group")) :
+				FString::Printf(TEXT("Item %d of %d"), Finder.Position()+1, Total);
+			G.Fit(Box(GridX+16.f, Under+4.f, 348.f, 50.f), Line, 20.f, bFound ? Ink : InkDim, EGloamAlign::Left, EGloamFace::Bold);
+			if (bFound && Selection.Score > 0.f)
+			{
+				G.Fit(Box(GridX+350.f, Under+4.f, 390.f, 50.f),
+					FString::Printf(TEXT("+%.1f%% %s"), Selection.Score*100.f, Which == FSearch::Damage ? TEXT("damage") : TEXT("toughness")), 20.f, Teal, EGloamAlign::Right, EGloamFace::Bold);
+			}
+
+			const FSlateRect Card(1392.f,128.f,1872.f,984.f);
+			if (bFound)
+			{
+				G.ItemCard(Card, PackItem(Who, Selection.Index), &Who, Selection.Slot);
+				if (Selection.Slot != EGloamSlot::None) { DrawWorn(G, FSlateRect(GridX,Under+78.f,GridX+760.f,984.f), Who, Selection.Slot); }
+			}
+			else
+			{
+				G.Plate(Card, GloamStyle::Plate, BrassDim, 12.f, CutTL | CutBR);
+				G.Heading(1418.f, 158.f, TEXT("No matches"), 26.f);
+				const bool bFocus = Which == FSearch::Favoured && Who.Data().LootFocus == EGloamSlot::None;
+				G.Para(1418.f, 224.f, 422.f, bFocus ? (G.bPad ? TEXT("Highlight a worn slot and press Y in the satchel to favor that kind of loot.") :
+					TEXT("Highlight a worn slot and press F in the satchel to favor that kind of loot.")) :
+					TEXT("Try another group. You can come back here when you find more gear."), 20.f, InkDim, 5);
+			}
+			G.Fit(Box(48.f,1005.f,860.f,56.f), G.bPad ? TEXT("Up / Down   Group       Left / Right   Item") :
+				TEXT("W / S   Group       A / D   Item"), 19.f, Ink);
+			if (bFound)
+			{
+				Link(G, TakeId, Box(952.f,1005.f,348.f,54.f), G.bPad ? TEXT("A    Show in satchel") : TEXT("Enter    Show in satchel"));
+				Link(G, SearchFitId, Box(1316.f,1005.f,294.f,54.f), G.bPad ? TEXT("R3    Fitting room") : TEXT("V    Fitting room"));
+			}
+			Link(G, SearchBackId, Box(1626.f,1005.f,246.f,54.f), G.bPad ? TEXT("B    Back") : TEXT("Esc    Back"));
+		}
+
+		FGloamFittingRoom Fitting;
+		int32 LastFocus=PackBase;
+		void ToggleFitting()
+		{
+			if (Fitting.Active())
+			{
+				Fitting.Close();
+				if (Host) { Host->Turned(LastFocus); }
+				Cue(EGloamCue::UiBack);
+			}
+			else if (Host && Hero())
+			{
+				if (Finder.Active() && Finder.Selected().Index == INDEX_NONE) { Deny(); return; }
+				LastFocus=Finder.Active() ? PackBase + Finder.Selected().Index : FocusNow();
+				const int32 CellIndex=IsPackId(LastFocus)?LastFocus-PackBase:INDEX_NONE;
+				const auto Ring = Finder.Active() ? Finder.Selected().Slot : Comparison(*Hero(), LastFocus);
+				if (!Fitting.Open(Host->GetWorld(),*Hero(),CellIndex,Ring)) { Deny(TEXT("Cannot open the fitting room.")); return; }
+				Host->Turned(FGloamFittingRoom::CastId);
+				Cue(EGloamCue::UiAccept);
+			}
+		}
+
+		void Seek(EGloamSlot Slot)
+		{
+			UGloamHero* Who=Hero();
+			if (!Who || !Who->Change([Slot](FGloamHeroSave& S){return GloamFinds::ToggleFocus(S,Slot);})) { Deny(); return; }
+			Cue(EGloamCue::UiAccept);
+			const EGloamSlot Focus=Who->Data().LootFocus;
+			Say(Focus==EGloamSlot::None?FString(TEXT("Automatic loot from the next floor.")):
+				TEXT("More drops from the next floor  /  ")+GloamFinds::FocusName(Focus),Amber);
+		}
 
 		// The worn items sit round the figure like the marks on a dial.
 		void DrawDial(FGloamGui& G, const UGloamHero& Who)
@@ -207,24 +506,34 @@ namespace GloamHeroScreensLocal
 				const FVector2f At = Hub + FVector2f(205.f * FMath::Sin(A), -298.f * FMath::Cos(A));
 				const FSlateRect R = Box(At.X - 46.f, At.Y - 46.f, 92.f, 92.f);
 				G.ItemCell(WornBase + GloamIndex(Order[i]), R, Who.Worn(Order[i]), GloamRules::SlotName(Order[i]).ToString());
+				if ((Order[i] == EGloamSlot::RingLeft || Order[i] == EGloamSlot::RingRight)
+					&& CanCompareRings(Who, G.Focus) && Order[i] == Comparison(Who, G.Focus))
+				{
+					G.Plate(Grow(R, 4.f), WithAlpha(Lit, .08f), Teal, 9.f, CutTL | CutBR, 3.f);
+				}
 			}
 
 			const FGloamSheet& Sheet = Who.Sheet();
 			const FString Lines[][2] = {
+				{ TEXT("Next floor loot"), GloamFinds::FocusName(Who.Data().LootFocus) },
 				{ TEXT("Damage per second"), Short(Sheet.DamagePerSecond) }, { TEXT("Toughness"), Short(Sheet.Toughness) },
 				{ TEXT("Health"), Short(Sheet.MaxHealth) }, { GloamClassText::Gauge(Who.HeroClass()), Short(Sheet.MaxMana) } };
 			for (int32 i = 0; i < UE_ARRAY_COUNT(Lines); ++i)
 			{
-				const float Y = 846.f + i * 34.f;
+				const float Y = 820.f + i * 33.f;
 				G.Fit(FSlateRect(72.f, Y, 330.f, Y + 32.f), Lines[i][0], 19.f, InkDim);
-				G.Fit(FSlateRect(340.f, Y, 540.f, Y + 32.f), Lines[i][1], 19.f, Ink, EGloamAlign::Right, EGloamFace::Bold);
+				G.Fit(FSlateRect(334.f, Y, 540.f, Y + 32.f), Lines[i][1], 19.f, i==0 ? Amber : Ink, EGloamAlign::Right, EGloamFace::Bold);
 			}
 		}
 
-		// The hero's own body, 300 x 470: as much as the ring leaves free. The lamp is in the picture, at the belt or on the staff.
+		// Leave room for the fitting button and the two upper slots.
 		void DrawFigure(FGloamGui& G, const FVector2f& Hub, EGloamHeroClass Class)
 		{
-			G.Picture(GloamHeroParts::EnumIcon(TEXT("T_Figure_"), Class), GloamClassText::Word(Class), Box(Hub.X - 150.f, Hub.Y - 235.f, 300.f, 470.f), BrassDim);
+			G.Picture(GloamHeroParts::EnumIcon(TEXT("T_Figure_"), Class), GloamClassText::Word(Class), Box(Hub.X - 135.f, Hub.Y - 226.f, 270.f, 423.f), BrassDim);
+			const FSlateRect Room=Box(Hub.X-116.f,Hub.Y+174.f,232.f,46.f);
+			G.Hot(FGloamFittingRoom::OpenId,Room,0.f,true);
+			G.Plate(Room,G.Hovered==FGloamFittingRoom::OpenId?Lit:Raised,Brass,8.f,CutTL|CutBR);
+			G.Fit(Grow(Room,-5.f),G.bPad?TEXT("R3   Fitting room"):TEXT("V   Fitting room"),18.f,Amber,EGloamAlign::Centre,EGloamFace::Bold);
 		}
 
 		void DrawWorn(FGloamGui& G, const FSlateRect& R, const UGloamHero& Who, EGloamSlot Slot)
@@ -253,7 +562,12 @@ namespace GloamHeroScreensLocal
 					List.Add({ EGloamKey::Drop, TEXT("Drop"), 0.f, false });
 				}
 			}
-			else if (IsWornId(Id) && Who.Worn(static_cast<EGloamSlot>(Id - WornBase)).IsValid()) { List.Add({ EGloamKey::Accept, TEXT("Take off"), 0.f, false }); }
+			else if (IsWornId(Id))
+			{
+				const EGloamSlot Slot=static_cast<EGloamSlot>(Id-WornBase);
+				if (Who.Worn(Slot).IsValid()) { List.Add({EGloamKey::Accept,TEXT("Take off"),0.f,false}); }
+				List.Add({EGloamKey::Mark,Who.Data().LootFocus==GloamFinds::FocusSlot(Slot)?TEXT("Clear loot focus"):TEXT("Focus drops here"),0.f,false});
+			}
 			else if (Id == SortId) { List.Add({ EGloamKey::Accept, TEXT("Sort"), 0.f, false }); }
 			else if (Id == ClearId) { List.Add({ EGloamKey::Accept, TEXT("Salvage (hold)"), 0.f, false }); }
 			List.Add({ EGloamKey::Back, TEXT("Back") });
@@ -289,10 +603,22 @@ namespace GloamHeroScreensLocal
 			const FGloamItem& Right = Who->Worn(EGloamSlot::RingRight);
 			if (Slot == EGloamSlot::RingLeft && Left.IsValid() && Right.IsValid())
 			{
-				Ask(TEXT("Which ring comes off?"), FString(), {
-					{ TEXT("Left: ") + NameOf(Left), [this, Index]() { PutOn(Index, EGloamSlot::RingLeft); } },
-					{ TEXT("Right: ") + NameOf(Right), [this, Index]() { PutOn(Index, EGloamSlot::RingRight); } },
-					{ TEXT("Neither"), nullptr } });
+				const auto& Candidate = PackItem(*Who, Index);
+				auto Result = [&](EGloamSlot Hand, const TCHAR* Label)
+				{
+					const FGloamSheet Next = Who->Preview(Candidate, Hand);
+					return FString::Printf(TEXT("%s    %+.1f%% damage    %+.1f%% toughness"), Label,
+						100.f * (Next.DamagePerSecond / FMath::Max(.01f, Who->Sheet().DamagePerSecond) - 1.f),
+						100.f * (Next.Toughness / FMath::Max(.01f, Who->Sheet().Toughness) - 1.f));
+				};
+				const FString ForecastLeft = Result(EGloamSlot::RingLeft, TEXT("Remove left"));
+				const FString ForecastRight = Result(EGloamSlot::RingRight, TEXT("Remove right"));
+				const bool bRight = Comparison(*Who, PackBase + Index) == EGloamSlot::RingRight;
+				FGloamChoice L{TEXT("Left ring    ") + NameOf(Left), [this, Index]() { PutOn(Index, EGloamSlot::RingLeft); }};
+				FGloamChoice R{TEXT("Right ring    ") + NameOf(Right), [this, Index]() { PutOn(Index, EGloamSlot::RingRight); }};
+				if (bRight) { Swap(L, R); }
+				const FString Details = bRight ? ForecastRight + TEXT("\n") + ForecastLeft : ForecastLeft + TEXT("\n") + ForecastRight;
+				Ask(TEXT("Which ring comes off?"), Details, { L, R, { TEXT("Neither"), nullptr } });
 				return;
 			}
 			PutOn(Index, Slot);
@@ -350,7 +676,16 @@ namespace GloamHeroScreensLocal
 		{
 			const UGloamHero* Who = Hero();
 			if (!Who) { return; }
-			if (IsWornId(Id)) { TakeOff(static_cast<EGloamSlot>(Id - WornBase)); return; }
+			if (IsWornId(Id))
+			{
+				const EGloamSlot Slot=static_cast<EGloamSlot>(Id-WornBase);
+				TArray<FGloamChoice> Menu;
+				if (Who->Worn(Slot).IsValid()) { Menu.Add({ TEXT("Take off"), [this,Slot](){ TakeOff(Slot); } }); }
+				Menu.Add({Who->Data().LootFocus==GloamFinds::FocusSlot(Slot)?TEXT("Clear loot focus"):TEXT("Focus drops here"),[this,Slot](){Seek(Slot);}});
+				Menu.Add({TEXT("Back"),nullptr});
+				Ask(GloamFinds::FocusName(Slot),TEXT("Starting next floor, more finds will fit this slot. Rarity stays the same."),MoveTemp(Menu));
+				return;
+			}
 			if (!IsPackId(Id) || !PackItem(*Who, Id - PackBase).IsValid()) { return; }
 			const int32 Index = Id - PackBase;
 			const FGloamItem& Item = PackItem(*Who, Index);
@@ -411,7 +746,10 @@ namespace GloamHeroScreensLocal
 			DrawPlates(G, *Who, 1352.f, 868.f, 88.f, 102.f);
 			TArray<FGloamPrompt> List;
 			if (Who->RankOf(Now()) > 0 && !IsBasic()) { List.Add({ EGloamKey::Accept, TEXT("Choose its button"), 0.f, false }); }
-			List.Add({ EGloamKey::Act, Who->RankOf(Now()) > 0 ? TEXT("Raise its rank") : TEXT("Learn") });
+			if (CanRaise(*Who))
+			{
+				List.Add({ EGloamKey::Act, Who->RankOf(Now()) > 0 ? TEXT("Raise its rank") : TEXT("Learn") });
+			}
 			List.Add({ EGloamKey::Mark, GloamPaths::IsOpen(Who->Data(), Now()) ? TEXT("Its two paths") : TEXT("Its lenses") });
 			List.Add({ EGloamKey::Back, TEXT("Back") });
 			G.Prompts(List);
@@ -456,6 +794,14 @@ namespace GloamHeroScreensLocal
 
 		virtual bool RawKey(const FKey& Key) override
 		{
+			if (!bWaiting && !bCards && (Key == EKeys::Gamepad_RightThumbstick || Key == EKeys::R))
+			{
+				UGloamHero* Owner = Hero();
+				const EGloamSpell Spell = Now();
+				if (Owner && Owner->Change([Spell](FGloamHeroSave& Save) { return GloamCrests::Cycle(Save,Spell); })) { Cue(EGloamCue::LensSet); }
+				else { Deny(TEXT("A class skill needs 20 learned ranks to bear a crest.")); }
+				return true;
+			}
 			if (!bWaiting) { return false; }
 			static const FKey Pads[] = { EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Top, EKeys::Gamepad_RightShoulder,
 				EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_LeftTrigger };
@@ -520,6 +866,14 @@ namespace GloamHeroScreensLocal
 			return SkillInRow(Who, FMath::Clamp(Id, 1, SkillRows(Who)));
 		}
 		EGloamSpell Now() const { return InRow(Selected); }
+		bool CanRaise(const UGloamHero& Who) const
+		{
+			const EGloamSpell Skill = Now();
+			const FGloamHeroSave& Save = Who.Data();
+			return Save.SpellPoints > 0 && Save.Level >= GloamRules::Spell(Skill).UnlockLevel
+				&& Save.SpellRanks.FindRef(Skill) < GloamCalling::TopRank(Save, Skill);
+		}
+
 		bool IsBasic() const { return Selected == 1; }
 		bool IsLent() const { return Selected > GloamConst::ClassSpellCount; }
 		int32 PlateCount() const { return IsLent() ? static_cast<int32>(GloamCalling::Places) : static_cast<int32>(GloamConst::SpellButtons); }      // X, Y and RB come first in both
@@ -631,7 +985,7 @@ namespace GloamHeroScreensLocal
 			const bool bLent = Id > GloamConst::ClassSpellCount;
 			G.Rect(FSlateRect(R.Left + 6.f, R.Top + Tall * 0.18f, R.Left + 11.f, R.Bottom - Tall * 0.18f), GloamElementColour(Row.Element));
 			G.SpellPicture(Spell, Box(R.Left + 20.f, R.Top + 9.f, Tall - 18.f, Tall - 18.f), Rank > 0 ? 1.f : 0.35f);
-			if (GloamPaths::IsWaiting(Who.Data(), Spell)) { GloamPathCards::Fork(G, FVector2f(R.Left + 8.f + Tall, R.Bottom - 20.f), 10.f, WithAlpha(Amber, G.Pulse())); }
+			if (GloamPaths::IsWaiting(Who.Data(), Spell)) { GloamPathCards::Fork(G, FVector2f(R.Left + 96.f, R.Bottom - 20.f), 10.f, WithAlpha(Amber, G.Pulse())); }
 			const int32 Path = GloamPaths::At(Who.Data(), Spell);
 			G.Fit(FSlateRect(R.Left + 118.f, Middle - 37.f, R.Right - 206.f, Middle + 1.f), Row.Name.ToString(), 24.f, bLit ? Amber : Rank > 0 ? Ink : InkDim, EGloamAlign::Left, EGloamFace::Bold);
 			FString Under = Rank > 0 ? FString::Printf(TEXT("Rank %d"), Rank) : bOpen ? FString(TEXT("Not learned yet"))
@@ -704,6 +1058,12 @@ namespace GloamHeroScreensLocal
 
 			// Numbers now and one rank further.
 			const bool bMore = Bought < GloamCalling::TopRank(Who.Data(), Spell);
+			if (!IsLent())
+			{
+				const FString Hint = GloamCrests::Open(Who.Data(),Spell) ? TEXT("R3 / R   ") + GloamCrests::Description(Who.Data(),Spell)
+					: FString::Printf(TEXT("Cap %d    /    Crest at 20 learned ranks"), GloamCrests::Limit(Who.Data().Level));
+				G.Fit(FSlateRect(X + 134.f, 236.f, X + Room, 266.f), Hint, 18.f, GloamCrests::Open(Who.Data(),Spell) ? Amber : InkDim);
+			}
 			const int32 NextRank = Rank > 0 ? Rank + 1 : 1 + Sheet.BonusRanks;
 			float Y = 376.f;
 			const float ColA = X + 640.f;
@@ -741,9 +1101,18 @@ namespace GloamHeroScreensLocal
 			if (!bWaiting)
 			{
 				const int32 Points = Who.Data().SpellPoints;
-				const bool bCan = Points > 0 && bMore && Who.Data().Level >= Row.UnlockLevel;
-				G.Button(RaiseId, Box(X, 872.f, 440.f, 88.f), Rank > 0 ? TEXT("Raise the rank") : TEXT("Learn"), bCan,
-					GloamClassText::Points(Points, GloamClassText::Skill(Who.HeroClass())) + TEXT(" left"));
+				FString RaiseLabel = Rank > 0 ? TEXT("Raise the rank") : TEXT("Learn");
+				FString RaiseNote = GloamClassText::Points(Points, GloamClassText::Skill(Who.HeroClass())) + TEXT(" left");
+				if (!bMore)
+				{
+					RaiseLabel = TEXT("Rank limit reached");
+					RaiseNote = FString::Printf(TEXT("%d of %d learned ranks"), Bought, GloamCalling::TopRank(Who.Data(), Spell));
+				}
+				else if (Who.Data().Level < Row.UnlockLevel)
+				{
+					RaiseLabel = FString::Printf(TEXT("Opens at level %d"), Row.UnlockLevel);
+				}
+				G.Button(RaiseId, Box(X, 872.f, 440.f, 88.f), RaiseLabel, CanRaise(Who), RaiseNote);
 				G.Fit(FSlateRect(1352.f, 832.f, 1852.f, 862.f), IsLent() ? TEXT("The buttons of your second hand") : TEXT("Your buttons"), 18.f, InkDim);
 				DrawPathStrip(G, Who, Spell, Box(X, 808.f, 440.f, 54.f));
 			}
@@ -781,43 +1150,112 @@ namespace GloamHeroScreensLocal
 	class FAttributesPage : public FTabPage
 	{
 	public:
-		virtual int32 FirstFocus() const override { return 1; }
+		virtual int32 FirstFocus() const override { return Group * Rows + 1; }
+
+		virtual void Focused(int32 Id, bool bByPad) override
+		{
+			if (IsAttribute(Id)) { Group = (Id - 1) / Rows; }
+		}
+
+		virtual bool RawKey(const FKey& Key) override
+		{
+			if (Key == EKeys::Gamepad_LeftTrigger || Key == EKeys::PageUp) { ShowGroup(Group - 1); return true; }
+			if (Key == EKeys::Gamepad_RightTrigger || Key == EKeys::PageDown) { ShowGroup(Group + 1); return true; }
+			return false;
+		}
+
+		virtual bool Steer(int32 Id, EGloamKey Direction) override
+		{
+			const bool bSide = Direction == EGloamKey::Left || Direction == EGloamKey::Right;
+			if (bSide && IsAttribute(Id))
+			{
+				ShowGroup(Group + (Direction == EGloamKey::Left ? -1 : 1));
+				return true;
+			}
+			if (bSide && Id == FamiliarId)
+			{
+				ChangeFamiliar(Direction == EGloamKey::Left);
+				return true;
+			}
+			if (bSide && Id == RefundId) { SetFocus(FamiliarId); return true; }
+			if (Direction != EGloamKey::Up && Direction != EGloamKey::Down) { return false; }
+			const int32 Next = VerticalTarget(Id, Direction == EGloamKey::Down);
+			if (Next == INDEX_NONE) { return false; }
+			SetFocus(Next);
+			return true;
+		}
 
 		virtual void Draw(FGloamGui& G) override
 		{
-			const UGloamHero* Who = Hero();
+			UGloamHero* Who = Hero();
 			if (!Who) { Dark(G); G.Prompts({ { EGloamKey::Back, TEXT("Back") } }); return; }
 			DrawFrame(G, *Who);
-			const int32 Points = Who->Data().AttributePoints;
-			G.Fit(Box(48.f, 122.f, 820.f, 44.f), Points == 1 ? FString(TEXT("1 point to spend")) : FString::Printf(TEXT("%d points to spend"), Points), 26.f,
-				Points > 0 ? Amber : InkDim, EGloamAlign::Left, EGloamFace::Bold);
-			for (int32 i = 0; i < GloamCount<EGloamAttribute>(); ++i) { DrawRow(G, *Who, i, Box(48.f, 184.f + i * 146.f, 820.f, 130.f)); }
-			const int32 Cost = RefundCost(*Who);
-			G.Button(RefundId, Box(48.f, 776.f, 820.f, 92.f), TEXT("Take back every point"), Who->Data().Filings >= Cost,
-				FString::Printf(TEXT("attributes, skills and masteries, for %s filings"), *Short(Cost)));
+			const FGloamHeroSave& Save = Who->Data();
+			const int32 Points = Save.AttributePoints;
+			const FString Bank = Points == 1 ? FString(TEXT("1 point left")) : FString::Printf(TEXT("%d points left"), Points);
+			G.Fit(Box(48.f, 122.f, 264.f, 46.f), Bank, 24.f, Points > 0 ? Amber : Ink, EGloamAlign::Left, EGloamFace::Bold);
+			DrawGroups(G);
+			for (int32 I = 0; I < Rows; ++I) { DrawRow(G, *Who, Group * Rows + I, Box(48.f, 184.f + I * 146.f, 820.f, 130.f)); }
+
+			const FGloamRefundQuote Quote = Who->RefundQuote();
+			const bool bRefund = Quote.bHasPoints && Save.Filings >= Quote.Cost;
+			G.Button(FamiliarId, Box(48.f, 776.f, 448.f, 92.f), GloamFamiliar::Name(Save), true, GloamFamiliar::Detail(Save));
+			G.Picture(GloamFamiliar::Icon(Save), FString(), Box(496.f, 777.f, 90.f, 90.f), Brass);
+			G.Button(RefundId, Box(586.f, 776.f, 282.f, 92.f), TEXT("Refund all points"), bRefund,
+				Quote.bHasPoints ? ExactFilings(Quote.Cost) : FString(TEXT("None spent")));
 			DrawRecord(G, *Who, FSlateRect(48.f, 892.f, 868.f, 990.f));
-			DrawSheet(G, *Who);
+
+			// Keep the consequences of the highlighted action above the
+			// scrolling sheet, even while looking at a long list of powers.
+			const FSlateRect Top(912.f, 122.f, 1852.f, 426.f);
+			G.Plate(Top, GloamStyle::Plate, Brass, 18.f, CutTL | CutBR);
 			TArray<FGloamPrompt> List;
-			if (G.Focus == RefundId) { List.Add({ EGloamKey::Accept, TEXT("Choose"), 0.f, false }); }
+			if (G.Focus == FamiliarId)
+			{
+				DrawFamiliars(G, Save);
+				List.Add({ EGloamKey::Left, TEXT("Change familiar"), 0.f, false });
+				List.Add({ EGloamKey::Accept, TEXT("Next familiar"), 0.f, false });
+			}
+			else if (G.Focus == RefundId)
+			{
+				DrawRefund(G, Save, Quote);
+				if (bRefund) { List.Add({ EGloamKey::Accept, TEXT("Review refund"), 0.f, false }); }
+			}
 			else
 			{
-				List.Add({ EGloamKey::Accept, TEXT("Spend 1"), 0.f, false });
-				List.Add({ EGloamKey::Act, TEXT("Spend 10"), 0.f, false });
+				const int32 Id = IsAttribute(G.Focus) ? G.Focus : FirstFocus();
+				const auto& Preview = Forecast.Get(*Who, static_cast<EGloamAttribute>(Id - 1));
+				DrawPreview(G, Preview);
+				if (Preview.OneCost > 0)
+				{
+					List.Add({ EGloamKey::Accept, GloamAttributePreview::SpendLabel(Preview.OneCost), 0.f, false });
+					List.Add({ EGloamKey::Act, GloamAttributePreview::SpendLabel(Preview.ManyCost), 0.f, false });
+				}
 			}
+			DrawSheet(G, *Who);
 			List.Add({ EGloamKey::Mark, TEXT("Your life") });
 			List.Add({ EGloamKey::Back, TEXT("Back") });
 			G.Prompts(List);
+			if (SheetScroll.Most > 1.f)
+			{
+				G.Fit(Box(1300.f, 1012.f, 548.f, 40.f), G.bPad ? TEXT("Right stick to scroll stats") : TEXT("Mouse wheel to scroll stats"),
+					18.f, Ink, EGloamAlign::Right);
+			}
 		}
 
 		virtual void Accept(int32 Id, bool bByPad) override
 		{
-			if (Id >= 1 && Id <= GloamCount<EGloamAttribute>()) { Spend(Id, 1); return; }
+			if (Id >= GroupBase && Id < GroupBase + Groups) { ShowGroup(Id - GroupBase); return; }
+			if (IsAttribute(Id)) { Spend(Id, 1); return; }
+			if (Id == FamiliarId) { ChangeFamiliar(false); return; }
 			if (Id != RefundId) { FTabPage::Accept(Id, bByPad); return; }
 			const UGloamHero* Who = Hero();
 			if (!Who) { return; }
-			const int32 Cost = RefundCost(*Who);
-			if (Who->Data().Filings < Cost) { Deny(FString::Printf(TEXT("It costs %s."), *GloamWords::Filings(Cost))); return; }
-			Ask(TEXT("Take back every point?"), FString::Printf(TEXT("All attribute, skill and mastery points come back to you, and %s are spent. Skills you no longer know leave their buttons."), *GloamWords::Filings(Cost)),
+			const FGloamRefundQuote Quote = Who->RefundQuote();
+			if (!Quote.bHasPoints) { Deny(TEXT("There are no points to refund.")); return; }
+			const int32 Cost = Quote.Cost;
+			if (Who->Data().Filings < Cost) { Deny(FString::Printf(TEXT("You need %s more."), *ExactFilings(Cost - Who->Data().Filings))); return; }
+			Ask(TEXT("Take back every point?"), FString::Printf(TEXT("All attribute, skill and mastery points come back to you, and %s are spent. Skills you no longer know leave their buttons."), *ExactFilings(Cost)),
 				{ { TEXT("Take them back"), [this]()
 					{
 						UGloamHero* Again = Hero();
@@ -829,7 +1267,8 @@ namespace GloamHeroScreensLocal
 		virtual void Press(EGloamKey Key) override
 		{
 			const int32 Id = FocusNow();
-			if (Key == EGloamKey::Act) { if (Id >= 1 && Id <= GloamCount<EGloamAttribute>()) { Spend(Id, 10); } }
+			if (Key == EGloamKey::Act) { if (IsAttribute(Id)) { Spend(Id, GloamAttributePreview::Batch); } }
+			else if (Key == EGloamKey::Drop) { ShowGroup(Group - 1); }
 			else if (Key == EGloamKey::Mark) { if (UGloamUi* Screens = Ui()) { Cue(EGloamCue::UiAccept); Screens->OpenScreen(EGloamScreen::Life); } }
 			else { FTabPage::Press(Key); }
 		}
@@ -837,17 +1276,88 @@ namespace GloamHeroScreensLocal
 		virtual void Scroll(float Amount) override { SheetScroll.By(Amount); }
 
 	private:
-		static constexpr int32 RefundId = 10;
+#if WITH_DEV_AUTOMATION_TESTS
+		friend class FGloamAttributePagesTest;
+#endif
+		static constexpr int32 Rows = 4;
+		static constexpr int32 Groups = 3;
+		static constexpr int32 FamiliarId = 21;
+		static constexpr int32 RefundId = 22;
+		static constexpr int32 GroupBase = 50;
+		static_assert(Rows * Groups == GloamCount<EGloamAttribute>() && Rows * Groups < FamiliarId);
+		int32 Group = 0;
 
-		static int32 RefundCost(const UGloamHero& Who) { return 20 * Who.Data().Level; }
+		static FString ExactFilings(int32 Count)
+		{
+			return FText::AsNumber(Count).ToString() + (Count == 1 ? TEXT(" filing") : TEXT(" filings"));
+		}
+
+		static bool IsAttribute(int32 Id) { return Id >= 1 && Id <= Rows * Groups; }
+
+		int32 VerticalTarget(int32 Id, bool bDown) const
+		{
+			// The fifth stop is always the familiar. Refund is a separate, confirmed sixth stop.
+			const int32 First = FirstFocus();
+			const int32 Last = First + Rows - 1;
+			if (Id == FamiliarId) { return bDown ? RefundId : Last; }
+			if (Id == RefundId) { return bDown ? First : FamiliarId; }
+			if (Id < First || Id > Last) { return INDEX_NONE; }
+			if (bDown) { return Id == Last ? FamiliarId : Id + 1; }
+			return Id == First ? RefundId : Id - 1;
+		}
+
+		void ShowGroup(int32 Next)
+		{
+			const int32 Id = FocusNow();
+			const int32 Row = IsAttribute(Id) ? (Id - 1) % Rows : 0;
+			Group = (Next + Groups) % Groups;
+			if (Host) { Host->Turned(FirstFocus() + Row); }
+			Cue(EGloamCue::UiMove);
+		}
+
+		void ChangeFamiliar(bool bPrevious)
+		{
+			if (UGloamHero* Owner = Hero(); Owner && Owner->Change(bPrevious ? GloamFamiliar::Previous : GloamFamiliar::Cycle))
+			{
+				Cue(EGloamCue::UiEquip);
+			}
+		}
+
+		void DrawGroups(FGloamGui& G) const
+		{
+			const TCHAR* Titles[] = { TEXT("Core"), TEXT("Power"), TEXT("Technique") };
+			static_assert(UE_ARRAY_COUNT(Titles) == Groups);
+			G.Badge(335.f, 146.f, G.bPad ? TEXT("LT") : TEXT("PgUp"), 15.f, true);
+			G.Badge(804.f, 146.f, G.bPad ? TEXT("RT") : TEXT("PgDn"), 15.f, true);
+			for (int32 i = 0; i < Groups; ++i)
+			{
+				const int32 Id = GroupBase + i;
+				const FSlateRect R = Box(406.f + i * 132.f, 122.f, 126.f, 48.f);
+				G.Hot(Id, R, 0.f, true);
+				const bool bHere = i == Group;
+				const bool bOver = G.Hovered == Id && !G.bPad;
+				G.Plate(R, bHere || bOver ? Lit : Raised, bHere ? Brass : BrassDim, 10.f, CutTL | CutBR);
+				G.Fit(Grow(R, -6.f), Titles[i], 18.f, bHere ? Amber : Ink, EGloamAlign::Centre, EGloamFace::Bold);
+			}
+		}
 
 		void Spend(int32 Id, int32 Count)
 		{
 			UGloamHero* Who = Hero();
+			const int32 Price = Who ? GloamAttributePreview::Cost(Who->Data().AttributePoints, Count) : 0;
 			int32 Spent = 0;
-			while (Who && Spent < Count && Who->SpendAttribute(static_cast<EGloamAttribute>(Id - 1))) { ++Spent; }
+			while (Who && Spent < Price && Who->SpendAttribute(static_cast<EGloamAttribute>(Id - 1))) { ++Spent; }
 			if (Spent > 0) { Cue(EGloamCue::UiEquip); }
 			else { Deny(TEXT("No attribute points to spend.")); }
+		}
+
+		static FName AttributeIcon(const UGloamHero& Who, EGloamAttribute Which)
+		{
+			using S = EGloamStat;
+			constexpr S Icons[] = { S::Insight, S::Health, S::Mana, S::Reflex, S::WeaponDamage, S::ManaRegen,
+				S::Armour, S::Luck, S::CritChance, S::CooldownCut, S::MoveSpeed, S::SpellRanks };
+			static_assert(UE_ARRAY_COUNT(Icons) == GloamCount<EGloamAttribute>());
+			return Which == EGloamAttribute::Bond ? GloamFamiliar::Icon(Who.Data()) : StatIcon(Icons[GloamIndex(Which)]);
 		}
 
 		void DrawRow(FGloamGui& G, const UGloamHero& Who, int32 Index, const FSlateRect& R)
@@ -858,25 +1368,161 @@ namespace GloamHeroScreensLocal
 			const bool bLit = G.Is(Id);
 			const bool bCan = Who.Data().AttributePoints > 0;
 			G.Plate(R, bLit ? Lit : Raised, bLit ? Brass : BrassDim, 16.f, CutTL | CutBR);
-			G.Fit(FSlateRect(R.Left + 28.f, R.Top + 16.f, R.Right - 270.f, R.Top + 58.f), GloamRules::AttributeName(Which).ToString(), 26.f, bLit ? Amber : Ink, EGloamAlign::Left, EGloamFace::Bold);
-			FString Blurb = GloamRules::AttributeBlurb(Which).ToString();
-			if (Which == EGloamAttribute::Clarity)
-			{
-				// Said for this class alone, which also makes it short enough for the row.
-				const FString Gauge = GloamClassText::Gauge(Who.HeroClass());
-				Blurb = GloamRules::Class(Who.HeroClass()).bGaugeStartsEmpty ? FString::Printf(TEXT("Each point adds 2 to the most %s you can hold."), *Gauge)
-					: FString::Printf(TEXT("Each point adds 2 to your most %s, which also returns a little faster."), *Gauge);
-			}
-			G.Para(R.Left + 28.f, R.Top + 62.f, R.Right - R.Left - 290.f, Blurb, 18.f, Ink, 2);
-			const int32* Found = Who.Data().Attributes.Find(Which);
-			const int32 Spent = Found ? *Found : 0;
+			const FName Icon = AttributeIcon(Who, Which);
+			const bool bIcon = G.HasPicture(Icon);
+			if (bIcon) { G.Picture(Icon, FString(), Box(R.Left + 16.f, R.Top + 28.f, 74.f, 74.f), Brass); }
+			const float Left = R.Left + (bIcon ? 100.f : 28.f);
+			G.Fit(FSlateRect(Left, R.Top + 10.f, R.Right - 185.f, R.Top + 51.f), GloamRules::AttributeName(Which).ToString(),
+				25.f, bLit ? Amber : Ink, EGloamAlign::Left, EGloamFace::Bold);
+			G.ParaIn(FSlateRect(Left, R.Top + 54.f, R.Right - 184.f, R.Bottom - 8.f),
+				GloamAttributePreview::Blurb(Who, Which), 18.f, Ink);
 			const int32 Total = Who.Sheet().Attributes[Index];
-			G.Fit(FSlateRect(R.Right - 250.f, R.Top + 14.f, R.Right - 90.f, R.Top + 76.f), FString::FromInt(Total), 40.f, Ink, EGloamAlign::Right, EGloamFace::Bold);
-			if (Total != Spent) { G.Fit(FSlateRect(R.Right - 250.f, R.Top + 82.f, R.Right - 90.f, R.Top + 112.f), FString::Printf(TEXT("%d from gear"), Total - Spent), 18.f, InkDim, EGloamAlign::Right); }
-			const FVector2f Mid(R.Right - 44.f, (R.Top + R.Bottom) * 0.5f);
-			G.Rect(FSlateRect(Mid.X - 14.f, Mid.Y - 3.f, Mid.X + 14.f, Mid.Y + 3.f), bCan ? Amber : BrassDim);
-			G.Rect(FSlateRect(Mid.X - 3.f, Mid.Y - 14.f, Mid.X + 3.f, Mid.Y + 14.f), bCan ? Amber : BrassDim);
+			const int32 Bonus = Total - Who.Data().Attributes.FindRef(Which);
+			const float Right = R.Right - (bCan ? 72.f : 28.f);
+			G.Fit(FSlateRect(R.Right - 174.f, R.Top + (Bonus ? 14.f : 32.f), Right, R.Top + (Bonus ? 78.f : 98.f)),
+				FString::FromInt(Total), 36.f, Ink, EGloamAlign::Right, EGloamFace::Bold);
+			if (Bonus)
+			{
+				G.Fit(FSlateRect(R.Right - 173.f, R.Top + 80.f, R.Right - 20.f, R.Top + 112.f),
+					FString::Printf(TEXT("%+d bonus"), Bonus), 17.f, Bonus > 0 ? Teal : Coral, EGloamAlign::Right);
+			}
+			if (bCan)
+			{
+				const FVector2f Mid(R.Right - 37.f, R.Top + (Bonus ? 46.f : 65.f));
+				G.Rect(Box(Mid.X - 13.f, Mid.Y - 2.f, 26.f, 4.f), Amber);
+				G.Rect(Box(Mid.X - 2.f, Mid.Y - 13.f, 4.f, 26.f), Amber);
+			}
 			if (bLit) { G.FocusFrame(R, 18.f); }
+		}
+
+		static void DrawPreview(FGloamGui& G, const GloamAttributePreview::FPreview& Preview)
+		{
+			const bool bReady = Preview.OneCost > 0;
+			const bool bBatch = Preview.ManyCost > 1;
+			const int32 Base = GloamAttributeBase(Preview.Attribute);
+			G.Fit(Box(936.f, 133.f, 370.f, 39.f), bReady ? TEXT("Point preview") : TEXT("Next point preview"),
+				23.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+			G.Fit(Box(1318.f, 134.f, 510.f, 36.f), FString::Printf(TEXT("%d base      %d invested      %+d bonus"),
+				Base, Preview.Own - Base, Preview.Bonus), 18.f, Ink, EGloamAlign::Right);
+
+			// If the last point is all that's left, both buttons do the same
+			// thing. Give the value and its change a whole column each.
+			constexpr float OneX = 1330.f;
+			constexpr float ManyX = 1584.f;
+			constexpr float Wide = 244.f;
+			auto Header = [&](float Left, const FString& Title, EGloamKey Key, bool bButton)
+			{
+				if (bButton)
+				{
+					const FString Label = GloamNav::Label(Key, G.bPad);
+					const float Icons = G.BadgeWidth(Label, 15.f) + 12.f;
+					const float TextWidth = FMath::Min(G.Measure(Title, 18.f, EGloamFace::Bold).X + 4.f, Wide - Icons);
+					const float At = Left + (Wide - Icons - TextWidth) * .5f;
+					G.Badge(At, 191.f, Label, 15.f, true);
+					G.Fit(Box(At + Icons, 172.f, TextWidth, 38.f), Title, 18.f, Ink, EGloamAlign::Left, EGloamFace::Bold);
+				}
+				else { G.Fit(Box(Left, 172.f, Wide, 38.f), Title, 18.f, Ink, EGloamAlign::Centre, EGloamFace::Bold); }
+			};
+			G.Fit(Box(1162.f, 172.f, 148.f, 38.f), TEXT("Now"), 18.f, InkDim, EGloamAlign::Right, EGloamFace::Bold);
+			Header(OneX, bReady ? GloamAttributePreview::SpendLabel(Preview.OneCost) : FString(TEXT("With 1 point")),
+				EGloamKey::Accept, bReady && bBatch);
+			Header(ManyX, bBatch ? GloamAttributePreview::SpendLabel(Preview.ManyCost) : FString(TEXT("Change")), EGloamKey::Act, bBatch);
+
+			const int32 Count = Preview.Lines.Num();
+			const float Step = 156.f / FMath::Max(Count, 3);
+			const float First = 215.f + (156.f - Count * Step) * .5f;
+			for (int32 I = 0; I < Count; ++I)
+			{
+				const GloamAttributePreview::FLine& Line = Preview.Lines[I];
+				const float Top = First + I * Step;
+				const float High = Step - 2.f;
+				const FLinearColor Tone = I ? Ink : Amber;
+				if (I % 2 == 0) { G.Rect(Box(930.f, Top, 902.f, High), WithAlpha(Raised, .6f)); }
+				G.Fit(Box(939.f, Top, 220.f, High), Line.Name, 18.f, Tone, EGloamAlign::Left, I ? EGloamFace::Body : EGloamFace::Bold);
+				G.Fit(Box(1162.f, Top, 148.f, High), GloamAttributePreview::Value(Line.Unit, Line.Now), 19.f, Tone, EGloamAlign::Right);
+				auto Result = [&](float Left, float After)
+				{
+					const FLinearColor DeltaTone = After == Line.Now ? InkDim : Line.Better(After) ? Teal : Coral;
+					const FString NewValue = GloamAttributePreview::Value(Line.Unit, After);
+					const FString Delta = GloamAttributePreview::Change(Line, After);
+					if (bBatch)
+					{
+						G.Fit(Box(Left, Top, 134.f, High), NewValue, 19.f, Tone, EGloamAlign::Right, EGloamFace::Bold);
+						G.Fit(Box(Left + 145.f, Top, 99.f, High), Delta, 17.f, DeltaTone);
+					}
+					else
+					{
+						G.Fit(Box(OneX, Top, Wide, High), NewValue, 20.f, Tone, EGloamAlign::Centre, EGloamFace::Bold);
+						G.Fit(Box(ManyX, Top, Wide, High), Delta, 19.f, DeltaTone, EGloamAlign::Centre, EGloamFace::Bold);
+					}
+				};
+				Result(OneX, Line.One);
+				if (bBatch) { Result(ManyX, Line.Many); }
+			}
+			G.Rect(Box(936.f, 377.f, 892.f, 1.f), BrassDim);
+			G.Fit(Box(936.f, 381.f, 892.f, 34.f), Preview.Note(), 18.f, Preview.bNoGain ? Amber : Ink);
+		}
+
+		static void DrawFamiliars(FGloamGui& G, const FGloamHeroSave& Save)
+		{
+			G.Fit(Box(936.f, 133.f, 410.f, 39.f), TEXT("Traveling familiar"), 23.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+			G.Fit(Box(1354.f, 134.f, 474.f, 36.f), TEXT("Switch freely without spending points"), 18.f, Ink, EGloamAlign::Right);
+			FGloamHeroSave Choice;
+			Choice.Level = Save.Level;
+			for (int32 I = 0; I < 3; ++I)
+			{
+				Choice.Familiar = Save.Familiar;
+				if (I == 0) { GloamFamiliar::Previous(Choice); }
+				else if (I == 2) { GloamFamiliar::Cycle(Choice); }
+				const bool bCurrent = I == 1;
+				const bool bResting = GloamFamiliar::Active(Choice) == GloamFamiliar::Rest;
+				const float X = 936.f + 300.f * I;
+				G.Plate(Box(X, 182.f, 292.f, 145.f), bCurrent ? Lit : Raised, bCurrent ? Brass : BrassDim, 12.f, CutTL | CutBR);
+				G.Fit(Box(X + 80.f, 188.f, 202.f, 30.f), bCurrent ? TEXT("Current") : I == 0 ? TEXT("Previous") : TEXT("Next"),
+					17.f, bCurrent ? Amber : InkDim, EGloamAlign::Centre);
+				G.Picture(GloamFamiliar::Icon(Choice), FString(), Box(X + 10.f, 190.f, 64.f, 64.f), Brass);
+				G.Fit(Box(X + 80.f, 219.f, 202.f, 34.f), GloamFamiliar::Name(Choice), 19.f, Ink, EGloamAlign::Centre, EGloamFace::Bold);
+				G.ParaIn(Box(X + 16.f, 259.f, 260.f, 60.f), bResting ? FString(TEXT("No familiar follows you.")) : GloamFamiliar::Detail(Choice), 17.f, Ink);
+			}
+			const FString Call = GloamFamiliar::CallName(Save);
+			if (!Call.IsEmpty())
+			{
+				G.Rect(Box(936.f, 340.f, 3.f, 65.f), Amber);
+				G.Fit(Box(954.f, 333.f, 520.f, 37.f), Call, 21.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+				G.Fit(Box(1484.f, 333.f, 340.f, 37.f), G.bPad ? TEXT("Hold A in combat") : TEXT("Hold E in combat"),
+					19.f, Ink, EGloamAlign::Right, EGloamFace::Bold);
+				G.Fit(Box(954.f, 374.f, 870.f, 34.f), GloamFamiliar::CallDetail(Save), 18.f, Ink);
+			}
+		}
+
+		static void DrawRefund(FGloamGui& G, const FGloamHeroSave& Save, const FGloamRefundQuote& Quote)
+		{
+			const bool bEnough = Save.Filings >= Quote.Cost;
+			G.Fit(Box(936.f, 133.f, 420.f, 39.f), TEXT("Refund all points"), 23.f, Amber, EGloamAlign::Left, EGloamFace::Bold);
+			G.Fit(Box(1362.f, 134.f, 466.f, 36.f), Quote.bHasPoints ? FString::Printf(TEXT("Cost    %s"), *ExactFilings(Quote.Cost))
+				: FString(TEXT("No points spent")), 19.f, bEnough || !Quote.bHasPoints ? Ink : Coral, EGloamAlign::Right, EGloamFace::Bold);
+			const TCHAR* const Pools[] = { TEXT("Attributes"), TEXT("Skills"), TEXT("Masteries") };
+			const int32 Available[] = { Save.AttributePoints, Save.SpellPoints, Save.MasteryPoints };
+			const int32 Returned[] = { Quote.Attributes, Quote.Skills, Quote.Masteries };
+			G.Fit(Box(1190.f, 174.f, 190.f, 36.f), TEXT("Available"), 18.f, InkDim, EGloamAlign::Right);
+			G.Fit(Box(1400.f, 174.f, 190.f, 36.f), TEXT("Returned"), 18.f, InkDim, EGloamAlign::Right);
+			G.Fit(Box(1610.f, 174.f, 210.f, 36.f), TEXT("After refund"), 18.f, InkDim, EGloamAlign::Right);
+			for (int32 I = 0; I < UE_ARRAY_COUNT(Pools); ++I)
+			{
+				const float Y = 215.f + 44.f * I;
+				if (I % 2 == 0) { G.Rect(Box(930.f, Y, 902.f, 42.f), WithAlpha(Raised, .6f)); }
+				G.Fit(Box(939.f, Y, 242.f, 42.f), Pools[I], 19.f, Ink);
+				G.Fit(Box(1190.f, Y, 190.f, 42.f), FString::FromInt(Available[I]), 19.f, Ink, EGloamAlign::Right);
+				G.Fit(Box(1400.f, Y, 190.f, 42.f), FString::Printf(TEXT("%+d"), Returned[I]), 19.f, Returned[I] ? Teal : InkDim, EGloamAlign::Right);
+				G.Fit(Box(1610.f, Y, 210.f, 42.f), FString::FromInt(Available[I] + Returned[I]), 19.f, Amber, EGloamAlign::Right, EGloamFace::Bold);
+			}
+			FString Note = TEXT("After you spend points, you can reclaim them here.");
+			if (Quote.bHasPoints)
+			{
+				Note = bEnough ? FString::Printf(TEXT("You keep %s. Skills you lose leave their buttons."), *ExactFilings(Save.Filings - Quote.Cost))
+					: FString::Printf(TEXT("You need %s more to refund these points."), *ExactFilings(Quote.Cost - Save.Filings));
+			}
+			G.Fit(Box(936.f, 365.f, 892.f, 39.f), Note, 18.f, !bEnough && Quote.bHasPoints ? Coral : Ink);
 		}
 
 		// What this hero has done so far.
@@ -900,51 +1546,80 @@ namespace GloamHeroScreensLocal
 		void DrawSheet(FGloamGui& G, const UGloamHero& Who)
 		{
 			const FGloamSheet& S = Who.Sheet();
-			const AGloamGameMode* Delve = Mode();
-			const int32 Floor = Delve && Delve->GetFloorInfo().Floor > 0 ? Delve->GetFloorInfo().Floor : Who.Data().CurrentFloor;
-			struct FLine { FString Name; FString Value; };
 			const FGloamClassInfo& Kind = GloamRules::Class(Who.HeroClass());
 			const FString Gauge = GloamClassText::Gauge(Who.HeroClass());
-			TArray<FLine> Lines = {
-				{ TEXT("Damage per second"), Short(S.DamagePerSecond) },
-				{ TEXT("Toughness"), Short(S.Toughness) },
-				{ TEXT("Weapon damage"), Short(S.WeaponDamage) },
-				{ TEXT("Force damage"), Percent(S.ElementScale[GloamIndex(EGloamElement::Force)]) },
-				{ TEXT("Ember damage"), Percent(S.ElementScale[GloamIndex(EGloamElement::Ember)]) },
-				{ TEXT("Brine damage"), Percent(S.ElementScale[GloamIndex(EGloamElement::Brine)]) },
-				{ TEXT("Volt damage"), Percent(S.ElementScale[GloamIndex(EGloamElement::Volt)]) },
-				{ TEXT("Crit chance"), Percent(S.CritChance, 1) },
-				{ TEXT("Extra damage on a crit"), Percent(S.CritDamage) },
-				{ TEXT("Attack speed"), Percent(S.CastRate) },
-				{ TEXT("Cooldown time"), Percent(S.CooldownScale) },
-				{ TEXT("Health"), Short(S.MaxHealth) },
-				{ TEXT("Armor"), FString::Printf(TEXT("%s, stops %s on floor %d"), *Short(S.Armour), *Percent(GloamRules::ArmourCut(S.Armour, Floor)), Floor) },
-				{ TEXT("Health per kill"), Short(S.Totals[GloamIndex(EGloamStat::HealthOnKill)]) },
-				{ TEXT("Most ") + Gauge, Short(S.MaxMana) },
-				{ Gauge + TEXT(" per second"), Kind.bGaugeStartsEmpty ? FString(TEXT("only from blows")) : FString::Printf(TEXT("%.1f"), S.ManaPerSecond) },
-				{ TEXT("Move speed"), Percent(S.MoveScale) },
-				{ TEXT("Slipstep wait"), FString::Printf(TEXT("%.2f s"), S.DodgeCooldown) },
-				{ TEXT("Luck"), Percent(S.Luck) },
-				{ TEXT("Skill ranks from gear"), FString::FromInt(S.BonusRanks) } };
-			if (S.DamageCut > 0.f) { Lines.Insert(FLine{ TEXT("Taken off all harm"), Percent(S.DamageCut, 1) }, 13); }
-			if (Kind.HeroClass == EGloamHeroClass::Harrier) { Lines.Add(FLine{ TEXT("Strength of hound and gulls"), Percent(S.CompanionScale) }); }
-			if (Kind.HeroClass == EGloamHeroClass::Clockwright) { Lines.Add(FLine{ TEXT("Strength of machines"), Percent(S.CompanionScale) }); }
+			const int32 Floor = Who.Data().CurrentFloor;
+			using Unit = GloamAttributePreview::EUnit;
+			auto Amount = [](float V) { return GloamAttributePreview::Value(Unit::Amount, V); };
+			auto Rate = [](float V) { return GloamAttributePreview::Value(Unit::Percent, V); };
+			struct FRow { FString Name; FString Reading; };
+			const FRow Offence[] = {
+				{ TEXT("Basic attack DPS"), Amount(S.DamagePerSecond) },
+				{ TEXT("Weapon damage"), Amount(S.WeaponDamage) },
+				{ TEXT("Critical chance"), Rate(S.CritChance) },
+				{ TEXT("Critical bonus"), Rate(S.CritDamage) },
+				{ TEXT("Attack speed"), Rate(S.CastRate) },
+				{ TEXT("Cooldown time"), Rate(S.CooldownScale) },
+				{ TEXT("Basic attack rank"), FString::FromInt(Who.RankOf(Kind.Spells[0])) },
+				{ TEXT("Bonus skill ranks"), FString::FromInt(S.BonusRanks) },
+				{ TEXT("Companion power"), Rate(S.CompanionScale) },
+				{ TEXT("Loot luck"), Rate(S.Luck) } };
+			const FRow Defence[] = {
+				{ TEXT("Max health"), Amount(S.MaxHealth) },
+				{ TEXT("Toughness"), Amount(S.Toughness) },
+				{ TEXT("Armor"), Amount(S.Armour) },
+				{ FString::Printf(TEXT("Blocked on floor %d"), Floor), Rate(GloamRules::ArmourCut(S.Armour, Floor)) },
+				{ TEXT("Other damage reduction"), Rate(S.DamageCut) },
+				{ TEXT("Health per kill"), Amount(S.Totals[GloamIndex(EGloamStat::HealthOnKill)]) },
+				{ TEXT("Max ") + Gauge, Amount(S.MaxMana) },
+				{ Gauge + TEXT(" per second"), Kind.bGaugeStartsEmpty ? FString(TEXT("Combat only")) : Amount(S.ManaPerSecond) },
+				{ TEXT("Move speed"), Rate(S.MoveScale) },
+				{ TEXT("Slipstep wait"), GloamAttributePreview::Value(Unit::Seconds, S.DodgeCooldown) } };
+			static_assert(UE_ARRAY_COUNT(Offence) == UE_ARRAY_COUNT(Defence));
 
-			const FSlateRect Side(912.f, 122.f, 1852.f, 990.f);
-			G.Plate(Side, GloamStyle::Plate, BrassDim, 20.f, CutTL | CutBR);
-			const FSlateRect View(Side.Left + 28.f, Side.Top + 18.f, Side.Right - 28.f, Side.Bottom - 18.f);
+			const FSlateRect Side(912.f, 440.f, 1852.f, 990.f);
+			G.Plate(Side, GloamStyle::Plate, BrassDim, 18.f, CutTL | CutBR);
+			const FSlateRect View(936.f, 456.f, 1824.f, 972.f);
 			const float X = View.Left;
 			const float Room = View.Right - View.Left;
 			G.BeginScroll(View);
 			const float Start = View.Top - SheetScroll.Now;
 			float Y = Start;
-			for (int32 i = 0; i < Lines.Num(); ++i)
+			constexpr float Split = 32.f;
+			const float Width = (Room - Split) * .5f;
+			const float OtherX = X + Width + Split;
+			G.Fit(Box(X, Y, Width, 32.f), TEXT("Attack and loot"), 19.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
+			G.Fit(Box(OtherX, Y, Width, 32.f), TEXT("Survival and movement"), 19.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
+			Y += 36.f;
+			for (int32 I = 0; I < UE_ARRAY_COUNT(Offence); ++I)
 			{
-				if (i % 2 == 0) { G.Rect(FSlateRect(X - 8.f, Y, View.Right + 8.f, Y + 38.f), WithAlpha(Raised, 0.45f)); }
-				G.Fit(FSlateRect(X, Y, X + Room * 0.48f, Y + 38.f), Lines[i].Name, 20.f, Ink);
-				G.Fit(FSlateRect(X + Room * 0.5f, Y, View.Right, Y + 38.f), Lines[i].Value, 20.f, Amber, EGloamAlign::Right, EGloamFace::Bold);
-				Y += 38.f;
+				auto Row = [&](float Left, const FRow& Entry)
+				{
+					if (I % 2 == 0) { G.Rect(Box(Left, Y, Width, 31.f), WithAlpha(Raised, .6f)); }
+					G.Fit(Box(Left + 5.f, Y, 258.f, 31.f), Entry.Name, 17.f, Ink);
+					G.Fit(Box(Left + 268.f, Y, Width - 273.f, 31.f), Entry.Reading, 18.f, Amber, EGloamAlign::Right, EGloamFace::Bold);
+				};
+				Row(X, Offence[I]);
+				Row(OtherX, Defence[I]);
+				Y += 31.f;
 			}
+			// All ten elements fit above the fold, even with active set powers.
+			constexpr int32 Across = 5;
+			const float Step = (Room + 6.f) / Across;
+			G.Fit(Box(X, Y + 4.f, Room, 32.f), TEXT("Damage by element"), 19.f, Brass, EGloamAlign::Left, EGloamFace::Bold);
+			Y += 40.f;
+			for (int32 I = 0; I < GloamCount<EGloamElement>(); ++I)
+			{
+				const EGloamElement Element = static_cast<EGloamElement>(I);
+				const FLinearColor Tone = GloamElementColour(Element);
+				const float Left = X + Step * (I % Across);
+				const float Top = Y + 62.f * (I / Across);
+				G.Rect(Box(Left, Top, Step - 6.f, 57.f), WithAlpha(Tone, .09f));
+				G.Rect(Box(Left, Top, 3.f, 57.f), Tone);
+				G.Fit(Box(Left + 5.f, Top + 1.f, Step - 16.f, 25.f), ElementName(Element), 16.f, FMath::Lerp(Tone, Ink, .59f), EGloamAlign::Centre);
+				G.Fit(Box(Left + 5.f, Top + 26.f, Step - 16.f, 30.f), Rate(S.ElementScale[I]), 18.f, Ink, EGloamAlign::Centre, EGloamFace::Bold);
+			}
+			Y += FMath::DivideAndRoundUp(GloamCount<EGloamElement>(), Across) * 62.f;
 			for (int32 i = 1; i < GloamCount<EGloamKeystone>(); ++i)
 			{
 				const EGloamKeystone Stone = static_cast<EGloamKeystone>(i);
@@ -975,8 +1650,54 @@ namespace GloamHeroScreensLocal
 			G.EndScroll(View, SheetScroll, Y - Start);
 		}
 
+		GloamAttributePreview::FCache Forecast;
 		FGloamScroll SheetScroll;
 	};
+
+#if WITH_DEV_AUTOMATION_TESTS
+	IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGloamAttributePagesTest, "Gloamdelve.Ui.AttributePages",
+		EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+
+	bool FGloamAttributePagesTest::RunTest(const FString& Parameters)
+	{
+		FAttributesPage Page;
+		TSet<int32> Seen;
+		for (int32 Group = 0; Group < FAttributesPage::Groups; ++Group)
+		{
+			const int32 First = Page.FirstFocus();
+			int32 Id = First;
+			for (int32 Row = 0; Row < FAttributesPage::Rows; ++Row)
+			{
+				Seen.Add(Id);
+				TestTrue(TEXT("Each visible attribute is spendable"), FAttributesPage::IsAttribute(Id));
+				const EGloamAttribute Which = static_cast<EGloamAttribute>(Id - 1);
+				TestFalse(TEXT("Attribute has a name"), GloamRules::AttributeName(Which).IsEmpty());
+				TestFalse(TEXT("Attribute has an explanation"), GloamRules::AttributeBlurb(Which).IsEmpty());
+				const int32 Next = Page.VerticalTarget(Id, true);
+				TestEqual(TEXT("Up reverses down"), Page.VerticalTarget(Next, false), Id);
+				Id = Next;
+			}
+			TestEqual(TEXT("Fifth stop is the familiar"), Id, FAttributesPage::FamiliarId);
+			TestFalse(TEXT("Cycling a familiar never spends a point"), FAttributesPage::IsAttribute(Id));
+			Id = Page.VerticalTarget(Id, true);
+			TestEqual(TEXT("Refund has a separate stop"), Id, FAttributesPage::RefundId);
+			TestFalse(TEXT("Refund never spends a point"), FAttributesPage::IsAttribute(Id));
+			TestEqual(TEXT("Down returns to the first attribute"), Page.VerticalTarget(Id, true), First);
+			Page.RawKey(EKeys::Gamepad_RightTrigger);
+			const int32 Moved = Page.FirstFocus();
+			Page.RawKey(EKeys::Gamepad_LeftTrigger);
+			TestEqual(TEXT("LT reverses RT"), Page.FirstFocus(), First);
+			Page.RawKey(EKeys::PageDown);
+			TestEqual(TEXT("Page Down agrees with RT"), Page.FirstFocus(), Moved);
+		}
+		TestEqual(TEXT("Each attribute can be reached"), Seen.Num(), GloamCount<EGloamAttribute>());
+		TestEqual(TEXT("Right trigger wraps"), Page.FirstFocus(), 1);
+		TSet<FString> Elements;
+		for (int32 i = 0; i < GloamCount<EGloamElement>(); ++i) { Elements.Add(ElementName(static_cast<EGloamElement>(i))); }
+		TestEqual(TEXT("Each element has a distinct label"), Elements.Num(), GloamCount<EGloamElement>());
+		return true;
+	}
+#endif
 
 	// ------------------------------------------------------------ Masteries
 
@@ -1577,7 +2298,10 @@ namespace GloamHeroScreensLocal
 			const float Y = R.Top + (bLow ? 92.f : 128.f);
 			if (!Who.CanWear(Shown))
 			{
-				G.Fit(FSlateRect(R.Left + 20.f, Y, R.Right - 16.f, Y + 28.f), Row ? GloamClassText::OnlyFor(Row->ClassMask) : FString(TEXT("Not for you")), 18.f, Offer.bSold ? InkDim : Worse);
+				// The full list belongs to the item panel. A multi-class item may fit half the roster.
+				FString Reason = Row ? GloamClassText::OnlyFor(Row->ClassMask) : FString();
+				if (Reason.IsEmpty() || Reason.Len() > 34) { Reason = TEXT("Cannot equip as ") + GloamClassText::Word(Who.HeroClass()); }
+				G.Fit(FSlateRect(R.Left + 20.f, Y, R.Right - 16.f, Y + 28.f), Reason, 18.f, Offer.bSold ? InkDim : Worse);
 			}
 			else
 			{
@@ -1585,7 +2309,7 @@ namespace GloamHeroScreensLocal
 				auto Verdict = [&](float At, const TCHAR* Name, float Change)
 				{
 					ChangeArrow(G, FVector2f(At + 9.f, Y + 14.f), 8.f, Change);
-					const FString Words = FMath::Abs(Change) < 0.0005f ? FString(Name) : FString::Printf(TEXT("%s %s%.0f%%"), Name, Change > 0.f ? TEXT("+") : TEXT("-"), FMath::Abs(Change) * 100.f);
+					const FString Words = FMath::Abs(Change) < 0.0005f ? FString(Name) : FString(Name) + TEXT(" ") + GloamStyle::SignedPercent(Change, 0);
 					G.Fit(FSlateRect(At + 24.f, Y, FMath::Min(At + 200.f, R.Right - 8.f), Y + 28.f), Words, 17.f, Offer.bSold || FMath::Abs(Change) < 0.0005f ? InkDim : Change > 0.f ? Teal : Worse);
 				};
 				Verdict(R.Left + 20.f, TEXT("Damage"), ShareOf(Who.Sheet().DamagePerSecond, Then.DamagePerSecond));
