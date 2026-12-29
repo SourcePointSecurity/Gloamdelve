@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09171c">
+<title>Falconer · Gloamdelve 2.0</title>
+<link rel="icon" href="../../../guide/star.svg"><link rel="stylesheet" href="../../reference.css">
+<script defer src="../../index-data.js"></script><script defer src="../../reference.js"></script>
+</head>
+<body id="top" data-root="../../">
+<a class="skip" href="#guide">Skip to the guide</a>
+<header><div class="wrap">
+<a class="brand" href="../../../index.html"><img alt="" width="40" height="40" src="../../../guide/star.svg">Gloamdelve</a>
+<div class="search"><label for="lookup">Search the guide</label>
+<input id="lookup" type="search" autocomplete="off" placeholder="Find a class, spell, item or boss" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+<span id="hint" hidden>Use the arrows to select a result and Enter to open it.</span>
+<div id="results" role="listbox" aria-label="Search results" hidden></div></div>
+</div><nav class="wrap" aria-label="Reference"><a href="../../2_0/README.html">Guide</a><a href="../../2_0/Classes.html">Classes</a><a href="../../2_0/Armory.html">Gear</a><a href="../../2_0/Atlas.html">Atlas</a><a href="../../2_0/Bestiary.html">Bestiary</a><a href="../../2_0/Reactions.html">Reactions</a><a href="../../2_0/Films.html">Films</a><a href="../../RELEASE_2_0.html">Release</a></nav></header>
+<main class="wrap" id="guide">
+<img alt="Falconer with starting weapon" class="hero" src="../../../guide/heroes/Falconer.webp"/><h1 id="falconer">Falconer</h1><a class="planner" href="../../../book/FIELD_GUIDE.html#Falconer">Plan this build →</a>
+<p><a href="../../../index.html#class-Falconer">Preview Falconer on the game site</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="#skills">Skills</a> · <a href="#skill-paths">Paths</a> · <a href="#reaction-plans">Reactions</a> · <a href="#masteries">Masteries</a> · <a href="#crossroads">Crossroads</a> · <a href="#second-calling">Second calling</a> · <a href="#equipment">Equipment</a></p>
+<p>Hunts beneath circling wings. Every fourth cast sends a trained hawk diving through the enemy line. Moving builds Trust.</p>
+<p><strong>Starting weapon</strong>  Talon Bow (Point)  ·  <strong>Resource</strong>  Trust  ·  <strong>Branches</strong>  Talon, Wings, Flock</p>
+<h2 id="skills">Skills</h2>
+<p>Values are for rank 1 without equipment. A plus sign shows a gain. Use <a href="../../2_0/README.html#controls">the controller chart</a> for keyboard equivalents. The element shown is the opening hit before lenses.</p>
+<div aria-label="Falconer table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Skill</th>
+<th>Element</th>
+<th>Trust</th>
+<th>Cooldown</th>
+<th>Reach</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="skill-pinion">
+<td>RT</td>
+<td><a aria-label="Preview Pinion" href="../../../index.html#skill-Pinion"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Pinion.webp" width="42"/></a><strong>Pinion</strong></td>
+<td>Wind</td>
+<td>+4</td>
+<td>0.35 s</td>
+<td>16.9 m</td>
+<td>Loose a swift arrow. Hits restore Trust.</td>
+</tr>
+<tr id="skill-talonfan">
+<td>X</td>
+<td><a aria-label="Preview Talon Fan" href="../../../index.html#skill-TalonFan"><img alt="" height="42" loading="lazy" src="../../../guide/spells/TalonFan.webp" width="42"/></a><strong>Talon Fan</strong></td>
+<td>Wind</td>
+<td>−17</td>
+<td>3.5 s</td>
+<td>12.5 m</td>
+<td>Fire a quick succession of individually aimed bolts.</td>
+</tr>
+<tr id="skill-stoopinghawk">
+<td>Y</td>
+<td><a aria-label="Preview Stooping Hawk" href="../../../index.html#skill-StoopingHawk"><img alt="" height="42" loading="lazy" src="../../../guide/spells/StoopingHawk.webp" width="42"/></a><strong>Stooping Hawk</strong></td>
+<td>Force</td>
+<td>−18</td>
+<td>4.74 s</td>
+<td>12.8 m</td>
+<td>Hunting lights dive on the closest enemies in succession.</td>
+</tr>
+<tr id="skill-wingbeat">
+<td>RB</td>
+<td><a aria-label="Preview Wingbeat" href="../../../index.html#skill-Wingbeat"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Wingbeat.webp" width="42"/></a><strong>Wingbeat</strong></td>
+<td>Force</td>
+<td>−12</td>
+<td>4.51 s</td>
+<td>3.4 m</td>
+<td>Leap away and leave a snaring explosion at your old position.</td>
+</tr>
+<tr id="skill-feathercloak">
+<td>LB</td>
+<td><a aria-label="Preview Feathercloak" href="../../../index.html#skill-Feathercloak"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Feathercloak.webp" width="42"/></a><strong>Feathercloak</strong></td>
+<td>Wind</td>
+<td>−18</td>
+<td>12 s</td>
+<td>—</td>
+<td>Cut incoming damage by 35% and strike around you at the end.</td>
+</tr>
+<tr id="skill-jessline">
+<td>LT</td>
+<td><a aria-label="Preview Jess Line" href="../../../index.html#skill-JessLine"><img alt="" height="42" loading="lazy" src="../../../guide/spells/JessLine.webp" width="42"/></a><strong>Jess Line</strong></td>
+<td>Force</td>
+<td>−16</td>
+<td>5.51 s</td>
+<td>8.45 m</td>
+<td>Tangle foes at your aim point. The knot bursts after a delay.</td>
+</tr>
+<tr id="skill-highflock">
+<td>Level 11</td>
+<td><a aria-label="Preview High Flock" href="../../../index.html#skill-HighFlock"><img alt="" height="42" loading="lazy" src="../../../guide/spells/HighFlock.webp" width="42"/></a><strong>High Flock</strong></td>
+<td>Wind</td>
+<td>−32</td>
+<td>12.77 s</td>
+<td>14.4 m</td>
+<td>Fire a long volley. Turn while casting to guide the shots.</td>
+</tr>
+<tr id="skill-eyriestorm">
+<td>Level 14</td>
+<td><a aria-label="Preview Eyrie Storm" href="../../../index.html#skill-EyrieStorm"><img alt="" height="42" loading="lazy" src="../../../guide/spells/EyrieStorm.webp" width="42"/></a><strong>Eyrie Storm</strong></td>
+<td>Force</td>
+<td>−36</td>
+<td>13.02 s</td>
+<td>9.67 m</td>
+<td>Launch a cyclone. It tears through the pack and draws enemies along.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="skill-paths">Skill paths</h2>
+<p>Choose one path for each skill at rank 6. <a href="../../2_0/Classes.html#ranks-and-crests">Rank milestones and crests</a> · <a href="../../2_0/Reactions.html">Elemental reactions</a></p>
+<div aria-label="Falconer table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Rank 5</th>
+<th>Rank 10</th>
+</tr>
+</thead>
+<tbody>
+<tr id="path-pinion">
+<td>Pinion</td>
+<td>Gain 25% more gauge per hit.</td>
+<td>Your third attack deals 40% more damage.</td>
+</tr>
+<tr id="path-talonfan">
+<td>Talon Fan</td>
+<td>Add one more strike or projectile.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-stoopinghawk">
+<td>Stooping Hawk</td>
+<td>Add one more strike or projectile.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-wingbeat">
+<td>Wingbeat</td>
+<td>Increase the radius by 25%.</td>
+<td>Move 30% faster for 3 seconds.</td>
+</tr>
+<tr id="path-feathercloak">
+<td>Feathercloak</td>
+<td>Stay protected 25% longer.</td>
+<td>Restore 7% health when you raise your defense.</td>
+</tr>
+<tr id="path-jessline">
+<td>Jess Line</td>
+<td>Increase the radius by 25%.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-highflock">
+<td>High Flock</td>
+<td>Add one more strike or projectile.</td>
+<td>Gain a ward for 18% of your health for 5 seconds.</td>
+</tr>
+<tr id="path-eyriestorm">
+<td>Eyrie Storm</td>
+<td>Increase the radius by 25%.</td>
+<td>Gain a ward for 18% of your health for 5 seconds.</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Falconer table 3" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>First path</th>
+<th>Second path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pinion</td>
+<td><strong>Talon Barb</strong> Pierce three more foes and slow every target.</td>
+<td><strong>Flock Flight</strong> Send two side arrows for 45% damage apiece.</td>
+</tr>
+<tr>
+<td>Talon Fan</td>
+<td><strong>Wings Barrage</strong> Fire three extra bolts in a longer burst.</td>
+<td><strong>Talon Fork</strong> Fire every bolt as a pair at 72% damage each.</td>
+</tr>
+<tr>
+<td>Stooping Hawk</td>
+<td><strong>Flock Prey</strong> Concentrate every dive on one target until it falls.</td>
+<td><strong>Wings Flock</strong> Call two more lights. Each dive weakens its targets.</td>
+</tr>
+<tr>
+<td>Wingbeat</td>
+<td><strong>Talon Decoy</strong> Leave another blast that draws pursuers in.</td>
+<td><strong>Flock Tailwind</strong> Shoot a three-way volley and gain speed as you land.</td>
+</tr>
+<tr>
+<td>Feathercloak</td>
+<td><strong>Wings Harbor</strong> Cut damage by 55% and gain a small ward.</td>
+<td><strong>Talon Wings</strong> Move faster. Each hit you take sends out a short shock.</td>
+</tr>
+<tr>
+<td>Jess Line</td>
+<td><strong>Flock Knot</strong> Pull inward as the snare tightens. Root foes again at the end.</td>
+<td><strong>Wings Web</strong> Spin a second snare beneath your feet.</td>
+</tr>
+<tr>
+<td>High Flock</td>
+<td><strong>Talon Hunt</strong> Each shot seeks the nearest enemy and pierces one more.</td>
+<td><strong>Flock Salute</strong> Every third shot becomes a fan of five.</td>
+</tr>
+<tr>
+<td>Eyrie Storm</td>
+<td><strong>Wings Twister</strong> Send the cyclone back the same way after it reaches the end.</td>
+<td><strong>Talon Cloud</strong> Leave a stationary storm after the cyclone passes.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reaction-plans">Reaction plans</h2>
+<p><strong>Try without lenses at rank 1</strong>  RT → Y for Shockwave</p>
+<p>These suggestions use the first hit from two damaging skills on the starting bar. Land both on one target within 3.25 seconds. A button beside an element tells you where to fit a lens. The opening elements on these starting buttons stay the same at rank 5.</p>
+<details>
+<summary>Show all 45 reaction plans</summary>
+<div aria-label="Falconer table 4" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Rank 1 buttons and lenses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Reactions.html#shockwave">Shockwave</a></td>
+<td>RT → Y · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#halo">Halo</a></td>
+<td>RT → X · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#miasma">Miasma</a></td>
+<td>RT → X · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sandstorm">Sandstorm</a></td>
+<td>RT → X · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#squall">Squall</a></td>
+<td>RT → X · RT Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#vacuum">Vacuum</a></td>
+<td>RT → X · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#waterspout">Waterspout</a></td>
+<td>RT → X · RT Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#whiteout">Whiteout</a></td>
+<td>RT → X · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#wildfire">Wildfire</a></td>
+<td>RT → X · RT Ember</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blackout">Blackout</a></td>
+<td>RT → Y · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#fault">Fault</a></td>
+<td>RT → Y · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#flashpoint">Flashpoint</a></td>
+<td>RT → Y · RT Ember</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#glare">Glare</a></td>
+<td>RT → Y · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#riptide">Riptide</a></td>
+<td>RT → Y · RT Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#rupture">Rupture</a></td>
+<td>RT → Y · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shatter">Shatter</a></td>
+<td>RT → Y · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thunderclap">Thunderclap</a></td>
+<td>RT → Y · RT Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#black-fire">Black fire</a></td>
+<td>RT → X · RT Ember, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blight">Blight</a></td>
+<td>RT → X · RT Brine, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#burial">Burial</a></td>
+<td>RT → X · RT Shade, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#cold-blood">Cold blood</a></td>
+<td>RT → X · RT Frost, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#conduction">Conduction</a></td>
+<td>RT → X · RT Brine, X Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#dark-current">Dark current</a></td>
+<td>RT → X · RT Volt, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#detonation">Detonation</a></td>
+<td>RT → X · RT Ember, X Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#distill">Distill</a></td>
+<td>RT → X · RT Venom, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#eclipse">Eclipse</a></td>
+<td>RT → X · RT Shade, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#freeze">Freeze</a></td>
+<td>RT → X · RT Brine, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ground-arc">Ground arc</a></td>
+<td>RT → X · RT Volt, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ignition">Ignition</a></td>
+<td>RT → X · RT Ember, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#magma">Magma</a></td>
+<td>RT → X · RT Ember, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#nerve-shock">Nerve shock</a></td>
+<td>RT → X · RT Volt, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#permafrost">Permafrost</a></td>
+<td>RT → X · RT Frost, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plague">Plague</a></td>
+<td>RT → X · RT Venom, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plasma">Plasma</a></td>
+<td>RT → X · RT Volt, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#quagmire">Quagmire</a></td>
+<td>RT → X · RT Brine, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#refraction">Refraction</a></td>
+<td>RT → X · RT Brine, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#static-ice">Static ice</a></td>
+<td>RT → X · RT Volt, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#steam">Steam</a></td>
+<td>RT → X · RT Ember, X Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sun-flare">Sun flare</a></td>
+<td>RT → X · RT Ember, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sundog">Sundog</a></td>
+<td>RT → X · RT Frost, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sunstone">Sunstone</a></td>
+<td>RT → X · RT Radiance, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#tangle">Tangle</a></td>
+<td>RT → X · RT Venom, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thermal-shock">Thermal shock</a></td>
+<td>RT → X · RT Ember, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#undertow">Undertow</a></td>
+<td>RT → X · RT Brine, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#winter-night">Winter night</a></td>
+<td>RT → X · RT Frost, X Shade</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="masteries">Masteries</h2>
+<p>Each branch has five ranked talents, a keystone and a final talent with unlimited ranks. Stat increases apply per rank.</p>
+<h3 id="talon">Talon</h3>
+<div aria-label="Falconer table 5" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Talon Spark</td>
+<td>5</td>
+<td>+3.5% Wind Power</td>
+</tr>
+<tr>
+<td>Talon Grip</td>
+<td>5</td>
+<td>+2 Might</td>
+</tr>
+<tr>
+<td>Talon Tempo</td>
+<td>5</td>
+<td>+1.8% Cast Speed</td>
+</tr>
+<tr>
+<td>Talon Reach</td>
+<td>5</td>
+<td>+3.8% Damage to Foes beyond 7 m</td>
+</tr>
+<tr>
+<td>Talon Edge</td>
+<td>5</td>
+<td>+3 Cunning</td>
+</tr>
+<tr>
+<td>Hunting Pair</td>
+<td>Keystone</td>
+<td>A second hawk dives in from the opposite side.</td>
+</tr>
+<tr>
+<td>Talon Flame</td>
+<td>Unlimited</td>
+<td>+0.8% Wind Power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="wings">Wings</h3>
+<div aria-label="Falconer table 6" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wings Heart</td>
+<td>5</td>
+<td>+2 Vigor</td>
+</tr>
+<tr>
+<td>Wings Mail</td>
+<td>5</td>
+<td>+2 Fortitude</td>
+</tr>
+<tr>
+<td>Wings Refuge</td>
+<td>5</td>
+<td>+3.6% Slipstep Recharge</td>
+</tr>
+<tr>
+<td>Wings Pact</td>
+<td>5</td>
+<td>+2 Bond</td>
+</tr>
+<tr>
+<td>Wings Guard</td>
+<td>5</td>
+<td>+6 Health</td>
+</tr>
+<tr>
+<td>Talon Guard</td>
+<td>Keystone</td>
+<td>Root enemies within 4 meters as you cast Feathercloak.</td>
+</tr>
+<tr>
+<td>Wings Wall</td>
+<td>Unlimited</td>
+<td>+1 Vigor</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flock">Flock</h3>
+<div aria-label="Falconer table 7" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flock Current</td>
+<td>5</td>
+<td>+3.6% Force Power</td>
+</tr>
+<tr>
+<td>Flock Breath</td>
+<td>5</td>
+<td>+3 Spirit</td>
+</tr>
+<tr>
+<td>Flock Cadence</td>
+<td>5</td>
+<td>+3 Discipline</td>
+</tr>
+<tr>
+<td>Flock Opening</td>
+<td>5</td>
+<td>+4.5% Damage for 2 s after a Dodge</td>
+</tr>
+<tr>
+<td>Flock Cache</td>
+<td>5</td>
+<td>+3 Fortune</td>
+</tr>
+<tr>
+<td>Gather the Flock</td>
+<td>Keystone</td>
+<td>Either great skill gives 40% faster movement for 5 seconds.</td>
+</tr>
+<tr>
+<td>Flock Song</td>
+<td>Unlimited</td>
+<td>+0.5% Spell Power</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="crossroads">Crossroads</h2>
+<ul>
+<li>
+<p><strong>Broken Pinion</strong> Pinion then Talon Fan within 4s. Weaken nearby attacks by 22% for 4s. Recharges in 6s.</p>
+</li>
+<li>
+<p><strong>Safe Eyrie</strong> Wingbeat then Feathercloak within 4s. Restore 5% health to nearby allies and yourself. Recharges in 6s.</p>
+</li>
+<li>
+<p><strong>Stooping Dive</strong> High Flock then Jess Line within 4s. Blast the closest foe and its neighbors for 85% weapon damage. Recharges in 6s.</p>
+</li>
+</ul>
+<h2 id="equipment">Equipment</h2>
+<p>Use <strong>RT</strong> for basic attacks. Check the target’s hide to see your damage bonus or penalty. <a href="../../2_0/Armory.html">See every base item</a> for armor and jewelry.</p>
+<div aria-label="Falconer table 8" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Compatible items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapons</td>
+<td><a href="../../2_0/Gear/Weapons.html#anchor-hook">Anchor Hook</a>, <a href="../../2_0/Gear/Weapons.html#bellows-gun">Bellows Gun</a>, <a href="../../2_0/Gear/Weapons.html#boat-pike">Boat Pike</a>, <a href="../../2_0/Gear/Weapons.html#eel-fork">Eel Fork</a>, <a href="../../2_0/Gear/Weapons.html#eyrie-recurve">Eyrie Recurve</a>, <a href="../../2_0/Gear/Weapons.html#eyrie-warbow">Eyrie Warbow</a>, <a href="../../2_0/Gear/Weapons.html#glass-stilettos">Glass Stilettos</a>, <a href="../../2_0/Gear/Weapons.html#grapnel-chain">Grapnel Chain</a>, <a href="../../2_0/Gear/Weapons.html#gull-fans">Gull Fans</a>, <a href="../../2_0/Gear/Weapons.html#harp-bow">Harp Bow</a>, <a href="../../2_0/Gear/Weapons.html#harpoon-gun">Harpoon Gun</a>, <a href="../../2_0/Gear/Weapons.html#hatchling-flatbow">Hatchling Flatbow</a>, <a href="../../2_0/Gear/Weapons.html#hatchling-hornbow">Hatchling Hornbow</a>, <a href="../../2_0/Gear/Weapons.html#heron-lance">Heron Lance</a>, <a href="../../2_0/Gear/Weapons.html#hook-knives">Hook Knives</a>, <a href="../../2_0/Gear/Weapons.html#long-gaff">Long Gaff</a>, <a href="../../2_0/Gear/Weapons.html#osprey-shortbow">Osprey Shortbow</a>, <a href="../../2_0/Gear/Weapons.html#osprey-sling">Osprey Sling</a>, <a href="../../2_0/Gear/Weapons.html#peregrine-greatbow">Peregrine Greatbow</a>, <a href="../../2_0/Gear/Weapons.html#peregrine-longbow">Peregrine Longbow</a>, <a href="../../2_0/Gear/Weapons.html#reel-bow">Reel Bow</a>, <a href="../../2_0/Gear/Weapons.html#rib-bow">Rib Bow</a>, <a href="../../2_0/Gear/Weapons.html#rivet-gun">Rivet Gun</a>, <a href="../../2_0/Gear/Weapons.html#signal-pole">Signal Pole</a>, <a href="../../2_0/Gear/Weapons.html#talon-bow">Talon Bow</a>, <a href="../../2_0/Gear/Weapons.html#twin-crossbow">Twin Crossbow</a>, <a href="../../2_0/Gear/Weapons.html#weighted-net">Weighted Net</a>, <a href="../../2_0/Gear/Weapons.html#wick-knives">Wick Knives</a></td>
+</tr>
+<tr>
+<td>Off-hands</td>
+<td><a href="../../2_0/Gear/Off-hands.html#barb-quiver">Barb Quiver</a>, <a href="../../2_0/Gear/Off-hands.html#beacon-vane">Beacon Vane</a>, <a href="../../2_0/Gear/Off-hands.html#eyrie-net">Eyrie Net</a>, <a href="../../2_0/Gear/Off-hands.html#fog-chime">Fog Chime</a>, <a href="../../2_0/Gear/Off-hands.html#hand-lens">Hand Lens</a>, <a href="../../2_0/Gear/Off-hands.html#hatchling-horn">Hatchling Horn</a>, <a href="../../2_0/Gear/Off-hands.html#hunters-horn">Hunter's Horn</a>, <a href="../../2_0/Gear/Off-hands.html#osprey-quiver">Osprey Quiver</a>, <a href="../../2_0/Gear/Off-hands.html#peregrine-whistle">Peregrine Whistle</a>, <a href="../../2_0/Gear/Off-hands.html#powder-horn">Powder Horn</a>, <a href="../../2_0/Gear/Off-hands.html#psalm-slate">Psalm Slate</a>, <a href="../../2_0/Gear/Off-hands.html#spare-blade">Spare Blade</a>, <a href="../../2_0/Gear/Off-hands.html#spyglass">Spyglass</a>, <a href="../../2_0/Gear/Off-hands.html#star-disc">Star Disc</a>, <a href="../../2_0/Gear/Off-hands.html#storm-whistle">Storm Whistle</a>, <a href="../../2_0/Gear/Off-hands.html#throwing-belt">Throwing Belt</a>, <a href="../../2_0/Gear/Off-hands.html#tide-globe">Tide Globe</a>, <a href="../../2_0/Gear/Off-hands.html#water-stained-logbook">Water-Stained Logbook</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="second-calling">Second calling</h2>
+<p>With <strong>Falconer</strong> as your first class, visit the Mooring at level 30 to borrow three skills. <a href="../../2_0/Classes.html#second-callings">Check the rules</a>. Pick a class in this table to read its skills.</p>
+<div aria-label="Falconer table 9" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Borrow from</th>
+<th>Pairing</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Classes/Anchorite.html#skills">Anchorite</a></td>
+<td>Osprey Hermit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Earth. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ashsmith.html#skills">Ashsmith</a></td>
+<td>Osprey Smith</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Cast a shower of sparks that burns nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Aurorist.html#skills">Aurorist</a></td>
+<td>Osprey Aurora</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Frost. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Basaltborn.html#skills">Basaltborn</a></td>
+<td>Osprey Basalt</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Earth. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Bellwarden.html#skills">Bellwarden</a></td>
+<td>Osprey Keeper</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Push foes within 3 meters away.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Brewkeeper.html#skills">Brewkeeper</a></td>
+<td>Osprey Brewer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Clockwright.html#skills">Clockwright</a></td>
+<td>Osprey Tinker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Gain 6 more gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cloudbinder.html#skills">Cloudbinder</a></td>
+<td>Osprey Conductor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cometseer.html#skills">Cometseer</a></td>
+<td>Osprey Comet</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Frost. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Coralwright.html#skills">Coralwright</a></td>
+<td>Osprey Coral</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Brine. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cuttleblade.html#skills">Cuttleblade</a></td>
+<td>Osprey Squid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Brine. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dreamteller.html#skills">Dreamteller</a></td>
+<td>Osprey Dream</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dunestalker.html#skills">Dunestalker</a></td>
+<td>Osprey Tracker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Earth. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Emberfox.html#skills">Emberfox</a></td>
+<td>Osprey Fox</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Ember. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Fenrider.html#skills">Fenrider</a></td>
+<td>Osprey Rider</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Venom. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Flintlock.html#skills">Flintlock</a></td>
+<td>Osprey Rifle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Ember. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Galeheart.html#skills">Galeheart</a></td>
+<td>Osprey Gale</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Wind. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glacierborn.html#skills">Glacierborn</a></td>
+<td>Osprey Glacier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Frost. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glasswright.html#skills">Glasswright</a></td>
+<td>Osprey Glazier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Goldhand.html#skills">Goldhand</a></td>
+<td>Osprey Crown</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Radiance. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravebinder.html#skills">Gravebinder</a></td>
+<td>Osprey Mourner</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Mend 5% of your health if you are below half.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravetinker.html#skills">Gravetinker</a></td>
+<td>Osprey Bonesetter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Harrier.html#skills">Harrier</a></td>
+<td>Osprey Scout</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Root the nearest foe within 7 meters for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Hymnist.html#skills">Hymnist</a></td>
+<td>Osprey Cantor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Radiance. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ironclad.html#skills">Ironclad</a></td>
+<td>Osprey Sentinel</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Force. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Kitewarden.html#skills">Kitewarden</a></td>
+<td>Osprey Kite</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Marshwarden.html#skills">Marshwarden</a></td>
+<td>Osprey Warden</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mirage.html#skills">Mirage</a></td>
+<td>Osprey Mirror</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Radiance. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mistseer.html#skills">Mistseer</a></td>
+<td>Osprey Seer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Moonhunter.html#skills">Moonhunter</a></td>
+<td>Osprey Hunter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Frost. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mothdancer.html#skills">Mothdancer</a></td>
+<td>Osprey Moth</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Shade. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Nightjar.html#skills">Nightjar</a></td>
+<td>Osprey Nightjar</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Shade. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Oathbreaker.html#skills">Oathbreaker</a></td>
+<td>Osprey Exile</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Orchidist.html#skills">Orchidist</a></td>
+<td>Osprey Orchid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Venom. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Pearlguard.html#skills">Pearlguard</a></td>
+<td>Osprey Pearl</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Brine. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Revenant.html#skills">Revenant</a></td>
+<td>Osprey Spirit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Shade. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Rimeblade.html#skills">Rimeblade</a></td>
+<td>Osprey Duelist</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Frost. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Runesmith.html#skills">Runesmith</a></td>
+<td>Osprey Scribe</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Earth. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Saltknight.html#skills">Saltknight</a></td>
+<td>Osprey Knight</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Radiance. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sandwright.html#skills">Sandwright</a></td>
+<td>Osprey Dial</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Earth. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Scorchwing.html#skills">Scorchwing</a></td>
+<td>Osprey Phoenix</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Ember. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sparkmason.html#skills">Sparkmason</a></td>
+<td>Osprey Mason</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Volt. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Spindrifter.html#skills">Spindrifter</a></td>
+<td>Osprey Spray</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Brine. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stagcaller.html#skills">Stagcaller</a></td>
+<td>Osprey Stag</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Earth. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starcaller.html#skills">Starcaller</a></td>
+<td>Osprey Oracle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Shade. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starforger.html#skills">Starforger</a></td>
+<td>Osprey Forger</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Radiance. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormrunner.html#skills">Stormrunner</a></td>
+<td>Osprey Dancer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Jolt the nearest foe within 8 meters.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormscar.html#skills">Stormscar</a></td>
+<td>Osprey Thunder</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Volt. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sunweaver.html#skills">Sunweaver</a></td>
+<td>Osprey Weaver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Swarmkeeper.html#skills">Swarmkeeper</a></td>
+<td>Osprey Hive</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Venom. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornkeeper.html#skills">Thornkeeper</a></td>
+<td>Osprey Gardener</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Mend 3% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornveil.html#skills">Thornveil</a></td>
+<td>Osprey Rose</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Venom. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tidecaller.html#skills">Tidecaller</a></td>
+<td>Osprey Diver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Call a small wave that chills nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tollkeeper.html#skills">Tollkeeper</a></td>
+<td>Osprey Toll</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tuskguard.html#skills">Tuskguard</a></td>
+<td>Osprey Tusk</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Force. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wickblade.html#skills">Wickblade</a></td>
+<td>Osprey Blade</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Weaken nearby foes by 15% for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wirewalker.html#skills">Wirewalker</a></td>
+<td>Osprey Cable</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Volt. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wizard.html#skills">Wizard</a></td>
+<td>Osprey Reader</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Gain a 6% ward for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wreckdiver.html#skills">Wreckdiver</a></td>
+<td>Osprey Salvager</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Trust. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#falconer">Back to Falconer</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="../../2_0/Classes/Rimeblade.html">Next hero</a> · <a href="../../2_0/README.html">Player guide</a></p>
+
+</main><footer class="wrap"><a href="../../../index.html">Game and films</a>
+<a href="../../../book/FIELD_GUIDE.html">Build planner</a>
+<a href="#top">Back to top ↑</a></footer>
+</body></html>

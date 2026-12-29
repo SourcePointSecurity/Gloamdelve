@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09171c">
+<title>Fenrider · Gloamdelve 2.0</title>
+<link rel="icon" href="../../../guide/star.svg"><link rel="stylesheet" href="../../reference.css">
+<script defer src="../../index-data.js"></script><script defer src="../../reference.js"></script>
+</head>
+<body id="top" data-root="../../">
+<a class="skip" href="#guide">Skip to the guide</a>
+<header><div class="wrap">
+<a class="brand" href="../../../index.html"><img alt="" width="40" height="40" src="../../../guide/star.svg">Gloamdelve</a>
+<div class="search"><label for="lookup">Search the guide</label>
+<input id="lookup" type="search" autocomplete="off" placeholder="Find a class, spell, item or boss" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+<span id="hint" hidden>Use the arrows to select a result and Enter to open it.</span>
+<div id="results" role="listbox" aria-label="Search results" hidden></div></div>
+</div><nav class="wrap" aria-label="Reference"><a href="../../2_0/README.html">Guide</a><a href="../../2_0/Classes.html">Classes</a><a href="../../2_0/Armory.html">Gear</a><a href="../../2_0/Atlas.html">Atlas</a><a href="../../2_0/Bestiary.html">Bestiary</a><a href="../../2_0/Reactions.html">Reactions</a><a href="../../2_0/Films.html">Films</a><a href="../../RELEASE_2_0.html">Release</a></nav></header>
+<main class="wrap" id="guide">
+<img alt="Fenrider with starting weapon" class="hero" src="../../../guide/heroes/Fenrider.webp"/><h1 id="fenrider">Fenrider</h1><a class="planner" href="../../../book/FIELD_GUIDE.html#Fenrider">Plan this build →</a>
+<p><a href="../../../index.html#class-Fenrider">Preview Fenrider on the game site</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="#skills">Skills</a> · <a href="#skill-paths">Paths</a> · <a href="#reaction-plans">Reactions</a> · <a href="#masteries">Masteries</a> · <a href="#crossroads">Crossroads</a> · <a href="#second-calling">Second calling</a> · <a href="#equipment">Equipment</a></p>
+<p>Draws predators into bogs. Every fourth cast floods the ground by the nearest foe. Mud holds the target while toxins rise.</p>
+<p><strong>Starting weapon</strong>  Sedge Bow (Point)  ·  <strong>Resource</strong>  Rush  ·  <strong>Branches</strong>  Rushes, Marsh, Leaping</p>
+<h2 id="skills">Skills</h2>
+<p>Values are for rank 1 without equipment. A plus sign shows a gain. Use <a href="../../2_0/README.html#controls">the controller chart</a> for keyboard equivalents. The element shown is the opening hit before lenses.</p>
+<div aria-label="Fenrider table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Skill</th>
+<th>Element</th>
+<th>Rush</th>
+<th>Cooldown</th>
+<th>Reach</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="skill-sedgeshot">
+<td>RT</td>
+<td><a aria-label="Preview Sedge Shot" href="../../../index.html#skill-SedgeShot"><img alt="" height="42" loading="lazy" src="../../../guide/spells/SedgeShot.webp" width="42"/></a><strong>Sedge Shot</strong></td>
+<td>Venom</td>
+<td>+4</td>
+<td>0.35 s</td>
+<td>16.9 m</td>
+<td>Loose a swift arrow. Hits restore Rush.</td>
+</tr>
+<tr id="skill-bogpike">
+<td>X</td>
+<td><a aria-label="Preview Bog Pike" href="../../../index.html#skill-BogPike"><img alt="" height="42" loading="lazy" src="../../../guide/spells/BogPike.webp" width="42"/></a><strong>Bog Pike</strong></td>
+<td>Venom</td>
+<td>−20</td>
+<td>6.7 s</td>
+<td>10.56 m</td>
+<td>Plant a stake. It strikes along a line between you and the stake.</td>
+</tr>
+<tr id="skill-fenflood">
+<td>Y</td>
+<td><a aria-label="Preview Fen Flood" href="../../../index.html#skill-FenFlood"><img alt="" height="42" loading="lazy" src="../../../guide/spells/FenFlood.webp" width="42"/></a><strong>Fen Flood</strong></td>
+<td>Brine</td>
+<td>−18</td>
+<td>4.93 s</td>
+<td>8.3 m</td>
+<td>A broad wave travels forward, carrying enemies with it.</td>
+</tr>
+<tr id="skill-marshleap">
+<td>RB</td>
+<td><a aria-label="Preview Marsh Leap" href="../../../index.html#skill-MarshLeap"><img alt="" height="42" loading="lazy" src="../../../guide/spells/MarshLeap.webp" width="42"/></a><strong>Marsh Leap</strong></td>
+<td>Brine</td>
+<td>−12</td>
+<td>4.51 s</td>
+<td>3.16 m</td>
+<td>Leap away and leave a snaring explosion at your old position.</td>
+</tr>
+<tr id="skill-reedmantle">
+<td>LB</td>
+<td><a aria-label="Preview Reed Mantle" href="../../../index.html#skill-ReedMantle"><img alt="" height="42" loading="lazy" src="../../../guide/spells/ReedMantle.webp" width="42"/></a><strong>Reed Mantle</strong></td>
+<td>Venom</td>
+<td>−18</td>
+<td>12 s</td>
+<td>—</td>
+<td>Cut incoming damage by 35% and strike around you at the end.</td>
+</tr>
+<tr id="skill-bogsnare">
+<td>LT</td>
+<td><a aria-label="Preview Bog Snare" href="../../../index.html#skill-BogSnare"><img alt="" height="42" loading="lazy" src="../../../guide/spells/BogSnare.webp" width="42"/></a><strong>Bog Snare</strong></td>
+<td>Brine</td>
+<td>−16</td>
+<td>5.51 s</td>
+<td>7.86 m</td>
+<td>Tangle foes at your aim point. The knot bursts after a delay.</td>
+</tr>
+<tr id="skill-adderflight">
+<td>Level 11</td>
+<td><a aria-label="Preview Adder Flight" href="../../../index.html#skill-AdderFlight"><img alt="" height="42" loading="lazy" src="../../../guide/spells/AdderFlight.webp" width="42"/></a><strong>Adder Flight</strong></td>
+<td>Venom</td>
+<td>−34</td>
+<td>13.39 s</td>
+<td>13.67 m</td>
+<td>Walk a barrage of impacts across the enemy front.</td>
+</tr>
+<tr id="skill-peatspring">
+<td>Level 14</td>
+<td><a aria-label="Preview Peat Spring" href="../../../index.html#skill-PeatSpring"><img alt="" height="42" loading="lazy" src="../../../guide/spells/PeatSpring.webp" width="42"/></a><strong>Peat Spring</strong></td>
+<td>Brine</td>
+<td>−37</td>
+<td>15.25 s</td>
+<td>—</td>
+<td>Create a shelter. Inside it you recover 2% life with every pulse.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="skill-paths">Skill paths</h2>
+<p>Choose one path for each skill at rank 6. <a href="../../2_0/Classes.html#ranks-and-crests">Rank milestones and crests</a> · <a href="../../2_0/Reactions.html">Elemental reactions</a></p>
+<div aria-label="Fenrider table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Rank 5</th>
+<th>Rank 10</th>
+</tr>
+</thead>
+<tbody>
+<tr id="path-sedgeshot">
+<td>Sedge Shot</td>
+<td>Gain 25% more gauge per hit.</td>
+<td>Your third attack deals 40% more damage.</td>
+</tr>
+<tr id="path-bogpike">
+<td>Bog Pike</td>
+<td>Add one more strike or projectile.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-fenflood">
+<td>Fen Flood</td>
+<td>Add one more strike or projectile.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-marshleap">
+<td>Marsh Leap</td>
+<td>Increase the radius by 25%.</td>
+<td>Move 30% faster for 3 seconds.</td>
+</tr>
+<tr id="path-reedmantle">
+<td>Reed Mantle</td>
+<td>Stay protected 25% longer.</td>
+<td>Restore 7% health when you raise your defense.</td>
+</tr>
+<tr id="path-bogsnare">
+<td>Bog Snare</td>
+<td>Increase the radius by 25%.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-adderflight">
+<td>Adder Flight</td>
+<td>Add one more strike or projectile.</td>
+<td>Gain a ward for 18% of your health for 5 seconds.</td>
+</tr>
+<tr id="path-peatspring">
+<td>Peat Spring</td>
+<td>Add one more strike or projectile.</td>
+<td>Gain a ward for 18% of your health for 5 seconds.</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Fenrider table 3" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>First path</th>
+<th>Second path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sedge Shot</td>
+<td><strong>Rushes Barb</strong> Pierce three more foes and slow every target.</td>
+<td><strong>Leaping Flight</strong> Send two side arrows for 45% damage apiece.</td>
+</tr>
+<tr>
+<td>Bog Pike</td>
+<td><strong>Marsh Anchor</strong> Snare every enemy in the line.</td>
+<td><strong>Rushes Flank</strong> Add two crossing lines on the final pulse.</td>
+</tr>
+<tr>
+<td>Fen Flood</td>
+<td><strong>Leaping Foam</strong> The wave rolls back at 60% damage.</td>
+<td><strong>Marsh Breaker</strong> The final crest strikes twice as hard and staggers foes.</td>
+</tr>
+<tr>
+<td>Marsh Leap</td>
+<td><strong>Rushes Decoy</strong> Leave another blast that draws pursuers in.</td>
+<td><strong>Leaping Tailwind</strong> Shoot a three-way volley and gain speed as you land.</td>
+</tr>
+<tr>
+<td>Reed Mantle</td>
+<td><strong>Marsh Harbor</strong> Cut damage by 55% and gain a small ward.</td>
+<td><strong>Rushes Wings</strong> Move faster. Each hit you take sends out a short shock.</td>
+</tr>
+<tr>
+<td>Bog Snare</td>
+<td><strong>Leaping Knot</strong> Pull inward as the snare tightens. Root foes again at the end.</td>
+<td><strong>Marsh Web</strong> Spin a second snare beneath your feet.</td>
+</tr>
+<tr>
+<td>Adder Flight</td>
+<td><strong>Rushes Siege</strong> Repeat the barrage in reverse at half strength.</td>
+<td><strong>Leaping Salvo</strong> Concentrate every hit around your target.</td>
+</tr>
+<tr>
+<td>Peat Spring</td>
+<td><strong>Marsh Sanctum</strong> Add a 16% ward and widen the shelter.</td>
+<td><strong>Rushes Shelter</strong> The shelter moves with you at 85% damage.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reaction-plans">Reaction plans</h2>
+<p><strong>Try without lenses at rank 1</strong>  RT → Y for Blight</p>
+<p>These suggestions use the first hit from two damaging skills on the starting bar. Land both on one target within 3.25 seconds. A button beside an element tells you where to fit a lens. The opening elements on these starting buttons stay the same at rank 5.</p>
+<details>
+<summary>Show all 45 reaction plans</summary>
+<div aria-label="Fenrider table 4" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Rank 1 buttons and lenses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Reactions.html#blight">Blight</a></td>
+<td>RT → Y · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#cold-blood">Cold blood</a></td>
+<td>RT → X · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#distill">Distill</a></td>
+<td>RT → X · X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ignition">Ignition</a></td>
+<td>RT → X · RT Ember</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#miasma">Miasma</a></td>
+<td>RT → X · X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#nerve-shock">Nerve shock</a></td>
+<td>RT → X · RT Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plague">Plague</a></td>
+<td>RT → X · X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#rupture">Rupture</a></td>
+<td>RT → X · RT Force</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#tangle">Tangle</a></td>
+<td>RT → X · X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#conduction">Conduction</a></td>
+<td>RT → Y · RT Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#freeze">Freeze</a></td>
+<td>RT → Y · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#quagmire">Quagmire</a></td>
+<td>RT → Y · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#refraction">Refraction</a></td>
+<td>RT → Y · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#riptide">Riptide</a></td>
+<td>RT → Y · RT Force</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#steam">Steam</a></td>
+<td>RT → Y · RT Ember</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#undertow">Undertow</a></td>
+<td>RT → Y · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#waterspout">Waterspout</a></td>
+<td>RT → Y · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#black-fire">Black fire</a></td>
+<td>RT → X · RT Ember, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blackout">Blackout</a></td>
+<td>RT → X · RT Force, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#burial">Burial</a></td>
+<td>RT → X · RT Shade, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#dark-current">Dark current</a></td>
+<td>RT → X · RT Volt, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#detonation">Detonation</a></td>
+<td>RT → X · RT Ember, X Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#eclipse">Eclipse</a></td>
+<td>RT → X · RT Shade, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#fault">Fault</a></td>
+<td>RT → X · RT Force, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#flashpoint">Flashpoint</a></td>
+<td>RT → X · RT Force, X Ember</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#glare">Glare</a></td>
+<td>RT → X · RT Force, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ground-arc">Ground arc</a></td>
+<td>RT → X · RT Volt, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#halo">Halo</a></td>
+<td>RT → X · RT Radiance, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#magma">Magma</a></td>
+<td>RT → X · RT Ember, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#permafrost">Permafrost</a></td>
+<td>RT → X · RT Frost, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plasma">Plasma</a></td>
+<td>RT → X · RT Volt, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sandstorm">Sandstorm</a></td>
+<td>RT → X · RT Earth, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shatter">Shatter</a></td>
+<td>RT → X · RT Force, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shockwave">Shockwave</a></td>
+<td>RT → X · RT Force, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#squall">Squall</a></td>
+<td>RT → X · RT Volt, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#static-ice">Static ice</a></td>
+<td>RT → X · RT Volt, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sun-flare">Sun flare</a></td>
+<td>RT → X · RT Ember, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sundog">Sundog</a></td>
+<td>RT → X · RT Frost, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sunstone">Sunstone</a></td>
+<td>RT → X · RT Radiance, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thermal-shock">Thermal shock</a></td>
+<td>RT → X · RT Ember, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thunderclap">Thunderclap</a></td>
+<td>RT → X · RT Force, X Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#vacuum">Vacuum</a></td>
+<td>RT → X · RT Shade, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#whiteout">Whiteout</a></td>
+<td>RT → X · RT Frost, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#wildfire">Wildfire</a></td>
+<td>RT → X · RT Ember, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#winter-night">Winter night</a></td>
+<td>RT → X · RT Frost, X Shade</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="masteries">Masteries</h2>
+<p>Each branch has five ranked talents, a keystone and a final talent with unlimited ranks. Stat increases apply per rank.</p>
+<h3 id="rushes">Rushes</h3>
+<div aria-label="Fenrider table 5" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rushes Spark</td>
+<td>5</td>
+<td>+3.5% Venom Power</td>
+</tr>
+<tr>
+<td>Rushes Grip</td>
+<td>5</td>
+<td>+2 Might</td>
+</tr>
+<tr>
+<td>Rushes Tempo</td>
+<td>5</td>
+<td>+1.8% Cast Speed</td>
+</tr>
+<tr>
+<td>Rushes Reach</td>
+<td>5</td>
+<td>+3.8% Damage to Foes beyond 7 m</td>
+</tr>
+<tr>
+<td>Rushes Edge</td>
+<td>5</td>
+<td>+3 Cunning</td>
+</tr>
+<tr>
+<td>Mire</td>
+<td>Keystone</td>
+<td>The flood roots for twice as long and covers a wider bog.</td>
+</tr>
+<tr>
+<td>Rushes Flame</td>
+<td>Unlimited</td>
+<td>+0.8% Venom Power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="marsh">Marsh</h3>
+<div aria-label="Fenrider table 6" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marsh Heart</td>
+<td>5</td>
+<td>+2 Vigor</td>
+</tr>
+<tr>
+<td>Marsh Mail</td>
+<td>5</td>
+<td>+2 Fortitude</td>
+</tr>
+<tr>
+<td>Marsh Refuge</td>
+<td>5</td>
+<td>+3.6% Slipstep Recharge</td>
+</tr>
+<tr>
+<td>Marsh Pact</td>
+<td>5</td>
+<td>+2 Bond</td>
+</tr>
+<tr>
+<td>Marsh Guard</td>
+<td>5</td>
+<td>+6 Health</td>
+</tr>
+<tr>
+<td>Fenskin</td>
+<td>Keystone</td>
+<td>Root enemies within 4 meters as you cast Reed Mantle.</td>
+</tr>
+<tr>
+<td>Marsh Wall</td>
+<td>Unlimited</td>
+<td>+1 Vigor</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="leaping">Leaping</h3>
+<div aria-label="Fenrider table 7" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leaping Current</td>
+<td>5</td>
+<td>+3.6% Brine Power</td>
+</tr>
+<tr>
+<td>Leaping Breath</td>
+<td>5</td>
+<td>+3 Spirit</td>
+</tr>
+<tr>
+<td>Leaping Cadence</td>
+<td>5</td>
+<td>+3 Discipline</td>
+</tr>
+<tr>
+<td>Leaping Opening</td>
+<td>5</td>
+<td>+4.5% Damage for 2 s after a Dodge</td>
+</tr>
+<tr>
+<td>Leaping Cache</td>
+<td>5</td>
+<td>+3 Fortune</td>
+</tr>
+<tr>
+<td>Rising Waters</td>
+<td>Keystone</td>
+<td>Either great skill restores 10% health.</td>
+</tr>
+<tr>
+<td>Leaping Song</td>
+<td>Unlimited</td>
+<td>+0.5% Spell Power</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="crossroads">Crossroads</h2>
+<ul>
+<li>
+<p><strong>Swamp Fever</strong> Sedge Shot then Fen Flood within 4s. Weaken nearby attacks by 22% for 4s. Recharges in 6s.</p>
+</li>
+<li>
+<p><strong>Bank Leap</strong> Reed Mantle then Marsh Leap within 4s. Gain a 9% ward and heal 4%. Recharges in 6s.</p>
+</li>
+<li>
+<p><strong>Reed Trap</strong> Adder Flight then Bog Snare within 4s. Root nearby foes for 1.8s. Recharges in 6s.</p>
+</li>
+</ul>
+<h2 id="equipment">Equipment</h2>
+<p>Use <strong>RT</strong> for basic attacks. Check the target’s hide to see your damage bonus or penalty. <a href="../../2_0/Armory.html">See every base item</a> for armor and jewelry.</p>
+<div aria-label="Fenrider table 8" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Compatible items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapons</td>
+<td><a href="../../2_0/Gear/Weapons.html#anchor-hook">Anchor Hook</a>, <a href="../../2_0/Gear/Weapons.html#bellows-gun">Bellows Gun</a>, <a href="../../2_0/Gear/Weapons.html#boat-pike">Boat Pike</a>, <a href="../../2_0/Gear/Weapons.html#bracken-shortbow">Bracken Shortbow</a>, <a href="../../2_0/Gear/Weapons.html#bracken-sling">Bracken Sling</a>, <a href="../../2_0/Gear/Weapons.html#bullrush-recurve">Bullrush Recurve</a>, <a href="../../2_0/Gear/Weapons.html#bullrush-warbow">Bullrush Warbow</a>, <a href="../../2_0/Gear/Weapons.html#eel-fork">Eel Fork</a>, <a href="../../2_0/Gear/Weapons.html#glass-stilettos">Glass Stilettos</a>, <a href="../../2_0/Gear/Weapons.html#grapnel-chain">Grapnel Chain</a>, <a href="../../2_0/Gear/Weapons.html#gull-fans">Gull Fans</a>, <a href="../../2_0/Gear/Weapons.html#harp-bow">Harp Bow</a>, <a href="../../2_0/Gear/Weapons.html#harpoon-gun">Harpoon Gun</a>, <a href="../../2_0/Gear/Weapons.html#heron-lance">Heron Lance</a>, <a href="../../2_0/Gear/Weapons.html#hook-knives">Hook Knives</a>, <a href="../../2_0/Gear/Weapons.html#long-gaff">Long Gaff</a>, <a href="../../2_0/Gear/Weapons.html#pickerel-greatbow">Pickerel Greatbow</a>, <a href="../../2_0/Gear/Weapons.html#pickerel-longbow">Pickerel Longbow</a>, <a href="../../2_0/Gear/Weapons.html#reel-bow">Reel Bow</a>, <a href="../../2_0/Gear/Weapons.html#rib-bow">Rib Bow</a>, <a href="../../2_0/Gear/Weapons.html#rivet-gun">Rivet Gun</a>, <a href="../../2_0/Gear/Weapons.html#sedge-bow">Sedge Bow</a>, <a href="../../2_0/Gear/Weapons.html#signal-pole">Signal Pole</a>, <a href="../../2_0/Gear/Weapons.html#twin-crossbow">Twin Crossbow</a>, <a href="../../2_0/Gear/Weapons.html#weighted-net">Weighted Net</a>, <a href="../../2_0/Gear/Weapons.html#wick-knives">Wick Knives</a>, <a href="../../2_0/Gear/Weapons.html#willow-flatbow">Willow Flatbow</a>, <a href="../../2_0/Gear/Weapons.html#willow-hornbow">Willow Hornbow</a></td>
+</tr>
+<tr>
+<td>Off-hands</td>
+<td><a href="../../2_0/Gear/Off-hands.html#barb-quiver">Barb Quiver</a>, <a href="../../2_0/Gear/Off-hands.html#beacon-vane">Beacon Vane</a>, <a href="../../2_0/Gear/Off-hands.html#bracken-quiver">Bracken Quiver</a>, <a href="../../2_0/Gear/Off-hands.html#bullrush-net">Bullrush Net</a>, <a href="../../2_0/Gear/Off-hands.html#fog-chime">Fog Chime</a>, <a href="../../2_0/Gear/Off-hands.html#hand-lens">Hand Lens</a>, <a href="../../2_0/Gear/Off-hands.html#hunters-horn">Hunter's Horn</a>, <a href="../../2_0/Gear/Off-hands.html#pickerel-whistle">Pickerel Whistle</a>, <a href="../../2_0/Gear/Off-hands.html#powder-horn">Powder Horn</a>, <a href="../../2_0/Gear/Off-hands.html#psalm-slate">Psalm Slate</a>, <a href="../../2_0/Gear/Off-hands.html#spare-blade">Spare Blade</a>, <a href="../../2_0/Gear/Off-hands.html#spyglass">Spyglass</a>, <a href="../../2_0/Gear/Off-hands.html#star-disc">Star Disc</a>, <a href="../../2_0/Gear/Off-hands.html#storm-whistle">Storm Whistle</a>, <a href="../../2_0/Gear/Off-hands.html#throwing-belt">Throwing Belt</a>, <a href="../../2_0/Gear/Off-hands.html#tide-globe">Tide Globe</a>, <a href="../../2_0/Gear/Off-hands.html#water-stained-logbook">Water-Stained Logbook</a>, <a href="../../2_0/Gear/Off-hands.html#willow-horn">Willow Horn</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="second-calling">Second calling</h2>
+<p>With <strong>Fenrider</strong> as your first class, visit the Mooring at level 30 to borrow three skills. <a href="../../2_0/Classes.html#second-callings">Check the rules</a>. Pick a class in this table to read its skills.</p>
+<div aria-label="Fenrider table 9" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Borrow from</th>
+<th>Pairing</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Classes/Anchorite.html#skills">Anchorite</a></td>
+<td>Bracken Hermit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Earth. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ashsmith.html#skills">Ashsmith</a></td>
+<td>Bracken Smith</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Cast a shower of sparks that burns nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Aurorist.html#skills">Aurorist</a></td>
+<td>Bracken Aurora</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Frost. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Basaltborn.html#skills">Basaltborn</a></td>
+<td>Bracken Basalt</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Earth. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Bellwarden.html#skills">Bellwarden</a></td>
+<td>Bracken Keeper</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Push foes within 3 meters away.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Brewkeeper.html#skills">Brewkeeper</a></td>
+<td>Bracken Brewer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Clockwright.html#skills">Clockwright</a></td>
+<td>Bracken Tinker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Gain 6 more gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cloudbinder.html#skills">Cloudbinder</a></td>
+<td>Bracken Conductor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cometseer.html#skills">Cometseer</a></td>
+<td>Bracken Comet</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Frost. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Coralwright.html#skills">Coralwright</a></td>
+<td>Bracken Coral</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Brine. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cuttleblade.html#skills">Cuttleblade</a></td>
+<td>Bracken Squid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Brine. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dreamteller.html#skills">Dreamteller</a></td>
+<td>Bracken Dream</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dunestalker.html#skills">Dunestalker</a></td>
+<td>Bracken Tracker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Earth. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Emberfox.html#skills">Emberfox</a></td>
+<td>Bracken Fox</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Ember. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Falconer.html#skills">Falconer</a></td>
+<td>Bracken Falcon</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Wind. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Flintlock.html#skills">Flintlock</a></td>
+<td>Bracken Rifle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Ember. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Galeheart.html#skills">Galeheart</a></td>
+<td>Bracken Gale</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Wind. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glacierborn.html#skills">Glacierborn</a></td>
+<td>Bracken Glacier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Frost. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glasswright.html#skills">Glasswright</a></td>
+<td>Bracken Glazier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Goldhand.html#skills">Goldhand</a></td>
+<td>Bracken Crown</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Radiance. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravebinder.html#skills">Gravebinder</a></td>
+<td>Bracken Mourner</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Mend 5% of your health if you are below half.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravetinker.html#skills">Gravetinker</a></td>
+<td>Bracken Bonesetter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Harrier.html#skills">Harrier</a></td>
+<td>Bracken Scout</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Root the nearest foe within 7 meters for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Hymnist.html#skills">Hymnist</a></td>
+<td>Bracken Cantor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Radiance. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ironclad.html#skills">Ironclad</a></td>
+<td>Bracken Sentinel</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Force. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Kitewarden.html#skills">Kitewarden</a></td>
+<td>Bracken Kite</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Marshwarden.html#skills">Marshwarden</a></td>
+<td>Bracken Warden</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mirage.html#skills">Mirage</a></td>
+<td>Bracken Mirror</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Radiance. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mistseer.html#skills">Mistseer</a></td>
+<td>Bracken Seer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Moonhunter.html#skills">Moonhunter</a></td>
+<td>Bracken Hunter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Frost. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mothdancer.html#skills">Mothdancer</a></td>
+<td>Bracken Moth</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Shade. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Nightjar.html#skills">Nightjar</a></td>
+<td>Bracken Nightjar</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Shade. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Oathbreaker.html#skills">Oathbreaker</a></td>
+<td>Bracken Exile</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Orchidist.html#skills">Orchidist</a></td>
+<td>Bracken Orchid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Venom. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Pearlguard.html#skills">Pearlguard</a></td>
+<td>Bracken Pearl</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Brine. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Revenant.html#skills">Revenant</a></td>
+<td>Bracken Spirit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Shade. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Rimeblade.html#skills">Rimeblade</a></td>
+<td>Bracken Duelist</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Frost. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Runesmith.html#skills">Runesmith</a></td>
+<td>Bracken Scribe</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Earth. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Saltknight.html#skills">Saltknight</a></td>
+<td>Bracken Knight</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Radiance. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sandwright.html#skills">Sandwright</a></td>
+<td>Bracken Dial</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Earth. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Scorchwing.html#skills">Scorchwing</a></td>
+<td>Bracken Phoenix</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Ember. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sparkmason.html#skills">Sparkmason</a></td>
+<td>Bracken Mason</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Volt. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Spindrifter.html#skills">Spindrifter</a></td>
+<td>Bracken Spray</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Brine. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stagcaller.html#skills">Stagcaller</a></td>
+<td>Bracken Stag</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Earth. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starcaller.html#skills">Starcaller</a></td>
+<td>Bracken Oracle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Shade. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starforger.html#skills">Starforger</a></td>
+<td>Bracken Forger</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Radiance. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormrunner.html#skills">Stormrunner</a></td>
+<td>Bracken Dancer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Jolt the nearest foe within 8 meters.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormscar.html#skills">Stormscar</a></td>
+<td>Bracken Thunder</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Volt. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sunweaver.html#skills">Sunweaver</a></td>
+<td>Bracken Weaver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Swarmkeeper.html#skills">Swarmkeeper</a></td>
+<td>Bracken Hive</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Venom. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornkeeper.html#skills">Thornkeeper</a></td>
+<td>Bracken Gardener</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Mend 3% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornveil.html#skills">Thornveil</a></td>
+<td>Bracken Rose</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Venom. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tidecaller.html#skills">Tidecaller</a></td>
+<td>Bracken Diver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Call a small wave that chills nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tollkeeper.html#skills">Tollkeeper</a></td>
+<td>Bracken Toll</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tuskguard.html#skills">Tuskguard</a></td>
+<td>Bracken Tusk</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Force. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wickblade.html#skills">Wickblade</a></td>
+<td>Bracken Blade</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Weaken nearby foes by 15% for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wirewalker.html#skills">Wirewalker</a></td>
+<td>Bracken Cable</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Volt. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wizard.html#skills">Wizard</a></td>
+<td>Bracken Reader</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Gain a 6% ward for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wreckdiver.html#skills">Wreckdiver</a></td>
+<td>Bracken Salvager</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Rush. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#fenrider">Back to Fenrider</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="../../2_0/Classes/Mirage.html">Next hero</a> · <a href="../../2_0/README.html">Player guide</a></p>
+
+</main><footer class="wrap"><a href="../../../index.html">Game and films</a>
+<a href="../../../book/FIELD_GUIDE.html">Build planner</a>
+<a href="#top">Back to top ↑</a></footer>
+</body></html>

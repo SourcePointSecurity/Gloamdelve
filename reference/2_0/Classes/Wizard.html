@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09171c">
+<title>Wizard · Gloamdelve 2.0</title>
+<link rel="icon" href="../../../guide/star.svg"><link rel="stylesheet" href="../../reference.css">
+<script defer src="../../index-data.js"></script><script defer src="../../reference.js"></script>
+</head>
+<body id="top" data-root="../../">
+<a class="skip" href="#guide">Skip to the guide</a>
+<header><div class="wrap">
+<a class="brand" href="../../../index.html"><img alt="" width="40" height="40" src="../../../guide/star.svg">Gloamdelve</a>
+<div class="search"><label for="lookup">Search the guide</label>
+<input id="lookup" type="search" autocomplete="off" placeholder="Find a class, spell, item or boss" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+<span id="hint" hidden>Use the arrows to select a result and Enter to open it.</span>
+<div id="results" role="listbox" aria-label="Search results" hidden></div></div>
+</div><nav class="wrap" aria-label="Reference"><a href="../../2_0/README.html">Guide</a><a href="../../2_0/Classes.html">Classes</a><a href="../../2_0/Armory.html">Gear</a><a href="../../2_0/Atlas.html">Atlas</a><a href="../../2_0/Bestiary.html">Bestiary</a><a href="../../2_0/Reactions.html">Reactions</a><a href="../../2_0/Films.html">Films</a><a href="../../RELEASE_2_0.html">Release</a></nav></header>
+<main class="wrap" id="guide">
+<img alt="Wizard with starting weapon" class="hero" src="../../../guide/heroes/Wizard.webp"/><h1 id="wizard">Wizard</h1><a class="planner" href="../../../book/FIELD_GUIDE.html#Wizard">Plan this build →</a>
+<p><a href="../../../index.html#class-Wizard">Preview Wizard on the game site</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="#skills">Skills</a> · <a href="#skill-paths">Paths</a> · <a href="#reaction-plans">Reactions</a> · <a href="#masteries">Masteries</a> · <a href="#crossroads">Crossroads</a> · <a href="#second-calling">Second calling</a> · <a href="#equipment">Equipment</a></p>
+<p>Bends lamplight, glass and cold water from a safe distance. Hits hard and wide, and breaks easily.</p>
+<p><strong>Starting weapon</strong>  Lampstaff (Weight)  ·  <strong>Resource</strong>  Mana  ·  <strong>Branches</strong>  Flame, Tide, Lens</p>
+<h2 id="skills">Skills</h2>
+<p>Values are for rank 1 without equipment. A plus sign shows a gain. Use <a href="../../2_0/README.html#controls">the controller chart</a> for keyboard equivalents. The element shown is the opening hit before lenses.</p>
+<div aria-label="Wizard table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Skill</th>
+<th>Element</th>
+<th>Mana</th>
+<th>Cooldown</th>
+<th>Reach</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="skill-lampdart">
+<td>RT</td>
+<td><a aria-label="Preview Lamp Dart" href="../../../index.html#skill-LampDart"><img alt="" height="42" loading="lazy" src="../../../guide/spells/LampDart.webp" width="42"/></a><strong>Lamp Dart</strong></td>
+<td>Ember</td>
+<td>+4</td>
+<td>0.42 s</td>
+<td>14 m</td>
+<td>Flick a splinter of lamplight ahead of you. Every hit gives back a little mana.</td>
+</tr>
+<tr id="skill-glasslance">
+<td>X</td>
+<td><a aria-label="Preview Glass Lance" href="../../../index.html#skill-GlassLance"><img alt="" height="42" loading="lazy" src="../../../guide/spells/GlassLance.webp" width="42"/></a><strong>Glass Lance</strong></td>
+<td>Force</td>
+<td>−16</td>
+<td>0.9 s</td>
+<td>11 m</td>
+<td>A needle of hard light that strikes everything in a straight line at once.</td>
+</tr>
+<tr id="skill-tidalring">
+<td>Y</td>
+<td><a aria-label="Preview Tidal Ring" href="../../../index.html#skill-TidalRing"><img alt="" height="42" loading="lazy" src="../../../guide/spells/TidalRing.webp" width="42"/></a><strong>Tidal Ring</strong></td>
+<td>Brine</td>
+<td>−22</td>
+<td>5 s</td>
+<td>—</td>
+<td>Cold water rolls outward from your feet, chilling foes and shoving them back.</td>
+</tr>
+<tr id="skill-volttether">
+<td>RB</td>
+<td><a aria-label="Preview Volt Tether" href="../../../index.html#skill-VoltTether"><img alt="" height="42" loading="lazy" src="../../../guide/spells/VoltTether.webp" width="42"/></a><strong>Volt Tether</strong></td>
+<td>Volt</td>
+<td>−20</td>
+<td>2.5 s</td>
+<td>9 m</td>
+<td>A live cord that leaps from foe to foe, a little weaker each time. Jolted foes take more damage.</td>
+</tr>
+<tr id="skill-stillpool">
+<td>LB</td>
+<td><a aria-label="Preview Still Pool" href="../../../index.html#skill-StillPool"><img alt="" height="42" loading="lazy" src="../../../guide/spells/StillPool.webp" width="42"/></a><strong>Still Pool</strong></td>
+<td>Brine</td>
+<td>−28</td>
+<td>10 s</td>
+<td>9 m</td>
+<td>Dark water gathers on the floor and wears down whatever stands in it, twice a second.</td>
+</tr>
+<tr id="skill-lensward">
+<td>LT</td>
+<td><a aria-label="Preview Lens Ward" href="../../../index.html#skill-LensWard"><img alt="" height="42" loading="lazy" src="../../../guide/spells/LensWard.webp" width="42"/></a><strong>Lens Ward</strong></td>
+<td>Force</td>
+<td>−30</td>
+<td>16 s</td>
+<td>—</td>
+<td>A curved pane closes around you and takes harm in your place until it breaks.</td>
+</tr>
+<tr id="skill-lodestar">
+<td>Level 11</td>
+<td><a aria-label="Preview Lodestar" href="../../../index.html#skill-Lodestar"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Lodestar.webp" width="42"/></a><strong>Lodestar</strong></td>
+<td>Ember</td>
+<td>−45</td>
+<td>12 s</td>
+<td>9 m</td>
+<td>Call down one of the old weights. It lands after a moment, and it lands hard.</td>
+</tr>
+<tr id="skill-littleorrery">
+<td>Level 14</td>
+<td><a aria-label="Preview Little Orrery" href="../../../index.html#skill-LittleOrrery"><img alt="" height="42" loading="lazy" src="../../../guide/spells/LittleOrrery.webp" width="42"/></a><strong>Little Orrery</strong></td>
+<td>Force</td>
+<td>−40</td>
+<td>18 s</td>
+<td>—</td>
+<td>Brass bodies circle you and strike whatever they touch.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="skill-paths">Skill paths</h2>
+<p>Choose one path for each skill at rank 6. <a href="../../2_0/Classes.html#ranks-and-crests">Rank milestones and crests</a> · <a href="../../2_0/Reactions.html">Elemental reactions</a></p>
+<div aria-label="Wizard table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Rank 5</th>
+<th>Rank 10</th>
+</tr>
+</thead>
+<tbody>
+<tr id="path-lampdart">
+<td>Lamp Dart</td>
+<td>Passes through one foe.</td>
+<td>Every fourth dart bursts for full damage.</td>
+</tr>
+<tr id="path-glasslance">
+<td>Glass Lance</td>
+<td>The lance is much wider.</td>
+<td>Also jolts everything it strikes.</td>
+</tr>
+<tr id="path-tidalring">
+<td>Tidal Ring</td>
+<td>Reaches further.</td>
+<td>A second ring follows at half damage.</td>
+</tr>
+<tr id="path-volttether">
+<td>Volt Tether</td>
+<td>Two more jumps.</td>
+<td>Its jolt lasts twice as long.</td>
+</tr>
+<tr id="path-stillpool">
+<td>Still Pool</td>
+<td>Lasts two seconds longer.</td>
+<td>A foe that falls inside keeps the pool going for another second.</td>
+</tr>
+<tr id="path-lensward">
+<td>Lens Ward</td>
+<td>Enemy shots that strike it fly back.</td>
+<td>Your spells deal 20% more while it holds.</td>
+</tr>
+<tr id="path-lodestar">
+<td>Lodestar</td>
+<td>Leaves the ground burning.</td>
+<td>Anything right under it always takes a critical hit.</td>
+</tr>
+<tr id="path-littleorrery">
+<td>Little Orrery</td>
+<td>One more body.</td>
+<td>The bodies fly outward when the spell ends.</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Wizard table 3" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>First path</th>
+<th>Second path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lamp Dart</td>
+<td><strong>Wax Seals</strong> Each dart leaves a seal of hot wax on its foe. The first hit of any other skill breaks all of them at once.</td>
+<td><strong>Moth Keeping</strong> Hold the button to gather up to five moths of light around you. Let go, and they find their foes by themselves, even round a corner.</td>
+</tr>
+<tr>
+<td>Glass Lance</td>
+<td><strong>Held Light</strong> Hold the button to turn the lance into a beam that follows your aim slowly. It drinks mana for as long as it burns, and none comes back meanwhile. Lamp Dart goes on beside it.</td>
+<td><strong>Standing Glass</strong> The lance stays in the first foe or wall it meets. Press again and it bursts, harder the longer it stood, until it shines at its brightest.</td>
+</tr>
+<tr>
+<td>Tidal Ring</td>
+<td><strong>Standing Wave</strong> A round wall of water stands around the place where you cast it. Foes are thrown back from it, and shots that cross it lose half their harm. You walk through.</td>
+<td><strong>Breaker</strong> One broad wave runs where you aim and takes foes along. If it meets a wall, they meet it too.</td>
+</tr>
+<tr>
+<td>Volt Tether</td>
+<td><strong>Tied Line</strong> The cord stays taut for three seconds, from you to one foe and on to the next. Walk so that it cuts through the others. It breaks if they get too far away.</td>
+<td><strong>Homeward</strong> The first foe must be close. The cord leaps on and comes back to your hand, and your next other skill is stronger for each foe it found.</td>
+</tr>
+<tr>
+<td>Still Pool</td>
+<td><strong>Deep Water</strong> A small, deep hole. It holds each foe that steps in for a moment and wears it down fast, fastest in the middle.</td>
+<td><strong>Shallows</strong> Thin water over half a room. It does less harm, but foes are soaked for long, and you run faster on it.</td>
+</tr>
+<tr>
+<td>Lens Ward</td>
+<td><strong>Standing Pane</strong> A pane of glass stands before you. Foes cannot pass it and their shots fly back, but your spells go through and come out stronger. Your own ward is small.</td>
+<td><strong>Brittle Ward</strong> A thinner ward. Press again and it bursts, harder the more it has taken. If nobody sets it off, it bursts at half strength.</td>
+</tr>
+<tr>
+<td>Lodestar</td>
+<td><strong>Hung Star</strong> The star hangs over the place and grows heavier. Press again and it falls.</td>
+<td><strong>Star Rain</strong> Seven small stars, one after another. Lead them with the right stick while they fall.</td>
+</tr>
+<tr>
+<td>Little Orrery</td>
+<td><strong>Breathing Orbit</strong> Press again to send the moons out wide or to draw them in close. Wide they touch many, close they grind.</td>
+<td><strong>Appointed Moons</strong> Each moon takes a foe of its own, circles it and hampers it. When that foe falls, it looks for another.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reaction-plans">Reaction plans</h2>
+<p><strong>Try without lenses at rank 1</strong>  RT → X for Flashpoint · RT → Y for Steam · RT → RB for Detonation · X → Y for Riptide · X → RB for Thunderclap · Y → RB for Conduction</p>
+<p>These suggestions use the first hit from two damaging skills on the starting bar. Land both on one target within 3.25 seconds. A button beside an element tells you where to fit a lens. The opening elements on these starting buttons stay the same at rank 5.</p>
+<details>
+<summary>Show all 45 reaction plans</summary>
+<div aria-label="Wizard table 4" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Rank 1 buttons and lenses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Reactions.html#flashpoint">Flashpoint</a></td>
+<td>RT → X · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#steam">Steam</a></td>
+<td>RT → Y · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#detonation">Detonation</a></td>
+<td>RT → RB · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#riptide">Riptide</a></td>
+<td>X → Y · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thunderclap">Thunderclap</a></td>
+<td>X → RB · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#conduction">Conduction</a></td>
+<td>Y → RB · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#black-fire">Black fire</a></td>
+<td>RT → X · X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blackout">Blackout</a></td>
+<td>RT → X · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#fault">Fault</a></td>
+<td>RT → X · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#glare">Glare</a></td>
+<td>RT → X · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ignition">Ignition</a></td>
+<td>RT → X · X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#magma">Magma</a></td>
+<td>RT → X · X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#rupture">Rupture</a></td>
+<td>RT → X · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shatter">Shatter</a></td>
+<td>RT → X · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shockwave">Shockwave</a></td>
+<td>RT → X · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sun-flare">Sun flare</a></td>
+<td>RT → X · X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thermal-shock">Thermal shock</a></td>
+<td>RT → X · X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#wildfire">Wildfire</a></td>
+<td>RT → X · X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blight">Blight</a></td>
+<td>RT → Y · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#freeze">Freeze</a></td>
+<td>RT → Y · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#quagmire">Quagmire</a></td>
+<td>RT → Y · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#refraction">Refraction</a></td>
+<td>RT → Y · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#undertow">Undertow</a></td>
+<td>RT → Y · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#waterspout">Waterspout</a></td>
+<td>RT → Y · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#dark-current">Dark current</a></td>
+<td>RT → RB · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ground-arc">Ground arc</a></td>
+<td>RT → RB · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#nerve-shock">Nerve shock</a></td>
+<td>RT → RB · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plasma">Plasma</a></td>
+<td>RT → RB · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#squall">Squall</a></td>
+<td>RT → RB · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#static-ice">Static ice</a></td>
+<td>RT → RB · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#burial">Burial</a></td>
+<td>RT → X · RT Shade, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#cold-blood">Cold blood</a></td>
+<td>RT → X · RT Frost, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#distill">Distill</a></td>
+<td>RT → X · RT Venom, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#eclipse">Eclipse</a></td>
+<td>RT → X · RT Shade, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#halo">Halo</a></td>
+<td>RT → X · RT Radiance, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#miasma">Miasma</a></td>
+<td>RT → X · RT Venom, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#permafrost">Permafrost</a></td>
+<td>RT → X · RT Frost, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plague">Plague</a></td>
+<td>RT → X · RT Venom, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sandstorm">Sandstorm</a></td>
+<td>RT → X · RT Earth, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sundog">Sundog</a></td>
+<td>RT → X · RT Frost, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sunstone">Sunstone</a></td>
+<td>RT → X · RT Radiance, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#tangle">Tangle</a></td>
+<td>RT → X · RT Venom, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#vacuum">Vacuum</a></td>
+<td>RT → X · RT Shade, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#whiteout">Whiteout</a></td>
+<td>RT → X · RT Frost, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#winter-night">Winter night</a></td>
+<td>RT → X · RT Frost, X Shade</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="masteries">Masteries</h2>
+<p>Each branch has five ranked talents, a keystone and a final talent with unlimited ranks. Stat increases apply per rank.</p>
+<h3 id="flame">Flame</h3>
+<div aria-label="Wizard table 5" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kindling</td>
+<td>5</td>
+<td>+3% Ember Power</td>
+</tr>
+<tr>
+<td>Quick Match</td>
+<td>5</td>
+<td>+1% Cast Speed</td>
+</tr>
+<tr>
+<td>Banked Coals</td>
+<td>5</td>
+<td>+4% Critical Damage</td>
+</tr>
+<tr>
+<td>Flashpoint</td>
+<td>5</td>
+<td>+1% Critical Chance</td>
+</tr>
+<tr>
+<td>White Heat</td>
+<td>5</td>
+<td>+4% Ember Power</td>
+</tr>
+<tr>
+<td>Everburning</td>
+<td>Keystone</td>
+<td>When a scorched foe falls, its fire may spread to foes within 2.5 meters.</td>
+</tr>
+<tr>
+<td>Last Ember</td>
+<td>Unlimited</td>
+<td>+1% Ember Power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tide">Tide</h3>
+<div aria-label="Wizard table 6" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deep Well</td>
+<td>5</td>
+<td>+5 Mana</td>
+</tr>
+<tr>
+<td>Cold Draft</td>
+<td>5</td>
+<td>+3% Brine Power</td>
+</tr>
+<tr>
+<td>Turning Tide</td>
+<td>5</td>
+<td>+4% Mana Regeneration</td>
+</tr>
+<tr>
+<td>Short Ebb</td>
+<td>5</td>
+<td>+1% Cooldown Reduction</td>
+</tr>
+<tr>
+<td>Storm Water</td>
+<td>5</td>
+<td>+4% Volt Power</td>
+</tr>
+<tr>
+<td>Deep Current</td>
+<td>Keystone</td>
+<td>After you spend 100 mana, your next spell is free and 40% larger.</td>
+</tr>
+<tr>
+<td>One More Fathom</td>
+<td>Unlimited</td>
+<td>+1% Brine Power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="lens">Lens</h3>
+<div aria-label="Wizard table 7" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear Glass</td>
+<td>5</td>
+<td>+3% Force Power</td>
+</tr>
+<tr>
+<td>Thick Pane</td>
+<td>5</td>
+<td>+1 Vigor</td>
+</tr>
+<tr>
+<td>Focal Point</td>
+<td>5</td>
+<td>+1% Critical Chance</td>
+</tr>
+<tr>
+<td>Tempered Edge</td>
+<td>5</td>
+<td>+2 Armor</td>
+</tr>
+<tr>
+<td>Bright Line</td>
+<td>5</td>
+<td>+2% Spell Power</td>
+</tr>
+<tr>
+<td>Glass Mind</td>
+<td>Keystone</td>
+<td>+35% damage while you are at full health or a ward is up.</td>
+</tr>
+<tr>
+<td>Further Polish</td>
+<td>Unlimited</td>
+<td>+0.5% Spell Power</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="crossroads">Crossroads</h2>
+<ul>
+<li>
+<p><strong>Long Steam</strong> Your steam weakens foes for 6 seconds and heals nearby allies for 5% every 6 seconds.</p>
+</li>
+<li>
+<p><strong>Wet Glass</strong> Your ward soaks and chills foes that strike it.</p>
+</li>
+<li>
+<p><strong>Burning Glass</strong> Glass Lance through burning ground scorches all it strikes.</p>
+</li>
+</ul>
+<h2 id="equipment">Equipment</h2>
+<p>Use <strong>RT</strong> for basic attacks. Check the target’s hide to see your damage bonus or penalty. <a href="../../2_0/Armory.html">See every base item</a> for armor and jewelry.</p>
+<div aria-label="Wizard table 8" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Compatible items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapons</td>
+<td><a href="../../2_0/Gear/Weapons.html#beacon-flail">Beacon Flail</a>, <a href="../../2_0/Gear/Weapons.html#boat-pike">Boat Pike</a>, <a href="../../2_0/Gear/Weapons.html#brass-rod">Brass Rod</a>, <a href="../../2_0/Gear/Weapons.html#deck-bell">Deck Bell</a>, <a href="../../2_0/Gear/Weapons.html#drift-crook">Drift Crook</a>, <a href="../../2_0/Gear/Weapons.html#eel-fork">Eel Fork</a>, <a href="../../2_0/Gear/Weapons.html#fog-censer">Fog Censer</a>, <a href="../../2_0/Gear/Weapons.html#harbor-crook">Harbor Crook</a>, <a href="../../2_0/Gear/Weapons.html#heron-lance">Heron Lance</a>, <a href="../../2_0/Gear/Weapons.html#lampstaff">Lampstaff</a>, <a href="../../2_0/Gear/Weapons.html#moth-lantern">Moth Lantern</a>, <a href="../../2_0/Gear/Weapons.html#needle-wand">Needle Wand</a>, <a href="../../2_0/Gear/Weapons.html#prism-fan">Prism Fan</a>, <a href="../../2_0/Gear/Weapons.html#signal-pole">Signal Pole</a>, <a href="../../2_0/Gear/Weapons.html#sounding-pole">Sounding Pole</a>, <a href="../../2_0/Gear/Weapons.html#swing-lamp">Swing Lamp</a>, <a href="../../2_0/Gear/Weapons.html#tide-gong">Tide Gong</a>, <a href="../../2_0/Gear/Weapons.html#tuning-fork">Tuning Fork</a>, <a href="../../2_0/Gear/Weapons.html#water-harp">Water Harp</a></td>
+</tr>
+<tr>
+<td>Off-hands</td>
+<td><a href="../../2_0/Gear/Off-hands.html#ember-box">Ember Box</a>, <a href="../../2_0/Gear/Off-hands.html#ember-cage">Ember Cage</a>, <a href="../../2_0/Gear/Off-hands.html#ferry-ledger">Ferry Ledger</a>, <a href="../../2_0/Gear/Off-hands.html#fog-chime">Fog Chime</a>, <a href="../../2_0/Gear/Off-hands.html#hand-lens">Hand Lens</a>, <a href="../../2_0/Gear/Off-hands.html#hunters-horn">Hunter's Horn</a>, <a href="../../2_0/Gear/Off-hands.html#jar-of-eels">Jar of Eels</a>, <a href="../../2_0/Gear/Off-hands.html#moon-candle">Moon Candle</a>, <a href="../../2_0/Gear/Off-hands.html#psalm-slate">Psalm Slate</a>, <a href="../../2_0/Gear/Off-hands.html#snuff-lamp">Snuff Lamp</a>, <a href="../../2_0/Gear/Off-hands.html#spyglass">Spyglass</a>, <a href="../../2_0/Gear/Off-hands.html#star-disc">Star Disc</a>, <a href="../../2_0/Gear/Off-hands.html#storm-whistle">Storm Whistle</a>, <a href="../../2_0/Gear/Off-hands.html#tide-globe">Tide Globe</a>, <a href="../../2_0/Gear/Off-hands.html#water-stained-logbook">Water-Stained Logbook</a>, <a href="../../2_0/Gear/Off-hands.html#weather-glass">Weather Glass</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="second-calling">Second calling</h2>
+<p>With <strong>Wizard</strong> as your first class, visit the Mooring at level 30 to borrow three skills. <a href="../../2_0/Classes.html#second-callings">Check the rules</a>. Pick a class in this table to read its skills.</p>
+<div aria-label="Wizard table 9" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Borrow from</th>
+<th>Pairing</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Classes/Anchorite.html#skills">Anchorite</a></td>
+<td>Lamplit Hermit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ashsmith.html#skills">Ashsmith</a></td>
+<td>Lamplit Smith</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Cast a shower of sparks that burns nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Aurorist.html#skills">Aurorist</a></td>
+<td>Lamplit Aurora</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Basaltborn.html#skills">Basaltborn</a></td>
+<td>Lamplit Basalt</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Bellwarden.html#skills">Bellwarden</a></td>
+<td>Lamplit Bell</td>
+<td>Landing a borrowed skill gives the next Lamp Dart three seals or moths at once, or 60% more damage if it has no path.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Brewkeeper.html#skills">Brewkeeper</a></td>
+<td>Lamplit Brewer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Clockwright.html#skills">Clockwright</a></td>
+<td>Orrery Keeper</td>
+<td>Your darts make the nearest machine shoot at the same foe for 2 seconds, and your wards cover machines within 3 meters.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cloudbinder.html#skills">Cloudbinder</a></td>
+<td>Lamplit Conductor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cometseer.html#skills">Cometseer</a></td>
+<td>Lamplit Comet</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Coralwright.html#skills">Coralwright</a></td>
+<td>Lamplit Coral</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cuttleblade.html#skills">Cuttleblade</a></td>
+<td>Lamplit Squid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dreamteller.html#skills">Dreamteller</a></td>
+<td>Lamplit Dream</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dunestalker.html#skills">Dunestalker</a></td>
+<td>Lamplit Tracker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Emberfox.html#skills">Emberfox</a></td>
+<td>Lamplit Fox</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Ember. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Falconer.html#skills">Falconer</a></td>
+<td>Lamplit Falcon</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Wind. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Fenrider.html#skills">Fenrider</a></td>
+<td>Lamplit Rider</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Flintlock.html#skills">Flintlock</a></td>
+<td>Lamplit Rifle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Ember. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Galeheart.html#skills">Galeheart</a></td>
+<td>Lamplit Gale</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Wind. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glacierborn.html#skills">Glacierborn</a></td>
+<td>Lamplit Glacier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glasswright.html#skills">Glasswright</a></td>
+<td>Lamplit Glazier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Goldhand.html#skills">Goldhand</a></td>
+<td>Lamplit Crown</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravebinder.html#skills">Gravebinder</a></td>
+<td>Lamplit Mourner</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Mend 5% of your health if you are below half.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravetinker.html#skills">Gravetinker</a></td>
+<td>Lamplit Bonesetter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Harrier.html#skills">Harrier</a></td>
+<td>Snare and Star</td>
+<td>The first spell you cast on a foe that a borrowed skill holds, pins or nets costs half.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Hymnist.html#skills">Hymnist</a></td>
+<td>Lamplit Cantor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ironclad.html#skills">Ironclad</a></td>
+<td>Lamplit Sentinel</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Force. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Kitewarden.html#skills">Kitewarden</a></td>
+<td>Lamplit Kite</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Marshwarden.html#skills">Marshwarden</a></td>
+<td>Lamplit Warden</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mirage.html#skills">Mirage</a></td>
+<td>Lamplit Mirror</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mistseer.html#skills">Mistseer</a></td>
+<td>Lamplit Seer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Moonhunter.html#skills">Moonhunter</a></td>
+<td>Lamplit Hunter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mothdancer.html#skills">Mothdancer</a></td>
+<td>Lamplit Moth</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Nightjar.html#skills">Nightjar</a></td>
+<td>Lamplit Nightjar</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Oathbreaker.html#skills">Oathbreaker</a></td>
+<td>Lamplit Exile</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Orchidist.html#skills">Orchidist</a></td>
+<td>Lamplit Orchid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Pearlguard.html#skills">Pearlguard</a></td>
+<td>Lamplit Pearl</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Revenant.html#skills">Revenant</a></td>
+<td>Lamplit Spirit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Rimeblade.html#skills">Rimeblade</a></td>
+<td>Lamplit Duelist</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Runesmith.html#skills">Runesmith</a></td>
+<td>Lamplit Scribe</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Saltknight.html#skills">Saltknight</a></td>
+<td>Lamplit Knight</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sandwright.html#skills">Sandwright</a></td>
+<td>Lamplit Dial</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Scorchwing.html#skills">Scorchwing</a></td>
+<td>Lamplit Phoenix</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Ember. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sparkmason.html#skills">Sparkmason</a></td>
+<td>Lamplit Mason</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Volt. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Spindrifter.html#skills">Spindrifter</a></td>
+<td>Lamplit Spray</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stagcaller.html#skills">Stagcaller</a></td>
+<td>Lamplit Stag</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starcaller.html#skills">Starcaller</a></td>
+<td>Lamplit Oracle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starforger.html#skills">Starforger</a></td>
+<td>Lamplit Forger</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormrunner.html#skills">Stormrunner</a></td>
+<td>Lamplit Dancer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Jolt the nearest foe within 8 meters.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormscar.html#skills">Stormscar</a></td>
+<td>Lamplit Thunder</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Volt. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sunweaver.html#skills">Sunweaver</a></td>
+<td>Lamplit Weaver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Swarmkeeper.html#skills">Swarmkeeper</a></td>
+<td>Lamplit Hive</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornkeeper.html#skills">Thornkeeper</a></td>
+<td>Lamplit Gardener</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Mend 3% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornveil.html#skills">Thornveil</a></td>
+<td>Lamplit Rose</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tidecaller.html#skills">Tidecaller</a></td>
+<td>Lamplit Diver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Call a small wave that chills nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tollkeeper.html#skills">Tollkeeper</a></td>
+<td>Lamplit Toll</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tuskguard.html#skills">Tuskguard</a></td>
+<td>Lamplit Tusk</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Force. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wickblade.html#skills">Wickblade</a></td>
+<td>Quiet Lantern</td>
+<td>A spell within 1.5 seconds after a borrowed skill is cast 40% faster.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wirewalker.html#skills">Wirewalker</a></td>
+<td>Lamplit Cable</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Volt. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wreckdiver.html#skills">Wreckdiver</a></td>
+<td>Lamplit Salvager</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#wizard">Back to Wizard</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="../../2_0/Classes/Bellwarden.html">Next hero</a> · <a href="../../2_0/README.html">Player guide</a></p>
+
+</main><footer class="wrap"><a href="../../../index.html">Game and films</a>
+<a href="../../../book/FIELD_GUIDE.html">Build planner</a>
+<a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09171c">
+<title>Wickblade · Gloamdelve 2.0</title>
+<link rel="icon" href="../../../guide/star.svg"><link rel="stylesheet" href="../../reference.css">
+<script defer src="../../index-data.js"></script><script defer src="../../reference.js"></script>
+</head>
+<body id="top" data-root="../../">
+<a class="skip" href="#guide">Skip to the guide</a>
+<header><div class="wrap">
+<a class="brand" href="../../../index.html"><img alt="" width="40" height="40" src="../../../guide/star.svg">Gloamdelve</a>
+<div class="search"><label for="lookup">Search the guide</label>
+<input id="lookup" type="search" autocomplete="off" placeholder="Find a class, spell, item or boss" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+<span id="hint" hidden>Use the arrows to select a result and Enter to open it.</span>
+<div id="results" role="listbox" aria-label="Search results" hidden></div></div>
+</div><nav class="wrap" aria-label="Reference"><a href="../../2_0/README.html">Guide</a><a href="../../2_0/Classes.html">Classes</a><a href="../../2_0/Armory.html">Gear</a><a href="../../2_0/Atlas.html">Atlas</a><a href="../../2_0/Bestiary.html">Bestiary</a><a href="../../2_0/Reactions.html">Reactions</a><a href="../../2_0/Films.html">Films</a><a href="../../RELEASE_2_0.html">Release</a></nav></header>
+<main class="wrap" id="guide">
+<img alt="Wickblade with starting weapon" class="hero" src="../../../guide/heroes/Wickblade.webp"/><h1 id="wickblade">Wickblade</h1><a class="planner" href="../../../book/FIELD_GUIDE.html#Wickblade">Plan this build →</a>
+<p><a href="../../../index.html#class-Wickblade">Preview Wickblade on the game site</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="#skills">Skills</a> · <a href="#skill-paths">Paths</a> · <a href="#reaction-plans">Reactions</a> · <a href="#masteries">Masteries</a> · <a href="#crossroads">Crossroads</a> · <a href="#second-calling">Second calling</a> · <a href="#equipment">Equipment</a></p>
+<p>A lamp thief with two hooked knives whose edges burn. Change skills to build Flow. Every point makes the blades cut deeper.</p>
+<p><strong>Starting weapon</strong>  Wick Knives (Edge)  ·  <strong>Resource</strong>  Flow  ·  <strong>Branches</strong>  Edge, Shadow, Flow</p>
+<h2 id="skills">Skills</h2>
+<p>Values are for rank 1 without equipment. A plus sign shows a gain. Use <a href="../../2_0/README.html#controls">the controller chart</a> for keyboard equivalents. The element shown is the opening hit before lenses.</p>
+<div aria-label="Wickblade table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Skill</th>
+<th>Element</th>
+<th>Flow</th>
+<th>Cooldown</th>
+<th>Reach</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="skill-wickcut">
+<td>RT</td>
+<td><a aria-label="Preview Wick Cut" href="../../../index.html#skill-WickCut"><img alt="" height="42" loading="lazy" src="../../../guide/spells/WickCut.webp" width="42"/></a><strong>Wick Cut</strong></td>
+<td>Ember</td>
+<td>+2</td>
+<td>0.26 s</td>
+<td>1.7 m</td>
+<td>Deliver four quick cuts with burning edges, crossing both knives on the fourth. Every hit builds Flow.</td>
+</tr>
+<tr id="skill-flickerstep">
+<td>X</td>
+<td><a aria-label="Preview Flicker Step" href="../../../index.html#skill-FlickerStep"><img alt="" height="42" loading="lazy" src="../../../guide/spells/FlickerStep.webp" width="42"/></a><strong>Flicker Step</strong></td>
+<td>Force</td>
+<td>−10</td>
+<td>4 s</td>
+<td>7 m</td>
+<td>Go out like a flame and come back behind a foe, knife first. Nothing can hurt you on the way.</td>
+</tr>
+<tr id="skill-lamptoss">
+<td>Y</td>
+<td><a aria-label="Preview Lamp Toss" href="../../../index.html#skill-LampToss"><img alt="" height="42" loading="lazy" src="../../../guide/spells/LampToss.webp" width="42"/></a><strong>Lamp Toss</strong></td>
+<td>Ember</td>
+<td>−15</td>
+<td>5 s</td>
+<td>9 m</td>
+<td>Throw a stolen lamp. It spins where it lands and burns whatever stands too close.</td>
+</tr>
+<tr id="skill-heelturn">
+<td>RB</td>
+<td><a aria-label="Preview Heel Turn" href="../../../index.html#skill-HeelTurn"><img alt="" height="42" loading="lazy" src="../../../guide/spells/HeelTurn.webp" width="42"/></a><strong>Heel Turn</strong></td>
+<td>Force</td>
+<td>−15</td>
+<td>6 s</td>
+<td>9 m</td>
+<td>Leap backward and leave a fan of five knives in the air.</td>
+</tr>
+<tr id="skill-gutterout">
+<td>LB</td>
+<td><a aria-label="Preview Gutter Out" href="../../../index.html#skill-GutterOut"><img alt="" height="42" loading="lazy" src="../../../guide/spells/GutterOut.webp" width="42"/></a><strong>Gutter Out</strong></td>
+<td>Volt</td>
+<td>−20</td>
+<td>14 s</td>
+<td>—</td>
+<td>Pinch out your own light. Foes cannot see you, and your next hit is a critical hit for at least 100% more damage.</td>
+</tr>
+<tr id="skill-hookandpull">
+<td>LT</td>
+<td><a aria-label="Preview Hook and Pull" href="../../../index.html#skill-HookAndPull"><img alt="" height="42" loading="lazy" src="../../../guide/spells/HookAndPull.webp" width="42"/></a><strong>Hook and Pull</strong></td>
+<td>Brine</td>
+<td>−15</td>
+<td>7 s</td>
+<td>10 m</td>
+<td>Throw a hook on a chain. The hook pulls small foes toward you and pulls you toward large foes.</td>
+</tr>
+<tr id="skill-thousandwicks">
+<td>Level 11</td>
+<td><a aria-label="Preview Thousand Wicks" href="../../../index.html#skill-ThousandWicks"><img alt="" height="42" loading="lazy" src="../../../guide/spells/ThousandWicks.webp" width="42"/></a><strong>Thousand Wicks</strong></td>
+<td>Ember</td>
+<td>−40</td>
+<td>16 s</td>
+<td>5 m</td>
+<td>Ten cuts in little more than a second, from foe to foe. Nothing can hurt you until the last one.</td>
+</tr>
+<tr id="skill-lastlight">
+<td>Level 14</td>
+<td><a aria-label="Preview Last Light" href="../../../index.html#skill-LastLight"><img alt="" height="42" loading="lazy" src="../../../guide/spells/LastLight.webp" width="42"/></a><strong>Last Light</strong></td>
+<td>Ember</td>
+<td>−60</td>
+<td>18 s</td>
+<td>9 m</td>
+<td>Put a light inside a foe. After a while it bursts, and gives back 30% of all the harm done to it meanwhile.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="skill-paths">Skill paths</h2>
+<p>Choose one path for each skill at rank 6. <a href="../../2_0/Classes.html#ranks-and-crests">Rank milestones and crests</a> · <a href="../../2_0/Reactions.html">Elemental reactions</a></p>
+<div aria-label="Wickblade table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Rank 5</th>
+<th>Rank 10</th>
+</tr>
+</thead>
+<tbody>
+<tr id="path-wickcut">
+<td>Wick Cut</td>
+<td>The fourth cut scorches.</td>
+<td>At 60 Flow or more, cuts reach 0.6 meters further.</td>
+</tr>
+<tr id="path-flickerstep">
+<td>Flicker Step</td>
+<td>Ready again at once if it kills.</td>
+<td>Leaves a double that repeats the strike.</td>
+</tr>
+<tr id="path-lamptoss">
+<td>Lamp Toss</td>
+<td>The lamp flies back to you, through any foe in its way.</td>
+<td>Two lamps.</td>
+</tr>
+<tr id="path-heelturn">
+<td>Heel Turn</td>
+<td>The knives cause bleeding for 20% weapon damage every half second for 3 seconds.</td>
+<td>For 1 second afterward you have 50% more critical chance.</td>
+</tr>
+<tr id="path-gutterout">
+<td>Gutter Out</td>
+<td>Foes within 2.5 meters of where you vanish are chilled.</td>
+<td>Every kill while unseen adds 1 second.</td>
+</tr>
+<tr id="path-hookandpull">
+<td>Hook and Pull</td>
+<td>Also staggers.</td>
+<td>Ends with a sweep of both knives for 150% weapon damage.</td>
+</tr>
+<tr id="path-thousandwicks">
+<td>Thousand Wicks</td>
+<td>Fourteen cuts.</td>
+<td>The last cut bursts for 200% weapon damage, 2.6 meters around.</td>
+</tr>
+<tr id="path-lastlight">
+<td>Last Light</td>
+<td>Marks three foes.</td>
+<td>The burst spreads scorch to everything within 4 meters.</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Wickblade table 3" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>First path</th>
+<th>Second path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wick Cut</td>
+<td><strong>Crossed Wicks</strong> Stay close to one foe. Each cut bites deeper.</td>
+<td><strong>Long Wick</strong> The knives fly on burning cords. You cut from further away.</td>
+</tr>
+<tr>
+<td>Flicker Step</td>
+<td><strong>The Way Back</strong> A small light stays where you were. Press again to be there.</td>
+<td><strong>Changed Places</strong> You and the foe change places.</td>
+</tr>
+<tr>
+<td>Lamp Toss</td>
+<td><strong>Kicked Lamp</strong> The lamp lies there. Strike it, and it flies and bursts.</td>
+<td><strong>Hung Lamp</strong> The lamp hangs in the air and answers your cuts.</td>
+</tr>
+<tr>
+<td>Heel Turn</td>
+<td><strong>Knives Home</strong> The knives stay where they land. Press again to call them home.</td>
+<td><strong>Over the Shoulder</strong> You leap over the foe and drop knives as you pass.</td>
+</tr>
+<tr>
+<td>Gutter Out</td>
+<td><strong>Long Dark</strong> Unseen for long, until you strike.</td>
+<td><strong>Second Shadow</strong> Your shadow stands up and fights beside you.</td>
+</tr>
+<tr>
+<td>Hook and Pull</td>
+<td><strong>Swing Line</strong> Hook a wall, a pillar or a foe and fly toward it.</td>
+<td><strong>Two Hooks</strong> Two foes, one chain.</td>
+</tr>
+<tr>
+<td>Thousand Wicks</td>
+<td><strong>One Long Line</strong> You run a line of light. It cuts when you stop.</td>
+<td><strong>All for One</strong> Stay with one foe as long as your Flow lasts.</td>
+</tr>
+<tr>
+<td>Last Light</td>
+<td><strong>Short Fuse</strong> A quick mark on many. Who falls hands it on.</td>
+<td><strong>Slow Candle</strong> One long mark that drinks all you do. Press again to blow it out.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reaction-plans">Reaction plans</h2>
+<p><strong>Try without lenses at rank 1</strong>  RT → X for Flashpoint · RT → LT for Steam · X → LT for Riptide</p>
+<p>These suggestions use the first hit from two damaging skills on the starting bar. Land both on one target within 3.25 seconds. A button beside an element tells you where to fit a lens. The opening elements on these starting buttons stay the same at rank 5.</p>
+<details>
+<summary>Show all 45 reaction plans</summary>
+<div aria-label="Wickblade table 4" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Rank 1 buttons and lenses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Reactions.html#flashpoint">Flashpoint</a></td>
+<td>RT → X · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#steam">Steam</a></td>
+<td>RT → LT · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#riptide">Riptide</a></td>
+<td>X → LT · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#black-fire">Black fire</a></td>
+<td>RT → X · X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blackout">Blackout</a></td>
+<td>RT → X · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#detonation">Detonation</a></td>
+<td>RT → X · X Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#fault">Fault</a></td>
+<td>RT → X · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#glare">Glare</a></td>
+<td>RT → X · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ignition">Ignition</a></td>
+<td>RT → X · X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#magma">Magma</a></td>
+<td>RT → X · X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#rupture">Rupture</a></td>
+<td>RT → X · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shatter">Shatter</a></td>
+<td>RT → X · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shockwave">Shockwave</a></td>
+<td>RT → X · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sun-flare">Sun flare</a></td>
+<td>RT → X · X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thermal-shock">Thermal shock</a></td>
+<td>RT → X · X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thunderclap">Thunderclap</a></td>
+<td>RT → X · RT Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#wildfire">Wildfire</a></td>
+<td>RT → X · X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blight">Blight</a></td>
+<td>RT → LT · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#conduction">Conduction</a></td>
+<td>RT → LT · RT Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#freeze">Freeze</a></td>
+<td>RT → LT · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#quagmire">Quagmire</a></td>
+<td>RT → LT · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#refraction">Refraction</a></td>
+<td>RT → LT · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#undertow">Undertow</a></td>
+<td>RT → LT · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#waterspout">Waterspout</a></td>
+<td>RT → LT · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#burial">Burial</a></td>
+<td>RT → X · RT Shade, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#cold-blood">Cold blood</a></td>
+<td>RT → X · RT Frost, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#dark-current">Dark current</a></td>
+<td>RT → X · RT Volt, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#distill">Distill</a></td>
+<td>RT → X · RT Venom, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#eclipse">Eclipse</a></td>
+<td>RT → X · RT Shade, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ground-arc">Ground arc</a></td>
+<td>RT → X · RT Volt, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#halo">Halo</a></td>
+<td>RT → X · RT Radiance, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#miasma">Miasma</a></td>
+<td>RT → X · RT Venom, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#nerve-shock">Nerve shock</a></td>
+<td>RT → X · RT Volt, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#permafrost">Permafrost</a></td>
+<td>RT → X · RT Frost, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plague">Plague</a></td>
+<td>RT → X · RT Venom, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plasma">Plasma</a></td>
+<td>RT → X · RT Volt, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sandstorm">Sandstorm</a></td>
+<td>RT → X · RT Earth, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#squall">Squall</a></td>
+<td>RT → X · RT Volt, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#static-ice">Static ice</a></td>
+<td>RT → X · RT Volt, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sundog">Sundog</a></td>
+<td>RT → X · RT Frost, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sunstone">Sunstone</a></td>
+<td>RT → X · RT Radiance, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#tangle">Tangle</a></td>
+<td>RT → X · RT Venom, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#vacuum">Vacuum</a></td>
+<td>RT → X · RT Shade, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#whiteout">Whiteout</a></td>
+<td>RT → X · RT Frost, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#winter-night">Winter night</a></td>
+<td>RT → X · RT Frost, X Shade</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="masteries">Masteries</h2>
+<p>Each branch has five ranked talents, a keystone and a final talent with unlimited ranks. Stat increases apply per rank.</p>
+<h3 id="edge">Edge</h3>
+<div aria-label="Wickblade table 5" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hot Edge</td>
+<td>5</td>
+<td>+3% Ember Power</td>
+</tr>
+<tr>
+<td>Thin Places</td>
+<td>5</td>
+<td>+1% Critical Chance</td>
+</tr>
+<tr>
+<td>Twist of the Wrist</td>
+<td>5</td>
+<td>+4% Critical Damage</td>
+</tr>
+<tr>
+<td>Good Balance</td>
+<td>5</td>
+<td>+3% Force Power</td>
+</tr>
+<tr>
+<td>Trimmed Wick</td>
+<td>5</td>
+<td>+4% Ember Power</td>
+</tr>
+<tr>
+<td>Bleeding Light</td>
+<td>Keystone</td>
+<td>A foe you strike with a critical hit takes 15% more damage for 4 seconds.</td>
+</tr>
+<tr>
+<td>One More Cut</td>
+<td>Unlimited</td>
+<td>+1% Critical Damage</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shadow">Shadow</h3>
+<div aria-label="Wickblade table 6" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soft Soles</td>
+<td>5</td>
+<td>+3% Slipstep Recharge</td>
+</tr>
+<tr>
+<td>Old Habits</td>
+<td>5</td>
+<td>+1 Vigor</td>
+</tr>
+<tr>
+<td>Quick Exit</td>
+<td>5</td>
+<td>+1% Movement Speed</td>
+</tr>
+<tr>
+<td>Light Fingers</td>
+<td>5</td>
+<td>+1 Health per Kill</td>
+</tr>
+<tr>
+<td>Dark Lantern</td>
+<td>5</td>
+<td>+4% Volt Power</td>
+</tr>
+<tr>
+<td>Afterimage</td>
+<td>Keystone</td>
+<td>Slipstep leaves a double behind. Foes attack it for 1.5 seconds.</td>
+</tr>
+<tr>
+<td>Another Alley</td>
+<td>Unlimited</td>
+<td>+1 Vigor</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flow">Flow</h3>
+<div aria-label="Wickblade table 7" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deep Breath</td>
+<td>5</td>
+<td>+4 Flow</td>
+</tr>
+<tr>
+<td>Both Hands</td>
+<td>5</td>
+<td>+1% Cast Speed</td>
+</tr>
+<tr>
+<td>No Pause</td>
+<td>5</td>
+<td>+1% Cooldown Reduction</td>
+</tr>
+<tr>
+<td>Wet Chain</td>
+<td>5</td>
+<td>+3% Brine Power</td>
+</tr>
+<tr>
+<td>One Motion</td>
+<td>5</td>
+<td>+2% Spell Power</td>
+</tr>
+<tr>
+<td>Never the Same</td>
+<td>Keystone</td>
+<td>After five different skills in a row, the sixth is free and deals 60% more damage.</td>
+</tr>
+<tr>
+<td>Still Moving</td>
+<td>Unlimited</td>
+<td>+0.5% Spell Power</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="crossroads">Crossroads</h2>
+<ul>
+<li>
+<p><strong>Cut from Nowhere</strong> A cut out of the dark scorches and bleeds.</p>
+</li>
+<li>
+<p><strong>Borrowed Breath</strong> While unseen your Flow does not drain.</p>
+</li>
+<li>
+<p><strong>Fifth Knife</strong> The fifth different skill in a row also throws a knife for 80% weapon damage.</p>
+</li>
+</ul>
+<h2 id="equipment">Equipment</h2>
+<p>Use <strong>RT</strong> for basic attacks. Check the target’s hide to see your damage bonus or penalty. <a href="../../2_0/Armory.html">See every base item</a> for armor and jewelry.</p>
+<div aria-label="Wickblade table 8" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Compatible items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapons</td>
+<td><a href="../../2_0/Gear/Weapons.html#beacon-flail">Beacon Flail</a>, <a href="../../2_0/Gear/Weapons.html#chain-lamps">Chain Lamps</a>, <a href="../../2_0/Gear/Weapons.html#cutting-wheel">Cutting Wheel</a>, <a href="../../2_0/Gear/Weapons.html#fog-censer">Fog Censer</a>, <a href="../../2_0/Gear/Weapons.html#galley-cleavers">Galley Cleavers</a>, <a href="../../2_0/Gear/Weapons.html#glass-stilettos">Glass Stilettos</a>, <a href="../../2_0/Gear/Weapons.html#gull-fans">Gull Fans</a>, <a href="../../2_0/Gear/Weapons.html#harp-bow">Harp Bow</a>, <a href="../../2_0/Gear/Weapons.html#hook-knives">Hook Knives</a>, <a href="../../2_0/Gear/Weapons.html#long-taper">Long Taper</a>, <a href="../../2_0/Gear/Weapons.html#paper-razors">Paper Razors</a>, <a href="../../2_0/Gear/Weapons.html#reaping-sickles">Reaping Sickles</a>, <a href="../../2_0/Gear/Weapons.html#reel-bow">Reel Bow</a>, <a href="../../2_0/Gear/Weapons.html#rib-bow">Rib Bow</a>, <a href="../../2_0/Gear/Weapons.html#rib-saw">Rib Saw</a>, <a href="../../2_0/Gear/Weapons.html#rudder-blade">Rudder Blade</a>, <a href="../../2_0/Gear/Weapons.html#sail-shears">Sail Shears</a>, <a href="../../2_0/Gear/Weapons.html#spring-hammer">Spring Hammer</a>, <a href="../../2_0/Gear/Weapons.html#swing-lamp">Swing Lamp</a>, <a href="../../2_0/Gear/Weapons.html#whalebone-saber">Whalebone Saber</a>, <a href="../../2_0/Gear/Weapons.html#wick-knives">Wick Knives</a>, <a href="../../2_0/Gear/Weapons.html#winding-key">Winding Key</a></td>
+</tr>
+<tr>
+<td>Off-hands</td>
+<td><a href="../../2_0/Gear/Off-hands.html#barb-quiver">Barb Quiver</a>, <a href="../../2_0/Gear/Off-hands.html#ember-box">Ember Box</a>, <a href="../../2_0/Gear/Off-hands.html#fog-chime">Fog Chime</a>, <a href="../../2_0/Gear/Off-hands.html#hailglass">Hailglass</a>, <a href="../../2_0/Gear/Off-hands.html#jar-of-eels">Jar of Eels</a>, <a href="../../2_0/Gear/Off-hands.html#mirror-dirk">Mirror Dirk</a>, <a href="../../2_0/Gear/Off-hands.html#moon-candle">Moon Candle</a>, <a href="../../2_0/Gear/Off-hands.html#powder-horn">Powder Horn</a>, <a href="../../2_0/Gear/Off-hands.html#smoke-pouch">Smoke Pouch</a>, <a href="../../2_0/Gear/Off-hands.html#snuff-lamp">Snuff Lamp</a>, <a href="../../2_0/Gear/Off-hands.html#spare-blade">Spare Blade</a>, <a href="../../2_0/Gear/Off-hands.html#throwing-belt">Throwing Belt</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="second-calling">Second calling</h2>
+<p>With <strong>Wickblade</strong> as your first class, visit the Mooring at level 30 to borrow three skills. <a href="../../2_0/Classes.html#second-callings">Check the rules</a>. Pick a class in this table to read its skills.</p>
+<div aria-label="Wickblade table 9" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Borrow from</th>
+<th>Pairing</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Classes/Anchorite.html#skills">Anchorite</a></td>
+<td>Veiled Hermit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ashsmith.html#skills">Ashsmith</a></td>
+<td>Veiled Smith</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Cast a shower of sparks that burns nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Aurorist.html#skills">Aurorist</a></td>
+<td>Veiled Aurora</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Basaltborn.html#skills">Basaltborn</a></td>
+<td>Veiled Basalt</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Bellwarden.html#skills">Bellwarden</a></td>
+<td>Loud Shadow</td>
+<td>At 60 Flow or more a borrowed skill staggers small foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Brewkeeper.html#skills">Brewkeeper</a></td>
+<td>Veiled Brewer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Clockwright.html#skills">Clockwright</a></td>
+<td>Clock Cutter</td>
+<td>Cut a machine of yours and it bursts for 100% weapon damage, 1.6 meters around, and gives 12 Flow. Once a second at most.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cloudbinder.html#skills">Cloudbinder</a></td>
+<td>Veiled Conductor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cometseer.html#skills">Cometseer</a></td>
+<td>Veiled Comet</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Coralwright.html#skills">Coralwright</a></td>
+<td>Veiled Coral</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cuttleblade.html#skills">Cuttleblade</a></td>
+<td>Veiled Squid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dreamteller.html#skills">Dreamteller</a></td>
+<td>Veiled Dream</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dunestalker.html#skills">Dunestalker</a></td>
+<td>Veiled Tracker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Emberfox.html#skills">Emberfox</a></td>
+<td>Veiled Fox</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Ember. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Falconer.html#skills">Falconer</a></td>
+<td>Veiled Falcon</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Wind. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Fenrider.html#skills">Fenrider</a></td>
+<td>Veiled Rider</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Flintlock.html#skills">Flintlock</a></td>
+<td>Veiled Rifle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Ember. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Galeheart.html#skills">Galeheart</a></td>
+<td>Veiled Gale</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Wind. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glacierborn.html#skills">Glacierborn</a></td>
+<td>Veiled Glacier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glasswright.html#skills">Glasswright</a></td>
+<td>Veiled Glazier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Goldhand.html#skills">Goldhand</a></td>
+<td>Veiled Crown</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravebinder.html#skills">Gravebinder</a></td>
+<td>Veiled Mourner</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Mend 5% of your health if you are below half.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravetinker.html#skills">Gravetinker</a></td>
+<td>Veiled Bonesetter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Harrier.html#skills">Harrier</a></td>
+<td>Barb and Wick</td>
+<td>On a foe that bleeds or is pinned, every cut is a crossed cut.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Hymnist.html#skills">Hymnist</a></td>
+<td>Veiled Cantor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ironclad.html#skills">Ironclad</a></td>
+<td>Veiled Sentinel</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Force. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Kitewarden.html#skills">Kitewarden</a></td>
+<td>Veiled Kite</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Marshwarden.html#skills">Marshwarden</a></td>
+<td>Veiled Warden</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mirage.html#skills">Mirage</a></td>
+<td>Veiled Mirror</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mistseer.html#skills">Mistseer</a></td>
+<td>Veiled Seer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Moonhunter.html#skills">Moonhunter</a></td>
+<td>Veiled Hunter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mothdancer.html#skills">Mothdancer</a></td>
+<td>Veiled Moth</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Nightjar.html#skills">Nightjar</a></td>
+<td>Veiled Nightjar</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Oathbreaker.html#skills">Oathbreaker</a></td>
+<td>Veiled Exile</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Orchidist.html#skills">Orchidist</a></td>
+<td>Veiled Orchid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Pearlguard.html#skills">Pearlguard</a></td>
+<td>Veiled Pearl</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Revenant.html#skills">Revenant</a></td>
+<td>Veiled Spirit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Rimeblade.html#skills">Rimeblade</a></td>
+<td>Veiled Duelist</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Frost. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Runesmith.html#skills">Runesmith</a></td>
+<td>Veiled Scribe</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Saltknight.html#skills">Saltknight</a></td>
+<td>Veiled Knight</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sandwright.html#skills">Sandwright</a></td>
+<td>Veiled Dial</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Scorchwing.html#skills">Scorchwing</a></td>
+<td>Veiled Phoenix</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Ember. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sparkmason.html#skills">Sparkmason</a></td>
+<td>Veiled Mason</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Volt. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Spindrifter.html#skills">Spindrifter</a></td>
+<td>Veiled Spray</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stagcaller.html#skills">Stagcaller</a></td>
+<td>Veiled Stag</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Earth. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starcaller.html#skills">Starcaller</a></td>
+<td>Veiled Oracle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starforger.html#skills">Starforger</a></td>
+<td>Veiled Forger</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormrunner.html#skills">Stormrunner</a></td>
+<td>Veiled Dancer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Jolt the nearest foe within 8 meters.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormscar.html#skills">Stormscar</a></td>
+<td>Veiled Thunder</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Volt. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sunweaver.html#skills">Sunweaver</a></td>
+<td>Veiled Weaver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Swarmkeeper.html#skills">Swarmkeeper</a></td>
+<td>Veiled Hive</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornkeeper.html#skills">Thornkeeper</a></td>
+<td>Veiled Gardener</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Mend 3% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornveil.html#skills">Thornveil</a></td>
+<td>Veiled Rose</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Venom. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tidecaller.html#skills">Tidecaller</a></td>
+<td>Veiled Diver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Call a small wave that chills nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tollkeeper.html#skills">Tollkeeper</a></td>
+<td>Veiled Toll</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tuskguard.html#skills">Tuskguard</a></td>
+<td>Veiled Tusk</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Force. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wirewalker.html#skills">Wirewalker</a></td>
+<td>Veiled Cable</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Volt. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wizard.html#skills">Wizard</a></td>
+<td>Candle Thief</td>
+<td>A borrowed spell that differs from the skill before it gives 14 Flow in place of 8.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wreckdiver.html#skills">Wreckdiver</a></td>
+<td>Veiled Salvager</td>
+<td>After a borrowed skill succeeds, receive both gifts. Mend 2% of your health. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#wickblade">Back to Wickblade</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="../../2_0/Classes/Clockwright.html">Next hero</a> · <a href="../../2_0/README.html">Player guide</a></p>
+
+</main><footer class="wrap"><a href="../../../index.html">Game and films</a>
+<a href="../../../book/FIELD_GUIDE.html">Build planner</a>
+<a href="#top">Back to top ↑</a></footer>
+</body></html>

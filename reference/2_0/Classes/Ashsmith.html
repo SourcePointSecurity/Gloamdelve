@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09171c">
+<title>Ashsmith · Gloamdelve 2.0</title>
+<link rel="icon" href="../../../guide/star.svg"><link rel="stylesheet" href="../../reference.css">
+<script defer src="../../index-data.js"></script><script defer src="../../reference.js"></script>
+</head>
+<body id="top" data-root="../../">
+<a class="skip" href="#guide">Skip to the guide</a>
+<header><div class="wrap">
+<a class="brand" href="../../../index.html"><img alt="" width="40" height="40" src="../../../guide/star.svg">Gloamdelve</a>
+<div class="search"><label for="lookup">Search the guide</label>
+<input id="lookup" type="search" autocomplete="off" placeholder="Find a class, spell, item or boss" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+<span id="hint" hidden>Use the arrows to select a result and Enter to open it.</span>
+<div id="results" role="listbox" aria-label="Search results" hidden></div></div>
+</div><nav class="wrap" aria-label="Reference"><a href="../../2_0/README.html">Guide</a><a href="../../2_0/Classes.html">Classes</a><a href="../../2_0/Armory.html">Gear</a><a href="../../2_0/Atlas.html">Atlas</a><a href="../../2_0/Bestiary.html">Bestiary</a><a href="../../2_0/Reactions.html">Reactions</a><a href="../../2_0/Films.html">Films</a><a href="../../RELEASE_2_0.html">Release</a></nav></header>
+<main class="wrap" id="guide">
+<img alt="Ashsmith with starting weapon" class="hero" src="../../../guide/heroes/Ashsmith.webp"/><h1 id="ashsmith">Ashsmith</h1><a class="planner" href="../../../book/FIELD_GUIDE.html#Ashsmith">Plan this build →</a>
+<p><a href="../../../index.html#class-Ashsmith">Preview Ashsmith on the game site</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="#skills">Skills</a> · <a href="#skill-paths">Paths</a> · <a href="#reaction-plans">Reactions</a> · <a href="#masteries">Masteries</a> · <a href="#crossroads">Crossroads</a> · <a href="#second-calling">Second calling</a> · <a href="#equipment">Equipment</a></p>
+<p>Swing a forge hammer through a crowd. Scorch foes with Heat, then quench them in steam. Each foe hit with the hammer stokes your fire.</p>
+<p><strong>Starting weapon</strong>  Anvil Hammer (Weight)  ·  <strong>Resource</strong>  Heat  ·  <strong>Branches</strong>  Coals, Tempering, Anvil</p>
+<h2 id="skills">Skills</h2>
+<p>Values are for rank 1 without equipment. A plus sign shows a gain. Use <a href="../../2_0/README.html#controls">the controller chart</a> for keyboard equivalents. The element shown is the opening hit before lenses.</p>
+<div aria-label="Ashsmith table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Skill</th>
+<th>Element</th>
+<th>Heat</th>
+<th>Cooldown</th>
+<th>Reach</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="skill-forgeblow">
+<td>RT</td>
+<td><a aria-label="Preview Forge Blow" href="../../../index.html#skill-ForgeBlow"><img alt="" height="42" loading="lazy" src="../../../guide/spells/ForgeBlow.webp" width="42"/></a><strong>Forge Blow</strong></td>
+<td>Force</td>
+<td>+7</td>
+<td>0.53 s</td>
+<td>2.3 m</td>
+<td>Hammer a wide arc. Each foe struck adds 7 Heat. The third swing also scorches. Every third strike deals Ember. From rank 5, every hit deals Ember.</td>
+</tr>
+<tr id="skill-crucible">
+<td>X</td>
+<td><a aria-label="Preview Crucible" href="../../../index.html#skill-Crucible"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Crucible.webp" width="42"/></a><strong>Crucible</strong></td>
+<td>Ember</td>
+<td>−20</td>
+<td>5 s</td>
+<td>7.6 m</td>
+<td>Spill molten iron on a spot. It sears anyone standing there every half second.</td>
+</tr>
+<tr id="skill-cinderfan">
+<td>Y</td>
+<td><a aria-label="Preview Cinder Fan" href="../../../index.html#skill-CinderFan"><img alt="" height="42" loading="lazy" src="../../../guide/spells/CinderFan.webp" width="42"/></a><strong>Cinder Fan</strong></td>
+<td>Ember</td>
+<td>−14</td>
+<td>2.7 s</td>
+<td>9 m</td>
+<td>Fling a fan of five coals that scorch what they hit.</td>
+</tr>
+<tr id="skill-anvildrop">
+<td>RB</td>
+<td><a aria-label="Preview Anvil Drop" href="../../../index.html#skill-AnvilDrop"><img alt="" height="42" loading="lazy" src="../../../guide/spells/AnvilDrop.webp" width="42"/></a><strong>Anvil Drop</strong></td>
+<td>Force</td>
+<td>−26</td>
+<td>7 s</td>
+<td>8.4 m</td>
+<td>Drop a great anvil after a short pause. The blow staggers and hits scorched targets 50% harder.</td>
+</tr>
+<tr id="skill-ironapron">
+<td>LB</td>
+<td><a aria-label="Preview Iron Apron" href="../../../index.html#skill-IronApron"><img alt="" height="42" loading="lazy" src="../../../guide/spells/IronApron.webp" width="42"/></a><strong>Iron Apron</strong></td>
+<td>Ember</td>
+<td>−20</td>
+<td>13 s</td>
+<td>—</td>
+<td>Take 45% less damage for 4 seconds. Throw off a ring of sparks when the apron cools.</td>
+</tr>
+<tr id="skill-quench">
+<td>LT</td>
+<td><a aria-label="Preview Quench" href="../../../index.html#skill-Quench"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Quench.webp" width="42"/></a><strong>Quench</strong></td>
+<td>Brine</td>
+<td>−15</td>
+<td>6 s</td>
+<td>—</td>
+<td>Flood the hearth around you. Scorched foes take double damage and release 5 Heat each.</td>
+</tr>
+<tr id="skill-furnacemarch">
+<td>Level 11</td>
+<td><a aria-label="Preview Furnace March" href="../../../index.html#skill-FurnaceMarch"><img alt="" height="42" loading="lazy" src="../../../guide/spells/FurnaceMarch.webp" width="42"/></a><strong>Furnace March</strong></td>
+<td>Ember</td>
+<td>−35</td>
+<td>15 s</td>
+<td>—</td>
+<td>March 25% faster, trailing blasts of fire that scorch nearby foes every half second.</td>
+</tr>
+<tr id="skill-whiteheat">
+<td>Level 14</td>
+<td><a aria-label="Preview White Heat" href="../../../index.html#skill-WhiteHeat"><img alt="" height="42" loading="lazy" src="../../../guide/spells/WhiteHeat.webp" width="42"/></a><strong>White Heat</strong></td>
+<td>Ember</td>
+<td>−50</td>
+<td>16 s</td>
+<td>—</td>
+<td>Detonate the forge around you after a short pause. Every foe caught in the blast burns.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="skill-paths">Skill paths</h2>
+<p>Choose one path for each skill at rank 6. <a href="../../2_0/Classes.html#ranks-and-crests">Rank milestones and crests</a> · <a href="../../2_0/Reactions.html">Elemental reactions</a></p>
+<div aria-label="Ashsmith table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Rank 5</th>
+<th>Rank 10</th>
+</tr>
+</thead>
+<tbody>
+<tr id="path-forgeblow">
+<td>Forge Blow</td>
+<td>Every swing scorches.</td>
+<td>The third swing mends 5% health if it connects.</td>
+</tr>
+<tr id="path-crucible">
+<td>Crucible</td>
+<td>The iron spreads 30% wider.</td>
+<td>The first splash roots foes for 1.5 seconds.</td>
+</tr>
+<tr id="path-cinderfan">
+<td>Cinder Fan</td>
+<td>Two extra coals.</td>
+<td>Each coal passes through a second target.</td>
+</tr>
+<tr id="path-anvildrop">
+<td>Anvil Drop</td>
+<td>The fall is faster.</td>
+<td>Hits near the center always strike critically.</td>
+</tr>
+<tr id="path-ironapron">
+<td>Iron Apron</td>
+<td>Blocks 60% of damage.</td>
+<td>The final ring is twice as hot if you took a hit.</td>
+</tr>
+<tr id="path-quench">
+<td>Quench</td>
+<td>Also weakens foes by 25% for 4 seconds.</td>
+<td>Each scorched foe quenched mends 3% health, up to 15%.</td>
+</tr>
+<tr id="path-furnacemarch">
+<td>Furnace March</td>
+<td>The march lasts a second longer.</td>
+<td>Every third blast staggers.</td>
+</tr>
+<tr id="path-whiteheat">
+<td>White Heat</td>
+<td>The blast pulls foes in before it lands.</td>
+<td>The blast leaves hot ground for 3 seconds.</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Ashsmith table 3" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>First path</th>
+<th>Second path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forge Blow</td>
+<td><strong>Split Face</strong> A quicker double stroke. A second hammer follows after a beat. Each hit deals 62% damage.</td>
+<td><strong>Hearth Ring</strong> Whirl in a full circle with each blow, trading reach for coverage.</td>
+</tr>
+<tr>
+<td>Crucible</td>
+<td><strong>Walking Kiln</strong> The molten pool moves with you. Smaller radius.</td>
+<td><strong>Iron Shower</strong> A final spout of sparks strikes for three pulses of damage.</td>
+</tr>
+<tr>
+<td>Cinder Fan</td>
+<td><strong>Bellows</strong> The coals fly back through their targets, dealing 65% damage on each pass.</td>
+<td><strong>Concentrate</strong> A tighter, longer fan hits 15% harder.</td>
+</tr>
+<tr>
+<td>Anvil Drop</td>
+<td><strong>Smithy Door</strong> The anvil crushes foes at your feet instead. A hit mends 8% of your health.</td>
+<td><strong>Cracked Anvil</strong> Two smaller anvils fall either side of the mark. Each deals 75% damage.</td>
+</tr>
+<tr>
+<td>Iron Apron</td>
+<td><strong>Burning Brass</strong> A ring of sparks also strikes when the apron goes on.</td>
+<td><strong>Leather Roll</strong> Move 30% faster under the apron. Its ring weakens foes for 5 seconds.</td>
+</tr>
+<tr>
+<td>Quench</td>
+<td><strong>Steam Cloud</strong> Hot steam erupts a second time after half a second. Each hit deals 70% damage.</td>
+<td><strong>Black Water</strong> Quench roots scorched targets for 3 seconds and gathers them.</td>
+</tr>
+<tr>
+<td>Furnace March</td>
+<td><strong>Cinder Road</strong> Every second blast also leaves a second flash on the ground behind you.</td>
+<td><strong>Sprint Furnace</strong> March 55% faster. Each step costs you some reach.</td>
+</tr>
+<tr>
+<td>White Heat</td>
+<td><strong>Cracked Hearth</strong> The blast also strikes from your initial position if you move away before it lands.</td>
+<td><strong>Firestorm</strong> Four rapid blasts replace the single explosion, each at 34% damage.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reaction-plans">Reaction plans</h2>
+<p><strong>Try without lenses at rank 1</strong>  RT → X for Flashpoint · RT → LT for Riptide · X → LT for Steam</p>
+<p>These suggestions use the first hit from two damaging skills on the starting bar. Land both on one target within 3.25 seconds. A button beside an element tells you where to fit a lens. The last column uses the same starting buttons after ranking all skills to 5.</p>
+<details>
+<summary>Show all 45 reaction plans</summary>
+<div aria-label="Ashsmith table 4" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Rank 1 buttons and lenses</th>
+<th>Rank 5 buttons and lenses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Reactions.html#flashpoint">Flashpoint</a></td>
+<td>RT → X · No lenses</td>
+<td>RT → RB · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#riptide">Riptide</a></td>
+<td>RT → LT · No lenses</td>
+<td>RB → LT · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#steam">Steam</a></td>
+<td>X → LT · No lenses</td>
+<td>RT → LT · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#black-fire">Black fire</a></td>
+<td>RT → X · RT Shade</td>
+<td>RT → X · X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blackout">Blackout</a></td>
+<td>RT → X · X Shade</td>
+<td>RT → RB · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#detonation">Detonation</a></td>
+<td>RT → X · RT Volt</td>
+<td>RT → X · X Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#fault">Fault</a></td>
+<td>RT → X · X Earth</td>
+<td>RT → RB · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#glare">Glare</a></td>
+<td>RT → X · X Radiance</td>
+<td>RT → RB · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ignition">Ignition</a></td>
+<td>RT → X · RT Venom</td>
+<td>RT → X · X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#magma">Magma</a></td>
+<td>RT → X · RT Earth</td>
+<td>RT → X · X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#rupture">Rupture</a></td>
+<td>RT → X · X Venom</td>
+<td>RT → RB · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shatter">Shatter</a></td>
+<td>RT → X · X Frost</td>
+<td>RT → RB · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shockwave">Shockwave</a></td>
+<td>RT → X · X Wind</td>
+<td>RT → RB · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sun-flare">Sun flare</a></td>
+<td>RT → X · RT Radiance</td>
+<td>RT → X · X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thermal-shock">Thermal shock</a></td>
+<td>RT → X · RT Frost</td>
+<td>RT → X · X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thunderclap">Thunderclap</a></td>
+<td>RT → X · X Volt</td>
+<td>RT → RB · RT Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#wildfire">Wildfire</a></td>
+<td>RT → X · RT Wind</td>
+<td>RT → X · X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blight">Blight</a></td>
+<td>RT → LT · RT Venom</td>
+<td>RT → LT · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#conduction">Conduction</a></td>
+<td>RT → LT · RT Volt</td>
+<td>RT → LT · RT Volt</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#freeze">Freeze</a></td>
+<td>RT → LT · RT Frost</td>
+<td>RT → LT · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#quagmire">Quagmire</a></td>
+<td>RT → LT · RT Earth</td>
+<td>RT → LT · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#refraction">Refraction</a></td>
+<td>RT → LT · RT Radiance</td>
+<td>RT → LT · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#undertow">Undertow</a></td>
+<td>RT → LT · RT Shade</td>
+<td>RT → LT · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#waterspout">Waterspout</a></td>
+<td>RT → LT · RT Wind</td>
+<td>RT → LT · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#burial">Burial</a></td>
+<td>RT → X · RT Shade, X Earth</td>
+<td>RT → X · RT Shade, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#cold-blood">Cold blood</a></td>
+<td>RT → X · RT Frost, X Venom</td>
+<td>RT → X · RT Frost, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#dark-current">Dark current</a></td>
+<td>RT → X · RT Volt, X Shade</td>
+<td>RT → X · RT Volt, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#distill">Distill</a></td>
+<td>RT → X · RT Venom, X Radiance</td>
+<td>RT → X · RT Venom, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#eclipse">Eclipse</a></td>
+<td>RT → X · RT Shade, X Radiance</td>
+<td>RT → X · RT Shade, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ground-arc">Ground arc</a></td>
+<td>RT → X · RT Volt, X Earth</td>
+<td>RT → X · RT Volt, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#halo">Halo</a></td>
+<td>RT → X · RT Radiance, X Wind</td>
+<td>RT → X · RT Radiance, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#miasma">Miasma</a></td>
+<td>RT → X · RT Venom, X Wind</td>
+<td>RT → X · RT Venom, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#nerve-shock">Nerve shock</a></td>
+<td>RT → X · RT Volt, X Venom</td>
+<td>RT → X · RT Volt, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#permafrost">Permafrost</a></td>
+<td>RT → X · RT Frost, X Earth</td>
+<td>RT → X · RT Frost, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plague">Plague</a></td>
+<td>RT → X · RT Venom, X Shade</td>
+<td>RT → X · RT Venom, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plasma">Plasma</a></td>
+<td>RT → X · RT Volt, X Radiance</td>
+<td>RT → X · RT Volt, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sandstorm">Sandstorm</a></td>
+<td>RT → X · RT Earth, X Wind</td>
+<td>RT → X · RT Earth, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#squall">Squall</a></td>
+<td>RT → X · RT Volt, X Wind</td>
+<td>RT → X · RT Volt, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#static-ice">Static ice</a></td>
+<td>RT → X · RT Volt, X Frost</td>
+<td>RT → X · RT Volt, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sundog">Sundog</a></td>
+<td>RT → X · RT Frost, X Radiance</td>
+<td>RT → X · RT Frost, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sunstone">Sunstone</a></td>
+<td>RT → X · RT Radiance, X Earth</td>
+<td>RT → X · RT Radiance, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#tangle">Tangle</a></td>
+<td>RT → X · RT Venom, X Earth</td>
+<td>RT → X · RT Venom, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#vacuum">Vacuum</a></td>
+<td>RT → X · RT Shade, X Wind</td>
+<td>RT → X · RT Shade, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#whiteout">Whiteout</a></td>
+<td>RT → X · RT Frost, X Wind</td>
+<td>RT → X · RT Frost, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#winter-night">Winter night</a></td>
+<td>RT → X · RT Frost, X Shade</td>
+<td>RT → X · RT Frost, X Shade</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="masteries">Masteries</h2>
+<p>Each branch has five ranked talents, a keystone and a final talent with unlimited ranks. Stat increases apply per rank.</p>
+<h3 id="coals">Coals</h3>
+<div aria-label="Ashsmith table 5" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coke</td>
+<td>5</td>
+<td>+3% Ember Power</td>
+</tr>
+<tr>
+<td>Narrow Peen</td>
+<td>5</td>
+<td>+4% Critical Damage</td>
+</tr>
+<tr>
+<td>Long Tongs</td>
+<td>5</td>
+<td>+4 Heat</td>
+</tr>
+<tr>
+<td>Double Bellows</td>
+<td>5</td>
+<td>+1.2% Cast Speed</td>
+</tr>
+<tr>
+<td>Gold Flame</td>
+<td>5</td>
+<td>+4% Ember Power</td>
+</tr>
+<tr>
+<td>Red Metal</td>
+<td>Keystone</td>
+<td>Scorched foes take 25% more damage from you. Your hammer blows restore 4 extra Heat against them.</td>
+</tr>
+<tr>
+<td>Bank the Fire</td>
+<td>Unlimited</td>
+<td>+0.8% Ember Power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tempering">Tempering</h3>
+<div aria-label="Ashsmith table 6" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Riveted Hem</td>
+<td>5</td>
+<td>+3 Armor</td>
+</tr>
+<tr>
+<td>Coal Lung</td>
+<td>5</td>
+<td>+1 Vigor</td>
+</tr>
+<tr>
+<td>Raked Ashes</td>
+<td>5</td>
+<td>+1 Health per Kill</td>
+</tr>
+<tr>
+<td>Oil Bath</td>
+<td>5</td>
+<td>+3.5% Brine Power</td>
+</tr>
+<tr>
+<td>Tin Lining</td>
+<td>5</td>
+<td>+2 Vigor</td>
+</tr>
+<tr>
+<td>Soot Coat</td>
+<td>Keystone</td>
+<td>While Iron Apron holds, every enemy blow restores 8 Heat and burns nearby foes. Triggers at most twice a second.</td>
+</tr>
+<tr>
+<td>Thick Plate</td>
+<td>Unlimited</td>
+<td>+1 Vigor</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="anvil">Anvil</h3>
+<div aria-label="Ashsmith table 7" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broad Face</td>
+<td>5</td>
+<td>+3% Force Power</td>
+</tr>
+<tr>
+<td>True Edge</td>
+<td>5</td>
+<td>+0.8% Critical Chance</td>
+</tr>
+<tr>
+<td>Strike True</td>
+<td>5</td>
+<td>+2 Insight</td>
+</tr>
+<tr>
+<td>Rhythm</td>
+<td>5</td>
+<td>+1% Cooldown Reduction</td>
+</tr>
+<tr>
+<td>Falling Star</td>
+<td>5</td>
+<td>+5% Critical Damage</td>
+</tr>
+<tr>
+<td>Hammer Song</td>
+<td>Keystone</td>
+<td>Every fourth Forge Blow slams a wide circle for double damage and staggers its victims.</td>
+</tr>
+<tr>
+<td>Hammerfall</td>
+<td>Unlimited</td>
+<td>+0.5% Spell Power</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="crossroads">Crossroads</h2>
+<ul>
+<li>
+<p><strong>Copper Spark</strong> Forge Blow then Crucible within 4s. Hit the nearest foe for 120% fire damage. Recharges in 6s.</p>
+</li>
+<li>
+<p><strong>Cold Rivets</strong> Iron Apron then Anvil Drop within 4s. Gain a 13% ward for 4s. Recharges in 6s.</p>
+</li>
+<li>
+<p><strong>Steam Hammer</strong> Cinder Fan then White Heat within 4s. Blast the closest foe and its neighbors for 85% weapon damage. Recharges in 6s.</p>
+</li>
+</ul>
+<h2 id="equipment">Equipment</h2>
+<p>Use <strong>RT</strong> for basic attacks. Check the target’s hide to see your damage bonus or penalty. <a href="../../2_0/Armory.html">See every base item</a> for armor and jewelry.</p>
+<div aria-label="Ashsmith table 8" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Compatible items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapons</td>
+<td><a href="../../2_0/Gear/Weapons.html#anchor-hook">Anchor Hook</a>, <a href="../../2_0/Gear/Weapons.html#anvil-hammer">Anvil Hammer</a>, <a href="../../2_0/Gear/Weapons.html#bell-hammer">Bell Hammer</a>, <a href="../../2_0/Gear/Weapons.html#boiler-fists">Boiler Fists</a>, <a href="../../2_0/Gear/Weapons.html#cinder-ram">Cinder Ram</a>, <a href="../../2_0/Gear/Weapons.html#clapper-maul">Clapper Maul</a>, <a href="../../2_0/Gear/Weapons.html#deck-bell">Deck Bell</a>, <a href="../../2_0/Gear/Weapons.html#forge-heart">Forge Heart</a>, <a href="../../2_0/Gear/Weapons.html#furnace-mallet">Furnace Mallet</a>, <a href="../../2_0/Gear/Weapons.html#galley-cleavers">Galley Cleavers</a>, <a href="../../2_0/Gear/Weapons.html#grapnel-chain">Grapnel Chain</a>, <a href="../../2_0/Gear/Weapons.html#long-gaff">Long Gaff</a>, <a href="../../2_0/Gear/Weapons.html#mooring-stone">Mooring Stone</a>, <a href="../../2_0/Gear/Weapons.html#pile-driver">Pile Driver</a>, <a href="../../2_0/Gear/Weapons.html#piston-gloves">Piston Gloves</a>, <a href="../../2_0/Gear/Weapons.html#rib-saw">Rib Saw</a>, <a href="../../2_0/Gear/Weapons.html#rudder-blade">Rudder Blade</a>, <a href="../../2_0/Gear/Weapons.html#shell-claws">Shell Claws</a>, <a href="../../2_0/Gear/Weapons.html#tide-gong">Tide Gong</a>, <a href="../../2_0/Gear/Weapons.html#tuning-fork">Tuning Fork</a>, <a href="../../2_0/Gear/Weapons.html#water-harp">Water Harp</a>, <a href="../../2_0/Gear/Weapons.html#weighted-net">Weighted Net</a>, <a href="../../2_0/Gear/Weapons.html#whalebone-saber">Whalebone Saber</a></td>
+</tr>
+<tr>
+<td>Off-hands</td>
+<td><a href="../../2_0/Gear/Off-hands.html#brass-buckler">Brass Buckler</a>, <a href="../../2_0/Gear/Off-hands.html#brass-rat">Brass Rat</a>, <a href="../../2_0/Gear/Off-hands.html#coal-scuttle">Coal Scuttle</a>, <a href="../../2_0/Gear/Off-hands.html#fog-chime">Fog Chime</a>, <a href="../../2_0/Gear/Off-hands.html#gear-case">Gear Case</a>, <a href="../../2_0/Gear/Off-hands.html#hatch-door">Hatch Door</a>, <a href="../../2_0/Gear/Off-hands.html#hunters-horn">Hunter's Horn</a>, <a href="../../2_0/Gear/Off-hands.html#mirror-plate">Mirror Plate</a>, <a href="../../2_0/Gear/Off-hands.html#moon-targe">Moon Targe</a>, <a href="../../2_0/Gear/Off-hands.html#psalm-slate">Psalm Slate</a>, <a href="../../2_0/Gear/Off-hands.html#slag-shield">Slag Shield</a>, <a href="../../2_0/Gear/Off-hands.html#spring-arm">Spring Arm</a>, <a href="../../2_0/Gear/Off-hands.html#storm-whistle">Storm Whistle</a>, <a href="../../2_0/Gear/Off-hands.html#tool-roll">Tool Roll</a>, <a href="../../2_0/Gear/Off-hands.html#tower-plate">Tower Plate</a>, <a href="../../2_0/Gear/Off-hands.html#water-stained-logbook">Water-Stained Logbook</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="second-calling">Second calling</h2>
+<p>With <strong>Ashsmith</strong> as your first class, visit the Mooring at level 30 to borrow three skills. <a href="../../2_0/Classes.html#second-callings">Check the rules</a>. Pick a class in this table to read its skills.</p>
+<div aria-label="Ashsmith table 9" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Borrow from</th>
+<th>Pairing</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Classes/Anchorite.html#skills">Anchorite</a></td>
+<td>Tempered Hermit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Earth. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Aurorist.html#skills">Aurorist</a></td>
+<td>Tempered Aurora</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Frost. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Basaltborn.html#skills">Basaltborn</a></td>
+<td>Tempered Basalt</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Earth. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Bellwarden.html#skills">Bellwarden</a></td>
+<td>Tempered Keeper</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Push foes within 3 meters away.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Brewkeeper.html#skills">Brewkeeper</a></td>
+<td>Tempered Brewer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Clockwright.html#skills">Clockwright</a></td>
+<td>Tempered Tinker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Gain 6 more gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cloudbinder.html#skills">Cloudbinder</a></td>
+<td>Tempered Conductor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cometseer.html#skills">Cometseer</a></td>
+<td>Tempered Comet</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Frost. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Coralwright.html#skills">Coralwright</a></td>
+<td>Tempered Coral</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Brine. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cuttleblade.html#skills">Cuttleblade</a></td>
+<td>Tempered Squid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Brine. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dreamteller.html#skills">Dreamteller</a></td>
+<td>Tempered Dream</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dunestalker.html#skills">Dunestalker</a></td>
+<td>Tempered Tracker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Earth. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Emberfox.html#skills">Emberfox</a></td>
+<td>Tempered Fox</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Ember. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Falconer.html#skills">Falconer</a></td>
+<td>Tempered Falcon</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Wind. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Fenrider.html#skills">Fenrider</a></td>
+<td>Tempered Rider</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Venom. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Flintlock.html#skills">Flintlock</a></td>
+<td>Tempered Rifle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Ember. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Galeheart.html#skills">Galeheart</a></td>
+<td>Tempered Gale</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Wind. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glacierborn.html#skills">Glacierborn</a></td>
+<td>Tempered Glacier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Frost. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glasswright.html#skills">Glasswright</a></td>
+<td>Tempered Glazier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Goldhand.html#skills">Goldhand</a></td>
+<td>Tempered Crown</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Radiance. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravebinder.html#skills">Gravebinder</a></td>
+<td>Tempered Mourner</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Mend 5% of your health if you are below half.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravetinker.html#skills">Gravetinker</a></td>
+<td>Tempered Bonesetter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Harrier.html#skills">Harrier</a></td>
+<td>Tempered Scout</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Root the nearest foe within 7 meters for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Hymnist.html#skills">Hymnist</a></td>
+<td>Tempered Cantor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Radiance. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ironclad.html#skills">Ironclad</a></td>
+<td>Tempered Sentinel</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Force. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Kitewarden.html#skills">Kitewarden</a></td>
+<td>Tempered Kite</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Marshwarden.html#skills">Marshwarden</a></td>
+<td>Tempered Warden</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mirage.html#skills">Mirage</a></td>
+<td>Tempered Mirror</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Radiance. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mistseer.html#skills">Mistseer</a></td>
+<td>Tempered Seer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Moonhunter.html#skills">Moonhunter</a></td>
+<td>Tempered Hunter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Frost. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mothdancer.html#skills">Mothdancer</a></td>
+<td>Tempered Moth</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Shade. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Nightjar.html#skills">Nightjar</a></td>
+<td>Tempered Nightjar</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Shade. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Oathbreaker.html#skills">Oathbreaker</a></td>
+<td>Tempered Exile</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Orchidist.html#skills">Orchidist</a></td>
+<td>Tempered Orchid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Venom. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Pearlguard.html#skills">Pearlguard</a></td>
+<td>Tempered Pearl</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Brine. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Revenant.html#skills">Revenant</a></td>
+<td>Tempered Spirit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Shade. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Rimeblade.html#skills">Rimeblade</a></td>
+<td>Tempered Duelist</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Frost. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Runesmith.html#skills">Runesmith</a></td>
+<td>Tempered Scribe</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Earth. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Saltknight.html#skills">Saltknight</a></td>
+<td>Tempered Knight</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Radiance. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sandwright.html#skills">Sandwright</a></td>
+<td>Tempered Dial</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Earth. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Scorchwing.html#skills">Scorchwing</a></td>
+<td>Tempered Phoenix</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Ember. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sparkmason.html#skills">Sparkmason</a></td>
+<td>Tempered Mason</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Volt. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Spindrifter.html#skills">Spindrifter</a></td>
+<td>Tempered Spray</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Brine. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stagcaller.html#skills">Stagcaller</a></td>
+<td>Tempered Stag</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Earth. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starcaller.html#skills">Starcaller</a></td>
+<td>Tempered Oracle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Shade. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starforger.html#skills">Starforger</a></td>
+<td>Tempered Forger</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Radiance. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormrunner.html#skills">Stormrunner</a></td>
+<td>Tempered Dancer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Jolt the nearest foe within 8 meters.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormscar.html#skills">Stormscar</a></td>
+<td>Tempered Thunder</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Volt. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sunweaver.html#skills">Sunweaver</a></td>
+<td>Tempered Weaver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Swarmkeeper.html#skills">Swarmkeeper</a></td>
+<td>Tempered Hive</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Venom. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornkeeper.html#skills">Thornkeeper</a></td>
+<td>Tempered Gardener</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Mend 3% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornveil.html#skills">Thornveil</a></td>
+<td>Tempered Rose</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Venom. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tidecaller.html#skills">Tidecaller</a></td>
+<td>Tempered Diver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Call a small wave that chills nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tollkeeper.html#skills">Tollkeeper</a></td>
+<td>Tempered Toll</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tuskguard.html#skills">Tuskguard</a></td>
+<td>Tempered Tusk</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Force. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wickblade.html#skills">Wickblade</a></td>
+<td>Tempered Blade</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Weaken nearby foes by 15% for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wirewalker.html#skills">Wirewalker</a></td>
+<td>Tempered Cable</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Volt. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wizard.html#skills">Wizard</a></td>
+<td>Tempered Reader</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Gain a 6% ward for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wreckdiver.html#skills">Wreckdiver</a></td>
+<td>Tempered Salvager</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Heat. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#ashsmith">Back to Ashsmith</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="../../2_0/Classes/Thornkeeper.html">Next hero</a> · <a href="../../2_0/README.html">Player guide</a></p>
+
+</main><footer class="wrap"><a href="../../../index.html">Game and films</a>
+<a href="../../../book/FIELD_GUIDE.html">Build planner</a>
+<a href="#top">Back to top ↑</a></footer>
+</body></html>

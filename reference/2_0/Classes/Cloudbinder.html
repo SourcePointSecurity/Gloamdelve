@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09171c">
+<title>Cloudbinder · Gloamdelve 2.0</title>
+<link rel="icon" href="../../../guide/star.svg"><link rel="stylesheet" href="../../reference.css">
+<script defer src="../../index-data.js"></script><script defer src="../../reference.js"></script>
+</head>
+<body id="top" data-root="../../">
+<a class="skip" href="#guide">Skip to the guide</a>
+<header><div class="wrap">
+<a class="brand" href="../../../index.html"><img alt="" width="40" height="40" src="../../../guide/star.svg">Gloamdelve</a>
+<div class="search"><label for="lookup">Search the guide</label>
+<input id="lookup" type="search" autocomplete="off" placeholder="Find a class, spell, item or boss" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+<span id="hint" hidden>Use the arrows to select a result and Enter to open it.</span>
+<div id="results" role="listbox" aria-label="Search results" hidden></div></div>
+</div><nav class="wrap" aria-label="Reference"><a href="../../2_0/README.html">Guide</a><a href="../../2_0/Classes.html">Classes</a><a href="../../2_0/Armory.html">Gear</a><a href="../../2_0/Atlas.html">Atlas</a><a href="../../2_0/Bestiary.html">Bestiary</a><a href="../../2_0/Reactions.html">Reactions</a><a href="../../2_0/Films.html">Films</a><a href="../../RELEASE_2_0.html">Release</a></nav></header>
+<main class="wrap" id="guide">
+<img alt="Cloudbinder with starting weapon" class="hero" src="../../../guide/heroes/Cloudbinder.webp"/><h1 id="cloudbinder">Cloudbinder</h1><a class="planner" href="../../../book/FIELD_GUIDE.html#Cloudbinder">Plan this build →</a>
+<p><a href="../../../index.html#class-Cloudbinder">Preview Cloudbinder on the game site</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="#skills">Skills</a> · <a href="#skill-paths">Paths</a> · <a href="#reaction-plans">Reactions</a> · <a href="#masteries">Masteries</a> · <a href="#crossroads">Crossroads</a> · <a href="#second-calling">Second calling</a> · <a href="#equipment">Equipment</a></p>
+<p>Steers a moving storm. Every fourth cast hangs a storm cloud over your quarry. Three lightning strikes chase it as it runs.</p>
+<p><strong>Starting weapon</strong>  Nimbus Cane (Point)  ·  <strong>Resource</strong>  Pressure  ·  <strong>Branches</strong>  Cumulus, Thunder, Monsoon</p>
+<h2 id="skills">Skills</h2>
+<p>Values are for rank 1 without equipment. A plus sign shows a gain. Use <a href="../../2_0/README.html#controls">the controller chart</a> for keyboard equivalents. The element shown is the opening hit before lenses.</p>
+<div aria-label="Cloudbinder table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Skill</th>
+<th>Element</th>
+<th>Pressure</th>
+<th>Cooldown</th>
+<th>Reach</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="skill-skylance">
+<td>RT</td>
+<td><a aria-label="Preview Skylance" href="../../../index.html#skill-Skylance"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Skylance.webp" width="42"/></a><strong>Skylance</strong></td>
+<td>Wind</td>
+<td>+4</td>
+<td>0.39 s</td>
+<td>12.6 m</td>
+<td>Send a narrow ray through the whole enemy line. Hits restore Pressure.</td>
+</tr>
+<tr id="skill-windshear">
+<td>X</td>
+<td><a aria-label="Preview Wind Shear" href="../../../index.html#skill-WindShear"><img alt="" height="42" loading="lazy" src="../../../guide/spells/WindShear.webp" width="42"/></a><strong>Wind Shear</strong></td>
+<td>Wind</td>
+<td>−16</td>
+<td>4.21 s</td>
+<td>9.67 m</td>
+<td>Carve two beams that spread apart from your aim line.</td>
+</tr>
+<tr id="skill-bolttrain">
+<td>Y</td>
+<td><a aria-label="Preview Bolt Train" href="../../../index.html#skill-BoltTrain"><img alt="" height="42" loading="lazy" src="../../../guide/spells/BoltTrain.webp" width="42"/></a><strong>Bolt Train</strong></td>
+<td>Volt</td>
+<td>−18</td>
+<td>4.63 s</td>
+<td>10.7 m</td>
+<td>Call a series of fast impacts that follow a moving quarry.</td>
+</tr>
+<tr id="skill-cloudstep">
+<td>RB</td>
+<td><a aria-label="Preview Cloud Step" href="../../../index.html#skill-CloudStep"><img alt="" height="42" loading="lazy" src="../../../guide/spells/CloudStep.webp" width="42"/></a><strong>Cloud Step</strong></td>
+<td>Volt</td>
+<td>−17</td>
+<td>5.02 s</td>
+<td>5.44 m</td>
+<td>Blink ahead. Strike both ends of the jump.</td>
+</tr>
+<tr id="skill-nimbusskin">
+<td>LB</td>
+<td><a aria-label="Preview Nimbus Skin" href="../../../index.html#skill-NimbusSkin"><img alt="" height="42" loading="lazy" src="../../../guide/spells/NimbusSkin.webp" width="42"/></a><strong>Nimbus Skin</strong></td>
+<td>Wind</td>
+<td>−18</td>
+<td>12.45 s</td>
+<td>—</td>
+<td>Gain a ward for 24% of your health. It explodes as it expires.</td>
+</tr>
+<tr id="skill-thunderthread">
+<td>LT</td>
+<td><a aria-label="Preview Thunder Thread" href="../../../index.html#skill-ThunderThread"><img alt="" height="42" loading="lazy" src="../../../guide/spells/ThunderThread.webp" width="42"/></a><strong>Thunder Thread</strong></td>
+<td>Volt</td>
+<td>−19</td>
+<td>4.8 s</td>
+<td>9.86 m</td>
+<td>Jump from foe to foe in a chain. The final link hits harder.</td>
+</tr>
+<tr id="skill-stormfront">
+<td>Level 11</td>
+<td><a aria-label="Preview Stormfront" href="../../../index.html#skill-Stormfront"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Stormfront.webp" width="42"/></a><strong>Stormfront</strong></td>
+<td>Wind</td>
+<td>−35</td>
+<td>15.12 s</td>
+<td>—</td>
+<td>Spin a line around you. Keep moving to sweep enemies into the storm.</td>
+</tr>
+<tr id="skill-cloudcage">
+<td>Level 14</td>
+<td><a aria-label="Preview Cloud Cage" href="../../../index.html#skill-CloudCage"><img alt="" height="42" loading="lazy" src="../../../guide/spells/CloudCage.webp" width="42"/></a><strong>Cloud Cage</strong></td>
+<td>Volt</td>
+<td>−37</td>
+<td>15.04 s</td>
+<td>8.98 m</td>
+<td>Weave a rotating grid of two perpendicular beams through your target.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="skill-paths">Skill paths</h2>
+<p>Choose one path for each skill at rank 6. <a href="../../2_0/Classes.html#ranks-and-crests">Rank milestones and crests</a> · <a href="../../2_0/Reactions.html">Elemental reactions</a></p>
+<div aria-label="Cloudbinder table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Rank 5</th>
+<th>Rank 10</th>
+</tr>
+</thead>
+<tbody>
+<tr id="path-skylance">
+<td>Skylance</td>
+<td>Gain 25% more gauge per hit.</td>
+<td>Your third attack deals 40% more damage.</td>
+</tr>
+<tr id="path-windshear">
+<td>Wind Shear</td>
+<td>Increase the radius by 25%.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-bolttrain">
+<td>Bolt Train</td>
+<td>Add one more strike or projectile.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-cloudstep">
+<td>Cloud Step</td>
+<td>Increase the radius by 25%.</td>
+<td>Move 30% faster for 3 seconds.</td>
+</tr>
+<tr id="path-nimbusskin">
+<td>Nimbus Skin</td>
+<td>Stay protected 25% longer.</td>
+<td>Restore 7% health when you raise your defense.</td>
+</tr>
+<tr id="path-thunderthread">
+<td>Thunder Thread</td>
+<td>Add one more strike or projectile.</td>
+<td>Cost 25% less and deal 12% more damage.</td>
+</tr>
+<tr id="path-stormfront">
+<td>Stormfront</td>
+<td>Add one more strike or projectile.</td>
+<td>Gain a ward for 18% of your health for 5 seconds.</td>
+</tr>
+<tr id="path-cloudcage">
+<td>Cloud Cage</td>
+<td>Add one more strike or projectile.</td>
+<td>Gain a ward for 18% of your health for 5 seconds.</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Cloudbinder table 3" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>First path</th>
+<th>Second path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skylance</td>
+<td><strong>Cumulus Split</strong> Split the ray into a V. Each beam deals 70% damage.</td>
+<td><strong>Monsoon Furnace</strong> Focus the beam. The first enemy struck erupts for 55% damage.</td>
+</tr>
+<tr>
+<td>Wind Shear</td>
+<td><strong>Thunder Trident</strong> Add a central beam at 75% damage.</td>
+<td><strong>Cumulus Clamp</strong> Strike in reverse and drag foes toward you.</td>
+</tr>
+<tr>
+<td>Bolt Train</td>
+<td><strong>Monsoon Deluge</strong> Add two more impacts.</td>
+<td><strong>Thunder Spill</strong> Each impact leaps to the nearest other foe at 60% damage.</td>
+</tr>
+<tr>
+<td>Cloud Step</td>
+<td><strong>Cumulus Gate</strong> After a delay, a beam links both ends.</td>
+<td><strong>Monsoon Hush</strong> Weaken foes at both ends. Stay safe a little longer.</td>
+</tr>
+<tr>
+<td>Nimbus Skin</td>
+<td><strong>Thunder Bastion</strong> Raise the ward to 36% and brace against enemy fire.</td>
+<td><strong>Cumulus Burst</strong> Burst on casting as well and root the foes it catches.</td>
+</tr>
+<tr>
+<td>Thunder Thread</td>
+<td><strong>Monsoon Surge</strong> Jump three more times. Seek enemies farther apart.</td>
+<td><strong>Thunder Bridge</strong> The last link snaps back to you, striking the whole line.</td>
+</tr>
+<tr>
+<td>Stormfront</td>
+<td><strong>Cumulus Gales</strong> Add an opposing arm at 70% damage.</td>
+<td><strong>Monsoon Tempest</strong> The final rotation explodes all around you.</td>
+</tr>
+<tr>
+<td>Cloud Cage</td>
+<td><strong>Thunder Lock</strong> Root foes inside the weave as the lattice opens.</td>
+<td><strong>Cumulus Flux</strong> Increase beam width and strike two more times.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reaction-plans">Reaction plans</h2>
+<p><strong>Try without lenses at rank 1</strong>  RT → Y for Squall</p>
+<p>These suggestions use the first hit from two damaging skills on the starting bar. Land both on one target within 3.25 seconds. A button beside an element tells you where to fit a lens. The opening elements on these starting buttons stay the same at rank 5.</p>
+<details>
+<summary>Show all 45 reaction plans</summary>
+<div aria-label="Cloudbinder table 4" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Rank 1 buttons and lenses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Reactions.html#squall">Squall</a></td>
+<td>RT → Y · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#halo">Halo</a></td>
+<td>RT → X · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#miasma">Miasma</a></td>
+<td>RT → X · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sandstorm">Sandstorm</a></td>
+<td>RT → X · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shockwave">Shockwave</a></td>
+<td>RT → X · RT Force</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#vacuum">Vacuum</a></td>
+<td>RT → X · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#waterspout">Waterspout</a></td>
+<td>RT → X · RT Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#whiteout">Whiteout</a></td>
+<td>RT → X · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#wildfire">Wildfire</a></td>
+<td>RT → X · RT Ember</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#conduction">Conduction</a></td>
+<td>RT → Y · RT Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#dark-current">Dark current</a></td>
+<td>RT → Y · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#detonation">Detonation</a></td>
+<td>RT → Y · RT Ember</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ground-arc">Ground arc</a></td>
+<td>RT → Y · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#nerve-shock">Nerve shock</a></td>
+<td>RT → Y · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plasma">Plasma</a></td>
+<td>RT → Y · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#static-ice">Static ice</a></td>
+<td>RT → Y · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thunderclap">Thunderclap</a></td>
+<td>RT → Y · RT Force</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#black-fire">Black fire</a></td>
+<td>RT → X · RT Ember, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blackout">Blackout</a></td>
+<td>RT → X · RT Force, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blight">Blight</a></td>
+<td>RT → X · RT Brine, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#burial">Burial</a></td>
+<td>RT → X · RT Shade, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#cold-blood">Cold blood</a></td>
+<td>RT → X · RT Frost, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#distill">Distill</a></td>
+<td>RT → X · RT Venom, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#eclipse">Eclipse</a></td>
+<td>RT → X · RT Shade, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#fault">Fault</a></td>
+<td>RT → X · RT Force, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#flashpoint">Flashpoint</a></td>
+<td>RT → X · RT Force, X Ember</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#freeze">Freeze</a></td>
+<td>RT → X · RT Brine, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#glare">Glare</a></td>
+<td>RT → X · RT Force, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ignition">Ignition</a></td>
+<td>RT → X · RT Ember, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#magma">Magma</a></td>
+<td>RT → X · RT Ember, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#permafrost">Permafrost</a></td>
+<td>RT → X · RT Frost, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plague">Plague</a></td>
+<td>RT → X · RT Venom, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#quagmire">Quagmire</a></td>
+<td>RT → X · RT Brine, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#refraction">Refraction</a></td>
+<td>RT → X · RT Brine, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#riptide">Riptide</a></td>
+<td>RT → X · RT Force, X Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#rupture">Rupture</a></td>
+<td>RT → X · RT Force, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shatter">Shatter</a></td>
+<td>RT → X · RT Force, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#steam">Steam</a></td>
+<td>RT → X · RT Ember, X Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sun-flare">Sun flare</a></td>
+<td>RT → X · RT Ember, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sundog">Sundog</a></td>
+<td>RT → X · RT Frost, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sunstone">Sunstone</a></td>
+<td>RT → X · RT Radiance, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#tangle">Tangle</a></td>
+<td>RT → X · RT Venom, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thermal-shock">Thermal shock</a></td>
+<td>RT → X · RT Ember, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#undertow">Undertow</a></td>
+<td>RT → X · RT Brine, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#winter-night">Winter night</a></td>
+<td>RT → X · RT Frost, X Shade</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="masteries">Masteries</h2>
+<p>Each branch has five ranked talents, a keystone and a final talent with unlimited ranks. Stat increases apply per rank.</p>
+<h3 id="cumulus">Cumulus</h3>
+<div aria-label="Cloudbinder table 5" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cumulus Spark</td>
+<td>5</td>
+<td>+3.5% Wind Power</td>
+</tr>
+<tr>
+<td>Cumulus Grip</td>
+<td>5</td>
+<td>+2 Might</td>
+</tr>
+<tr>
+<td>Cumulus Tempo</td>
+<td>5</td>
+<td>+1.8% Cast Speed</td>
+</tr>
+<tr>
+<td>Cumulus Reach</td>
+<td>5</td>
+<td>+3.8% Damage to Foes beyond 7 m</td>
+</tr>
+<tr>
+<td>Cumulus Edge</td>
+<td>5</td>
+<td>+3 Cunning</td>
+</tr>
+<tr>
+<td>Stormchaser</td>
+<td>Keystone</td>
+<td>Lightning tracks its target for two more strikes.</td>
+</tr>
+<tr>
+<td>Cumulus Flame</td>
+<td>Unlimited</td>
+<td>+0.8% Wind Power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="thunder">Thunder</h3>
+<div aria-label="Cloudbinder table 6" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thunder Heart</td>
+<td>5</td>
+<td>+2 Vigor</td>
+</tr>
+<tr>
+<td>Thunder Mail</td>
+<td>5</td>
+<td>+2 Fortitude</td>
+</tr>
+<tr>
+<td>Thunder Refuge</td>
+<td>5</td>
+<td>+3.6% Slipstep Recharge</td>
+</tr>
+<tr>
+<td>Thunder Pact</td>
+<td>5</td>
+<td>+2 Bond</td>
+</tr>
+<tr>
+<td>Thunder Guard</td>
+<td>5</td>
+<td>+6 Health</td>
+</tr>
+<tr>
+<td>Stormglass</td>
+<td>Keystone</td>
+<td>Gain a ward for 13% health as you cast Nimbus Skin.</td>
+</tr>
+<tr>
+<td>Thunder Wall</td>
+<td>Unlimited</td>
+<td>+1 Vigor</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="monsoon">Monsoon</h3>
+<div aria-label="Cloudbinder table 7" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monsoon Current</td>
+<td>5</td>
+<td>+3.6% Volt Power</td>
+</tr>
+<tr>
+<td>Monsoon Breath</td>
+<td>5</td>
+<td>+3 Spirit</td>
+</tr>
+<tr>
+<td>Monsoon Cadence</td>
+<td>5</td>
+<td>+3 Discipline</td>
+</tr>
+<tr>
+<td>Monsoon Opening</td>
+<td>5</td>
+<td>+4.5% Damage for 2 s after a Dodge</td>
+</tr>
+<tr>
+<td>Monsoon Cache</td>
+<td>5</td>
+<td>+3 Fortune</td>
+</tr>
+<tr>
+<td>Thunderclap</td>
+<td>Keystone</td>
+<td>Either great skill calls a ring of Volt around you.</td>
+</tr>
+<tr>
+<td>Monsoon Song</td>
+<td>Unlimited</td>
+<td>+0.5% Spell Power</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="crossroads">Crossroads</h2>
+<ul>
+<li>
+<p><strong>Downpour</strong> Skylance then Wind Shear within 4s. Chill nearby foes for 4s. Recharges in 6s.</p>
+</li>
+<li>
+<p><strong>Cloud Cover</strong> Nimbus Skin then Cloud Step within 4s. Gain a 13% ward for 4s. Recharges in 6s.</p>
+</li>
+<li>
+<p><strong>Lightning Rod</strong> Bolt Train then Cloud Cage within 4s. Blast nearby foes back for 65% weapon damage. Recharges in 6s.</p>
+</li>
+</ul>
+<h2 id="equipment">Equipment</h2>
+<p>Use <strong>RT</strong> for basic attacks. Check the target’s hide to see your damage bonus or penalty. <a href="../../2_0/Armory.html">See every base item</a> for armor and jewelry.</p>
+<div aria-label="Cloudbinder table 8" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Compatible items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapons</td>
+<td><a href="../../2_0/Gear/Weapons.html#beacon-flail">Beacon Flail</a>, <a href="../../2_0/Gear/Weapons.html#boat-pike">Boat Pike</a>, <a href="../../2_0/Gear/Weapons.html#brass-rod">Brass Rod</a>, <a href="../../2_0/Gear/Weapons.html#cloudtop-bough">Cloudtop Bough</a>, <a href="../../2_0/Gear/Weapons.html#cloudtop-crozier">Cloudtop Crozier</a>, <a href="../../2_0/Gear/Weapons.html#deck-bell">Deck Bell</a>, <a href="../../2_0/Gear/Weapons.html#drift-crook">Drift Crook</a>, <a href="../../2_0/Gear/Weapons.html#eel-fork">Eel Fork</a>, <a href="../../2_0/Gear/Weapons.html#fog-censer">Fog Censer</a>, <a href="../../2_0/Gear/Weapons.html#heron-lance">Heron Lance</a>, <a href="../../2_0/Gear/Weapons.html#lampstaff">Lampstaff</a>, <a href="../../2_0/Gear/Weapons.html#nimbus-cane">Nimbus Cane</a>, <a href="../../2_0/Gear/Weapons.html#rainmaker-baton">Rainmaker Baton</a>, <a href="../../2_0/Gear/Weapons.html#rainmaker-rod">Rainmaker Rod</a>, <a href="../../2_0/Gear/Weapons.html#signal-pole">Signal Pole</a>, <a href="../../2_0/Gear/Weapons.html#sounding-pole">Sounding Pole</a>, <a href="../../2_0/Gear/Weapons.html#squall-pillar">Squall Pillar</a>, <a href="../../2_0/Gear/Weapons.html#squall-staff">Squall Staff</a>, <a href="../../2_0/Gear/Weapons.html#swing-lamp">Swing Lamp</a>, <a href="../../2_0/Gear/Weapons.html#tide-gong">Tide Gong</a>, <a href="../../2_0/Gear/Weapons.html#tuning-fork">Tuning Fork</a>, <a href="../../2_0/Gear/Weapons.html#water-harp">Water Harp</a>, <a href="../../2_0/Gear/Weapons.html#zephyr-sceptre">Zephyr Sceptre</a>, <a href="../../2_0/Gear/Weapons.html#zephyr-wand">Zephyr Wand</a></td>
+</tr>
+<tr>
+<td>Off-hands</td>
+<td><a href="../../2_0/Gear/Off-hands.html#cloudtop-mirror">Cloudtop Mirror</a>, <a href="../../2_0/Gear/Off-hands.html#ember-box">Ember Box</a>, <a href="../../2_0/Gear/Off-hands.html#ember-cage">Ember Cage</a>, <a href="../../2_0/Gear/Off-hands.html#fog-chime">Fog Chime</a>, <a href="../../2_0/Gear/Off-hands.html#hand-lens">Hand Lens</a>, <a href="../../2_0/Gear/Off-hands.html#hunters-horn">Hunter's Horn</a>, <a href="../../2_0/Gear/Off-hands.html#jar-of-eels">Jar of Eels</a>, <a href="../../2_0/Gear/Off-hands.html#moon-candle">Moon Candle</a>, <a href="../../2_0/Gear/Off-hands.html#psalm-slate">Psalm Slate</a>, <a href="../../2_0/Gear/Off-hands.html#rainmaker-scroll">Rainmaker Scroll</a>, <a href="../../2_0/Gear/Off-hands.html#snuff-lamp">Snuff Lamp</a>, <a href="../../2_0/Gear/Off-hands.html#spyglass">Spyglass</a>, <a href="../../2_0/Gear/Off-hands.html#squall-orb">Squall Orb</a>, <a href="../../2_0/Gear/Off-hands.html#star-disc">Star Disc</a>, <a href="../../2_0/Gear/Off-hands.html#storm-whistle">Storm Whistle</a>, <a href="../../2_0/Gear/Off-hands.html#tide-globe">Tide Globe</a>, <a href="../../2_0/Gear/Off-hands.html#water-stained-logbook">Water-Stained Logbook</a>, <a href="../../2_0/Gear/Off-hands.html#zephyr-lamp">Zephyr Lamp</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="second-calling">Second calling</h2>
+<p>With <strong>Cloudbinder</strong> as your first class, visit the Mooring at level 30 to borrow three skills. <a href="../../2_0/Classes.html#second-callings">Check the rules</a>. Pick a class in this table to read its skills.</p>
+<div aria-label="Cloudbinder table 9" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Borrow from</th>
+<th>Pairing</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Classes/Anchorite.html#skills">Anchorite</a></td>
+<td>Zephyr Hermit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Earth. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ashsmith.html#skills">Ashsmith</a></td>
+<td>Zephyr Smith</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Cast a shower of sparks that burns nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Aurorist.html#skills">Aurorist</a></td>
+<td>Zephyr Aurora</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Frost. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Basaltborn.html#skills">Basaltborn</a></td>
+<td>Zephyr Basalt</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Earth. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Bellwarden.html#skills">Bellwarden</a></td>
+<td>Zephyr Keeper</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Push foes within 3 meters away.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Brewkeeper.html#skills">Brewkeeper</a></td>
+<td>Zephyr Brewer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Clockwright.html#skills">Clockwright</a></td>
+<td>Zephyr Tinker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Gain 6 more gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cometseer.html#skills">Cometseer</a></td>
+<td>Zephyr Comet</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Frost. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Coralwright.html#skills">Coralwright</a></td>
+<td>Zephyr Coral</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Brine. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cuttleblade.html#skills">Cuttleblade</a></td>
+<td>Zephyr Squid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Brine. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dreamteller.html#skills">Dreamteller</a></td>
+<td>Zephyr Dream</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dunestalker.html#skills">Dunestalker</a></td>
+<td>Zephyr Tracker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Earth. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Emberfox.html#skills">Emberfox</a></td>
+<td>Zephyr Fox</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Ember. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Falconer.html#skills">Falconer</a></td>
+<td>Zephyr Falcon</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Wind. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Fenrider.html#skills">Fenrider</a></td>
+<td>Zephyr Rider</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Venom. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Flintlock.html#skills">Flintlock</a></td>
+<td>Zephyr Rifle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Ember. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Galeheart.html#skills">Galeheart</a></td>
+<td>Zephyr Gale</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Wind. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glacierborn.html#skills">Glacierborn</a></td>
+<td>Zephyr Glacier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Frost. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glasswright.html#skills">Glasswright</a></td>
+<td>Zephyr Glazier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Goldhand.html#skills">Goldhand</a></td>
+<td>Zephyr Crown</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Radiance. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravebinder.html#skills">Gravebinder</a></td>
+<td>Zephyr Mourner</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Mend 5% of your health if you are below half.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravetinker.html#skills">Gravetinker</a></td>
+<td>Zephyr Bonesetter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Harrier.html#skills">Harrier</a></td>
+<td>Zephyr Scout</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Root the nearest foe within 7 meters for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Hymnist.html#skills">Hymnist</a></td>
+<td>Zephyr Cantor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Radiance. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ironclad.html#skills">Ironclad</a></td>
+<td>Zephyr Sentinel</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Force. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Kitewarden.html#skills">Kitewarden</a></td>
+<td>Zephyr Kite</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Marshwarden.html#skills">Marshwarden</a></td>
+<td>Zephyr Warden</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mirage.html#skills">Mirage</a></td>
+<td>Zephyr Mirror</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Radiance. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mistseer.html#skills">Mistseer</a></td>
+<td>Zephyr Seer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Moonhunter.html#skills">Moonhunter</a></td>
+<td>Zephyr Hunter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Frost. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mothdancer.html#skills">Mothdancer</a></td>
+<td>Zephyr Moth</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Shade. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Nightjar.html#skills">Nightjar</a></td>
+<td>Zephyr Nightjar</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Shade. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Oathbreaker.html#skills">Oathbreaker</a></td>
+<td>Zephyr Exile</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Orchidist.html#skills">Orchidist</a></td>
+<td>Zephyr Orchid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Venom. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Pearlguard.html#skills">Pearlguard</a></td>
+<td>Zephyr Pearl</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Brine. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Revenant.html#skills">Revenant</a></td>
+<td>Zephyr Spirit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Shade. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Rimeblade.html#skills">Rimeblade</a></td>
+<td>Zephyr Duelist</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Frost. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Runesmith.html#skills">Runesmith</a></td>
+<td>Zephyr Scribe</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Earth. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Saltknight.html#skills">Saltknight</a></td>
+<td>Zephyr Knight</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Radiance. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sandwright.html#skills">Sandwright</a></td>
+<td>Zephyr Dial</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Earth. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Scorchwing.html#skills">Scorchwing</a></td>
+<td>Zephyr Phoenix</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Ember. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sparkmason.html#skills">Sparkmason</a></td>
+<td>Zephyr Mason</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Volt. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Spindrifter.html#skills">Spindrifter</a></td>
+<td>Zephyr Spray</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Brine. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stagcaller.html#skills">Stagcaller</a></td>
+<td>Zephyr Stag</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Earth. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starcaller.html#skills">Starcaller</a></td>
+<td>Zephyr Oracle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Shade. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starforger.html#skills">Starforger</a></td>
+<td>Zephyr Forger</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Radiance. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormrunner.html#skills">Stormrunner</a></td>
+<td>Zephyr Dancer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Jolt the nearest foe within 8 meters.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormscar.html#skills">Stormscar</a></td>
+<td>Zephyr Thunder</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Volt. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sunweaver.html#skills">Sunweaver</a></td>
+<td>Zephyr Weaver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Swarmkeeper.html#skills">Swarmkeeper</a></td>
+<td>Zephyr Hive</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Venom. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornkeeper.html#skills">Thornkeeper</a></td>
+<td>Zephyr Gardener</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Mend 3% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornveil.html#skills">Thornveil</a></td>
+<td>Zephyr Rose</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Venom. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tidecaller.html#skills">Tidecaller</a></td>
+<td>Zephyr Diver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Call a small wave that chills nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tollkeeper.html#skills">Tollkeeper</a></td>
+<td>Zephyr Toll</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tuskguard.html#skills">Tuskguard</a></td>
+<td>Zephyr Tusk</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Force. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wickblade.html#skills">Wickblade</a></td>
+<td>Zephyr Blade</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Weaken nearby foes by 15% for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wirewalker.html#skills">Wirewalker</a></td>
+<td>Zephyr Cable</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Volt. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wizard.html#skills">Wizard</a></td>
+<td>Zephyr Reader</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Gain a 6% ward for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wreckdiver.html#skills">Wreckdiver</a></td>
+<td>Zephyr Salvager</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Pressure. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#cloudbinder">Back to Cloudbinder</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="../../2_0/Classes/Tuskguard.html">Next hero</a> · <a href="../../2_0/README.html">Player guide</a></p>
+
+</main><footer class="wrap"><a href="../../../index.html">Game and films</a>
+<a href="../../../book/FIELD_GUIDE.html">Build planner</a>
+<a href="#top">Back to top ↑</a></footer>
+</body></html>

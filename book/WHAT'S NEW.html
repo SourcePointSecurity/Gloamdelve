@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Gloamdelve 2.0 · First descent</title>
+<style>
+:root{--deep:#071018;--ink:#eeebe2;--muted:#9fb7bb;--line:#29434a;--gold:#ffda94;--copper:#816845;--foam:#89e5d5;--water:#0d222a;color:var(--ink);background:var(--deep);font:17px/1.58 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(115% 83% at 16% -3%,#10343c 0,transparent 68%);min-height:100vh;padding:0 max(4vw,18px) 38px}
+body>*,header+main{width:100%;max-width:1660px;margin-inline:auto}
+a,button{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--gold)}
+button{background:none;cursor:pointer;font:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--foam);outline-offset:4px}
+[hidden]{display:none !important}
+header,header>div,nav,.tools,.turn,.pad,#rail{display:flex;align-items:center}
+header{justify-content:space-between;gap:20px;padding:clamp(18px,4.4vh,48px) 0 22px;border-bottom:1px solid var(--copper)}
+header>div{gap:17px}
+svg{color:var(--gold);width:62px;flex:none}
+h1,h2{font:normal 2.15rem/1.14 Georgia,serif;color:var(--gold);margin:0;text-wrap:balance}
+h1{letter-spacing:.025em}
+.eyebrow,.count,#padstatus{color:var(--foam);letter-spacing:.155em;font-size:.72rem;font-weight:650;text-transform:uppercase;margin:0}
+nav{flex-wrap:wrap;gap:8px 1.65em;justify-content:flex-end;font-size:.95rem}
+nav a{font-weight:500;color:#cee4e5;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px;text-decoration-color:#3b6a6a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(312px,28%);align-items:center;gap:clamp(22px,3.3vw,62px);margin-top:clamp(24px,4vh,48px);scroll-margin-top:2rem}
+.picture{position:relative;display:block;border:1px solid var(--copper);cursor:zoom-in;outline:1px solid #7e6b4633;outline-offset:5px}
+.picture::before,.picture::after{background:var(--gold);position:absolute;width:7px;height:7px;content:"";transform:translate(-50%,-50%) rotate(45deg);z-index:1}
+.picture::before{left:0;top:0}.picture::after{left:100%;top:100%}
+img{display:block;object-fit:contain;width:100%;height:auto;aspect-ratio:16/9;background:#050a0f}
+.zoom{position:absolute;right:9px;top:9px;background:#08141ddb;border:1px solid var(--copper);border-radius:50%;font-size:23px;width:42px;height:42px;display:grid;place-items:center;color:var(--gold)}
+.picture:hover .zoom{color:var(--deep);background:var(--gold)}
+h2{margin-top:16px;font-size:clamp(1.8rem,2.5vw,2.95rem);letter-spacing:-.02em}
+p{margin:20px 0 24px}
+.copy p:not(.count){font-size:clamp(1rem,1.08vw,1.16rem);line-height:1.66;max-width:60ch}
+kbd{font-weight:600;line-height:1.36;font-family:inherit;font-size:.86em;border:1px solid #6e9699;border-bottom:2px solid #6e9699;white-space:nowrap;display:inline-block;text-align:center;min-width:1.76em;border-radius:8px;color:#dbfffa;background:#133037;padding:0 .28em}
+.read{display:inline-block;font-weight:600;color:var(--foam)}
+.read span{font-size:1.15em;margin-left:4px}
+.tools{justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px 0 19px}
+.tools button,dialog button{border:1px solid var(--line);background:var(--water);padding:10px 17px;min-height:46px;border-radius:6px;line-height:1.38;font-size:.92rem;font-weight:600}
+.turn,.pad{gap:10px}
+.turn span{font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--muted);padding:0 8px}
+.turn button:hover,.tools button[aria-pressed=true]{border-color:var(--foam);color:var(--foam)}
+.controls{font-size:.86rem;color:var(--muted);text-align:right;padding-right:5px}
+#rail{flex-wrap:nowrap;justify-content:flex-start;border-block:1px solid var(--line);gap:0;overflow-x:auto;scrollbar-color:#496f71 var(--deep);scrollbar-width:thin;padding-bottom:5px}
+#rail a{display:grid;gap:4px;flex:none;padding:16px clamp(15px,1.5vw,31px);min-height:74px;border-top:3px solid transparent;color:#c1d2d2;font-weight:550;font-size:.96rem;outline-offset:-3px}
+#rail a span{color:var(--muted);font:normal .81rem Consolas,monospace;letter-spacing:.12em}
+#rail a:hover{background:#12242c}
+#rail [aria-current=page]{background:linear-gradient(to bottom,#513a2170,transparent);border-top-color:var(--gold);color:var(--gold)}
+#rail [aria-current=page] span{color:var(--gold)}
+footer{color:var(--muted);font-size:.84rem;padding-top:17px}
+#padstatus{letter-spacing:.08em}
+dialog{padding:0;background:#040a10;border:0;max-width:100%;max-height:100%;width:100%;height:100%;margin:0}
+dialog[open]{display:grid;place-items:center}
+dialog img{max-height:100dvh;cursor:zoom-out}
+dialog button{position:fixed;right:14px;top:14px;border-color:var(--copper);box-shadow:0 2px 12px #0008}
+@media(min-width:1041px) and (max-height:825px){
+header{padding:12px 0}article{margin-top:20px}
+.tools{margin:15px 0 12px}#rail a{padding-block:9px;min-height:57px}
+h1{font-size:1.82rem}.picture img{max-height:max(280px,100vh - 270px)}
+}
+@media(max-width:1040px){
+header{flex-direction:column;gap:12px}nav{justify-content:center}
+article{grid-template-columns:minmax(0,1fr);gap:26px}.picture{margin-inline:5px}
+.copy p:not(.count){max-width:81ch;margin:12px 0}
+h2{margin-top:8px}
+.picture img{max-height:50vh}
+}
+@media(max-width:690px){
+:root{font-size:16px}header{padding-bottom:17px}nav{gap:8px 1em;font-size:.84rem}
+nav a{text-underline-offset:4px}svg{width:49px}header>div{gap:12px}
+.eyebrow{font-size:.69rem}h1{font-size:1.85rem}
+article{gap:21px}.zoom{width:33px;height:33px;font-size:18px}
+.tools{margin:15px 0;gap:10px}.turn{justify-content:space-between;width:100%}.pad{width:100%;justify-content:space-between;flex-direction:row-reverse}
+.tools button{padding:8px 11px}.controls{font-size:.78rem;text-align:left;max-width:65%}
+#rail a{padding:10px 15px;min-height:60px}.turn span{padding:0}
+}
+@media(prefers-reduced-motion:no-preference){
+.play article:not([hidden]) .copy{animation:in .19s ease-out}
+@keyframes in{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media print{
+*{background:white!important;color:black!important}
+body{padding:0}header{padding:3pt}nav,.tools,#rail,.zoom,dialog,svg{display:none!important}
+article[hidden],article{display:block!important;break-inside:avoid;margin:18pt 0 10pt}
+.picture{width:68%;margin:auto}.copy p:not(.count){font-size:11pt;max-width:100%;margin:4pt 0}h2{font-size:18pt}.count{margin-top:10pt}.read{display:none}
+}
+a.back-home{color:inherit;text-decoration:none;font:inherit;padding:0;border:0;background:none}a.back-home:hover,a.back-home:focus-visible{color:#ffe0a8;text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+<div><svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="currentColor">
+<circle cx="40" cy="40" r="30"/><circle cx="40" cy="40" r="24" opacity=".5"/>
+<ellipse cx="40" cy="40" rx="39" ry="14" transform="rotate(-28 40 40)"/>
+<path d="M40 10l5 24 17 6-17 5-5 25-5-25-17-5 17-6z" fill="currentColor"/>
+<circle cx="40" cy="40" r="3" fill="#071018"/><circle cx="67" cy="19" r="3" fill="currentColor"/>
+</svg>
+<div><div class="eyebrow"><a class="back-home" href="../index.html" aria-label="Gloamdelve home" title="Back to the films and release">Gloamdelve</a> &nbsp; / &nbsp; 2.0</div><h1>First descent</h1></div></div>
+<nav aria-label="Offline guides">
+<a href="HOW TO PLAY.html">How to play</a><a href="FIELD_GUIDE.html">Field guide</a><a href="ATLAS.html">Atlas</a><a href="BESTIARY.html">Bestiary</a>
+</nav>
+</header>
+<main>
+<section aria-label="New in version 2.0" id="spread" aria-live="polite" aria-atomic="true">
+<article id="opening" aria-labelledby="t0">
+  <a class="picture" href="FirstDescent/opening.png" aria-label="Enlarge Welcome">
+    <img src="FirstDescent/opening.png" alt="A traveler lifts a lantern toward the flooded observatory beneath an enormous brass orrery." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 01 of 22 &nbsp; / &nbsp; Welcome</p>
+    <h2 id="t0">Under the drowned observatory</h2>
+    <p>A light has appeared above the harbor. Pick a hero, step through the first hatch and find out what woke beneath it. The first boss waits on floor 5.</p>
+    <a class="read" href="HOW TO PLAY.html">Learn the controls <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="controls" aria-labelledby="t1">
+  <a class="picture" href="FirstDescent/controls.png" aria-label="Enlarge Xbox controls">
+    <img src="FirstDescent/controls.png" alt="The controller check records all 18 inputs, both trigger peaks and eight directions on each stick." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 02 of 22 &nbsp; / &nbsp; Xbox controls</p>
+    <h2 id="t1">Six attacks at your fingertips</h2>
+    <p><kbd>RT</kbd> fires your basic attack. <kbd>X</kbd> <kbd>Y</kbd> <kbd>RB</kbd> <kbd>LB</kbd> <kbd>LT</kbd> cast five more skills. Move and aim independently with the sticks. <kbd>B</kbd> dodges and <kbd>A</kbd> interacts. Try Controller check in Options to see both sticks and triggers move.</p>
+    <a class="read" href="HOW TO PLAY.html">See every button <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="heroes" aria-labelledby="t2">
+  <a class="picture" href="FirstDescent/heroes.png" aria-label="Enlarge Hero finder">
+    <img src="FirstDescent/heroes.png" alt="The hero finder highlights the Wizard’s Lamp Dart and Lodestar alongside the starting Lampstaff." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 03 of 22 &nbsp; / &nbsp; Hero finder</p>
+    <h2 id="t2">Which hero suits you?</h2>
+    <p>Each of the 60 classes starts with a weapon and six skills. Two more unlock at levels 11 and 14. Press <kbd>L3</kbd> on the roster to find a hero by element, weapon or play style. Try Ember and press <kbd>X</kbd> for a surprise.</p>
+    <a class="read" href="FIELD_GUIDE.html">Browse all 60 classes <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="motion" aria-labelledby="t3">
+  <a class="picture" href="FirstDescent/motion.png" aria-label="Enlarge Hero preview">
+    <img src="FirstDescent/motion.png" alt="The Stagcaller draws the Antler Bow beside eight illustrated skills in the live character preview." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 04 of 22 &nbsp; / &nbsp; Hero preview</p>
+    <h2 id="t3">Watch a hero move</h2>
+    <p>On the roster, press <kbd>Y</kbd> then <kbd>R3</kbd> to open the live preview. Turn and zoom with the right stick as you browse with the left. Try <kbd>X</kbd> to switch between idle and casting. Press <kbd>LB</kbd> or <kbd>RB</kbd> to compare another class.</p>
+    <a class="read" href="FIELD_GUIDE.html">Explore all eight skills per hero <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="names" aria-labelledby="t4">
+  <a class="picture" href="FirstDescent/names.png" aria-label="Enlarge Name a hero">
+    <img src="FirstDescent/names.png" alt="The on-screen keyboard shows a new hero’s name, Iris Gale, and the controller shortcuts." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 05 of 22 &nbsp; / &nbsp; Name a hero</p>
+    <h2 id="t4">Write a name with the controller</h2>
+    <p>On the roster, press <kbd>R3</kbd>. Pick letters with the D-pad and <kbd>A</kbd>. New words start with a capital. Use <kbd>RT</kbd> for a space and <kbd>X</kbd> to erase. Press <kbd>Menu</kbd> to keep the name, then choose Begin to save your hero.</p>
+    <a class="read" href="HOW TO PLAY.html">Manage all 15 hero slots <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="paths" aria-labelledby="t5">
+  <a class="picture" href="FirstDescent/paths.png" aria-label="Enlarge Skill paths">
+    <img src="FirstDescent/paths.png" alt="Two illustrated choices for Glass Lance show the beam and the line of standing glass." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 06 of 22 &nbsp; / &nbsp; Skill paths</p>
+    <h2 id="t5">A beam or a wall of glass?</h2>
+    <p>Press <kbd>Y</kbd> on the roster, then <kbd>L3</kbd> in the preview. Each of the 480 skills splits into two paths at rank 6. The Wizard can hold Glass Lance as a beam or plant a line of glass and shatter it with a second press.</p>
+    <a class="read" href="FIELD_GUIDE.html">Compare skill paths <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="masteries" aria-labelledby="t6">
+  <a class="picture" href="FirstDescent/masteries.png" aria-label="Enlarge Masteries">
+    <img src="FirstDescent/masteries.png" alt="The Harrier’s three mastery choices include Pack Bond, Cold Patience and Quick Reel." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 07 of 22 &nbsp; / &nbsp; Masteries</p>
+    <h2 id="t6">Give your hound a share of the hunt</h2>
+    <p>Press <kbd>L3</kbd> again to see three mastery branches. The Harrier can teach a hound to copy part of each hit on a trapped foe. From level 30, borrow three skills from a second class and tap <kbd>L3</kbd> in combat to switch hands.</p>
+    <a class="read" href="FIELD_GUIDE.html">Plan a second calling <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="elements" aria-labelledby="t7">
+  <a class="picture" href="FirstDescent/elements.png" aria-label="Enlarge Reactions">
+    <img src="FirstDescent/elements.png" alt="The guide shows five discoveries, Flashpoint and both equipped buttons that trigger it." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 08 of 22 &nbsp; / &nbsp; Reactions</p>
+    <h2 id="t7">Make the second hit count</h2>
+    <p>Hit the same enemy with two different elements within 3.25 seconds. A Wizard can fire Lamp Dart with <kbd>RT</kbd> and follow with Glass Lance on <kbd>X</kbd> for Flashpoint. Press <kbd>Menu</kbd> then <kbd>RB</kbd> to compare all 45 reactions.</p>
+    <a class="read" href="HOW TO PLAY.html">Read about elements <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="wheel" aria-labelledby="t8">
+  <a class="picture" href="FirstDescent/wheel.png" aria-label="Enlarge Lens wheel">
+    <img src="FirstDescent/wheel.png" alt="Pell’s wheel lists all 21 lenses. A Wizard has bought Earth and Wind for 40 filings apiece." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 09 of 22 &nbsp; / &nbsp; Lens wheel</p>
+    <h2 id="t8">Turn one skill into another element</h2>
+    <p>At the Mooring, visit Pell. Hold <kbd>A</kbd> to grind a lens. Press <kbd>Y</kbd> and choose a damaging skill, then select the lens in your tray and press <kbd>A</kbd>. There are 21 kinds of lens. You can remove one for free and try a different build.</p>
+    <a class="read" href="HOW TO PLAY.html">Learn about lenses <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="transmute" aria-labelledby="t9">
+  <a class="picture" href="FirstDescent/transmute.png" aria-label="Enlarge Discoveries">
+    <img src="FirstDescent/transmute.png" alt="The reaction guide has one check beside Sandstorm. The two spells on the right have changed to Earth and Wind." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 10 of 22 &nbsp; / &nbsp; Discoveries</p>
+    <h2 id="t9">Make Sandstorm with two lenses</h2>
+    <p>Give Lamp Dart an Earth lens and Glass Lance a Wind lens. Hit a foe with <kbd>RT</kbd> then <kbd>X</kbd>. Sandstorm adds 21% damage and weakens the target. A check marks each discovered reaction. Every fifth one earns a lens. Press <kbd>Y</kbd> to find an untried pair.</p>
+    <a class="read" href="FIELD_GUIDE.html">Find a pair for your class <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="follow" aria-labelledby="t10">
+  <a class="picture" href="FirstDescent/follow.png" aria-label="Enlarge Combo hints">
+    <img src="FirstDescent/follow.png" alt="A locked target has an Ember mark, a shrinking timer and a suggested next skill." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 11 of 22 &nbsp; / &nbsp; Combo hints</p>
+    <h2 id="t10">Watch the line below your target</h2>
+    <p>Lock on with <kbd>R3</kbd> and hit a foe with Lamp Dart. The shrinking line shows your time to land the next hit. Here, <kbd>RB</kbd> can trigger Detonation for a 38% bonus. Another button may appear if that skill is still cooling down.</p>
+    <a class="read" href="HOW TO PLAY.html">Learn reaction timing <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="pinned" aria-labelledby="t11">
+  <a class="picture" href="FirstDescent/pinned.png" aria-label="Enlarge Pin a reaction">
+    <img src="FirstDescent/pinned.png" alt="The locked Brass Usher has an Ember mark. A gold frame and diamond show that the next attack can make Steam." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 12 of 22 &nbsp; / &nbsp; Pin a reaction</p>
+    <h2 id="t11">Practice a combo of your choice</h2>
+    <p>Press <kbd>Menu</kbd> then <kbd>RB</kbd>. Choose Steam and press <kbd>LT</kbd> to pin it. With a Wizard, fire Lamp Dart and look for the gold diamond. <kbd>Y</kbd> suggests Tidal Ring. If that is cooling down, <kbd>LB</kbd> can still make Steam with Still Pool. Press <kbd>LT</kbd> again in the guide to unpin.</p>
+    <a class="read" href="FIELD_GUIDE.html">Find a new combo <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="inspect" aria-labelledby="t12">
+  <a class="picture" href="FirstDescent/inspect.png" aria-label="Enlarge Inspect a foe">
+    <img src="FirstDescent/inspect.png" alt="The Field Book compares three attack styles with the armor of a Brass Usher." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 13 of 22 &nbsp; / &nbsp; Inspect a foe</p>
+    <h2 id="t12">Which weapon cuts through this armor?</h2>
+    <p>Press <kbd>Menu</kbd> then <kbd>LB</kbd> to inspect a foe you’ve met. Compare the armor bonus for each kind of basic hit and check the material at the bottom. Choose <kbd>Y</kbd> for the journal or <kbd>LT</kbd> to filter by bosses or enemies you’ve met. Away from danger, the same shortcut opens the current region.</p>
+    <a class="read" href="BESTIARY.html">Plan your next fight <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="familiar" aria-labelledby="t13">
+  <a class="picture" href="FirstDescent/familiar.png" aria-label="Enlarge Pet commands">
+    <img src="FirstDescent/familiar.png" alt="Cinder calls a shower of glowing sparks onto an enemy group in the Drowned Halls." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 14 of 22 &nbsp; / &nbsp; Pet commands</p>
+    <h2 id="t13">Call down a shower of cinders</h2>
+    <p>Open Attributes with D-pad right to meet your five pets. Pip guards you and Bracken roots foes. Cinder, Rill and Vesper join at levels 5, 15 and 30. When the pet icon appears in a fight, hold <kbd>A</kbd> to call for help.</p>
+    <a class="read" href="HOW TO PLAY.html">Learn pet commands <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="crate" aria-labelledby="t14">
+  <a class="picture" href="FirstDescent/crate.png" aria-label="Enlarge Tide seals">
+    <img src="FirstDescent/crate.png" alt="Beside a sealed crate the hero can choose a ward or a burst of cold." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 15 of 22 &nbsp; / &nbsp; Tide seals</p>
+    <h2 id="t14">Open it or break it?</h2>
+    <p>Watch for a double glint on crates from floor 3. Open one with <kbd>A</kbd> for a ward worth 15% of your health, or break it with an attack to catch up to six nearby enemies in the seal. Either way, the loot is yours.</p>
+    <a class="read" href="HOW TO PLAY.html">Explore a floor <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="boss" aria-labelledby="t15">
+  <a class="picture" href="FirstDescent/boss.png" aria-label="Enlarge Boss fights">
+    <img src="FirstDescent/boss.png" alt="The Hook Marshal telegraphs a sweeping hook with a long red line and a circle." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 16 of 22 &nbsp; / &nbsp; Boss fights</p>
+    <h2 id="t15">Step out of the Hook Marshal’s swing</h2>
+    <p>The red line shows where the hook will fall. Dodge past it with <kbd>B</kbd> and stay clear as it swings back. For the Twin Stars challenge, win without using a tonic or brew. Up to two eligible drops get matching star signs.</p>
+    <a class="read" href="BESTIARY.html">Study 96 bosses and 97 enemy types <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="gear" aria-labelledby="t16">
+  <a class="picture" href="FirstDescent/gear.png" aria-label="Enlarge Find gear">
+    <img src="FirstDescent/gear.png" alt="The gear finder compares a newly found Heron Lance to an equipped Reel Bow." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 17 of 22 &nbsp; / &nbsp; Find gear</p>
+    <h2 id="t16">Find a better weapon</h2>
+    <p>There are 535 weapons and 250 off-hands. Press <kbd>View</kbd> for your satchel, then <kbd>L3</kbd> to filter finds by slot, upgrades or star pairs. Press <kbd>Y</kbd> on an equipped slot to favor it in future drops.</p>
+    <a class="read" href="FIELD_GUIDE.html">Explore 1,720 pieces of gear <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="jewelry" aria-labelledby="t17">
+  <a class="picture" href="FirstDescent/jewelry.png" aria-label="Enlarge Jewelry">
+    <img src="FirstDescent/jewelry.png" alt="A Harrier compares the Heliac Signet with an open left ring slot. Three rows of rings and pendants fill the satchel." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 18 of 22 &nbsp; / &nbsp; Jewelry</p>
+    <h2 id="t17">Choose a ring for each hand</h2>
+    <p>Compare the colored lines on the right before equipping a find. This signet adds 20.9% Volt power and 18.9% Wind power. Use <kbd>Y</kbd> to lock a favorite against salvage. Set aside two rings with matching star signs to earn a pair bonus.</p>
+    <a class="read" href="FIELD_GUIDE.html">Compare rings and pendants <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="fitting" aria-labelledby="t18">
+  <a class="picture" href="FirstDescent/fitting.png" aria-label="Enlarge Fitting room">
+    <img src="FirstDescent/fitting.png" alt="The fitting room previews Kiln Sabatons on a Harrier and shows the change in toughness." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 19 of 22 &nbsp; / &nbsp; Fitting room</p>
+    <h2 id="t18">Try on a pair of iron boots</h2>
+    <p>Highlight a find and press <kbd>R3</kbd>. Turn the model with the right stick, press <kbd>X</kbd> to watch an attack or <kbd>A</kbd> to compare your original outfit. There are 667 armor pieces. Wearing two items with the same star sign unlocks a bonus.</p>
+    <a class="read" href="FIELD_GUIDE.html">Compare armor and sets <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="raft" aria-labelledby="t19">
+  <a class="picture" href="FirstDescent/raft.png" aria-label="Enlarge Practice raft">
+    <img src="FirstDescent/raft.png" alt="The practice raft measures the share of damage from Reef Bolt and Coral Bed over ten seconds." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 20 of 22 &nbsp; / &nbsp; Practice raft</p>
+    <h2 id="t19">Try a level 150 build</h2>
+    <p>After reaching floor 20, visit the practice raft at the Mooring. Borrow levels, change skills and compare builds A, B and C. Leave the targets alone for three seconds to finish a run. Your real equipment and points return when you leave.</p>
+    <a class="read" href="HOW TO PLAY.html">Try a build safely <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="region" aria-labelledby="t20">
+  <a class="picture" href="FirstDescent/region.png" aria-label="Enlarge World atlas">
+    <img src="FirstDescent/region.png" alt="The floor of the Thunderhead is tiled in ice blues beneath golden lights." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 21 of 22 &nbsp; / &nbsp; World atlas</p>
+    <h2 id="t20">Follow the storm to the Thunderhead</h2>
+    <p>The route winds through 72 regions of five floors each. Floor 361 starts a new cycle. Open the chart and press <kbd>LB</kbd> for the atlas. Press <kbd>RB</kbd> to find the next region with a missing boss seal.</p>
+    <a class="read" href="ATLAS.html">Visit all 72 regions <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<article id="saves" aria-labelledby="t21">
+  <a class="picture" href="FirstDescent/saves.png" aria-label="Enlarge Hero slots">
+    <img src="FirstDescent/saves.png" alt="The third page of the hero list shows slots 11 to 15 and the selected hero’s return points." width="1920" height="1080" decoding="async">
+    <span class="zoom" aria-hidden="true">＋</span>
+  </a>
+  <div class="copy">
+    <p class="count">Plate 22 of 22 &nbsp; / &nbsp; Hero slots</p>
+    <h2 id="t21">Keep a company of 15 heroes</h2>
+    <p>Each hero has a numbered slot. Their skills, equipment and progress stay separate. Everyone shares the harbor, museum and chest. In Hero slots, <kbd>Y</kbd> shows older copies and <kbd>X</kbd> opens Lost heroes. Recovery needs a free slot.</p>
+    <a class="read" href="HOW TO PLAY.html">Manage your saves <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+</section>
+<div class="tools" hidden>
+<div class="turn"><button type="button" id="prev">← Previous</button><span id="pos"></span><button type="button" id="next">Next →</button></div>
+<div class="pad"><span class="controls" id="help">Use ← and → to browse. Select a picture for full size.</span><button type="button" aria-pressed="false" id="pad">Use controller</button></div>
+</div>
+<nav aria-label="Choose a chapter" id="rail">
+<a href="#opening" aria-current="page"><span>01</span>Welcome</a>
+<a href="#controls"><span>02</span>Xbox controls</a>
+<a href="#heroes"><span>03</span>Hero finder</a>
+<a href="#motion"><span>04</span>Hero preview</a>
+<a href="#names"><span>05</span>Name a hero</a>
+<a href="#paths"><span>06</span>Skill paths</a>
+<a href="#masteries"><span>07</span>Masteries</a>
+<a href="#elements"><span>08</span>Reactions</a>
+<a href="#wheel"><span>09</span>Lens wheel</a>
+<a href="#transmute"><span>10</span>Discoveries</a>
+<a href="#follow"><span>11</span>Combo hints</a>
+<a href="#pinned"><span>12</span>Pin a reaction</a>
+<a href="#inspect"><span>13</span>Inspect a foe</a>
+<a href="#familiar"><span>14</span>Pet commands</a>
+<a href="#crate"><span>15</span>Tide seals</a>
+<a href="#boss"><span>16</span>Boss fights</a>
+<a href="#gear"><span>17</span>Find gear</a>
+<a href="#jewelry"><span>18</span>Jewelry</a>
+<a href="#fitting"><span>19</span>Fitting room</a>
+<a href="#raft"><span>20</span>Practice raft</a>
+<a href="#region"><span>21</span>World atlas</a>
+<a href="#saves"><span>22</span>Hero slots</a>
+</nav>
+</main>
+<footer><div role="status" id="padstatus"></div>All images come from the game. Start Gloamdelve.exe to play. The guides work offline and leave your heroes untouched.</footer>
+<dialog id="full" aria-label="Full size picture"><img alt=""><button id="close" type="button">Close &nbsp; ×</button></dialog>
+<script>
+(() => {
+  "use strict";
+  const pick = s => document.querySelector(s);
+  const pages = [...document.querySelectorAll("article")], ids = pages.map(e=>e.id);
+  const links = [...document.querySelectorAll("#rail a")], rail = pick("#rail");
+  const picture = pick("#full"), big = pick("#full img"), pad = pick("#pad"), help = pick("#help");
+  const initial = help.innerText || help.textContent, state = pick("#padstatus");
+  let i=0, enabled=false, previous={}, found=false, armed=false, pending=0;
+  pick(".tools").hidden=false;
+  function show(n,write=true) {
+    i=(n+pages.length)%pages.length;
+    pages.forEach((page,k)=>{
+      page.hidden=k!==i;
+      if (k===i) links[k].setAttribute("aria-current","page");
+      else links[k].removeAttribute("aria-current");
+    });
+    const current=links[i], edge=current.getBoundingClientRect(), box=rail.getBoundingClientRect();
+    if (edge.left<box.left || edge.right>box.right) rail.scrollLeft+=edge.left-box.left-(box.width-edge.width)/2;
+    pick("#pos").textContent=(i+1)+" / "+pages.length;
+    if(write && location.hash.slice(1)!==ids[i]) history.replaceState(null,"","#"+ids[i]);
+    if(picture.open) image();
+  }
+  function image(){
+    const img=pages[i].querySelector("img");
+    big.alt=img.alt;
+    big.src=img.src;
+  }
+  function enlarge(){
+    if (picture.open) {picture.close();return}
+    image();
+    picture.showModal();
+  }
+  const restore = ()=>show(Math.max(0,ids.indexOf(location.hash.slice(1))),false);
+  restore();
+  document.body.classList.add("play");
+  window.addEventListener("hashchange",restore);
+  links.forEach((a,n)=>{
+    a.addEventListener("click", e=>{e.preventDefault();show(n);});
+    pages[n].querySelector(".picture").addEventListener("click",e=>{e.preventDefault();enlarge()});
+  });
+  pick("#prev").onclick=()=>show(i-1);
+  pick("#next").onclick=()=>show(i+1);
+  pick("#close").onclick=()=>picture.close();
+  picture.addEventListener("click",e=>{if(e.target!==pick("#close"))picture.close()});
+  picture.addEventListener("close",()=>pages[i].querySelector(".picture").focus({preventScroll:true}));
+  window.addEventListener("keydown",e=>{
+    if (e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented) return;
+    if (e.key==="ArrowLeft") show(i-1);
+    else if(e.key==="ArrowRight") show(i+1);
+    else if(e.key==="Home") show(0);
+    else if(e.key==="End") show(pages.length-1);
+    else if(e.key.toLowerCase()==="z") enlarge();
+    else return;
+    if(rail.contains(document.activeElement)) links[i].focus({preventScroll:true});
+    e.preventDefault();
+  });
+  const message=()=>{state.textContent=!enabled?"":found?"Controller connected":"Press a button to connect";};
+  function poll(){
+    if (!enabled) return;
+    pending=requestAnimationFrame(poll);
+    if(document.hidden||!document.hasFocus()){armed=false;return;}
+    const g=[...navigator.getGamepads()].find(g=>g?.connected && g.mapping==="standard");
+    if (found!==!!g) {found=!!g;armed=false;message();}
+    if (!g) return;
+    const hit=k=>!!g.buttons[k]?.pressed;
+    const now={left:hit(14)||hit(4)||g.axes[0]<-.62,
+      right:hit(15)||hit(5)||g.axes[0]>.62,ok:hit(0),back:hit(1),guide:hit(3)};
+    const edge=k=>now[k]&&!previous[k];
+    if(armed){
+      if(edge("back")&&picture.open) picture.close();
+      else if(edge("ok")) enlarge();
+      else if(edge("left")) show(i-1);
+      else if(edge("right")) show(i+1);
+      else if(edge("guide")&&!picture.open) pages[i].querySelector(".read").click();
+    }else if(!Object.values(now).some(Boolean)) armed=true;
+    previous=now;
+  }
+  if(typeof navigator.getGamepads!=="function") pad.hidden=true;
+  pad.onclick=()=>{
+    enabled=!enabled; armed=false; found=false; previous={}; message();
+    pad.textContent=enabled?"Stop controller":"Use controller";
+    pad.setAttribute("aria-pressed",String(enabled));
+    help.textContent=enabled?"LB / RB browse · A zoom · B close · Y guide":initial;
+    cancelAnimationFrame(pending);
+    if (enabled) pending=requestAnimationFrame(poll);
+  };
+})();
+</script>
+</body>
+</html>

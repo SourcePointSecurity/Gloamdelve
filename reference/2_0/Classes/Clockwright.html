@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09171c">
+<title>Clockwright · Gloamdelve 2.0</title>
+<link rel="icon" href="../../../guide/star.svg"><link rel="stylesheet" href="../../reference.css">
+<script defer src="../../index-data.js"></script><script defer src="../../reference.js"></script>
+</head>
+<body id="top" data-root="../../">
+<a class="skip" href="#guide">Skip to the guide</a>
+<header><div class="wrap">
+<a class="brand" href="../../../index.html"><img alt="" width="40" height="40" src="../../../guide/star.svg">Gloamdelve</a>
+<div class="search"><label for="lookup">Search the guide</label>
+<input id="lookup" type="search" autocomplete="off" placeholder="Find a class, spell, item or boss" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+<span id="hint" hidden>Use the arrows to select a result and Enter to open it.</span>
+<div id="results" role="listbox" aria-label="Search results" hidden></div></div>
+</div><nav class="wrap" aria-label="Reference"><a href="../../2_0/README.html">Guide</a><a href="../../2_0/Classes.html">Classes</a><a href="../../2_0/Armory.html">Gear</a><a href="../../2_0/Atlas.html">Atlas</a><a href="../../2_0/Bestiary.html">Bestiary</a><a href="../../2_0/Reactions.html">Reactions</a><a href="../../2_0/Films.html">Films</a><a href="../../RELEASE_2_0.html">Release</a></nav></header>
+<main class="wrap" id="guide">
+<img alt="Clockwright with starting weapon" class="hero" src="../../../guide/heroes/Clockwright.webp"/><h1 id="clockwright">Clockwright</h1><a class="planner" href="../../../book/FIELD_GUIDE.html#Clockwright">Plan this build →</a>
+<p><a href="../../../index.html#class-Clockwright">Preview Clockwright on the game site</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="#skills">Skills</a> · <a href="#skill-paths">Paths</a> · <a href="#reaction-plans">Reactions</a> · <a href="#masteries">Masteries</a> · <a href="#crossroads">Crossroads</a> · <a href="#second-calling">Second calling</a> · <a href="#equipment">Equipment</a></p>
+<p>A repairer of the great orrery who lets small machines do the fighting. Deploy up to six at once. The oldest folds up first. Choose the ground, wind them up, stand behind them.</p>
+<p><strong>Starting weapon</strong>  Winding Key (Weight)  ·  <strong>Resource</strong>  Tension  ·  <strong>Branches</strong>  Works, Spring, Orrery</p>
+<h2 id="skills">Skills</h2>
+<p>Values are for rank 1 without equipment. A plus sign shows a gain. Use <a href="../../2_0/README.html#controls">the controller chart</a> for keyboard equivalents. The element shown is the opening hit before lenses.</p>
+<div aria-label="Clockwright table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Skill</th>
+<th>Element</th>
+<th>Tension</th>
+<th>Cooldown</th>
+<th>Reach</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="skill-rivetshot">
+<td>RT</td>
+<td><a aria-label="Preview Rivet Shot" href="../../../index.html#skill-RivetShot"><img alt="" height="42" loading="lazy" src="../../../guide/spells/RivetShot.webp" width="42"/></a><strong>Rivet Shot</strong></td>
+<td>Force</td>
+<td>+3</td>
+<td>0.36 s</td>
+<td>13 m</td>
+<td>A hot rivet from the key. Every hit gives back a little Tension, and your machines favor what you hit.</td>
+</tr>
+<tr id="skill-spitterturret">
+<td>X</td>
+<td><a aria-label="Preview Spitter Turret" href="../../../index.html#skill-SpitterTurret"><img alt="" height="42" loading="lazy" src="../../../guide/spells/SpitterTurret.webp" width="42"/></a><strong>Spitter Turret</strong></td>
+<td>Force</td>
+<td>−25</td>
+<td>5 s</td>
+<td>9 m</td>
+<td>Bolt a small gun to the floor. It shoots twice a second at whatever comes near, for 20 seconds.</td>
+</tr>
+<tr id="skill-clockworkmice">
+<td>Y</td>
+<td><a aria-label="Preview Clockwork Mice" href="../../../index.html#skill-ClockworkMice"><img alt="" height="42" loading="lazy" src="../../../guide/spells/ClockworkMice.webp" width="42"/></a><strong>Clockwork Mice</strong></td>
+<td>Ember</td>
+<td>−20</td>
+<td>6 s</td>
+<td>12 m</td>
+<td>Three wind-up mice run at the nearest foes and burst.</td>
+</tr>
+<tr id="skill-coilpost">
+<td>RB</td>
+<td><a aria-label="Preview Coil Post" href="../../../index.html#skill-CoilPost"><img alt="" height="42" loading="lazy" src="../../../guide/spells/CoilPost.webp" width="42"/></a><strong>Coil Post</strong></td>
+<td>Volt</td>
+<td>−25</td>
+<td>8 s</td>
+<td>8 m</td>
+<td>Set up a humming post. An arc joins it to every other post within 8 meters and strikes all between them. A post that stands alone sends a weaker arc to your nearest machine, or to you. Posts stand longer at higher ranks.</td>
+</tr>
+<tr id="skill-overwind">
+<td>LB</td>
+<td><a aria-label="Preview Overwind" href="../../../index.html#skill-Overwind"><img alt="" height="42" loading="lazy" src="../../../guide/spells/Overwind.webp" width="42"/></a><strong>Overwind</strong></td>
+<td>Force</td>
+<td>−30</td>
+<td>16 s</td>
+<td>—</td>
+<td>Turn everything a little too far. Your machines work 60% faster and you cast 25% faster. Higher ranks last longer.</td>
+</tr>
+<tr id="skill-walkingengine">
+<td>LT</td>
+<td><a aria-label="Preview Walking Engine" href="../../../index.html#skill-WalkingEngine"><img alt="" height="42" loading="lazy" src="../../../guide/spells/WalkingEngine.webp" width="42"/></a><strong>Walking Engine</strong></td>
+<td>Force</td>
+<td>−40</td>
+<td>20 s</td>
+<td>—</td>
+<td>A boiler on legs, as high as your waist. It follows you and fights for 25 seconds, and has 80% of your health.</td>
+</tr>
+<tr id="skill-magnetcrank">
+<td>Level 11</td>
+<td><a aria-label="Preview Magnet Crank" href="../../../index.html#skill-MagnetCrank"><img alt="" height="42" loading="lazy" src="../../../guide/spells/MagnetCrank.webp" width="42"/></a><strong>Magnet Crank</strong></td>
+<td>Brine</td>
+<td>−30</td>
+<td>12 s</td>
+<td>9 m</td>
+<td>Crank up a great magnet. Everything with a nail in it slides to one point and suffers there.</td>
+</tr>
+<tr id="skill-greatorrery">
+<td>Level 14</td>
+<td><a aria-label="Preview Great Orrery" href="../../../index.html#skill-GreatOrrery"><img alt="" height="42" loading="lazy" src="../../../guide/spells/GreatOrrery.webp" width="42"/></a><strong>Great Orrery</strong></td>
+<td>Volt</td>
+<td>−60</td>
+<td>20 s</td>
+<td>—</td>
+<td>The machine you were hired to mend, or a small part of it. Brass planets swing around you in three rings.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="skill-paths">Skill paths</h2>
+<p>Choose one path for each skill at rank 6. <a href="../../2_0/Classes.html#ranks-and-crests">Rank milestones and crests</a> · <a href="../../2_0/Reactions.html">Elemental reactions</a></p>
+<div aria-label="Clockwright table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Rank 5</th>
+<th>Rank 10</th>
+</tr>
+</thead>
+<tbody>
+<tr id="path-rivetshot">
+<td>Rivet Shot</td>
+<td>Rivets stick. The third in one foe bursts them for 100% weapon damage.</td>
+<td>Every fourth shot that hits also winds a machine to run 30% faster for 3 seconds.</td>
+</tr>
+<tr id="path-spitterturret">
+<td>Spitter Turret</td>
+<td>Two barrels.</td>
+<td>Its last shot bursts for 200% weapon damage, 2.4 meters around.</td>
+</tr>
+<tr id="path-clockworkmice">
+<td>Clockwork Mice</td>
+<td>Five mice.</td>
+<td>They leave embers for 3 seconds where they burst.</td>
+</tr>
+<tr id="path-coilpost">
+<td>Coil Post</td>
+<td>The arcs also slow.</td>
+<td>Three posts close a triangle that hurts everything inside.</td>
+</tr>
+<tr id="path-overwind">
+<td>Overwind</td>
+<td>Also mends all machines.</td>
+<td>At the end every machine gives off a burst of 120% weapon damage.</td>
+</tr>
+<tr id="path-walkingengine">
+<td>Walking Engine</td>
+<td>Also stomps, 2.2 meters around.</td>
+<td>Stays until it falls.</td>
+</tr>
+<tr id="path-magnetcrank">
+<td>Magnet Crank</td>
+<td>Also pulls loose items to you.</td>
+<td>Ends with a slam of 300% weapon damage.</td>
+</tr>
+<tr id="path-greatorrery">
+<td>Great Orrery</td>
+<td>Five planets.</td>
+<td>At the end the planets fall in four bursts of 250% weapon damage.</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Clockwright table 3" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>First path</th>
+<th>Second path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rivet Shot</td>
+<td><strong>Signal Rivet</strong> Your rivet shows the machines where to shoot. They turn to the marked foe, reach further for it and hurt it more. The rivet itself is weaker.</td>
+<td><strong>Hot Handful</strong> A handful of hot rivets at short range. A machine they hit works faster for a moment.</td>
+</tr>
+<tr>
+<td>Spitter Turret</td>
+<td><strong>Shoulder Turret</strong> The turret rides on your back and shoots where you look. There is only one, and it is a strong one.</td>
+<td><strong>Mortar</strong> A squat gun that throws shells over everything, far and slowly. It cannot hit close by. Two at most.</td>
+</tr>
+<tr>
+<td>Clockwork Mice</td>
+<td><strong>Gnawers</strong> The mice do not burst. They hang on and gnaw, and each one slows its foe. When it falls they run to the next.</td>
+<td><strong>Parade</strong> The mice wait in a ring until somebody comes, and then they run and burst.</td>
+</tr>
+<tr>
+<td>Coil Post</td>
+<td><strong>Live Belt</strong> The arc runs from the post to you. Walk, and it sweeps over the floor. Two posts at a time can hold you.</td>
+<td><strong>Storm Jar</strong> The post fills like a jar for seven seconds. Press again, and all posts let go at once. Lightning close by fills them faster.</td>
+</tr>
+<tr>
+<td>Overwind</td>
+<td><strong>One Great Turn</strong> Wind the machine you look at until it breaks. It works like three, and then it is gone in a bang.</td>
+<td><strong>Wind the Maker</strong> The machines rest, and you take their pace. The more of them rest, the harder you hit. Their time does not run meanwhile.</td>
+</tr>
+<tr>
+<td>Walking Engine</td>
+<td><strong>Standing Guard</strong> The engine puts itself between you and harm. While it is near it takes a third of what hits you.</td>
+<td><strong>Wound to Run</strong> Press again and the engine runs them over, where you aim. Each run costs a little Tension.</td>
+</tr>
+<tr>
+<td>Magnet Crank</td>
+<td><strong>Turned Pole</strong> The magnet pushes. Walkers are held off, shots grow slow, and who stands at a wall is pressed against it.</td>
+<td><strong>Heart of Iron</strong> The magnet sits in a foe. Your rivets bend to it, machines hurt it more, and it drags small foes to itself.</td>
+</tr>
+<tr>
+<td>Great Orrery</td>
+<td><strong>Fixed Sky</strong> The great orrery stands over one place and does not follow you. Machines under it work faster.</td>
+<td><strong>Thrown Planets</strong> Press again to throw your planets, one by one, where you aim. Those you keep go on circling.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reaction-plans">Reaction plans</h2>
+<p><strong>Try without lenses at rank 1</strong>  RT → Y for Flashpoint · RT → RB for Thunderclap · Y → RB for Detonation</p>
+<p>These suggestions use the first hit from two damaging skills on the starting bar. Land both on one target within 3.25 seconds. A button beside an element tells you where to fit a lens. The opening elements on these starting buttons stay the same at rank 5.</p>
+<details>
+<summary>Show all 45 reaction plans</summary>
+<div aria-label="Clockwright table 4" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reaction</th>
+<th>Rank 1 buttons and lenses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Reactions.html#flashpoint">Flashpoint</a></td>
+<td>RT → Y · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thunderclap">Thunderclap</a></td>
+<td>RT → RB · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#detonation">Detonation</a></td>
+<td>Y → RB · No lenses</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blackout">Blackout</a></td>
+<td>RT → X · X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#fault">Fault</a></td>
+<td>RT → X · X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#glare">Glare</a></td>
+<td>RT → X · X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#riptide">Riptide</a></td>
+<td>RT → X · X Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#rupture">Rupture</a></td>
+<td>RT → X · X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shatter">Shatter</a></td>
+<td>RT → X · X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#shockwave">Shockwave</a></td>
+<td>RT → X · X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#black-fire">Black fire</a></td>
+<td>RT → Y · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ignition">Ignition</a></td>
+<td>RT → Y · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#magma">Magma</a></td>
+<td>RT → Y · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#steam">Steam</a></td>
+<td>RT → Y · RT Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sun-flare">Sun flare</a></td>
+<td>RT → Y · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#thermal-shock">Thermal shock</a></td>
+<td>RT → Y · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#wildfire">Wildfire</a></td>
+<td>RT → Y · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#conduction">Conduction</a></td>
+<td>RT → RB · RT Brine</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#dark-current">Dark current</a></td>
+<td>RT → RB · RT Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#ground-arc">Ground arc</a></td>
+<td>RT → RB · RT Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#nerve-shock">Nerve shock</a></td>
+<td>RT → RB · RT Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plasma">Plasma</a></td>
+<td>RT → RB · RT Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#squall">Squall</a></td>
+<td>RT → RB · RT Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#static-ice">Static ice</a></td>
+<td>RT → RB · RT Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#blight">Blight</a></td>
+<td>RT → X · RT Brine, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#burial">Burial</a></td>
+<td>RT → X · RT Shade, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#cold-blood">Cold blood</a></td>
+<td>RT → X · RT Frost, X Venom</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#distill">Distill</a></td>
+<td>RT → X · RT Venom, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#eclipse">Eclipse</a></td>
+<td>RT → X · RT Shade, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#freeze">Freeze</a></td>
+<td>RT → X · RT Brine, X Frost</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#halo">Halo</a></td>
+<td>RT → X · RT Radiance, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#miasma">Miasma</a></td>
+<td>RT → X · RT Venom, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#permafrost">Permafrost</a></td>
+<td>RT → X · RT Frost, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#plague">Plague</a></td>
+<td>RT → X · RT Venom, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#quagmire">Quagmire</a></td>
+<td>RT → X · RT Brine, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#refraction">Refraction</a></td>
+<td>RT → X · RT Brine, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sandstorm">Sandstorm</a></td>
+<td>RT → X · RT Earth, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sundog">Sundog</a></td>
+<td>RT → X · RT Frost, X Radiance</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#sunstone">Sunstone</a></td>
+<td>RT → X · RT Radiance, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#tangle">Tangle</a></td>
+<td>RT → X · RT Venom, X Earth</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#undertow">Undertow</a></td>
+<td>RT → X · RT Brine, X Shade</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#vacuum">Vacuum</a></td>
+<td>RT → X · RT Shade, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#waterspout">Waterspout</a></td>
+<td>RT → X · RT Brine, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#whiteout">Whiteout</a></td>
+<td>RT → X · RT Frost, X Wind</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Reactions.html#winter-night">Winter night</a></td>
+<td>RT → X · RT Frost, X Shade</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="masteries">Masteries</h2>
+<p>Each branch has five ranked talents, a keystone and a final talent with unlimited ranks. Stat increases apply per rank.</p>
+<h3 id="works">Works</h3>
+<div aria-label="Clockwright table 5" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Better Brass</td>
+<td>5</td>
+<td>+2% Force Power</td>
+</tr>
+<tr>
+<td>Leather Apron</td>
+<td>5</td>
+<td>+2 Armor</td>
+</tr>
+<tr>
+<td>Spare Springs</td>
+<td>5</td>
+<td>+1% Cooldown Reduction</td>
+</tr>
+<tr>
+<td>Long Shift</td>
+<td>5</td>
+<td>+1 Vigor</td>
+</tr>
+<tr>
+<td>Good Hands</td>
+<td>5</td>
+<td>+2% Spell Power</td>
+</tr>
+<tr>
+<td>Second Shift</td>
+<td>Keystone</td>
+<td>A machine whose time is up has a 30% chance to stay for as long again.</td>
+</tr>
+<tr>
+<td>One More Screw</td>
+<td>Unlimited</td>
+<td>+0.5% Force Power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="spring">Spring</h3>
+<div aria-label="Clockwright table 6" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Self-Winding</td>
+<td>5</td>
+<td>+4% Tension Regeneration</td>
+</tr>
+<tr>
+<td>Long Spring</td>
+<td>5</td>
+<td>+5 Tension</td>
+</tr>
+<tr>
+<td>Oiled Ratchet</td>
+<td>5</td>
+<td>+1% Cast Speed</td>
+</tr>
+<tr>
+<td>True Bearings</td>
+<td>5</td>
+<td>+1% Critical Chance</td>
+</tr>
+<tr>
+<td>Sudden Release</td>
+<td>5</td>
+<td>+5% Critical Damage</td>
+</tr>
+<tr>
+<td>Tight Spring</td>
+<td>Keystone</td>
+<td>At full Tension, the next machine you build is built twice.</td>
+</tr>
+<tr>
+<td>A Quarter Turn</td>
+<td>Unlimited</td>
+<td>+0.5% Spell Power</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="orrery">Orrery</h3>
+<div aria-label="Clockwright table 7" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Ranks</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copper Paths</td>
+<td>5</td>
+<td>+3% Volt Power</td>
+</tr>
+<tr>
+<td>Fire Box</td>
+<td>5</td>
+<td>+3% Ember Power</td>
+</tr>
+<tr>
+<td>Falling Weights</td>
+<td>5</td>
+<td>+3% Slipstep Recharge</td>
+</tr>
+<tr>
+<td>Cold Magnet</td>
+<td>5</td>
+<td>+3% Brine Power</td>
+</tr>
+<tr>
+<td>The Long Year</td>
+<td>5</td>
+<td>+4% Volt Power</td>
+</tr>
+<tr>
+<td>Common Center</td>
+<td>Keystone</td>
+<td>+4% damage for each of your machines that is standing.</td>
+</tr>
+<tr>
+<td>Another Moon</td>
+<td>Unlimited</td>
+<td>+1% Volt Power</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="crossroads">Crossroads</h2>
+<ul>
+<li>
+<p><strong>Wound Together</strong> A machine you build while another stands within 3 meters works 10% faster.</p>
+</li>
+<li>
+<p><strong>Pocket Storm</strong> A critical hit of yours lets the nearest coil spark for 40% weapon damage.</p>
+</li>
+<li>
+<p><strong>Small Orbit</strong> Your turrets shoot 25% further while a ring of yours turns.</p>
+</li>
+</ul>
+<h2 id="equipment">Equipment</h2>
+<p>Use <strong>RT</strong> for basic attacks. Check the target’s hide to see your damage bonus or penalty. <a href="../../2_0/Armory.html">See every base item</a> for armor and jewelry.</p>
+<div aria-label="Clockwright table 8" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Compatible items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weapons</td>
+<td><a href="../../2_0/Gear/Weapons.html#bell-hammer">Bell Hammer</a>, <a href="../../2_0/Gear/Weapons.html#bellows-gun">Bellows Gun</a>, <a href="../../2_0/Gear/Weapons.html#boiler-fists">Boiler Fists</a>, <a href="../../2_0/Gear/Weapons.html#boiler-mortar">Boiler Mortar</a>, <a href="../../2_0/Gear/Weapons.html#brass-rod">Brass Rod</a>, <a href="../../2_0/Gear/Weapons.html#clapper-maul">Clapper Maul</a>, <a href="../../2_0/Gear/Weapons.html#cutting-wheel">Cutting Wheel</a>, <a href="../../2_0/Gear/Weapons.html#drift-crook">Drift Crook</a>, <a href="../../2_0/Gear/Weapons.html#foremans-baton">Foreman's Baton</a>, <a href="../../2_0/Gear/Weapons.html#harpoon-gun">Harpoon Gun</a>, <a href="../../2_0/Gear/Weapons.html#lampstaff">Lampstaff</a>, <a href="../../2_0/Gear/Weapons.html#mooring-stone">Mooring Stone</a>, <a href="../../2_0/Gear/Weapons.html#pile-driver">Pile Driver</a>, <a href="../../2_0/Gear/Weapons.html#piston-gloves">Piston Gloves</a>, <a href="../../2_0/Gear/Weapons.html#rivet-gun">Rivet Gun</a>, <a href="../../2_0/Gear/Weapons.html#sail-shears">Sail Shears</a>, <a href="../../2_0/Gear/Weapons.html#shell-claws">Shell Claws</a>, <a href="../../2_0/Gear/Weapons.html#sounding-pole">Sounding Pole</a>, <a href="../../2_0/Gear/Weapons.html#spark-welder">Spark Welder</a>, <a href="../../2_0/Gear/Weapons.html#spring-hammer">Spring Hammer</a>, <a href="../../2_0/Gear/Weapons.html#sprung-slinger">Sprung Slinger</a>, <a href="../../2_0/Gear/Weapons.html#twin-crossbow">Twin Crossbow</a>, <a href="../../2_0/Gear/Weapons.html#winding-key">Winding Key</a></td>
+</tr>
+<tr>
+<td>Off-hands</td>
+<td><a href="../../2_0/Gear/Off-hands.html#brass-buckler">Brass Buckler</a>, <a href="../../2_0/Gear/Off-hands.html#brass-rat">Brass Rat</a>, <a href="../../2_0/Gear/Off-hands.html#fog-chime">Fog Chime</a>, <a href="../../2_0/Gear/Off-hands.html#gear-case">Gear Case</a>, <a href="../../2_0/Gear/Off-hands.html#hatch-door">Hatch Door</a>, <a href="../../2_0/Gear/Off-hands.html#magnet-board">Magnet Board</a>, <a href="../../2_0/Gear/Off-hands.html#mirror-plate">Mirror Plate</a>, <a href="../../2_0/Gear/Off-hands.html#reef-harp">Reef Harp</a>, <a href="../../2_0/Gear/Off-hands.html#spare-boiler">Spare Boiler</a>, <a href="../../2_0/Gear/Off-hands.html#spring-arm">Spring Arm</a>, <a href="../../2_0/Gear/Off-hands.html#tool-roll">Tool Roll</a>, <a href="../../2_0/Gear/Off-hands.html#tower-plate">Tower Plate</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="second-calling">Second calling</h2>
+<p>With <strong>Clockwright</strong> as your first class, visit the Mooring at level 30 to borrow three skills. <a href="../../2_0/Classes.html#second-callings">Check the rules</a>. Pick a class in this table to read its skills.</p>
+<div aria-label="Clockwright table 9" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Borrow from</th>
+<th>Pairing</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../2_0/Classes/Anchorite.html#skills">Anchorite</a></td>
+<td>Clockwork Hermit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Earth. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ashsmith.html#skills">Ashsmith</a></td>
+<td>Clockwork Smith</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Cast a shower of sparks that burns nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Aurorist.html#skills">Aurorist</a></td>
+<td>Clockwork Aurora</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Frost. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Basaltborn.html#skills">Basaltborn</a></td>
+<td>Clockwork Basalt</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Earth. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Bellwarden.html#skills">Bellwarden</a></td>
+<td>Ironmonger</td>
+<td>A borrowed skill mends all machines within 4 meters by 15%.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Brewkeeper.html#skills">Brewkeeper</a></td>
+<td>Clockwork Brewer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cloudbinder.html#skills">Cloudbinder</a></td>
+<td>Clockwork Conductor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cometseer.html#skills">Cometseer</a></td>
+<td>Clockwork Comet</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Frost. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Coralwright.html#skills">Coralwright</a></td>
+<td>Clockwork Coral</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Brine. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Cuttleblade.html#skills">Cuttleblade</a></td>
+<td>Clockwork Squid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Brine. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dreamteller.html#skills">Dreamteller</a></td>
+<td>Clockwork Dream</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Dunestalker.html#skills">Dunestalker</a></td>
+<td>Clockwork Tracker</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Earth. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Emberfox.html#skills">Emberfox</a></td>
+<td>Clockwork Fox</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Ember. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Falconer.html#skills">Falconer</a></td>
+<td>Clockwork Falcon</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Wind. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Fenrider.html#skills">Fenrider</a></td>
+<td>Clockwork Rider</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Venom. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Flintlock.html#skills">Flintlock</a></td>
+<td>Clockwork Rifle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Ember. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Galeheart.html#skills">Galeheart</a></td>
+<td>Clockwork Gale</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Wind. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glacierborn.html#skills">Glacierborn</a></td>
+<td>Clockwork Glacier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Frost. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Glasswright.html#skills">Glasswright</a></td>
+<td>Clockwork Glazier</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Goldhand.html#skills">Goldhand</a></td>
+<td>Clockwork Crown</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Radiance. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravebinder.html#skills">Gravebinder</a></td>
+<td>Clockwork Mourner</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Mend 5% of your health if you are below half.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Gravetinker.html#skills">Gravetinker</a></td>
+<td>Clockwork Bonesetter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Harrier.html#skills">Harrier</a></td>
+<td>Kennel Smith</td>
+<td>The hound counts as a machine while it is there, and what it bites is marked for the others.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Hymnist.html#skills">Hymnist</a></td>
+<td>Clockwork Cantor</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Radiance. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Ironclad.html#skills">Ironclad</a></td>
+<td>Clockwork Sentinel</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Force. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Kitewarden.html#skills">Kitewarden</a></td>
+<td>Clockwork Kite</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Wind. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Marshwarden.html#skills">Marshwarden</a></td>
+<td>Clockwork Warden</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Venom. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mirage.html#skills">Mirage</a></td>
+<td>Clockwork Mirror</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Radiance. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mistseer.html#skills">Mistseer</a></td>
+<td>Clockwork Seer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Moonhunter.html#skills">Moonhunter</a></td>
+<td>Clockwork Hunter</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Frost. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Mothdancer.html#skills">Mothdancer</a></td>
+<td>Clockwork Moth</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Shade. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Nightjar.html#skills">Nightjar</a></td>
+<td>Clockwork Nightjar</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Shade. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Oathbreaker.html#skills">Oathbreaker</a></td>
+<td>Clockwork Exile</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Shade. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Orchidist.html#skills">Orchidist</a></td>
+<td>Clockwork Orchid</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Venom. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Pearlguard.html#skills">Pearlguard</a></td>
+<td>Clockwork Pearl</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Brine. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Revenant.html#skills">Revenant</a></td>
+<td>Clockwork Spirit</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Shade. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Rimeblade.html#skills">Rimeblade</a></td>
+<td>Clockwork Duelist</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Frost. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Runesmith.html#skills">Runesmith</a></td>
+<td>Clockwork Scribe</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Earth. Mend 4% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Saltknight.html#skills">Saltknight</a></td>
+<td>Clockwork Knight</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Radiance. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sandwright.html#skills">Sandwright</a></td>
+<td>Clockwork Dial</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Earth. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Scorchwing.html#skills">Scorchwing</a></td>
+<td>Clockwork Phoenix</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Ember. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sparkmason.html#skills">Sparkmason</a></td>
+<td>Clockwork Mason</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Volt. Push nearby enemies out of reach.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Spindrifter.html#skills">Spindrifter</a></td>
+<td>Clockwork Spray</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Brine. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stagcaller.html#skills">Stagcaller</a></td>
+<td>Clockwork Stag</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Earth. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starcaller.html#skills">Starcaller</a></td>
+<td>Clockwork Oracle</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Shade. Pull nearby enemies into a knot.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Starforger.html#skills">Starforger</a></td>
+<td>Clockwork Forger</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Radiance. Root nearby foes for 1 second.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormrunner.html#skills">Stormrunner</a></td>
+<td>Clockwork Dancer</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Jolt the nearest foe within 8 meters.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Stormscar.html#skills">Stormscar</a></td>
+<td>Clockwork Thunder</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Volt. Expose nearby enemies for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Sunweaver.html#skills">Sunweaver</a></td>
+<td>Clockwork Weaver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Radiance. Gain a ward for 7% health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Swarmkeeper.html#skills">Swarmkeeper</a></td>
+<td>Clockwork Hive</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Venom. Restore 9 gauge.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornkeeper.html#skills">Thornkeeper</a></td>
+<td>Clockwork Gardener</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Mend 3% of your health.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Thornveil.html#skills">Thornveil</a></td>
+<td>Clockwork Rose</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Venom. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tidecaller.html#skills">Tidecaller</a></td>
+<td>Clockwork Diver</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Call a small wave that chills nearby foes.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tollkeeper.html#skills">Tollkeeper</a></td>
+<td>Clockwork Toll</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Shade. An aftershock follows the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Tuskguard.html#skills">Tuskguard</a></td>
+<td>Clockwork Tusk</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Force. Chill foes within the burst.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wickblade.html#skills">Wickblade</a></td>
+<td>Lantern Fitter</td>
+<td>A machine that ends its life leaves a flame of 100% weapon damage, 1.5 meters around, and gives 6 Tension.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wirewalker.html#skills">Wirewalker</a></td>
+<td>Clockwork Cable</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Volt. Weaken nearby foes for 3 seconds.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wizard.html#skills">Wizard</a></td>
+<td>Sky Mender</td>
+<td>A borrowed spell that passes a machine is copied by it at 20% strength. One machine for each cast.</td>
+</tr>
+<tr>
+<td><a href="../../2_0/Classes/Wreckdiver.html#skills">Wreckdiver</a></td>
+<td>Clockwork Salvager</td>
+<td>After a borrowed skill succeeds, receive both gifts. Gain 4 Tension. Strike nearby foes with Brine. Push nearby enemies out of reach.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#clockwright">Back to Clockwright</a> · <a href="../../2_0/Classes.html">All classes</a> · <a href="../../2_0/Classes/Tidecaller.html">Next hero</a> · <a href="../../2_0/README.html">Player guide</a></p>
+
+</main><footer class="wrap"><a href="../../../index.html">Game and films</a>
+<a href="../../../book/FIELD_GUIDE.html">Build planner</a>
+<a href="#top">Back to top ↑</a></footer>
+</body></html>

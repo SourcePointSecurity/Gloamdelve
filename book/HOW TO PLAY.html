@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Gloamdelve</title>
+<style>
+:root {
+  color-scheme: dark;
+  --night: #091219; --panel: #101f28; --line: #283d46; --brass: #685234;
+  --ink: #e3dfd5; --muted: #afbfbe; --amber: #ffd18c; --teal: #77dbc7;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; color: var(--ink); background: radial-gradient(ellipse 75rem 35rem at 10% 0,#14313a,transparent),var(--night);
+  font: 17px/1.64 "Segoe UI",Arial,sans-serif; overflow-wrap: anywhere;
+}
+a { color: var(--teal); text-underline-offset: .2em; }
+a:hover { color: var(--amber); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.skip { position: fixed; z-index: 4; top: 8px; left: 8px; padding: 10px 18px; background: var(--night); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+header, .layout { width: min(94%,1190px); margin-inline: auto; }
+header, .brand, .guides { display: flex; align-items: center; }
+header { padding: 32px 0 25px; border-bottom: 1px solid var(--brass); gap: 24px; justify-content: space-between; }
+.brand { gap: 18px; }
+.brand svg { color: var(--amber); width: 58px; flex-shrink: 0; }
+.brand small { display: block; color: var(--teal); letter-spacing: .19em; font-size: 12px; font-weight: 650; text-transform: uppercase; }
+h1, h2 { font-family: Georgia,serif; line-height: 1.18; color: var(--amber); font-weight: 500; }
+h1 { font-size: clamp(2.1rem,4vw,3rem); margin: 0; letter-spacing: .015em; }
+.guides { gap: 8px 20px; flex-wrap: wrap; justify-content: flex-end; }
+.guides a { color: var(--ink); font-size: .9rem; font-weight: 600; text-decoration-color: var(--teal); padding: 8px 0; }
+.guides a:hover { color: var(--teal); }
+.layout { display: grid; grid-template-columns: 17.25rem minmax(0,1fr); gap: clamp(26px,4vw,56px); padding: 30px 0 72px; }
+.contents { position: sticky; align-self: start; top: 16px; z-index: 2; min-width: 0; }
+details, .wide { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; }
+summary { cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 9px 16px; color: var(--amber); font-weight: 650; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); flex-shrink: 0; margin: -4px 3px 0 auto; }
+details[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+#here { display: none; }
+#find { padding: 0 12px; }
+#search { width: 100%; padding: 9px 11px; font: inherit; font-size: 1rem; background: var(--night); color: var(--ink); border: 1px solid #46616b; border-radius: 5px; }
+#search::placeholder { color: var(--muted); }
+#matches { display: block; min-height: 28px; padding: 4px; font-size: .82rem; color: var(--muted); }
+#chapters { max-height: calc(100vh - 190px); max-height: max(7rem,100dvh - 190px); overflow-y: auto; padding: 0 8px 8px; scrollbar-width: thin; }
+#chapters a { display: flex; align-items: baseline; gap: 9px; padding: 6px 8px; border-left: 3px solid transparent; color: var(--ink); font-size: .93rem; line-height: 1.35; text-decoration: none; }
+#chapters a::before { content: attr(data-n); flex: none; font: .78rem Consolas,monospace; color: var(--muted); }
+#chapters a:hover { background: #1a313c; }
+#chapters a[aria-current] { color: var(--amber); font-weight: 650; background: #2c302f; border-color: currentColor; }
+#chapters a:focus-visible { outline-offset: -2px; }
+main { min-width: 0; }
+[id^="p"] { scroll-margin-top: 26px; }
+h2 { display: flex; gap: .65em; align-items: baseline; margin: 2.8rem 0 1rem; font-size: clamp(1.6rem,3.3vw,2rem); padding-bottom: .4em; border-bottom: 1px solid var(--brass); }
+h2::before { content: attr(data-n); color: var(--teal); font: 600 .95rem Consolas,monospace; }
+p { margin: 0 0 1em; }
+#p0 > p:first-child { color: var(--amber); font-size: 1.1rem; }
+li { margin-bottom: .6em; }
+li::marker { color: var(--teal); }
+ul, ol { padding-left: 1.4em; }
+b { color: #fff0d1; }
+code { background: #1c303b; padding: 2px 6px; border-radius: 4px; font: .92em Consolas,monospace; }
+kbd { display: inline-block; vertical-align: baseline; border: 1px solid #506875; border-bottom-width: 3px; border-radius: .35em; background: #12232b; color: #f5ebd5; font: bold .89em/1.35 "Segoe UI",sans-serif; min-width: 1.8em; padding: .08em .38em; margin-block: .05em; text-align: center; }
+.pad { border-radius: 1em; border-color: #488277; color: var(--teal); }
+.face-A { color: #9deb9e; } .face-B { color: #ff9892; } .face-X { color: #9acbff; } .face-Y { color: #ffe482; }
+.pad[class*="face-"] { border-color: currentColor; }
+.wide { margin: 1.4rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.48; }
+th, td { text-align: left; vertical-align: top; padding: .69em .82em; }
+thead th { color: var(--amber); font-weight: 650; border-bottom: 1px solid var(--brass); }
+tbody th { color: #f3ead6; font-weight: 600; }
+tbody tr:nth-child(odd) { background: #0d1a23; }
+tbody tr + tr { border-top: 1px solid var(--line); }
+.controls th:first-child { width: 25%; }
+.controls th:last-child { width: 20%; }
+.controls tbody th { font-weight: 400; }
+@media screen and (max-width: 940px) {
+  header { flex-direction: column; gap: 8px; padding: 24px 0 12px; }
+  .guides { justify-content: center; }
+  .layout { display: block; padding-top: 12px; }
+  .contents { top: 0; padding: 6px 0; margin-bottom: 18px; background: var(--night); }
+  details { position: relative; }
+  #here { display: block; font-size: .85rem; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drawer { position: absolute; inset: 100% -1px auto; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 18px #0007; padding-top: 10px; border-radius: 0 0 8px 8px; }
+  #chapters { max-height: min(56vh,25rem); max-height: min(25rem,56dvh,max(5rem,100dvh - 184px)); }
+  #chapters a { min-height: 44px; padding-block: 12px; }
+  [id^="p"], main a { scroll-margin-top: 80px; }
+}
+@media screen and (max-width: 660px) {
+  header, .layout { width: 91%; }
+  .brand svg { width: 43px; }
+  .guides { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .guides a { text-align: center; line-height: 1.4; font-size: .85rem; text-wrap: balance; }
+  body { font-size: 16px; }
+  table, tbody, th, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 14px; padding: 15px; }
+  tbody th, tbody td { grid-column: 1/-1; padding: 0; }
+  .controls th:first-child { width: auto; grid-column: 1; }
+  .controls td:first-of-type { grid-row: 1; font-weight: 600; }
+  .controls td:last-child { grid-column: 2; }
+  td::before, tbody th::before { content: attr(data-label); display: block; color: var(--teal); font-size: .8rem; font-weight: 600; margin-bottom: 2px; }
+  .controls td:first-of-type::before { content: none; }
+}
+@media screen and (max-height: 355px) {
+  .contents { position: static; }
+  .drawer { position: static; }
+  #chapters { max-height: none; }
+}
+@media print {
+  :root { color-scheme: light; }
+  * { background: none !important; color: #111 !important; border-color: #aaa !important; }
+  body, table { font: 10.5pt/1.4 "Segoe UI",sans-serif; }
+  .wide { border: 0; }
+  header, .layout { display: block; padding: 0; width: 100%; }
+  .contents, .skip, .guides, .brand svg { display: none; }
+  h1 { font-size: 24pt; } h2 { margin-top: 18pt; font-size: 16pt; break-after: avoid; }
+  tr, li { break-inside: avoid; }
+  th, td { padding: 4pt; }
+  kbd { border-width: 1px; }
+}
+a.back-home{color:inherit;text-decoration:none;font:inherit;padding:0;border:0;background:none}a.back-home:hover,a.back-home:focus-visible{color:#ffe0a8;text-decoration:underline}
+</style>
+</head><body>
+<a class="skip" href="#p0">Skip to the manual</a>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 60 76" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M30 2 57 28 50 56 30 73 10 56 3 28Z" opacity=".55"/>
+      <path d="M30 10 42 34 30 51 18 34Z M15 34H45 M30 10V51"/>
+      <path d="M14 49 30 62 46 49 M23 55H37" stroke="#77dbc7"/>
+      <circle cx="30" cy="34" r="5" fill="currentColor"/>
+    </svg>
+    <div><small>Player's handbook</small><h1><a class="back-home" href="../index.html" aria-label="Gloamdelve home" title="Back to the films and release">Gloamdelve</a></h1></div>
+  </div>
+  <nav aria-label="Companion guides" class="guides">
+    <a href="WHAT%27S%20NEW.html">First descent</a>
+    <a href="FIELD_GUIDE.html">Class and equipment guide</a>
+    <a href="ATLAS.html">World atlas</a>
+    <a href="BESTIARY.html">Enemy and boss guide</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="contents" aria-label="Manual contents">
+  <details id="contents" open>
+    <summary>Contents <span id="here"></span></summary>
+    <div class="drawer">
+      <div role="search" id="find" hidden>
+        <input id="search" type="search" aria-label="Search topics and text" placeholder="Search topics   /"
+          aria-controls="chapters" aria-keyshortcuts="/" autocomplete="off">
+        <output id="matches" aria-live="polite" for="search"></output>
+      </div>
+      <div id="chapters">
+<a data-n="00" href="#p0">Start and controls</a>
+<a data-n="01" href="#p1">Testing a controller</a>
+<a data-n="02" href="#p2">The first half hour</a>
+<a data-n="03" href="#p3">Who to play</a>
+<a data-n="04" href="#p4">Your travelling pet</a>
+<a data-n="05" href="#p5">Elemental reactions</a>
+<a data-n="06" href="#p6">Comparing gear</a>
+<a data-n="07" href="#p7">The Mooring</a>
+<a data-n="08" href="#p8">Going down</a>
+<a data-n="09" href="#p9">Things you meet on the way</a>
+<a data-n="10" href="#p10">The forge</a>
+<a data-n="11" href="#p11">Lenses</a>
+<a data-n="12" href="#p12">Item colors</a>
+<a data-n="13" href="#p13">Matched items</a>
+<a data-n="14" href="#p14">Tides, omens and contracts</a>
+<a data-n="15" href="#p15">The daily dive and the field book</a>
+<a data-n="16" href="#p16">Your heroes are saved</a>
+<a data-n="17" href="#p17">If something is wrong</a>
+      </div>
+    </div>
+  </details>
+</nav>
+<main>
+<section id="p0" aria-label="Start and controls" tabindex="-1">
+<p>Version 2.0. Start the game with <code>Gloamdelve.exe</code>. For an illustrated tour of what’s new, open <a href="WHAT%27S%20NEW.html">First descent</a>.</p>
+<p>Start with <a href="FIELD_GUIDE.html">the illustrated field guide</a> to see the characters, skills and equipment. In this manual, press <b>/</b> to search for a topic. On a phone, open <b>Contents</b> first.</p>
+<p>Open <a href="ATLAS.html">the world atlas</a> beside the game to see the 72 regions, learn what their instruments do, and look up boss trophies. The atlas shows places you may have yet to visit.</p>
+<p>Open <a href="BESTIARY.html">the bestiary</a> to learn what to watch for in a fight, which weapons to bring and what the enemy can drop. It covers all 97 enemy types and 96 bosses. Both guides work offline.</p>
+<p>Open <b>Enemies</b> in the Field Guide and turn on Xbox controls. <kbd class="pad face-A">A</kbd> opens a picture. Press it again to enlarge the image. For a regular enemy, <kbd class="pad face-Y">Y</kbd> switches between the model and a combat scene. Boss pictures show attacks in a practice arena. The location beside the picture shows where the boss can appear on a normal run. <b>LB / RB</b> step through your selection. <kbd class="pad face-B">B</kbd> returns to the same entry. In <b>Regions</b>, use the same controls to explore 72 recorded visits.</p>
+<p>Plug a controller in at any time. The hints follow whichever device you use. If the controller drops out in a fight, or another window comes to the front, the game pauses by itself.</p>
+<div class="wide"><table class="controls"><thead><tr><th scope="col">Controller</th><th scope="col">Does</th><th scope="col">Keyboard</th></tr></thead><tbody>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">Left stick</kbd></th><td data-label="Does">Move</td><td data-label="Keyboard"><kbd class="key">W</kbd> <kbd class="key">A</kbd> <kbd class="key">S</kbd> <kbd class="key">D</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">Right stick</kbd></th><td data-label="Does">Aim</td><td data-label="Keyboard"><kbd class="key">Mouse</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">RT</kbd></th><td data-label="Does">Basic attack</td><td data-label="Keyboard"><kbd class="key">Left click</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad face-X">X</kbd>, <kbd class="pad face-Y">Y</kbd>, <kbd class="pad">RB</kbd>, <kbd class="pad">LB</kbd>, <kbd class="pad">LT</kbd></th><td data-label="Does">Your five skills</td><td data-label="Keyboard"><kbd class="key">Right click</kbd>, <kbd class="key">1</kbd>, <kbd class="key">2</kbd>, <kbd class="key">3</kbd>, <kbd class="key">4</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad face-B">B</kbd></th><td data-label="Does">Slipstep, a quick dodge. It also breaks off a skill</td><td data-label="Keyboard"><kbd class="key">Space</kbd></td></tr>
+<tr><th scope="row" data-label="Controller">Press the right stick (<kbd class="pad">R3</kbd>)</th><td data-label="Does">Lock on to a foe, press again to let go. Flick the stick to change foes</td><td data-label="Keyboard"><kbd class="key">T</kbd></td></tr>
+<tr><th scope="row" data-label="Controller">Press the left stick (<kbd class="pad">L3</kbd>)</th><td data-label="Does">Tap to switch skill bars after learning a second calling. Hold for the map. When prompted outside combat, tap to open Masteries</td><td data-label="Keyboard"><kbd class="key">X</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad face-A">A</kbd></th><td data-label="Does">Use, talk, pick up, open, skip a boss's entrance</td><td data-label="Keyboard"><kbd class="key">E</kbd></td></tr>
+<tr><th scope="row" data-label="Controller">Hold <kbd class="pad face-A">A</kbd> during combat</th><td data-label="Does">Give your pet a command when the pet icon replaces Use</td><td data-label="Keyboard">Hold <kbd class="key">E</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">D-pad up</kbd></th><td data-label="Does">Drink a tonic</td><td data-label="Keyboard"><kbd class="key">Q</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">D-pad down</kbd></th><td data-label="Does">Map</td><td data-label="Keyboard"><kbd class="key">Tab</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">D-pad left</kbd></th><td data-label="Does">Learn, raise or assign a skill</td><td data-label="Keyboard"><kbd class="key">K</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">D-pad right</kbd></th><td data-label="Does">Attributes</td><td data-label="Keyboard"><kbd class="key">C</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">LB</kbd> / <kbd class="pad">RB</kbd> in a menu</th><td data-label="Does">Cycle through Satchel, Skills, Lenses, Attributes and Masteries</td><td data-label="Keyboard"><kbd class="key">Q</kbd> / <kbd class="key">E</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">View</kbd> (Back)</th><td data-label="Does">Satchel, equipment and loot</td><td data-label="Keyboard"><kbd class="key">I</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">Menu</kbd> (Start)</th><td data-label="Does">Pause, see your controls or return to the Mooring</td><td data-label="Keyboard"><kbd class="key">Esc</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">LB</kbd> while paused</th><td data-label="Does">Inspect a nearby foe or the current region</td><td data-label="Keyboard"><kbd class="key">Q</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">RB</kbd> while paused</th><td data-label="Does">Open the elemental reaction guide</td><td data-label="Keyboard"><kbd class="key">E</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">L3</kbd> in the satchel</th><td data-label="Does">Find gear without sorting or moving it</td><td data-label="Keyboard"><kbd class="key">H</kbd></td></tr>
+<tr><th scope="row" data-label="Controller"><kbd class="pad">RT</kbd> on a spare ring</th><td data-label="Does">Compare with the other hand if both rings are worn</td><td data-label="Keyboard"><kbd class="key">Page Down</kbd></td></tr>
+</tbody></table></div>
+<p>L opens Lenses and M opens Masteries on the keyboard. In the pause menu X turns to your build and Y opens the travel book. Lock-on, rumble, camera shake, the weight of blows, aim assist, damage numbers, picture quality and full screen can be changed under Options. Alt+Enter changes between full screen and a window at any time.</p>
+</section>
+<section aria-labelledby="p1">
+<h2 id="p1" data-n="01" tabindex="-1">Testing a controller</h2>
+<p>Press <kbd class="pad">Menu</kbd> during play to see your current skill icons, paths, ranks and button assignments. The list updates after changing a skill or switching to a second calling.</p>
+<p>In <b>Options</b>, press <kbd class="pad face-Y">Y</kbd> for Controller check. Press each face button, shoulder, trigger, stick click, D-pad direction, View and Menu. Circle both sticks until the rings read <b>8/8</b>. Pull each trigger fully, then release. The marker stays at its farthest point. A tests rumble if enabled. Hold B and release to return.</p>
+<p><b>Raw</b> shows stick travel before the dead zone. <b>Output</b> shows how much movement or aim the game actually applies. If the stick is at rest and Output stays above zero, increase its dead zone slightly in Options. Controller check itself does not change any settings.</p>
+<p>For a lighter graphics load, choose <b>Options</b> and move to <b>Frame rate limit</b>. Press left or right to choose 30, 45, 60, 90, 120 or 144 fps. <b>Follow display</b> uses your monitor’s refresh rate. The setting belongs to this computer and applies to all your heroes.</p>
+</section>
+<section aria-labelledby="p2">
+<h2 id="p2" data-n="02" tabindex="-1">The first half hour</h2>
+<p>Your very first hero goes straight down. Short hints tell you how to walk, hit, dodge, use a skill, pick up, wear, spend a point, go down the hatch and find your way at the harbor, each when you need it and never twice. After floor 2 the bell brings that hero to the Mooring for the first time.</p>
+<p>At the Mooring Marrow and Bram have something for you at once. The chart of roads opens after floor 5, Pell's lens bench and the errands after floor 10, the noticeboard and Orla's contracts after floor 15, the tides and the practice raft after floor 20. What counts is the deepest floor any of your heroes has seen.</p>
+<p>"Hints for beginners" under Options switches the hints off and opens all of this from your next visit on, except the errands: they wait for floor 10 with every hero. Switched on again, the hints begin anew.</p>
+</section>
+<section aria-labelledby="p3">
+<h2 id="p3" data-n="03" tabindex="-1">Who to play</h2>
+<p>Open <b>Hero slots</b> from the title screen. There are 15 numbered slots, five per page. Use LB and RB to turn pages. Press A on an empty slot to create a hero.</p>
+<p>Press <kbd class="pad">L3</kbd> or <b>F2</b> on the roster to <b>Find a hero</b>. Use left and right to filter by element, starting weapon, durability, speed or attack style. Each result explains why it matches. Move up or down to see a hero’s starting equipment and all eight skills. <b>LB / RB</b> changes the page. <kbd class="pad face-X">X</kbd> picks a different result.</p>
+<p>Press <kbd class="pad face-Y">Y</kbd> in the finder to preview a hero. The bumpers now browse only that group. Press <kbd class="pad face-B">B</kbd> to return to the same result. Press <kbd class="pad face-A">A</kbd> in the finder to highlight a match on the roster, or <kbd class="pad face-B">B</kbd> to return to your original choice. You can still change the name before starting.</p>
+<p>Press <kbd class="pad">R3</kbd> on the roster or click the name to edit it. Move with the D-pad or left stick and press <kbd class="pad face-A">A</kbd> to type. <kbd class="pad face-Y">Y</kbd> changes case for one letter, <kbd class="pad">RT</kbd> adds a space and <kbd class="pad face-X">X</kbd> erases the last letter. Use <b>LB / RB</b> to move the cursor or <kbd class="pad">LT</kbd> to delete the next letter. Use up to 16 characters. Press <kbd class="pad">Menu</kbd> or select <b>Done</b> to keep the name. <kbd class="pad face-B">B</kbd> cancels. Select <b>Begin</b> on the roster to save the hero.</p>
+<p>Each of the 60 classes has its own character, starting weapon and eight active skills. Highlight a class and press <kbd class="pad face-Y">Y</kbd> to inspect its kit. LB and RB change class, LT and RT change skill. Press <kbd class="pad">R3</kbd> for the live model and use the right stick to turn or zoom. Try X to switch between idle and casting.</p>
+<p>Press <kbd class="pad">L3</kbd> or <kbd class="key">P</kbd> in the preview to compare both paths for a skill. Press again to see the keystone in each of the three mastery branches. The third press returns to the overview. Try switching heroes with RB while comparing paths. The same button stays selected. Press B to return to the roster without creating a save.</p>
+<p><kbd class="pad">RT</kbd> uses your basic attack. The other five starting skills go on X, Y, RB, LB and LT. Open Skills with D-pad left to learn the last two at levels 11 and 14 and assign them to a button. At rank 6, pick one of two specializations. In Masteries, each class has three branches and a choice of keystones.</p>
+<p>At 20 learned ranks on one of your own skills, use <kbd class="pad">R3</kbd> or <kbd class="key">R</kbd> on its skill page to cycle crests. Surge improves damage or recovery, Reach increases range and radius, and Flow reduces gauge costs or increases gauge gains. Every ten hero levels from 60 through 150 adds two more learned ranks to the cap. It reaches 40 at level 150.</p>
+<p>At level 30, borrow three non-basic skills through a second calling at the Mooring. Each borrowed skill can reach rank 15. Only one of the three can be a skill learned at level 11 or 14. Tap <kbd class="pad">L3</kbd> or Left Alt to switch X, Y and RB. Holding L3 still shows the map.</p>
+<p>To try combinations before spending any filings, open <a href="FIELD_GUIDE.html">the illustrated field guide</a>. Choose your class and select <b>Second calling</b>. You can assign all three buttons, roll a different build or save a note with your choices. This planner leaves your game saves untouched.</p>
+<p>These five classes make good starting points. Open <a href="FIELD_GUIDE.html">the illustrated field guide</a> beside the game for every class, skill path and item.</p>
+<div class="wide"><table><thead><tr><th scope="col">Hero</th><th scope="col">Plays like</th><th scope="col">Gauge</th></tr></thead><tbody>
+<tr><th scope="row" data-label="Hero">Wizard</th><td data-label="Plays like">Strikes hard and wide from afar, breaks easily</td><td data-label="Gauge">Mana comes back by itself</td></tr>
+<tr><th scope="row" data-label="Hero">Bellwarden</th><td data-label="Plays like">Wades in with a great maul</td><td data-label="Gauge">Pressure builds with every blow; skills spend it</td></tr>
+<tr><th scope="row" data-label="Hero">Harrier</th><td data-label="Plays like">Always moving, with a bow, traps and a hound</td><td data-label="Gauge">Focus comes back fast</td></tr>
+<tr><th scope="row" data-label="Hero">Wickblade</th><td data-label="Plays like">Two burning knives, in and out</td><td data-label="Gauge">Flow builds when you use different skills one after another, and makes you cut deeper. It drains away when you rest</td></tr>
+<tr><th scope="row" data-label="Hero">Clockwright</th><td data-label="Plays like">Builds small machines and stands behind them, up to six at once</td><td data-label="Gauge">Tension falls with each machine you build and comes back</td></tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="p4">
+<h2 id="p4" data-n="04" tabindex="-1">Your travelling pet</h2>
+<p>Open Attributes with D-pad right. Choose Pip for a protective ward or Bracken to root enemies. At levels 5, 15 and 30, Cinder, Rill and Vesper join the list. Their attacks can scorch, chill or jolt a foe. Follow up with another element to trigger a reaction. Your pet follows and acts on its own.</p>
+<p>During a fight, look for its picture on <kbd class="pad face-A">A</kbd>. Hold A briefly to command it. A short tap still uses an object and close interactions always take priority. The timer on the picture shows when you can call again. All pets share that timer. Switching pets cannot refresh it.</p>
+<div class="wide"><table><thead><tr><th scope="col">Pet</th><th scope="col">Command</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row" data-label="Pet">Pip</th><td data-label="Command">Harbor light</td><td data-label="What happens">Raise a ward before the next hit</td></tr>
+<tr><th scope="row" data-label="Pet">Bracken</th><td data-label="Command">Briar knot</td><td data-label="What happens">Root up to four foes</td></tr>
+<tr><th scope="row" data-label="Pet">Cinder</th><td data-label="Command">Falling cinders</td><td data-label="What happens">Scorch up to five foes</td></tr>
+<tr><th scope="row" data-label="Pet">Rill</th><td data-label="Command">Breaking wave</td><td data-label="What happens">Chill and weaken up to five foes</td></tr>
+<tr><th scope="row" data-label="Pet">Vesper</th><td data-label="Command">Live wire</td><td data-label="What happens">Drain life from up to three foes</td></tr>
+</tbody></table></div>
+<p>Your locked enemy comes first if your pet can reach it. The other targets are the closest visible foes. A command needs a target unless Pip is guarding you. Your pet still helps on its own while the command recharges.</p>
+</section>
+<section aria-labelledby="p5">
+<h2 id="p5" data-n="05" tabindex="-1">Elemental reactions</h2>
+<p>Hit the same foe with two different damaging elements within <b>3.25 seconds</b> to trigger a reaction. Give that foe <b>0.85 seconds</b> to recover before starting another. There are 10 elements and 45 pairs.</p>
+<p>Use <kbd class="pad">R3</kbd> to lock on. After your first hit, watch for a suggested button and a shrinking line under the target. The line shows how long you have to land the next hit. The number is the reaction bonus on that hit. Without a pin, the suggestion favors the largest percentage among damaging skills in reach with enough gauge and no cooldown. You still need to aim and allow for travel time. Other pairings work too.</p>
+<p>Press <kbd class="pad">Menu</kbd>, then <kbd class="pad">RB</kbd>. The left column shows the first element. Move left or right to change it, then up or down to choose a follow-up. <kbd class="pad face-A">A</kbd> reverses the order. <kbd class="pad face-X">X</kbd> looks for a pair among your equipped damaging skills. The guide checks the current skill bar and element-changing lenses. <kbd class="pad face-B">B</kbd> returns to Pause without changing your build.</p>
+<p>Use <kbd class="pad">LT</kbd> or <kbd class="key">G</kbd> to pin the selected reaction. The guide opens at your pin next time. Pell marks the two lenses in his shop. A gold frame and diamond on a locked target show when the suggested attack matches your pin. If it cannot be cast, the game suggests the best available follow-up. Press <kbd class="pad">LT</kbd> on the same pair to remove the pin, or on a different pair to move it. Pins stay with the hero and do not change daily dives.</p>
+<p>Press <kbd class="pad face-Y">Y</kbd> in the reaction guide to find an untried pair. A check means you have landed it on a foe that gives rewards. The order of the elements does not matter. Every fifth new pair earns a lens. If the tray is full, you get the grinding price in filings. Each hero keeps a separate record. The practice raft and summoned targets do not earn these rewards.</p>
+<p>Open <a href="FIELD_GUIDE.html">the illustrated field guide</a> and choose <b>Reactions</b> to plan a combo offline. Pick a class and expand a pair for its buttons and the fewest lenses you need to change. With Xbox controls on, <kbd class="pad face-X">X</kbd> cycles classes, <kbd class="pad face-A">A</kbd> opens a pair and <kbd class="pad">L3</kbd> filters by how many lenses to change.</p>
+<p>Press <kbd class="pad">R3</kbd> to edit your six-button bar. The D-pad selects a button. <b>LT / RT</b> swap its skill, <b>LB / RB</b> change its lens and <kbd class="pad face-X">X</kbd> switches between early ranks and rank 5 or higher. To try borrowed skills, first make a plan under <b>Classes</b> and <b>Second calling</b>. In the bar editor, <kbd class="pad face-Y">Y</kbd> switches to that plan. Press <kbd class="pad">L3</kbd> in the editor to save a note with the six buttons and every reaction you can make without changing another lens. <kbd class="pad">View</kbd> resets the plan for this class. Press <kbd class="pad face-A">A</kbd> to return to the list. The planner uses the opening hit on each skill.</p>
+</section>
+<section aria-labelledby="p6">
+<h2 id="p6" data-n="06" tabindex="-1">Comparing gear</h2>
+<p>Open <a href="FIELD_GUIDE.html">the illustrated field guide</a>, choose <b>Equipment</b>, then <b>Plan gear</b> to try an outfit offline. With Xbox controls on, press <kbd class="pad">R3</kbd> to open the planner. <b>LB / RB</b> change slots, left and right browse items, and <kbd class="pad face-A">A</kbd> adds one to your plan. <kbd class="pad face-X">X</kbd> completes a matching armor set and <kbd class="pad face-Y">Y</kbd> rolls a full outfit. <kbd class="pad">L3</kbd> undoes a change. Press <kbd class="pad">View</kbd> to save a text note before you close the page. Planning uses base gear and leaves your game saves alone.</p>
+<p>The weapon in your hand affects the damage of your <b>basic attack</b>. Lock on with <kbd class="pad">R3</kbd> to see the enemy’s hide, your weapon type and its damage bonus or penalty. Check the item card or fitting room before swapping weapons. A shot already in flight keeps its original weapon. Other skills and damage over time ignore this matchup.</p>
+<div class="wide"><table><thead><tr><th scope="col">Enemy hide</th><th scope="col">+15% damage</th><th scope="col">Normal</th><th scope="col">−10% damage</th></tr></thead><tbody>
+<tr><th scope="row" data-label="Enemy hide">Hard</th><td data-label="+15% damage">Weight</td><td data-label="Normal">Point</td><td data-label="−10% damage">Edge</td></tr>
+<tr><th scope="row" data-label="Enemy hide">Soft</th><td data-label="+15% damage">Edge</td><td data-label="Normal">Weight</td><td data-label="−10% damage">Point</td></tr>
+<tr><th scope="row" data-label="Enemy hide">Wrapped</th><td data-label="+15% damage">Point</td><td data-label="Normal">Edge</td><td data-label="−10% damage">Weight</td></tr>
+</tbody></table></div>
+<p>Try a Wizard’s Lampstaff against a Brass Usher. The staff deals Weight damage and the Usher has a Hard shell. For the same bonus against a Siltling, pick an Edge weapon.</p>
+<p>Look for a <b>blue star</b> on an item from floor 3 onward. A star adds up to six points to one attribute. Wear any two pieces with the same sign to light its second bonus. A third piece still gives its points. The pair bonus applies once. Both rings count.</p>
+<p>Every five floors favor a different sign. Pause to see the local sign and its bonus. The first piece from a boss always carries a star. The comparison card tells you when a swap makes or breaks a pair.</p>
+<div class="wide"><table><thead><tr><th scope="col">Sign</th><th scope="col">Attribute</th><th scope="col">Pair bonus</th></tr></thead><tbody>
+<tr><th scope="row" data-label="Sign">Lantern</th><td data-label="Attribute">Insight</td><td data-label="Pair bonus">5% spell power</td></tr>
+<tr><th scope="row" data-label="Sign">Whale</th><td data-label="Attribute">Vigor</td><td data-label="Pair bonus">8% standing guard</td></tr>
+<tr><th scope="row" data-label="Sign">Chalice</th><td data-label="Attribute">Clarity</td><td data-label="Pair bonus">9% damage at high gauge</td></tr>
+<tr><th scope="row" data-label="Sign">Heron</th><td data-label="Attribute">Reflex</td><td data-label="Pair bonus">10% damage after a dodge</td></tr>
+<tr><th scope="row" data-label="Sign">Hammer</th><td data-label="Attribute">Might</td><td data-label="Pair bonus">7% close damage</td></tr>
+<tr><th scope="row" data-label="Sign">Beacon</th><td data-label="Attribute">Spirit</td><td data-label="Pair bonus">One extra rank on learned skills</td></tr>
+<tr><th scope="row" data-label="Sign">Tower</th><td data-label="Attribute">Fortitude</td><td data-label="Pair bonus">9% faster dodge recharge</td></tr>
+<tr><th scope="row" data-label="Sign">Coin</th><td data-label="Attribute">Fortune</td><td data-label="Pair bonus">10% luck</td></tr>
+<tr><th scope="row" data-label="Sign">Needle</th><td data-label="Attribute">Cunning</td><td data-label="Pair bonus">2.5 percentage points of critical chance</td></tr>
+<tr><th scope="row" data-label="Sign">Bell</th><td data-label="Attribute">Discipline</td><td data-label="Pair bonus">4% shorter cooldowns</td></tr>
+<tr><th scope="row" data-label="Sign">Sail</th><td data-label="Attribute">Agility</td><td data-label="Pair bonus">5.5% cast speed</td></tr>
+<tr><th scope="row" data-label="Sign">Hound</th><td data-label="Attribute">Bond</td><td data-label="Pair bonus">8% damage against ailing foes</td></tr>
+</tbody></table></div>
+<p>Press <kbd class="pad">L3</kbd> in the satchel for <b>Find gear</b>. Up and down change groups. Left and right cycle the highlighted items. For damage and toughness, the largest gain comes first. <b>Star pairs</b> finds pieces that match a star you would keep wearing. <kbd class="pad face-A">A</kbd> returns to the selected item in your satchel. <kbd class="pad face-B">B</kbd> goes back to where you started. You can try gear on with <kbd class="pad">R3</kbd> while searching.</p>
+<p>When you wear two rings, highlight another ring and press <kbd class="pad">RT</kbd> to compare it with the other hand. Check the name under the grid. The fitting room uses that same hand. When you equip the new ring, choose which of the old rings to take off.</p>
+<p>In the satchel, highlight a find and press <kbd class="pad">R3</kbd> to try it on. Toggle between the new piece and the worn one to compare them. Turn the model or watch your hero cast, then press B to leave the preview. Trying something on leaves your gear and inventory unchanged.</p>
+<p>Highlight an equipped slot and press <kbd class="pad face-Y">Y</kbd> to favour that type of loot. Press Y there again to clear the preference. At Bram's forge, use Y on Make for the material chart. Use the D-pad to browse, Y to turn the page and LB or RB to find the next affordable stack. A chooses the ingredient. B cancels. Hold X back on Make to spend it.</p>
+</section>
+<section aria-labelledby="p7">
+<h2 id="p7" data-n="07" tabindex="-1">The Mooring</h2>
+<p>The Mooring is the harbor above the delve, and nothing hurts you there. Continue on the title screen brings you here. You can come back from the pause menu when no foe is after you, or by the bell that appears next to the hatch when a boss has fallen.</p>
+<div class="wide"><table><thead><tr><th scope="col">Who</th><th scope="col">What for</th></tr></thead><tbody>
+<tr><th scope="row" data-label="Who">Orla Quill</th><td data-label="What for">Contracts</td></tr>
+<tr><th scope="row" data-label="Who">Bram Copperwright</th><td data-label="What for">The bench: salvage items, roll their lines anew, raise old items to your deepest floor. And the forge, see below</td></tr>
+<tr><th scope="row" data-label="Who">Pell</th><td data-label="What for">Lenses: grind new ones, join pairs</td></tr>
+<tr><th scope="row" data-label="Who">Marrow</th><td data-label="What for">Sells eight items at a time. Buys nothing</td></tr>
+<tr><th scope="row" data-label="Who">Old Tobit</th><td data-label="What for">Talks, and minds the chest beside him: 120 places shared by all your heroes. It stays when a hero is deleted</td></tr>
+<tr><th scope="row" data-label="Who">The bell</th><td data-label="What for">Takes you down to your floor, or to any fifth floor you have reached. You choose the tide here</td></tr>
+</tbody></table></div>
+<p>Your other heroes sit by the fire. From level 30 on you can learn three skills of another class from them.</p>
+<p>The harbor grows with you. Bring parts from each region and its foes to build a garden, a kennel, a dock and a museum. Each has three stages that all your heroes share. People you help below come here, ask for a bed and do something for you in return. A cabin of your own comes with the first boss you fell. A boat takes you to the practice raft, where you can try any build without winning or losing anything.</p>
+<p><b>On the practice raft</b>, use the desk to train on a copy of your hero. Take build A for a spin, then switch to B or C. An empty letter copies the build you’re wearing. Borrow levels in steps of 40, 80, 120 and 150. Skills, points and equipment return to their original state when you leave.</p>
+<ul><li>Choose a floor from 1 to 360. On that row, <b>LB / RB</b> moves ten floors and <kbd class="pad face-X">X</kbd> jumps to the next multiple of 60, then back to 1.</li><li>Attack for at least five seconds. Let three seconds pass without a hit to finish. Repeat with your other build. Keep the floor, crowd size, condition and swinging arm the same for a fair comparison.</li><li>Highlight any of the last six runs to see the leading skills and their share of total damage. Hold <kbd class="pad face-Y">Y</kbd> to clear the board. Your current build stays equipped.</li></ul>
+</section>
+<section aria-labelledby="p8">
+<h2 id="p8" data-n="08" tabindex="-1">Going down</h2>
+<p>The route spans <b>72 regions of five floors</b>. The next circuit starts on floor 361. There are 96 bosses, so one circuit does not show every fight. Use the map to track progress. On the chart, press <kbd class="pad">LB</kbd> for the atlas. Press <kbd class="pad face-Y">Y</kbd> to see the second page of regions and <kbd class="pad face-X">X</kbd> to inspect local threats, loot and devices. Press <kbd class="pad">RB</kbd> to find the next region whose boss seal you still need.</p>
+<ul><li>Find the hatch on each floor to go deeper. Every floor is new, harder and, bit by bit, larger.</li><li><b>Twin Stars</b> rewards an arena victory without drinking a tonic or brew in the fight. Up to two compatible pieces in the boss’s drops receive the local sign. Check the cards before salvaging anything. Trying to drink at full health does not spoil the challenge if no drink is used.</li><li>Every fifth floor is a boss, and the region changes after it. When a boss has lost a third of its health, and again at two thirds, its hall changes.</li><li>Crates open with A and break when struck. So do urns, jars and crystals. Cracks with light behind them hide a room: strike the wall.</li><li>From floor 3, look for the double glint of a <b>tide-sealed crate</b> on ordinary floors. Open it with <kbd class="pad face-A">A</kbd> to raise your ward to 15% of maximum health, or smash it to affect up to six nearby non-boss enemies. The prompt tells you if they will be chilled, rooted, weakened or exposed. Either choice leaves the ordinary loot intact. A crate only releases its seal once.</li><li>Many rooms have something to use: levers, valves, lifts, barrels of oil. Try them when foes stand close by.</li><li>Things on the floor that hiss, spark or glow hurt you, and they hurt foes too. In the Ink Archive stains reach for you. In the Frosted Pumps get out of the ring before the icicle lands.</li><li>The line under the floor's name is a side goal with its own reward.</li><li>Each level gives attribute points, a skill point and, from level 2, a mastery point. The last node of a mastery branch changes how you play.</li><li>If you fall you give up a tenth of the current level's experience, or you take a scar instead: something you do better from then on and something you do worse. Nothing else is lost. Try a new floor at the same depth, or go to the Mooring.</li><li>At the end of a floor there may be more than one hatch. What is painted beside it tells you what lies below. The chart shows the roads of a whole stretch, up to the next boss, and what waits at its end.</li></ul>
+</section>
+<section aria-labelledby="p9">
+<h2 id="p9" data-n="09" tabindex="-1">Things you meet on the way</h2>
+<ul><li><b>Trades.</b> Locks, salvaging, fieldcraft, listening, bargaining and wayfinding grow by doing them. To pick a lock, hold A, turn the right stick slowly, and let go of it where it hums most. With the mouse, hold E, turn slowly and let go of E where it glows most. Three misses are too many.</li><li><b>People.</b> Some want help, some want a decision, and some remember later what you decided. Three powers, the Brass Office, the Low Choir and the Free Hands, fight each other below. Whom you help changes who lets you pass, who hunts you and who comes when you call.</li><li><b>Companions.</b> People and, once the kennel stands, animals walk with you. They like some of what you do and dislike other things. When they trust you they tell you more, and in the end they become what they saw in you. Whoever stays at home can take a job.</li><li><b>Camps.</b> A fire is time for two things: cook, talk, change your build, listen to what waits below.</li><li><b>Your own life.</b> You choose where a hero comes from. Habits are dealt at levels 5, 15, 25 and 35, from what you really do. High attributes give marks.</li></ul>
+</section>
+<section aria-labelledby="p10">
+<h2 id="p10" data-n="10" tabindex="-1">The forge</h2>
+<p>At Bram's you make a piece of your own: choose the kind, the metal and a core. A core gives one line for sure and an oddity.</p>
+<ul><li>From level 8 on some finds are cursed. They have one line more and are as strong as the next rarity, and they cost you something until you turn the curse.</li><li>Gilded and better things remember what you do with them. Do one of the deeds on their page and choose how they end.</li><li>Of all you wear, two stories, one turned curse, one oddity and one ending work at a time. The forge bench chooses which.</li><li>A few pieces with a story of their own cannot be made. They lie at the end of long ways.</li></ul>
+</section>
+<section aria-labelledby="p11">
+<h2 id="p11" data-n="11" tabindex="-1">Lenses</h2>
+<p>There are 21 kinds of lens. Some add shots or widen a ring. Ten turn a damaging skill into the element of your choice. Foes drop lenses, and Pell at the Mooring grinds them for filings. Hold <kbd class="pad face-A">A</kbd> on a lens to buy it, then press <kbd class="pad face-Y">Y</kbd> to start fitting it.</p>
+<p>Try Sandstorm on a Wizard. Fit Earth to Lamp Dart and Wind to Glass Lance. Land <kbd class="pad">RT</kbd> and <kbd class="pad face-X">X</kbd> on the same target to weaken it for 3.7 seconds. Each elemental lens also adds 6% damage at quality 1, up to 22% at quality 5.</p>
+<ul><li>Each skill has one place for a lens, and a second one from rank 8.</li><li>Setting a lens and taking it out again is free. A skill never takes two of the same kind.</li><li>With two elemental lenses on one skill, the second one sets the element. Both damage bonuses count. To make a reaction, use two different skills.</li><li>Two loose lenses of the same kind and quality join into one of the next quality. Quality 5 is the best.</li></ul>
+</section>
+<section aria-labelledby="p12">
+<h2 id="p12" data-n="12" tabindex="-1">Item colors</h2>
+<p>The color of an item, and of the light over it on the floor, tells you how rare it is. Rarer items have more added lines, and their own damage, armor and health are higher too.</p>
+<div class="wide"><table><thead><tr><th scope="col">Color</th><th scope="col">Name</th><th scope="col">From floor</th><th scope="col">What makes it special</th></tr></thead><tbody>
+<tr><th scope="row" data-label="Color">Pale gray</th><td data-label="Name">Plain</td><td data-label="From floor">1</td><td data-label="What makes it special">nothing added</td></tr>
+<tr><th scope="row" data-label="Color">Green</th><td data-label="Name">Etched</td><td data-label="From floor">1</td><td data-label="What makes it special">a little added</td></tr>
+<tr><th scope="row" data-label="Color">Gold</th><td data-label="Name">Gilded</td><td data-label="From floor">1</td><td data-label="What makes it special">3 or 4 added lines</td></tr>
+<tr><th scope="row" data-label="Color">Purple</th><td data-label="Name">Moonlit</td><td data-label="From floor">8</td><td data-label="What makes it special">5 added lines, never a poor roll</td></tr>
+<tr><th scope="row" data-label="Color">Orange</th><td data-label="Name">Storied</td><td data-label="From floor">3</td><td data-label="What makes it special">a special power</td></tr>
+<tr><th scope="row" data-label="Color">Blue</th><td data-label="Name">Matched</td><td data-label="From floor">10</td><td data-label="What makes it special">part of a set</td></tr>
+<tr><th scope="row" data-label="Color">Red</th><td data-label="Name">Abyssal</td><td data-label="From floor">25</td><td data-label="What makes it special">the strongest: 5 very good lines and a special power</td></tr>
+</tbody></table></div>
+<p>On floor 1 about seven finds in ten are Plain. On floor 50 it is about one in seven, and roughly six in ten are Gilded or better. Bosses always drop at least one Gilded item, a Moonlit one from floor 15 and a Storied one from floor 50. Luck helps with everything from Gilded up.</p>
+</section>
+<section aria-labelledby="p13">
+<h2 id="p13" data-n="13" tabindex="-1">Matched items</h2>
+<p>Matched items have blue names. They belong to sets of four or six pieces and start dropping on floor 10. Check the item card for the two-piece bonus, the requirements for the full set and how many pieces you wear.</p>
+</section>
+<section aria-labelledby="p14">
+<h2 id="p14" data-n="14" tabindex="-1">Tides, omens and contracts</h2>
+<ul><li><b>Tides</b> make the whole delve harder and pay for it with more experience and better finds. There are ten. Beat a boss in your highest tide to open the next one, then choose it at the bell. You can go back down a tide whenever you like.</li><li><b>Omens</b> come with tide 2: a rule for one floor, such as a flooded floor or all blows hitting harder. From tide 6 there are two at once. Boss floors have none.</li><li><b>Contracts</b> are three longer goals that last over many floors. Take the reward from Orla. She swaps one you dislike for filings.</li></ul>
+</section>
+<section aria-labelledby="p15">
+<h2 id="p15" data-n="15" tabindex="-1">The daily dive and the field book</h2>
+<ul><li>Press <kbd class="pad">Menu</kbd> then <kbd class="pad">LB</kbd> to inspect your locked target or the nearest active enemy you have already met. If the area is quiet, you see the current region. On a keyboard press <b>Esc</b> then <kbd class="key">Q</kbd>.</li><li>A foe's page compares Edge, Point and Weight with its armor. Look for the <b>Equipped</b> row. The other rows show weapons you can wear from your satchel. These percentages apply only to basic attacks. Check a weapon's full stats before you swap.</li><li>A region's page shows secrets, floors cleared and your next Atlas reward. Both kinds of page show the crafting material and how many you hold. Press <kbd class="pad face-Y">Y</kbd> to switch between details and the journal. Unseen pages stay hidden.</li><li>In the Field Book press <kbd class="pad">LT</kbd> or <kbd class="key">G</kbd> to filter the current tab. Try <b>Encountered</b> or <b>Bosses</b> for foes, <b>Missing a seal</b> for regions and <b>For your class</b> for goals. Each tab remembers its filter while the book is open. Empty groups are skipped.</li></ul>
+<ul><li>From level 10 on there is one dive a day that is the same for every hero of your harbor. You dive as a lent copy of yourself, so it can cost you nothing. The first dive of a day brings a box, however it went.</li><li>Each different reaction in the dive scores 40 points, up to 1,000. The Bad Chemistry twist doubles the bonus damage of reactions. Dive results stay separate from your hero’s discoveries.</li><li>The field book in the pause menu fills with the foes, regions, places and animals you have met, and with goals. Full pages give dyes for your cloth, frames for your name and trophies for the deck.</li></ul>
+</section>
+<section aria-labelledby="p16">
+<h2 id="p16" data-n="16" tabindex="-1">Your heroes are saved</h2>
+<p>Each hero has separate equipment, skills and progress. The shared chest, harbour and Museum belong to your whole roster.</p>
+<p><b>Moving from 1.0.</b> Close both games and keep a separate backup of your Saved folder. On its first launch with an older roster, 2.0 tries to copy the original hero, stash, harbor and options files to <code>%LOCALAPPDATA%\Gloamdelve\Saved\Before_2_0\SaveGames</code>. Look for <b>SNAPSHOT.txt</b> beside that folder to confirm the copy finished. This copy stays separate from rotating saves. Both versions use the same live folder. Keep playing upgraded heroes in 2.0.</p>
+<p>To free a slot, highlight its hero, press Right and move up from To the Mooring to <b>Hold to delete</b>. Hold A for about one second. Check the name, choose Delete and press A again. The confirmation starts on Keep this hero. Press B to cancel. Lost heroes requires a free slot to restore an older copy.</p>
+<ul><li>Your hero is saved as you go, and so is the floor you are on. Leave when you like: choose Hero slots on the title screen, then Go on where you left it. Going to the Mooring from the title screen gives that floor up, and the game says so first.</li><li>If the last save is damaged, the one before it is loaded by itself, and the game tells you.</li><li>Older copies of each hero are kept too, up to twelve: one whenever you choose the hero, after every boss and at every fifth level. To bring one back, choose Hero slots on the title screen, stand on the hero and press Y. What you have now is kept as a copy first, so you can change your mind. Tobit's chest stays as it is.</li><li>A hero you deleted, or one whose save is broken, is found on the same screen under Lost heroes (X).</li><li>When a save cannot be written, for instance because the disk is full, the game says so and goes on trying. Make room before you quit.</li><li>Everything is kept in <code>%LOCALAPPDATA%\Gloamdelve\Saved</code>. Type that into the address line of a folder window. Copy the folder to another computer to take your heroes along. Deleting or replacing the game leaves it alone.</li><li>The game sends nothing anywhere and needs no internet.</li></ul>
+</section>
+<section aria-labelledby="p17">
+<h2 id="p17" data-n="17" tabindex="-1">If something is wrong</h2>
+<ul><li><b>It runs slowly.</b> Under Options, set Picture quality to Small. Close browsers and other programs that use the graphics card, such as a local AI model.</li><li><b>It does not come as far as the title screen.</b> Bring the driver of your graphics card up to date. Then make a shortcut to <code>Gloamdelve.exe</code>, and write <code>-GloamQuality=small -windowed</code> behind the target.</li><li><b>Windows says a file named VCRUNTIME or MSVCP is missing.</b> Run <code>Engine\Extras\Redist\en-us\vc_redist.x64.exe</code> in the game's folder once.</li><li><b>It stopped by itself.</b> Start it again: your hero is as last saved. <code>LastRun_cut.txt</code> beside the saves says when it happened and on what computer, for whoever wants to help you.</li></ul>
+</section>
+</main>
+</div>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const menu = byId("contents"), query = byId("search"), list = byId("chapters");
+  const narrow = matchMedia("(max-width: 940px)");
+  const clean = text => text.trim().toLowerCase().replace(/\s+/g," ");
+  const items = Array.from(list.querySelectorAll("a"), link => {
+    const target = byId(link.hash.slice(1));
+    return {link, target, text: clean(link.textContent + " " + Array.from(target.closest("section").querySelectorAll("p,li,th,td"), node => node.textContent).join(" "))};
+  });
+  const visible = () => items.filter(item => !item.link.hidden);
+  const filter = () => {
+    const terms = clean(query.value).split(" ");
+    for (const item of items) item.link.hidden = !terms.every(word => item.text.includes(word));
+    const n = visible().length;
+    byId("matches").textContent = n ? n + (n === 1 ? " topic" : " topics") : "No results. Try another word.";
+    list.scrollTop = 0;
+  };
+  const focusSearch = () => {
+    menu.open = true;
+    query.focus();
+    query.select();
+  };
+  byId("find").hidden = false;
+  query.addEventListener("input", filter);
+  query.addEventListener("keydown", event => {
+    if (!["ArrowDown","ArrowUp","Enter"].includes(event.key)) return;
+    event.preventDefault();
+    const hits = visible();
+    if (!hits.length) return;
+    if (event.key === "Enter") hits[0].link.click();
+    else hits[event.key === "ArrowUp" ? hits.length-1 : 0].link.focus();
+  });
+  list.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    if (!["ArrowDown","ArrowUp","Home","End"].includes(event.key)) return;
+    const links = visible().map(item => item.link);
+    const at = links.indexOf(event.target);
+    if (at < 0) return;
+    event.preventDefault();
+    if (event.key === "Home") links[0].focus();
+    if (event.key === "End") links[links.length - 1].focus();
+    if (event.key === "ArrowUp") (links[at - 1] || query).focus();
+    if (event.key === "ArrowDown") (links[at + 1] || links[at]).focus();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+    if (event.key === "/" && event.target !== query) {
+      event.preventDefault();
+      focusSearch();
+    } else if (event.key === "Escape" && menu.open && (narrow.matches || menu.contains(event.target))) {
+      event.preventDefault();
+      if (query.value) { query.value = ""; filter(); query.focus(); }
+      else { if (narrow.matches) menu.open = false; menu.querySelector("summary").focus(); }
+    }
+  });
+  list.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (narrow.matches) menu.open = false;
+    byId(link.hash.slice(1)).focus({preventScroll:true});
+  });
+  document.addEventListener("click", event => {
+    if (narrow.matches && menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener("focusin", event => {
+    if (narrow.matches && menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+
+  let active, scheduled = false;
+  const update = () => {
+    scheduled = false;
+    const edge = narrow.matches ? 98 : 52;
+    let item = items[0];
+    for (const entry of items) if (entry.target.getBoundingClientRect().top <= edge) item = entry;
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) item = items[items.length-1];
+    if (active === item) return;
+    if (active) active.link.removeAttribute("aria-current");
+    active = item;
+    active.link.setAttribute("aria-current","location");
+    byId("here").textContent = active.link.textContent;
+    if (menu.open && !active.link.hidden && !menu.contains(document.activeElement)) {
+      const row = active.link.getBoundingClientRect(), view = list.getBoundingClientRect();
+      if (row.top < view.top) list.scrollTop += row.top - view.top;
+      if (row.bottom > view.bottom) list.scrollTop += row.bottom - view.bottom;
+    }
+  };
+  const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } };
+  const layout = () => { menu.open = !narrow.matches; schedule(); };
+  menu.addEventListener("toggle", () => {
+    if (menu.open && narrow.matches) menu.scrollIntoView({block:"start"});
+    schedule();
+  });
+  narrow.addEventListener("change", layout);
+  window.addEventListener("scroll", schedule, {passive:true});
+  window.addEventListener("resize", schedule);
+  filter();
+  layout();
+})();
+</script>
+</body></html>

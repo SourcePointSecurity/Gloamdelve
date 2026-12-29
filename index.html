@@ -1,34 +1,292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gloamdelve: the trailer</title>
-<meta name="description" content="An endless action RPG for Windows, made for a controller. Every floor is random.">
-<meta property="og:title" content="Gloamdelve, the endless action RPG">
-<meta property="og:description" content="Watch the 60-second trailer and download the game for Windows.">
-<meta property="og:image" content="https://sourcepointsecurity.github.io/Gloamdelve/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<style>
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: #0b0f14; color: #d9d2c3; font: 18px/1.6 "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
-main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 56px; }
-h1 { margin: 0; color: #ffc478; font-size: clamp(34px, 7vw, 68px); letter-spacing: .1em; line-height: 1.15; }
-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 24px 0 28px; border-radius: 10px; background: #000; }
-.go { display: inline-block; padding: 16px 34px; border-radius: 8px; background: #ffc478; color: #1b1206; font-size: 21px; font-weight: 700; text-decoration: none; }
-.go:hover, .go:focus-visible { background: #ffd9a3; }
-a { color: #8cc6ee; } p { margin: 12px 0; } small { color: #9a9488; font-size: 15px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#071218">
+  <title>Gloamdelve 2.0 · Films and field guide</title>
+  <meta name="description" content="See Gloamdelve 2.0 in motion. Explore 60 heroes, 480 active skills, 535 weapons and 72 regions in this controller-first action RPG for Windows.">
+  <meta property="og:title" content="Gloamdelve 2.0 · Films and field guide">
+  <meta property="og:description" content="Three films from the depths. Choose a hero, pair two elements and learn how to get past 96 bosses.">
+  <meta property="og:image" content="https://sourcepointsecurity.github.io/Gloamdelve/share.jpg">
+  <meta property="og:url" content="https://sourcepointsecurity.github.io/Gloamdelve/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="guide/star.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="guide/observatory.webp">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="guide/data.js"></script>
+  <script defer src="films/chapters.js"></script>
+  <script defer src="site.js"></script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#gameplay">Skip to films</a>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="guide/star.svg" alt="" width="45" height="45"> Gloamdelve</a>
+    <div class="menu">
+      <a href="#gameplay">Films</a>
+      <a href="#classes">Classes</a>
+      <a href="#atlas">Atlas</a>
+      <a href="#controls">Controls</a>
+      <a href="reference/2_0/README.html">Guide</a>
+      <a href="#release">Play</a>
+    </div>
+    <a class="github" href="https://github.com/SourcePointSecurity/Gloamdelve">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
 <main>
-<h1>GLOAMDELVE</h1>
-<p>The sea came in. The machine still turns. Go down.</p>
-<video src="trailer.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
-<a class="go" href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v1.0/Install-Gloamdelve.bat">Download for Windows</a>
-<p>Put the file where you want the game, double-click it, and press Y to play. <a href="https://github.com/SourcePointSecurity/Gloamdelve#play-it-in-3-steps">More help</a></p>
-<p><small>The trailer has fast cuts and flashing lights. Gloamdelve uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.</small></p>
+  <section class="cover" aria-labelledby="title">
+    <div class="wrap">
+      <div class="cover-copy">
+        <h1 id="title"><img src="guide/mark.png" alt="Gloamdelve" width="3584" height="1152"></h1>
+        <p class="kicker">Version 2.0 <span>✦</span> Action RPG for Windows</p>
+        <p class="tagline">The sea came in. The machine still turns.<br><em>Go down.</em></p>
+        <div class="actions">
+          <a class="button primary" href="#release">Get the game <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#gameplay"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>Watch films</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dl class="totals wrap" aria-label="In version 2.0">
+    <div><dt>Heroes</dt><dd>60</dd></div>
+    <div><dt>Skills</dt><dd>480</dd></div>
+    <div><dt>Gear bases</dt><dd>1,720</dd></div>
+    <div><dt>Regions</dt><dd>72</dd></div>
+    <div><dt>Bosses</dt><dd>96</dd></div>
+  </dl>
+
+  <section class="chapter wrap cinema" aria-labelledby="film-heading">
+    <p class="eyebrow">01 &nbsp; / &nbsp; The films</p>
+    <h2 id="film-heading">Into the depths</h2>
+    <div class="film-deck" id="films">
+      <span class="point" id="gameplay"></span><span class="point" id="heroes"></span><span class="point" id="spells"></span>
+      <div>
+        <div class="frame">
+          <video id="player" src="films/gameplay.mp4" aria-label="Into the Deep" poster="films/gameplay.jpg" width="1920" height="1080" controls preload="none" playsinline aria-describedby="warning">Your browser does not support video. Download the MP4 below.</video>
+        </div>
+        <div class="video-tools">
+          <span id="warning">Fast cuts and flashing lights.</span>
+          <span class="film-links"><a class="link" id="save-film" href="films/gameplay.mp4" download="Gloamdelve - Into the Deep.mp4">Save MP4 <span aria-hidden="true">↓</span></a> · <a class="link" id="save-master" href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v2.0/Gloamdelve-2.0-Gameplay.mp4">Full quality <span aria-hidden="true">↓</span></a></span>
+        </div>
+        <a class="link" id="film-hero" href="#classes" hidden></a>
+      </div>
+      <nav class="playlist" aria-label="Choose a film">
+        <a href="#gameplay" aria-current="true"><img src="films/gameplay.jpg" width="176" height="99" alt="" loading="lazy"><span><small>Gameplay</small><b>Into the Deep</b></span><time datetime="PT90S">1:30</time></a>
+        <a href="#heroes"><img src="films/heroes.jpg" width="176" height="99" alt="" loading="lazy"><span><small>Classes</small><b>Sixty Heroes</b></span><time datetime="PT90S">1:30</time></a>
+        <a href="#spells"><img src="films/spells.jpg" width="176" height="99" alt="" loading="lazy"><span><small>Skills</small><b>Spellcraft</b></span><time datetime="PT90S">1:30</time></a>
+        <p id="film-description" aria-live="polite">From sunken ruins to boss fights. Pause to explore a region or look up a boss.</p>
+        <label class="scene-jump" hidden><select id="scene-picker" aria-label="Jump to a scene in this film"></select></label>
+        <p class="archive"><a class="link" href="reference/2_0/Films.html">All 129 scenes</a> · <a class="link" href="trailer.mp4">Original 1.0 trailer <span aria-hidden="true">↗</span></a></p>
+      </nav>
+    </div>
+    <noscript>
+      <p>Open a film directly to play it. <a href="films/gameplay.mp4">Into the Deep</a> · <a href="films/heroes.mp4">Sixty Heroes</a> · <a href="films/spells.mp4">Spellcraft</a></p>
+      <p>Enable JavaScript for the interactive field guide. The controls, release information and downloads work without it.</p>
+    </noscript>
+  </section>
+
+  <div class="band">
+    <section class="chapter wrap guide" id="classes" aria-labelledby="class-heading">
+      <p class="eyebrow">02 &nbsp; / &nbsp; The roster</p>
+      <div class="heading">
+        <h2 id="class-heading">Choose a hero</h2>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Previous class">‹</button>
+          <select id="class-picker" aria-label="Choose a class"></select>
+          <button type="button" data-step="1" aria-label="Next class">›</button>
+        </div>
+      </div>
+      <div class="showcase">
+        <div class="pedestal">
+          <div class="orbit" aria-hidden="true"></div>
+          <img id="figure" alt="" width="680" height="1066" loading="lazy">
+          <p id="class-index" class="kicker"></p>
+          <button type="button" id="roll" class="link">Random hero <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="hero-info">
+          <h3 id="class-name" aria-live="polite"></h3>
+          <p id="role"></p>
+          <a id="class-film" class="link" href="#heroes">See this hero in the film</a>
+          <p class="branches" id="branches"></p>
+          <div class="weapon">
+            <img width="82" height="82" id="weapon-art" alt="" loading="lazy">
+            <div>
+              <div class="weapon-row">
+                <select id="weapon-picker" aria-label="Preview a compatible weapon"></select>
+                <small id="weapon-kind"></small>
+              </div>
+              <div aria-live="polite" id="weapon-effect"></div>
+            </div>
+          </div>
+          <div id="skill-list" role="group" aria-label="Choose a skill by button or unlock level"></div>
+          <div id="skill-readout" aria-live="polite"></div>
+          <details id="paths">
+            <summary>Ranks and specializations</summary>
+            <div id="path-info"></div>
+          </details>
+        </div>
+      </div>
+      <div class="footnote">
+        <p>Each class starts with six skills on the controller. Learn two more at levels 11 and 14. At level 30, borrow three from another class and switch bars with <kbd>L3</kbd>.</p>
+        <div class="guide-links">
+          <a class="link" id="build-skills" href="book/FIELD_GUIDE.html#Wizard">Plan skills and masteries <span aria-hidden="true">↗</span></a>
+          <a class="link" id="build-outfit" href="book/FIELD_GUIDE.html#Wizard/Equipment">Try equipment <span aria-hidden="true">↗</span></a>
+          <a class="link" id="class-notes" href="reference/2_0/Classes/Wizard.html">Full class guide <span aria-hidden="true">↗</span></a>
+          <a class="link" id="class-link" href="#class-Wizard">Link to this class</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap guide reactions" id="reactions" aria-labelledby="reaction-heading">
+      <div>
+        <p class="eyebrow">10 elements &nbsp; / &nbsp; 45 reactions</p>
+        <h3 id="reaction-heading">Pair two elements</h3>
+        <p>Land both hits on the same enemy while the reaction line is lit. Try the Wizard’s Lamp Dart, then Glass Lance. Fit lenses at Pell’s bench to change a skill’s element.</p>
+        <a class="link more" href="book/FIELD_GUIDE.html#Wizard/Reactions" id="plan-reactions">Plan your reaction bar <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="mixer">
+        <div class="element">
+          <img width="64" height="64" alt="" id="first-art" loading="lazy">
+          <select aria-label="First element" id="first"></select>
+        </div>
+        <span aria-hidden="true">+</span>
+        <div class="element">
+          <img width="64" height="64" alt="" id="second-art" loading="lazy">
+          <select aria-label="Second element" id="second"></select>
+        </div>
+        <div id="outcome" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+  <section class="chapter wrap guide" id="atlas" aria-labelledby="atlas-heading">
+    <p class="eyebrow">03 &nbsp; / &nbsp; Atlas and bestiary</p>
+    <h2 id="atlas-heading">Beyond the Drowned Halls</h2>
+    <p class="intro">Five floors make a region. Take the next road after each boss, or follow a crossing for a different reward. The world reshuffles after floor 360. Some bosses wait for the return journey.</p>
+    <div class="charts">
+      <article>
+        <div class="heading">
+          <h3>Regions</h3>
+          <small id="region-count"></small>
+        </div>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Previous region">‹</button>
+          <select id="region-picker" aria-label="Choose a region"></select>
+          <button type="button" data-step="1" aria-label="Next region">›</button>
+        </div>
+        <div class="frame"><img alt="" id="region-art" width="640" height="360" loading="lazy"></div>
+        <div class="chart-notes" id="region-info" aria-live="polite"></div>
+      </article>
+      <article id="bosses">
+        <div class="heading">
+          <div class="switches" role="group" aria-label="Enemy type">
+            <button type="button" id="boss-tab" aria-pressed="true">Bosses</button>
+            <button type="button" id="monster-tab" aria-pressed="false">Creatures</button>
+          </div>
+          <small id="foe-count"></small>
+        </div>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Previous enemy">‹</button>
+          <select id="foe-picker" aria-label="Choose an enemy"></select>
+          <button type="button" data-step="1" aria-label="Next enemy">›</button>
+        </div>
+        <div class="frame"><img alt="" id="foe-art" width="640" height="360" loading="lazy"></div>
+        <div class="chart-notes" id="foe-info" aria-live="polite"></div>
+      </article>
+    </div>
+    <p class="caption">Region images show one generated visit. Boss images show attacks in a practice arena.</p>
+    <div class="guide-links">
+      <a class="link" href="book/ATLAS.html" id="region-guide">Open this region in the atlas <span aria-hidden="true">↗</span></a>
+      <a class="link" href="book/BESTIARY.html" id="enemy-guide">Inspect this enemy <span aria-hidden="true">↗</span></a>
+      <a class="link" href="reference/2_0/Atlas.html">Regional materials <span aria-hidden="true">↗</span></a>
+      <a class="link" href="reference/2_0/Bestiary.html">Full bestiary <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="band" id="controls" aria-labelledby="control-heading">
+    <div class="chapter wrap">
+      <p class="eyebrow">04 &nbsp; / &nbsp; Quick start</p>
+      <h2 id="control-heading">Your first descent</h2>
+      <div class="guide-links first-links">
+        <a class="link" href="book/WHAT%27S%20NEW.html">Illustrated tour <span aria-hidden="true">↗</span></a>
+        <a class="link" href="book/HOW%20TO%20PLAY.html">Search the handbook <span aria-hidden="true">↗</span></a>
+        <a class="link" href="reference/2_0/README.html">Search all guides <span aria-hidden="true">↗</span></a>
+        <a class="link" href="book/FIELD_GUIDE.html">Build planner <span aria-hidden="true">↗</span></a>
+        <a class="link" href="book/LOOT.html">Compare 100 floors of loot <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="quick-start">
+        <div>
+          <h3>From the title screen</h3>
+          <p>Open <strong>Hero slots</strong> and pick one of 15 slots. Press <kbd>L3</kbd> to filter the roster, <kbd>Y</kbd> to inspect a class, then <kbd>R3</kbd> to see the model. On the roster, use <kbd>R3</kbd> to give your hero a name.</p>
+          <details>
+            <summary>Find your companion</summary>
+            <p>Open Attributes and choose Pip for a ward or Bracken to root foes. Cinder, Rill and Vesper join at levels 5, 15 and 30. Hold <kbd>A</kbd> when the pet icon appears in combat.</p>
+          </details>
+          <details>
+            <summary>Build an outfit</summary>
+            <p>In the satchel, use <kbd>L3</kbd> for upgrades, <kbd>R3</kbd> to try on a find and <kbd>Y</kbd> on an equipped slot to favor it in future drops. Look for matching star signs.</p>
+            <p>Version 2.0 has 535 weapons, 250 off-hands, 667 pieces of armor, 160 rings and 108 amulets. Try on 159 matching armor sets in the <a class="link" href="book/FIELD_GUIDE.html#All/Equipment">equipment guide</a>.</p>
+            <p><a class="link" href="reference/2_0/Armory.html">Browse all 1,720 items <span aria-hidden="true">↗</span></a></p>
+          </details>
+          <details>
+            <summary>Grow a skill</summary>
+            <p>Open Skills to assign buttons. At rank 6 choose one of two paths. At rank 20, select a crest for power, reach or resource flow. The rank limit for your own skills reaches 40 at hero level 150.</p>
+            <p>Each class has three mastery branches. The roster has 1,260 mastery nodes and 180 keystone choices.</p>
+            <p><a class="link" href="reference/2_0/Classes.html">Skills and masteries <span aria-hidden="true">↗</span></a></p>
+          </details>
+          <details>
+            <summary>Read a fight</summary>
+            <p>Pause and press <kbd>LB</kbd> to inspect a nearby enemy or the region. Press <kbd>RB</kbd> instead for reactions. Pin a pair with <kbd>LT</kbd> and watch for a gold diamond when fighting.</p>
+          </details>
+        </div>
+        <div>
+          <h3>Combat controls</h3>
+          <table>
+            <thead><tr><th>Action</th><th>Xbox</th><th>Keyboard / mouse</th></tr></thead>
+            <tbody>
+              <tr><td>Move / aim</td><td>Left / right stick</td><td>WASD / mouse</td></tr>
+              <tr><td>Attack</td><td>RT</td><td>Left click</td></tr>
+              <tr><td>Cast</td><td>X, Y, RB, LB, LT</td><td>Right click, 1, 2, 3, 4</td></tr>
+              <tr><td>Dodge</td><td>B</td><td>Space</td></tr>
+              <tr><td>Use / command pet</td><td>Tap / hold A</td><td>Tap / hold E</td></tr>
+              <tr><td>Lock on</td><td>R3</td><td>T</td></tr>
+              <tr><td>Switch bars</td><td>L3</td><td>Left Alt</td></tr>
+              <tr><td>Tonic / map</td><td>D-pad ↑ / ↓</td><td>Q / Tab</td></tr>
+              <tr><td>Skills / attributes</td><td>D-pad ← / →</td><td>K / C</td></tr>
+              <tr><td>Satchel / pause</td><td>View / Menu</td><td>I / Esc</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">L3 and R3 mean pressing the sticks. In Options, press Y to test the controller and adjust dead zones, vibration and camera shake.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter wrap editions" id="release" aria-labelledby="release-heading">
+    <p class="eyebrow">05 &nbsp; / &nbsp; Windows x64</p>
+    <h2 id="release-heading">Play Gloamdelve</h2>
+    <div>
+      <article>
+        <h3>Windows 2.0</h3>
+        <p>Allow <strong>33 GB free</strong> for setup. Save the installer to a fresh folder and run it to download and verify all eight parts (15.54 GB). Open <strong>Gloamdelve.exe</strong> in the new game folder.</p>
+        <p>Moving from 1.0? Both versions share your save folder. <a class="link" href="reference/RELEASE_2_0.html#moving-from-10">Back up your heroes</a> before the first launch.</p>
+        <p>The installer is unsigned. <a class="link" href="https://github.com/SourcePointSecurity/Gloamdelve/blob/main/Tools/release/Install-Gloamdelve.bat">Read the script</a> or <a class="link" href="reference/RELEASE_2_0.html#manual-and-offline-installation">install manually</a>.</p>
+        <a class="button primary" href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v2.0/Install-Gloamdelve.bat">Download 2.0 installer <span aria-hidden="true">↓</span></a>
+      </article>
+      <article>
+        <h3>Guides and source</h3>
+        <p>Plan your first five floors, learn the controls or compare every skill path in the <a class="link" href="reference/2_0/README.html">player guide</a>. Keep the <a class="link" href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v2.0/Gloamdelve-2.0-Player-Guide.zip">guide and films offline</a> without installing the game. Extract the ZIP and open <strong>index.html</strong>.</p>
+        <p>For development, start with the <a class="link" href="https://github.com/SourcePointSecurity/Gloamdelve/tree/v2.0">Unreal project</a> and <a class="link" href="https://github.com/SourcePointSecurity/Gloamdelve/blob/main/Docs/BUILD_2_0.md">art and build instructions</a>.</p>
+        <p><a class="link" href="https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v2.0">All 2.0 files</a> · <a class="link" href="https://github.com/SourcePointSecurity/Gloamdelve/releases/download/v2.0/SHA256SUMS.txt">Checksums</a> · <a class="link" href="https://github.com/SourcePointSecurity/Gloamdelve/releases/tag/v1.0">Version 1.0</a></p>
+        <a class="button" href="reference/RELEASE_2_0.html">Read 2.0 notes <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
 </main>
+<footer class="wrap">
+  <a href="#top" class="brand"><img src="guide/star.svg" alt="" width="36" height="36"> Gloamdelve</a>
+  <p>Gloamdelve uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.</p>
+  <a href="#top" class="link">Back to top ↑</a>
+</footer>
 </body>
 </html>

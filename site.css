@@ -1,0 +1,462 @@
+/* Gloamdelve, Pages edition. Keep all media and fonts local. */
+:root {
+  color-scheme: dark;
+  --deep: #061117;
+  --ink: #07141b;
+  --raised: #0e2129;
+  --text: #e3e9e8;
+  --muted: #adbec1;
+  --aqua: #90dbd6;
+  --gold: #efc788;
+  --ivory: #fff3db;
+  --rule: #92764978;
+  --line: #afc7c32e;
+  --headline: Georgia, "Times New Roman", serif;
+  --accent: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--text);
+  font: 17px/1.55 var(--accent);
+}
+a { text-decoration: none; color: var(--aqua) }
+a:hover, .link:hover { color: var(--ivory) }
+button, select {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 0;
+}
+a, button, select { -webkit-tap-highlight-color: #e8b76444 }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, video:focus-visible {
+  outline: 3px solid #a0fff1;
+  outline-offset: 4px;
+}
+select {
+  appearance: none;
+  min-width: 0;
+  padding: .7rem 2.2rem .7rem .95rem;
+  color: var(--ivory);
+  border: 1px solid var(--rule);
+  background: #081922 url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 10"%3E%3Cpath d="m1 1 7 7 7-7" fill="none" stroke="%23efc788" stroke-width="2"/%3E%3C/svg%3E') no-repeat right .8rem center / 13px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+select:hover, .stepper button:hover { background-color: #142c35; border-color: var(--gold) }
+img, video { display: block; max-width: 100%; height: auto }
+p, dl, dd, h1, h2, h3, h4 { margin: 0 }
+h2, h3, h4, .tagline {
+  color: var(--ivory);
+  font-family: var(--headline);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2.55rem, 4.4vw, 4rem); letter-spacing: -.03em }
+h3 { font-size: clamp(1.65rem, 2.3vw, 2rem) }
+h4 { font-size: 1.55rem }
+strong { font-weight: 600; color: var(--ivory) }
+kbd {
+  padding: .1em .38em;
+  font: 700 .88em var(--accent);
+  background: #122833;
+  border: 1px solid #4c676c;
+  border-radius: .2em;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+details { border-top: 1px solid var(--line) }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; cursor: pointer; list-style: none; color: var(--gold); font-weight: 600 }
+summary::-webkit-details-marker { display: none }
+summary:hover { color: var(--ivory) }
+summary::after { content: "+"; font: 1.4rem/1 var(--headline) }
+details[open] summary::after { content: "−" }
+::selection { color: var(--ink); background: var(--gold) }
+.wrap { width: min(88%, 1216px); margin-inline: auto }
+.skip { position: fixed; top: 0; left: 1rem; z-index: 5; transform: translateY(-125%); padding: 1rem; background: var(--raised) }
+.skip:focus { transform: none }
+.link { display: inline-flex; gap: .45em; align-items: center; color: var(--aqua); font-weight: 600; white-space: nowrap }
+.kicker, .eyebrow, .totals dt, .menu, .github, .button, .playlist small, .weapon-row small, .charts small {
+  font: 650 .77rem/1.4 var(--accent);
+  letter-spacing: .155em;
+  text-transform: uppercase;
+}
+.kicker, .eyebrow { color: var(--gold) }
+.eyebrow { display: flex; align-items: center; gap: .95rem; margin-bottom: .85rem }
+.eyebrow::before { content:""; width: 3rem; height: 1px; background: var(--gold) }
+.chapter { padding-block: clamp(3.8rem, 6.4vw, 6.3rem) }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 1.3rem }
+.caption { font-size: .88rem; color: var(--muted) }
+.band { background: linear-gradient(112deg, #0b1e26, #081821 60%, #0c1d22); border-block: 1px solid var(--rule) }
+header { border-bottom: 1px solid var(--rule); background: #071218 }
+header nav, .brand, .menu { display: flex; align-items: center }
+header nav { justify-content: space-between; min-height: 78px; gap: 1.4rem }
+.brand { gap: .7rem; color: var(--ivory); font: 1.18rem/1 var(--headline); letter-spacing: .115em; text-transform: uppercase }
+.menu { gap: clamp(1.25rem, 2.7vw, 2.7rem) }
+.menu a { color: var(--text); padding-block: .85rem }
+.menu a:hover { color: var(--gold) }
+.github { color: var(--gold); border: 1px solid var(--rule); padding: .64rem 1.1rem; white-space: nowrap }
+.github:hover { border-color: var(--gold) }
+
+.cover {
+  background:
+    linear-gradient(0deg, var(--deep), #06111733 14%, transparent 38%),
+    linear-gradient(90deg, #041018b0, #0410188a 30%, transparent 60%),
+    url("guide/observatory.webp") center 12% / cover no-repeat;
+}
+.cover .wrap { min-height: clamp(560px, 50vw, 900px); display: flex; align-items: center; padding-block: 3rem }
+.cover-copy { width: min(49%, 620px); text-align: center; text-shadow: 0 3px 22px #02070b }
+.cover-copy h1 img { width: 100%; filter: drop-shadow(0 3px 16px #0008) }
+.cover .kicker { margin-top: -.55em; color: var(--aqua); font-size: clamp(.68rem, 1vw, .81rem) }
+.kicker span { padding-inline: .65rem; color: var(--gold) }
+.tagline { font-size: clamp(1.35rem, 1.83vw, 1.89rem); margin: 1.55rem 0 1.95rem; line-height: 1.4 }
+.tagline em { color: var(--gold) }
+.actions { display: flex; gap: .95rem; justify-content: center }
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+  color: var(--gold);
+  background: #061219bc;
+  border: 1px solid #cfad74;
+  padding: 1.12rem 1.6rem;
+  text-shadow: none;
+  line-height: 1.2;
+  letter-spacing: .1em;
+  box-shadow: 0 2px 10px #0004;
+}
+.button svg { width: 14px; height: 14px }
+.button:hover { color: var(--ivory); background: #143136 }
+.button.primary {
+  color: #20170a;
+  background: linear-gradient(#ffdfaa,#e8b977);
+  border-color: #f4cb8c;
+  box-shadow: inset 0 0 0 3px #f3c88e, inset 0 0 0 4px #3e29195c, 0 2px 16px #120d0799;
+}
+.button.primary:hover { background: #ffdfaa }
+.totals {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-block: 1px solid var(--rule);
+  padding-block: 1.45rem;
+}
+.totals div { position: relative; display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: .6rem }
+.totals div + div::before { content: ""; position: absolute; left: 0; width: 6px; height: 6px; transform: rotate(45deg); background: var(--gold); box-shadow: 0 0 0 3px #061117, 0 0 0 4px var(--rule) }
+.totals dt { color: var(--muted); letter-spacing: .12em }
+.totals dd { font: clamp(2rem, 3.5vw, 3.35rem)/1 var(--headline); color: var(--gold); font-variant-numeric: lining-nums }
+
+.film-deck { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(310px, 1fr); gap: clamp(1.5rem, 3vw, 3.25rem); margin-top: 2.15rem; position: relative }
+.point { position: absolute; top: 0; scroll-margin-top: 2rem }
+.frame { position: relative; background: #030708; box-shadow: 0 8px 30px #0003 }
+.frame::after { content:""; position: absolute; inset: 0; border: 1px solid var(--rule); pointer-events: none }
+.frame video, .frame img { width: 100%; aspect-ratio: 16/9; object-fit: contain }
+.video-tools { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .95rem; font-size: .89rem; color: var(--muted) }
+.playlist { align-self: start }
+.playlist > a {
+  display: grid;
+  grid-template-columns: 29% 1fr auto;
+  align-items: center;
+  padding: 1.05rem .8rem;
+  gap: clamp(.7rem, 1.1vw, 1.1rem);
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  color: var(--text);
+}
+.playlist img { aspect-ratio: 16/9; object-fit: cover; width: 100% }
+.playlist b { display: block; color: var(--ivory); font: 400 clamp(1.18rem, 1.6vw, 1.45rem)/1.2 var(--headline) }
+.playlist small { display: block; color: var(--muted); font-size: .66rem; margin-bottom: .4rem }
+.playlist time { font-size: .92rem; font-variant-numeric: tabular-nums; color: var(--muted) }
+.playlist a[aria-current] { background: linear-gradient(90deg, #e2b66b1f, #e2b66b05); border-left-color: var(--gold); border-bottom-color: var(--rule) }
+.playlist a[aria-current] small { color: var(--gold) }
+.playlist > a:hover { background-color: var(--raised) }
+.playlist p { margin-top: 1.15rem; color: var(--muted); font-size: .97rem }
+.playlist .archive { font-size: .88rem }
+
+/* Field guide */
+.stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; min-width: 0 }
+.stepper button { color: var(--gold); border: 1px solid var(--rule); font: 1.95rem/1 var(--headline); padding: 0 0 4px; background: #0a1a21 }
+.stepper button:first-child { border-right: none }
+.stepper button:last-child { border-left: none }
+.guide > .heading .stepper { width: min(100%, 344px) }
+.showcase { display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); gap: clamp(1.6rem, 4vw, 4.8rem); margin-top: 2.45rem }
+.pedestal {
+  position: relative;
+  isolation: isolate;
+  align-self: start;
+  min-height: 535px;
+  height: min(48vw, 625px);
+  background: radial-gradient(ellipse, #39605f66, #0a1a2400 65%);
+}
+#figure { position: absolute; top: 1%; left: 6%; width: 88%; height: 90%; object-fit: contain; filter: drop-shadow(0 13px 12px #03070aa6) }
+.orbit, .orbit::before, .orbit::after {
+  position: absolute;
+  border: 1px solid #dab46e4a;
+  inset: 50% 0 auto 0;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.orbit {
+  z-index: -1;
+  box-shadow: 0 0 0 12px #0e242c, 0 0 0 13px #dab46e29;
+  background: radial-gradient(#c5b66712 52%, transparent 53%), repeating-conic-gradient(#dab46e5c 0 .22deg, transparent .22deg 3deg);
+}
+.orbit::before { content:""; inset: 4%; transform: none; background: radial-gradient(circle, #2f5558, #0d242d 78%) }
+.orbit::after { content:""; transform: translateY(-50%) rotate(-30deg) scaleY(.38) scaleX(1.14); border-width: 2px }
+.pedestal > p { position: absolute; bottom: .6rem; left: 0 }
+.pedestal > button { position: absolute; bottom: 0; right: 0; min-height: 44px; font-size: .96rem }
+.pedestal > button span { font-size: 1.5rem }
+.hero-info h3 { font-size: clamp(2rem, 3.3vw, 3.1rem); letter-spacing: -.02em }
+.hero-info > p { margin-top: .7rem }
+.branches { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; color: var(--aqua); font-size: .9rem }
+.branches b { font-weight: 500; color: var(--muted); margin-right: .4rem }
+.weapon {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  margin: 1.3rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+}
+.weapon-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem }
+.weapon select { width: min(100%, 252px); padding-block: .6rem }
+.weapon small { color: var(--gold); font-size: .68rem; letter-spacing: .1em; text-align: right }
+#weapon-effect { color: var(--muted); font-size: .88rem }
+#weapon-effect > p + p { margin-top: .25rem; color: var(--text) }
+#skill-list {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(.25rem, .7vw, .7rem);
+}
+#skill-list button { padding: .15rem .15rem .4rem; color: var(--muted); font-weight: 600; font-size: .81rem; border-bottom: 2px solid transparent }
+#skill-list img { width: 100%; max-width: 72px; aspect-ratio: 1; margin: auto auto .3rem; border: 1px solid #ffffff24; background: radial-gradient(#30424a, #07141e) }
+#skill-list button:hover, #skill-list button[aria-pressed="true"] { color: var(--gold); border-bottom-color: var(--gold) }
+#skill-list button:hover img, #skill-list button[aria-pressed="true"] img { border-color: var(--gold); background: radial-gradient(#89623299, #171c20) }
+#skill-readout { margin-top: 1.1rem; min-height: 7rem }
+#skill-readout h4, #outcome h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1rem }
+#skill-readout small, #outcome small { font: 600 .9rem/1.5 var(--accent); color: var(--aqua) }
+#skill-readout p { margin: .45rem 0; font-size: 1rem }
+#path-info { font-size: .96rem; padding-bottom: 1rem }
+#path-info p + p { margin-top: .7rem }
+.footnote { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 1.8rem; font-size: .95rem; color: var(--muted) }
+.footnote p { max-width: 82ch }
+.reactions { display: grid; grid-template-columns: .9fr 1fr; gap: 6%; border-top: 1px solid var(--rule); padding-block: clamp(2.6rem,5vw,5rem) }
+.reactions p:not(.eyebrow), #outcome p { margin-top: .85rem }
+.mixer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .85rem }
+.element { display: flex; align-items: center; gap: .7rem }
+.element select { flex: 1 }
+.mixer > span { font-size: 1.5rem; color: var(--gold) }
+#outcome { grid-column: 1 / -1; margin-top: .25rem }
+#outcome p { font-size: 1rem; color: var(--text); margin-top: .4rem }
+.intro { margin-top: 1.15rem; max-width: 75ch; color: var(--muted) }
+.charts, .quick-start, .editions > div { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4.8rem); margin-top: 2.6rem }
+.charts .heading { min-height: 3rem; margin-bottom: .95rem }
+.charts small { color: var(--gold); font-weight: 500; letter-spacing: .1em; white-space: nowrap }
+.switches { display: flex; gap: 1.1rem; align-items: center }
+.switches button { font: 400 clamp(1.35rem, 2.3vw, 2rem)/1.1 var(--headline); color: var(--muted); border-bottom: 2px solid transparent; padding-block: .32rem }
+.switches button:hover, .switches button[aria-pressed="true"] { color: var(--ivory); border-color: var(--gold) }
+.charts .frame { margin-block: 1rem 1.25rem; background: #07141b }
+.charts .frame img { object-fit: contain }
+.chart-notes { font-size: 1rem }
+.chart-notes strong { color: var(--aqua) }
+.chart-notes p + p { margin-top: .6rem }
+.charts + .caption { margin-top: 1.4rem }
+.quick-start h3 { margin-bottom: 1.1rem }
+.quick-start details p, .quick-start > div > p { margin-bottom: 1.1rem; font-size: 1rem }
+.quick-start table { width: 100%; font-size: .95rem; border-collapse: collapse; text-align: left }
+.quick-start th, .quick-start td { padding: .48rem .75rem .48rem 0; border-bottom: 1px solid var(--line) }
+.quick-start th { color: var(--gold); font-weight: 600 }
+.quick-start td:nth-child(2) { color: var(--aqua) }
+.quick-start > div > .caption { margin: 1.1rem 0 0; font-size: .88rem }
+.editions article { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem }
+.editions article p:nth-of-type(2) { color: var(--muted); font-size: .93rem; margin-bottom: .55rem }
+.editions .button { margin-top: auto }
+footer { border-top: 1px solid var(--rule); display: flex; gap: 2rem; padding-block: 2.45rem; align-items: center; justify-content: space-between; font-size: .85rem; color: var(--muted) }
+footer .brand { font-size: 1rem }
+footer p { max-width: 81ch }
+[hidden] { display: none !important }
+
+@media (min-width: 1750px) {
+  .cover .wrap { width: min(87%, 1710px) }
+  .cover-copy { width: min(49%, 730px) }
+}
+@media (max-width: 1090px) {
+  .wrap { width: 91% }
+  .actions { gap: .65rem }
+  .button { padding-inline: 1.1rem; font-size: .73rem }
+  .cover .wrap { min-height: 53vw }
+  .showcase { grid-template-columns: minmax(0, 34fr) minmax(0, 66fr); gap: 4% }
+  .pedestal { min-height: 490px }
+  .element { flex-direction: column }
+  .element select { flex: none; width: 100% }
+  .reactions { gap: 4% }
+  .mixer { align-items: center }
+  .film-deck { grid-template-columns: minmax(0, 1.7fr) minmax(297px, 1fr); gap: 1.4rem }
+  .playlist > a { padding: .8rem .75rem }
+  .playlist p { margin-top: .85rem }
+  .menu { gap: 1.2rem }
+  .menu a { font-size: .7rem }
+  .charts .heading { gap: .5rem }
+  .switches { gap: .8rem }
+}
+@media (max-width: 880px) {
+  header nav { flex-wrap: wrap; gap: .2rem; padding-top: .65rem }
+  .menu { order: 1; width: 100%; justify-content: space-evenly }
+  .menu a { padding-block: .75rem }
+  .cover .wrap { min-height: 62vw }
+  .cover-copy { width: 54% }
+  .cover { background-position: center, center, 61% 15% }
+  .tagline { font-size: 1.2rem; margin-block: 1.15rem }
+  .button { padding: 1rem .8rem; font-size: .71rem }
+  .cover .kicker { font-size: .66rem; letter-spacing: .09em }
+  .totals dt { font-size: .72rem }
+  .film-deck { display: block }
+  .playlist { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 1.35rem; gap: .6rem }
+  .playlist > a { display: flex; flex-direction: column; align-items: start; padding: .55rem; gap: .7rem }
+  .playlist b { font-size: 1.16rem }
+  .playlist time { display: none }
+  .playlist p { grid-column: 1 / -1; margin-top: .55rem }
+  .showcase { display: block; position: relative }
+  .pedestal { float: left; width: 32%; margin: 0 5% .85rem 0; min-height: 285px; height: 43vw }
+  #figure { top: 0; height: 82% }
+  .pedestal > button { inset: auto 0 0; justify-content: center }
+  .pedestal > p { display: none }
+  #skill-list { clear: both }
+  .weapon { gap: .7rem; grid-template-columns: 64px minmax(0, 1fr) }
+  .weapon-row { flex-wrap: wrap; gap: .4rem }
+  .weapon select { width: 100% }
+  .reactions { grid-template-columns: 1fr 1fr }
+  .charts { gap: 1.5rem }
+  .charts small { letter-spacing: .04em; font-size: .7rem }
+  .quick-start { grid-template-columns: 1fr }
+  footer { flex-wrap: wrap; row-gap: 1rem }
+  footer p { order: 1 }
+}
+@media (max-width: 680px) {
+  body { font-size: 1rem }
+  .brand { font-size: 1rem; gap: .5rem }
+  .brand img { width: 35px; height: 35px }
+  .menu { justify-content: space-between; gap: .28rem }
+  .menu a { font-size: clamp(.58rem, 2.55vw, .73rem); letter-spacing: .085em }
+  .github { padding: .52rem .75rem; font-size: .66rem }
+  .cover {
+    background:
+      linear-gradient(to top,var(--deep) 1%, transparent 32%),
+      linear-gradient(0deg, var(--deep), transparent 52%),
+      url("guide/observatory.webp") right top / auto 75vw no-repeat;
+    background-size: 100% 75vw, 100% 75vw, auto 75vw;
+    background-repeat: no-repeat;
+  }
+  .cover .wrap { min-height: 0; padding-block: 57vw 2.3rem; justify-content: center }
+  .cover-copy { width: min(100%, 440px) }
+  .cover .kicker { font-size: .65rem }
+  .cover .kicker span { padding-inline: .35rem }
+  .tagline { font-size: clamp(1.02rem, 4.75vw, 1.32rem); line-height: 1.45 }
+  .actions { gap: .55rem }
+  .actions .button { padding: .98rem .35rem; flex: 1; font-size: clamp(.65rem, 2.9vw, .78rem); letter-spacing: .06em; gap: .45rem }
+  .totals { padding-block: 1.05rem; grid-template-columns: 1fr 1fr 1.32fr 1fr 1fr }
+  .totals dt { font-size: clamp(.56rem, 2.4vw, .68rem); letter-spacing: .025em }
+  .totals dd { font-size: clamp(1.45rem, 5.8vw, 1.95rem) }
+  .totals div + div::before { display: none }
+  .totals div { gap: .42rem }
+  h2 { font-size: clamp(2.05rem, 8.8vw, 2.8rem) }
+  .chapter { padding-block: 3.5rem }
+  .eyebrow { font-size: .7rem; letter-spacing: .125em }
+  .film-deck, .charts, .quick-start, .editions > div, .showcase { margin-top: 1.55rem }
+  .video-tools { font-size: .81rem }
+  .playlist { gap: .3rem; margin-top: 1.15rem }
+  .playlist > a { gap: .5rem; padding: .35rem .25rem .6rem }
+  .playlist b { font-size: clamp(1rem, 4.1vw, 1.22rem) }
+  .playlist small { font-size: .57rem; letter-spacing: .09em }
+  .playlist p { font-size: .9rem }
+  .guide > .heading { display: block }
+  .guide > .heading .stepper { margin-top: 1.5rem; width: 100% }
+  .pedestal { width: 34%; margin-right: 5%; height: 58vw; min-height: 225px }
+  .pedestal > button { font-size: .8rem; gap: .3rem }
+  .pedestal > button span { display: none }
+  .orbit { box-shadow: 0 0 0 5px #0e242c, 0 0 0 6px #dab46e29; top: 42% }
+  #figure { width: 100%; left: 0 }
+  .hero-info h3 { font-size: clamp(1.47rem, 6.7vw, 2rem); overflow-wrap: anywhere }
+  .hero-info > p { font-size: .942rem; margin-top: .55rem }
+  .branches { row-gap: .12rem; display: block }
+  .branches span { display: block; font-size: .85rem }
+  .weapon { clear: both; margin-block: 1rem }
+  .weapon select { max-width: none }
+  #skill-list { grid-template-columns: repeat(4,minmax(0, 1fr)); gap: .4rem .9rem }
+  #skill-list img { max-width: 62px }
+  #skill-list button { font-size: .8rem }
+  #skill-readout { min-height: auto; margin-bottom: 1.25rem }
+  .footnote { flex-direction: column; align-items: start; gap: 1rem; margin-top: 1rem }
+  .charts, .quick-start, .editions > div, .reactions { grid-template-columns: 1fr; gap: 2.25rem }
+  .reactions { gap: 1.25rem; padding-block: 3rem }
+  .mixer { gap: .75rem }
+  .element select { padding-left: .65rem; padding-right: 1.7rem; background-position: right .57rem center }
+  .quick-start table { font-size: .85rem }
+  .quick-start th, .quick-start td { padding-right: .55rem }
+  footer { padding-block: 1.7rem; font-size: .8rem }
+  footer .brand { font-size: .9rem }
+}
+@media (max-width: 370px) {
+  .title { font-size: .96rem }
+  .brand { font-size: .9rem }
+  .totals dt { letter-spacing: 0; font-size: .54rem }
+  .button { letter-spacing: .035em }
+  .cover .kicker { font-size: .6rem }
+  .pedestal > button { font-size: .75rem }
+  .element select { font-size: .92rem }
+  .switches button { font-size: 1.22rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a, button, select { transition: background-color .18s, color .18s, border-color .18s }
+}
+@media (scripting: none) {
+  .guide, .playlist, .menu a[href="#classes"], .menu a[href="#atlas"], .cover .actions a[href="#classes"] { display: none }
+  .film-deck { display: block }
+}
+
+.guide-links { display: flex; flex-wrap: wrap; gap: .45rem 1.5rem; font-size: .94rem }
+.footnote .guide-links { flex-direction: column }
+.first-links { margin-top: 1.3rem }
+.guide-links a, .editions article .link, .quick-start details a { white-space: normal }
+.film-links { display: flex; gap: .6em; flex-wrap: wrap }
+.charts ~ .guide-links, .more { margin-top: 1rem }
+.more { font-size: .94rem }
+.chart-notes details { margin-top: .9rem }
+.chart-notes details p { font-size: .95rem }
+#foe-info .advantage { color: var(--aqua) }
+#foe-info .disadvantage { color: #ffd2a5 }
+#foe-info a { text-decoration: underline; text-underline-offset: .18em }
+@media (max-width: 680px) {
+  .footnote .guide-links { flex-direction: row }
+}
+
+#class-film { margin-top: .55rem; font-size: .93rem; white-space: normal }
+#class-film::before { content: "▶"; font-size: .72em }
+#class-film:hover { color: var(--ivory) }
+footer .brand { flex: none }
+@media (max-width: 680px) {
+  #class-film { display: inline; font-size: .88rem }
+  #class-film::before { margin-right: .42rem }
+  .hero-info > #role { margin-bottom: .35rem }
+}
+
+#film-hero { margin-top: .45rem; font-size: .91rem; white-space: normal }
+
+.scene-jump { display: block; grid-column: 1 / -1; min-width: 0; margin-top: 1rem }
+.scene-jump select { font-size: .94rem; width: 100%; max-width: 100%; overflow: hidden; text-overflow: ellipsis }
+.cue-link { margin-top: .65rem; font-size: .94rem; white-space: normal }
+.cue-link::before { content: "▶"; font-size: .72em }
+#skill-list, #region-picker, #bosses { scroll-margin-top: 1.5rem }
+@media (max-width: 680px) {
+  .scene-jump { margin-top: .35rem }
+  .scene-jump select { font-size: .91rem }
+}
