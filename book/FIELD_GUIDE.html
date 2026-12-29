@@ -319,8 +319,7 @@ const gear=new Map(db.gear.map(row=>[row.id,row]))
 const kinds=[...new Set(db.skills.map(x=>x.element))].sort()
 const ofHero=(table,h)=>db[table].filter(x=>x.hero===h.id)
 const count=(n,word)=>Number(n).toLocaleString('en-US')+' '+word
-const savedPlan=location.hash.slice(1).split('/')
-let current=db.heroes.find(x=>x.id===savedPlan[0])||db.heroes[0]
+let current=db.heroes[0]
 let selected=0,sub='Skills',pose=false,tab='',query='',element='',slot='',who='',kind='',matchType='',pageno=1
 function art(name,cls='',alt=''){return '<img class="'+cls+'" src="FieldGuide/T_'+name+'.webp" alt="'+e(alt)+'" decoding="async">'}
 function opts(arr,prompt,value){return '<option value="">'+e(prompt)+'</option>'+arr.map(([a,b])=>'<option value="'+e(a)+'"'+(a===value?' selected':'')+'>'+e(b)+'</option>').join('')}
@@ -405,11 +404,6 @@ const allowed=(first,second,picks)=>{
  return !!skills && combos.has(first+'/'+second) && picks.length===3 &&
    new Set(picks).size===3 && picks.every(i=>Number.isInteger(i)&&i>0&&i<8) &&
    picks.filter(i=>+skills[i].level>=11).length<=1
-}
-const fromHash=savedPlan.slice(2).map(x=>/^[1-7]$/.test(x)?Number(x):0)
-if(savedPlan[0]===current.id && allowed(current.id,savedPlan[1],fromHash)){
- plans.set(current.id,{second:savedPlan[1],picks:fromHash})
- sub='Second calling'
 }
 function defaultPlan(){
  if(!plans.has(current.id)){
@@ -925,15 +919,34 @@ document.addEventListener('click',evt=>{
  }
  if(d.more){pageno++;results()}
 })
-const entryTab=savedPlan[1]==='Equipment' || savedPlan[1]==='Reactions' ? savedPlan[1] : 'Classes'
-if(entryTab==='Classes' && savedPlan[1]==='Skill'){
- const n=db.skills.filter(s=>s.hero===current.id).findIndex(s=>s.id===savedPlan[2])
- if(n>=0)selected=n
+function openFieldLink(){
+ const [hero,destination,...values]=location.hash.slice(1).split('/')
+ current=db.heroes.find(h=>h.id===hero)||db.heroes[0]
+ selected=0; sub='Skills'; pose=false; query=''; element=''
+ const picks=values.map(x=>/^[1-7]$/.test(x)?Number(x):0)
+ const entryTab=destination==='Equipment'||destination==='Reactions'?destination:'Classes'
+ let spell
+ if(hero===current.id && allowed(hero,destination,picks)){
+   plans.set(hero,{second:destination,picks})
+   sub='Second calling'
+ }else if(hero===current.id && destination==='Skill'){
+   const n=spellMap.get(hero).findIndex(s=>s.id===values[0])
+   if(n>=0){selected=n;spell=values[0]}
+ }
+ switchTab(entryTab)
+ if(entryTab==='Equipment' && hero===current.id){
+   const select=el('wearer'); select.value=hero; select.dispatchEvent(new Event('change'))
+ }
+ if(spell)history.replaceState(null,'','#'+hero+'/Skill/'+spell)
 }
-switchTab(entryTab)
-if(entryTab==='Equipment' && savedPlan[0]===current.id){
- const select=el('wearer'); select.value=current.id; select.dispatchEvent(new Event('change'))
-}
+openFieldLink()
+// Opening another guide link in this tab changes the fragment without reloading the document.
+window.addEventListener('hashchange',()=>{
+ for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close()
+ row=binding=-1
+ openFieldLink()
+ window.scrollTo(0,0)
+})
 </script>
 <script>const Outfits=(()=>{
   const body=document.createElement('dialog')
